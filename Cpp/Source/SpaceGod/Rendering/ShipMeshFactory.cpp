@@ -267,6 +267,9 @@ namespace SpaceGod::Rendering
 	/// The first faction seen with this name: caches key on it, so rebuilding the worlds (time
 	/// reset) with new but identical faction objects reuses the meshes instead of piling up copies.
 	/// </summary>
+	/// <summary>US-T992: a mesh name's faction part; "none" for the unaligned hull (the main menu's backdrop passes no faction).</summary>
+	static cs::String PrefixOf(const cs::Ref<Faction>& faction) { return faction != nullptr ? faction->Prefix : cs::String("none"); }
+
 	cs::Ref<Faction> ShipMeshFactory::Canon(cs::Ref<Faction> f)
 	{
 		if (f == nullptr) return nullptr;
@@ -318,7 +321,7 @@ namespace SpaceGod::Rendering
 			case ShipClass::CaptureTug: BuildCaptureTug(b); break;
 			default: BuildFreighter(b); break;
 		}
-		mesh = b.ToMesh(cs::Str(shipClass) + "_" + faction->Prefix + "_" + cs::Str(section));
+		mesh = b.ToMesh(cs::Str(shipClass) + "_" + PrefixOf(faction) + "_" + cs::Str(section));
 		Cache()[std::make_tuple(shipClass, faction, section)] = mesh;
 		return mesh;
 	}
@@ -339,7 +342,7 @@ namespace SpaceGod::Rendering
 		if (TrussCache().TryGetValue(key, mesh)) return mesh;
 		Builder b(faction, WholeHull);
 		BuildTruss(b, pods, loaded, spheres);
-		mesh = b.ToMesh("Truss_" + faction->Prefix + "_" + cs::Str(pods) + "_" + cs::Str(loaded) + "_" + cs::Str(spheres));
+		mesh = b.ToMesh("Truss_" + PrefixOf(faction) + "_" + cs::Str(pods) + "_" + cs::Str(loaded) + "_" + cs::Str(spheres));
 		TrussCache()[key] = mesh;
 		return mesh;
 	}
@@ -363,7 +366,7 @@ namespace SpaceGod::Rendering
 		b.Box(Vector3(-0.24f, 0, 0), Vector3(0.3f, 0.02f, 0.02f), b.Dark);
 		b.Box(Vector3(0, 0, 0), Vector3(0.02f, 0.02f, 0.78f), b.Dark);
 		b.Box(Vector3(0, 0.03f, 0.3f), Vector3(0.1f, 0.01f, 0.02f), b.Glow(Color(1.0f, 0.85f, 0.55f)));
-		mesh = b.ToMesh("Platform_" + faction->Prefix);
+		mesh = b.ToMesh("Platform_" + PrefixOf(faction));
 		PlatformCache()[faction] = mesh;
 		return mesh;
 	}
@@ -552,7 +555,7 @@ namespace SpaceGod::Rendering
 				b.Box(Vector3::zero(), Vector3(0.01f, 0.01f, 0.01f), b.Dark);
 				break;
 		}
-		mesh = b.ToMesh("Part_" + cs::Str(kind) + (barrels ? "_Barrels" : "") + "_" + faction->Prefix);
+		mesh = b.ToMesh("Part_" + cs::Str(kind) + (barrels ? "_Barrels" : "") + "_" + PrefixOf(faction));
 		PartCache()[std::make_tuple(kind, faction, barrels)] = mesh;
 		return mesh;
 	}
@@ -599,7 +602,7 @@ namespace SpaceGod::Rendering
 				b.Cylinder(Vector3(0, 0.014f, -0.002f), 0.008f, 0.004f, b.Glow(Color(0.9f, 0.8f, 1.0f)));
 				break;
 		}
-		mesh = b.ToMesh("Spinal_" + cs::Str(kind) + "_" + faction->Prefix);
+		mesh = b.ToMesh("Spinal_" + cs::Str(kind) + "_" + PrefixOf(faction));
 		SpinalCache()[std::make_tuple(kind, faction)] = mesh;
 		return mesh;
 	}
@@ -621,7 +624,7 @@ namespace SpaceGod::Rendering
 		b.Box(Vector3(0, 0, -0.1f), Vector3(0.34f, 0.04f, 0.08f), b.Accent);
 		b.Nozzle(Vector3(0.07f, 0, -0.42f), 0.05f, 0.06f);
 		b.Nozzle(Vector3(-0.07f, 0, -0.42f), 0.05f, 0.06f);
-		mesh = b.ToMesh("Pod_" + faction->Prefix);
+		mesh = b.ToMesh("Pod_" + PrefixOf(faction));
 		PodCache()[faction] = mesh;
 		return mesh;
 	}
@@ -652,7 +655,7 @@ namespace SpaceGod::Rendering
 				b.Nozzle(Vector3(0, 0, -0.47f), 0.06f, 0.06f);
 				break;
 		}
-		mesh = b.ToMesh("Craft_" + cs::Str(cls) + "_" + faction->Prefix);
+		mesh = b.ToMesh("Craft_" + cs::Str(cls) + "_" + PrefixOf(faction));
 		FighterCache()[std::make_tuple(faction, cls)] = mesh;
 		return mesh;
 	}
@@ -1142,7 +1145,7 @@ namespace SpaceGod::Rendering
 			float rad = a * Mathf::Deg2Rad;
 			b.BoxRotated(Vector3(Mathf::Cos(rad) * ring * 0.55f, Mathf::Sin(rad) * ring * 0.55f, 0), Vector3(ring * 0.8f, 0.012f, 0.02f), a, b.Hull);
 		}
-		mesh = b.ToMesh("FieldProjector_" + faction->Prefix);
+		mesh = b.ToMesh("FieldProjector_" + PrefixOf(faction));
 		ProjectorCache()[faction] = mesh;
 		return mesh;
 	}
@@ -1316,7 +1319,7 @@ namespace SpaceGod::Rendering
 		if (RoundCache().TryGetValue(faction, mesh)) return mesh;
 		Builder b(faction, WholeHull);
 		BuildBreacherRound(b);
-		mesh = b.ToMesh("BreacherRound_" + faction->Prefix);
+		mesh = b.ToMesh("BreacherRound_" + PrefixOf(faction));
 		RoundCache()[faction] = mesh;
 		return mesh;
 	}
