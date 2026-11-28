@@ -14,7 +14,8 @@
     SpaceGod's own differences, in the override block below:
       - tools\package.ps1 does the packaging beyond UAT: the exe renamed SpaceGod.exe, the MindAttic.Media.Capture
         agent, Data/Lore's Prose texts, Vehicles.json and Piper with its voices staged beside Engine/.
-      - Every launch records through MindAttic.Media.Capture (-capture video hq, US-T74; docs/CAPTURE.md).
+      - No launch records by default (US-T991). To record one run, right-click the running game's taskbar button and
+        pick Capture: the next start of that same exe records through MindAttic.Media.Capture (docs/CAPTURE.md).
       - After the Release deploy, the Desktop shortcut "SpaceGod" opens run.bat, with the Release exe's icon.
 
 .EXAMPLE
@@ -33,12 +34,12 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = $PSScriptRoot
-$captureArgs = @('-capture', 'video', 'hq')
 $Override = @{
     Exe         = 'SpaceGod.exe'
     Plan        = @{ Kind = 'unreal' }
-    DebugArgs   = $captureArgs
-    ReleaseArgs = $captureArgs
+    # US-T991: no capture arguments; capture is armed per exe from the taskbar's Capture item.
+    DebugArgs   = @()
+    ReleaseArgs = @()
     PostBuild   = {
         param($Config, $Out)
         if ($Config -ne 'Release') { return }

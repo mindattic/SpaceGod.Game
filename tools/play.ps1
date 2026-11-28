@@ -28,7 +28,9 @@ param(
   # MINDATTIC_HEADLESS_READY SpaceGod once up. A test or CI script can call that launcher itself
   # (-Project Cpp/SpaceGod.uproject -Map /Engine/Maps/Entry -Wait), or set MINDATTIC_HEADLESS=1.
   [switch]$Offscreen,
-  [string]$Capture = 'video hq',
+  # US-T991: no capture unless asked (-Capture 'video hq', or -FixedStep); everyday capture is MindAttic.Media.Capture's
+  # tray, which records registered apps when they start.
+  [string]$Capture = '',
   [int]$Seconds = 0,
   [string]$ExecCmds = '',
   [int]$ResX = 1600,
