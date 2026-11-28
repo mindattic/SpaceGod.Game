@@ -216,7 +216,8 @@ namespace SpaceGod::Tour
 			std::vector<std::pair<int, const TourStop*>> stops;
 			int index = 0;
 			Phase phase = Phase::Prepare;
-			double phaseT = 0; // real seconds in the phase
+			double phaseT = 0; // seconds in the phase: frame time (game time, so a fixed-step film counts 1/fps a frame, not wall seconds)
+			double releaseTriedAt = -10; // phaseT of the last helm release tried in Prepare (US-T990)
 			double showT = 0;  // seconds shown (paused time does not count)
 			bool paused = false;
 			bool otherScale = false; // interactive: every stop again at the other scale
@@ -248,6 +249,7 @@ namespace SpaceGod::Tour
 		{
 			S().phase = p;
 			S().phaseT = 0;
+			S().releaseTriedAt = -10;
 		}
 
 		void GoTo(int index)
@@ -292,14 +294,16 @@ namespace SpaceGod::Tour
 		{
 			auto& s = S();
 			if (!stop.Pending.empty()) return true;
-			if (t == 0)
+			if (t == 0 && app.CommsOpen()) app.CloseComms();
+			// Out of the seat on the first frame, and again each second while still in it: the previous stop may have left
+			// the helm mid-jump (the ambush), where the release is refused until the drive drops out, and a pilot at the
+			// helm only plots a course through gates instead of travelling, which never gets the tour anywhere (US-T990).
+			if (!stop.KeepSeat && app.AtControls() && (t == 0 || t - s.releaseTriedAt >= 1.0))
 			{
-				if (app.CommsOpen()) app.CloseComms();
-				if (!stop.KeepSeat && app.AtControls())
-				{
-					cs::String said;
-					UI::CheatMenu::RunPath(app, "Helm/Release to command", said);
-				}
+				s.releaseTriedAt = t;
+				cs::String said;
+				UI::CheatMenu::RunPath(app, "Helm/Release to command", said);
+				if (app.AtControls()) UE_LOG(LogSpaceGod, Display, TEXT("sg.Tour: %s: still at the controls after release at %.1f s: %s"), *F(stop.Id), t, *F(said));
 			}
 			if (app.InFtlCruise() && !stop.System.empty())
 			{
