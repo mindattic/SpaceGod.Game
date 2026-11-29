@@ -6,6 +6,7 @@
 #include "Coop/CoopPeer.h" // US-T414: single-player takes the seat before letting go of the helm
 #include "Combat/Battle.h"
 #include "Combat/BroadcastArrays.h" // US-T96
+#include "Combat/SubsystemTargets.h" // US-T996
 #include "Combat/CombatSpecs.h" // US-T170: a craft's dry mass, for its feel
 #include "Combat/CombatState.h"
 #include "Combat/Dogfighting.h"
@@ -821,7 +822,7 @@ namespace SpaceGod
 		input.Roll = Mathf::Clamp(Input.Roll, -1.0f, 1.0f);
 		input.Boost = Input.Boost;
 		input.Manoeuvre = Input.Manoeuvre; // US-T87: the turn-and-burn's flip
-		input.Drift = Input.Drift; // US-T165: R held, a launched craft drifts (other seats ignore it)
+		input.Drift = Input.Drift; // US-T165: Left Alt held (US-T996), a launched craft drifts (other seats ignore it)
 		input.JumpJets = Input.JumpJets; // US-T83: Space held, a mech's jump jets (other seats ignore it)
 		input.Primary = Input.Fire && !ClickPanelOpen();
 		input.Secondary = Input.LookHeld && !ClickPanelOpen();
@@ -992,7 +993,7 @@ namespace SpaceGod
 	{
 		if (Input.ToggleFlightAssist)
 			ShowToast(f->ToggleFlightAssist()
-				? "Flight assist off: it drifts on its momentum, W/S are raw thrust, Alt flips for a turn and burn"
+				? "Flight assist off: it drifts on its momentum, W/S are raw thrust, Right Alt flips for a turn and burn"
 				: "Flight assist on: the thrusters cancel drift and it flies where it points");
 		if (Input.MatchSpeed) // US-T736
 		{
@@ -1014,6 +1015,7 @@ namespace SpaceGod
 				: cs::Cat("Locking ", locked->Name(), engaging ? cs::String(": engaging you") : cs::String(": nearest hostile, nobody is engaging you"),
 					"  (hold the crosshair on it)"));
 		}
+		if (Input.SubsystemPick >= 0) PickSubsystem(f->Unit, Input.SubsystemPick); // US-T996: the picker's choice
 		if (Input.DropMine) f->DropCountermeasures();
 		// US-T834: Shift+Z opens the wing comms menu; while it is open a number key is the order, never also its own.
 		if (Input.WingComms)
@@ -1069,6 +1071,21 @@ namespace SpaceGod
 			case 9: f->ShiftPower(PowerSystem::Engines); break;
 			case 0: f->BalancePower(); break;
 		}
+	}
+
+	void UnitySpaceApp::PickSubsystem(const cs::Ref<BattleUnit>& me, int index)
+	{
+		if (me == nullptr) return;
+		auto t = me->PlayerLockTarget;
+		auto pick = SubsystemTargets::Pick(t, index);
+		if (pick == nullptr)
+		{
+			ShowToast("That subsystem is gone");
+			return;
+		}
+		me->PlayerSubTarget = pick;
+		ShowToast(BroadcastArrays::Is(t, pick) ? cs::String("Guns on the broadcast array: knock it out and they cannot report the attack")
+			: cs::Cat("Guns on the ", WeakPoints::Label(pick), " of the ", t->Name()));
 	}
 
 	void UnitySpaceApp::OrderWing(const cs::Ref<FighterSeat>& f, WingOrder order)

@@ -279,6 +279,7 @@ namespace SpaceGod::UI
 		DrawSelfDestruct(); // US-T97: shown with the HUD off too
 		DrawDevBadge(*app, small); // US-T525: with the HUD off too
 		DrawFps(); // US-T658: with the HUD off too
+		DrawSubsystemPicker(); // US-T996: what R held opened, with the HUD off too
 		if (!app->ShowHud)
 		{
 			drawers.Draw(frame); // US-T440: the alerts and what a key opened (the saves, the comms) only

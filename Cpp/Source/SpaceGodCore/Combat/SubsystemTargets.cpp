@@ -24,30 +24,48 @@ namespace SpaceGod::Core
 		}
 	}
 
-	cs::List<cs::Ref<Subsystem>> SubsystemTargets::On(const cs::Ref<BattleUnit>& target)
+	cs::List<cs::Ref<Subsystem>> SubsystemTargets::Hardpoints(const cs::Ref<BattleUnit>& target)
 	{
 		if (target == nullptr) return cs::List<cs::Ref<Subsystem>>();
 		auto list = WeakPoints::On(target);
 		if (PickableHardpoints(target))
 		{
-			AddPickableKind(list, target, SubsystemKind::Bridge);
-			AddPickableKind(list, target, SubsystemKind::Hangar);
+			for (auto kind : { SubsystemKind::Bridge, SubsystemKind::Hangar, SubsystemKind::Reactor, SubsystemKind::ShieldGenerator, SubsystemKind::Engine })
+				AddPickableKind(list, target, kind); // US-T996: the reactor, shield generators and engines too
 			for (const auto& s : target->Combat->Subsystems)
 				if (!s->Destroyed() && s->Def->IsWeapon() && !list.Contains(s)) list.Add(s);
 		}
+		return list;
+	}
+
+	bool SubsystemTargets::ArrayPickable(const cs::Ref<BattleUnit>& target)
+	{
+		return target != nullptr && BroadcastArrays::Carries(target) && !BroadcastArrays::Silenced(target);
+	}
+
+	cs::List<cs::Ref<Subsystem>> SubsystemTargets::On(const cs::Ref<BattleUnit>& target)
+	{
+		auto list = Hardpoints(target);
+		if (target == nullptr) return list;
 		auto array = BroadcastArrays::Of(target);
 		if (array != nullptr && !array->Destroyed()) list.Add(array);
 		return list;
 	}
 
+	cs::Ref<Subsystem> SubsystemTargets::Pick(const cs::Ref<BattleUnit>& target, int index)
+	{
+		if (target == nullptr || index < 0) return nullptr;
+		auto list = Hardpoints(target);
+		if (index < list.Count()) return list[index];
+		if (index == list.Count() && ArrayPickable(target)) return BroadcastArrays::Of(target);
+		return nullptr;
+	}
+
 	bool SubsystemTargets::Any(const cs::Ref<BattleUnit>& target)
 	{
 		if (target == nullptr) return false;
-		if (BroadcastArrays::Carries(target) && !BroadcastArrays::Silenced(target)) return true;
-		if (!PickableHardpoints(target)) return false;
-		for (const auto& s : target->Combat->Subsystems)
-			if (!s->Destroyed() && (s->Def->IsWeapon() || s->Kind() == SubsystemKind::Bridge || s->Kind() == SubsystemKind::Hangar)) return true;
-		return WeakPoints::On(target).Count() > 0;
+		if (ArrayPickable(target)) return true;
+		return Hardpoints(target).Count() > 0;
 	}
 
 	cs::Ref<Subsystem> SubsystemTargets::Cycle(const cs::Ref<BattleUnit>& target, const cs::Ref<Subsystem>& current, int step)

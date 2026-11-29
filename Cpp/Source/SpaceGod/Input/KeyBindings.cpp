@@ -164,10 +164,10 @@ namespace SpaceGod::Input
 
 				{ KeyAction::RollLeft, "rollLeft", "Flight: roll left", Controls, HeldAct, { InputBinding(Key::A, C), Pad(PadButton::LeftBumper) }, "Held: roll anticlockwise (US-T445: Ctrl+A; A alone still strafes). (In command the pad's bumper sinks the camera instead.)" },
 				{ KeyAction::RollRight, "rollRight", "Flight: roll right", Controls, HeldAct, { InputBinding(Key::D, C), Pad(PadButton::RightBumper) }, "Held: roll clockwise (US-T445: Ctrl+D; D alone still strafes). (In command the pad's bumper raises the camera instead.)" },
-				{ KeyAction::Manoeuvre, "manoeuvre", "Flight: flip (manoeuvre)", Controls, HeldAct, { Key::LeftAlt, Key::RightAlt, Pad(PadButton::X) }, "Held: swing the nose onto the retrograde for a turn and burn; a capital's broadside stance." },
+				{ KeyAction::Manoeuvre, "manoeuvre", "Flight: flip (manoeuvre)", Controls, HeldAct, { Key::RightAlt, Pad(PadButton::X) }, "Held: swing the nose onto the retrograde for a turn and burn; a capital's broadside stance." }, // US-T996: Left Alt is the drift's
 				{ KeyAction::Cruise, "cruise", "Flight: tactical cruise", Controls, HeldAct, { Key::J }, "Held: the stronger drive tier, out of a fight." },
 				{ KeyAction::SystemCruise, "systemCruise", "Flight: cruise drive", Controls, EdgeKind, { InputBinding(Key::J, S) }, "Spool the in-system cruise drive for what the nose is on, or drop out of it." },
-				{ KeyAction::Drift, "drift", "Flight: drift", Controls, HeldAct, { Key::R, Pad(PadButton::B) }, "A fighter's drift (hold, or toggle as Controls > Drift key sets it). In command its pad button backs out, as Esc does." },
+				{ KeyAction::Drift, "drift", "Flight: drift", Controls, HeldAct, { Key::LeftAlt, Pad(PadButton::B) }, "A fighter's drift (hold, or toggle as Controls > Drift key sets it). In command its pad button backs out, as Esc does." }, // US-T996: R is the target key
 				{ KeyAction::FlightAssist, "flightAssist", "Flight: flight assist", Controls, EdgeKind, { Key::F, Pad(PadButton::RightStick) }, "Flight assist on or off." },
 				{ KeyAction::MatchSpeed, "matchSpeed", "Flight: match speed", Controls, EdgeKind, { Key::Z }, "Sets the throttle to the locked target's speed." }, // US-T736
 				{ KeyAction::JumpJets, "jumpJets", "Flight: jump jets (mech)", Controls, HeldAct, { Key::Space }, "Held in a mech: the jump jets lift it off the plating and fly it in open space (the pause's Space is theirs while you pilot one)." },
@@ -176,6 +176,7 @@ namespace SpaceGod::Input
 				{ KeyAction::SecondaryFire, "secondaryFire", "Combat: second trigger", Controls, HeldAct, { Pad(PadButton::LeftTrigger) }, "Held: a seat's second trigger (the right mouse button's at the controls, which stays fixed too)." }, // US-T437
 				{ KeyAction::LockTarget, "lockTarget", "Combat: lock target", Controls, EdgeKind, { Key::T, Pad(PadButton::Y) }, "Lock (or clear) the hull under the mouse or selected." },
 				{ KeyAction::LockAttacker, "lockAttacker", "Combat: lock attacker", Controls, EdgeKind, { InputBinding(Key::B, S) }, "Lock the hostile engaging you, nearest first; again for the next one engaging you. With nobody on you, the nearest hostile." }, // US-T307
+				{ KeyAction::TargetSubsystems, "targetSubsystems", "Combat: target / subsystems", Controls, HeldAct, { Key::R }, "Tapped: lock target, as the lock key does. Held: the subsystem picker for the hull locked (locking one first if none is): its turrets, engines, shield generators, bridge, hangar, reactor and weak points; 1-9, Up/Down and Enter or a click picks what the guns go for." }, // US-T996
 				{ KeyAction::Tractor, "tractor", "Combat: tractor beam", Controls, EdgeKind, { InputBinding(Key::T, S) }, "The tractor beam on the nearest cargo pod in reach, or off." },
 				{ KeyAction::DropMine, "dropMine", "Combat: drop mine", Controls, EdgeKind, { InputBinding(Key::M, C) }, "In a fight: a mine dropped astern (US-T445: Ctrl+M; Ctrl is the roll's modifier now)." },
 				{ KeyAction::TunePhasers, "tunePhasers", "Combat: tune phasers", Controls, EdgeKind, { Key::Insert }, "Retune the phaser arrays: a narrow lance or a wide sweep." },

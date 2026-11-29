@@ -54,7 +54,7 @@ namespace SpaceGod::Coop
 			static const std::vector<Field> fields = {
 				SG_FIELD(ActivateGate), SG_FIELD(Boost), SG_FIELD(ClearFtlCourse), SG_FIELD(ClearScreen), SG_FIELD(Cruise),
 				SG_FIELD(CycleBackward), SG_FIELD(CycleFtlTarget), SG_FIELD(CycleSeat), SG_FIELD(CycleShips), SG_FIELD(CycleSky),
-				SG_FIELD(Drift), // US-T165: R held at a fighter's controls
+				SG_FIELD(Drift), // US-T165: Left Alt held (US-T996) at a fighter's controls
 				SG_FIELD(DropMine), SG_FIELD(EngageFtl), SG_FIELD(Escape), SG_FIELD(Fire), SG_FIELD(FireEmp), SG_FIELD(FireGroupKey), // U.SPC-T277
 				SG_FIELD(Focus), SG_FIELD(GroupModeKey), // U.SPC-T277
 				SG_FIELD(HailPolity), SG_FIELD(Home), SG_FIELD(JoyStick), SG_FIELD(JoyStickBound), // US-T826
@@ -68,7 +68,9 @@ namespace SpaceGod::Coop
 				SG_FIELD(SelectClicked), SG_FIELD(SelectDoubleClicked),
 				SG_FIELD(SelfDestructArm), SG_FIELD(SelfDestructHoldS), SG_FIELD(SelfDestructTap), // US-T97: the self-destruct's key
 				SG_FIELD(SensorPing), // US-T93: Tab at a helm, the active ping, an edge
-				SG_FIELD(Slow), SG_FIELD(SpawnPractice), SG_FIELD(ThrottleAxis), SG_FIELD(ThrottleStep),
+				SG_FIELD(Slow), SG_FIELD(SpawnPractice),
+				SG_FIELD(SubsystemPick), // US-T996: the subsystem picker's choice, an edge
+				SG_FIELD(ThrottleAxis), SG_FIELD(ThrottleStep),
 				SG_FIELD(TimeFaster), SG_FIELD(TimeSlower), SG_FIELD(ToggleBoarding), SG_FIELD(ToggleBounties), SG_FIELD(ToggleCargo),
 				SG_FIELD(ToggleContracts), SG_FIELD(ToggleFleet), SG_FIELD(ToggleFlightAssist), SG_FIELD(ToggleFtlAutopilot),
 				SG_FIELD(ToggleGalaxyMap), SG_FIELD(ToggleHelp), SG_FIELD(ToggleHud), SG_FIELD(ToggleLabels), SG_FIELD(ToggleLanes),
@@ -97,7 +99,7 @@ namespace SpaceGod::Coop
 		PilotValue Default(const Field& f)
 		{
 			PilotValue p;
-			if (std::strcmp(f.Name, "NumberKey") == 0 || std::strcmp(f.Name, "FireGroupKey") == 0 || std::strcmp(f.Name, "GroupModeKey") == 0) p.I = -1;
+			if (std::strcmp(f.Name, "NumberKey") == 0 || std::strcmp(f.Name, "FireGroupKey") == 0 || std::strcmp(f.Name, "GroupModeKey") == 0 || std::strcmp(f.Name, "SubsystemPick") == 0) p.I = -1;
 			if (std::strcmp(f.Name, "ThrottleAxis") == 0) p.F[0] = -1; // US-T826: no lever
 			return p;
 		}

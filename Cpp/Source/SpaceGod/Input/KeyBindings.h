@@ -47,7 +47,7 @@ namespace SpaceGod::Input
 		// Flight
 		RollLeft, RollRight, Manoeuvre, Cruise, SystemCruise, Drift, FlightAssist, MatchSpeed /* US-T736 */, JumpJets,
 		// Combat and sensors
-		Fire /* US-T437 */, SecondaryFire /* US-T437 */, LockTarget, LockAttacker /* US-T307 */, Tractor, DropMine, TunePhasers, RunHot, SensorPing, SilentRunning, PowerToggle, SelfDestruct,
+		Fire /* US-T437 */, SecondaryFire /* US-T437 */, LockTarget, LockAttacker /* US-T307 */, TargetSubsystems /* US-T996 */, Tractor, DropMine, TunePhasers, RunHot, SensorPing, SilentRunning, PowerToggle, SelfDestruct,
 		// Reactor
 		PowerWeapons, PowerShields, PowerEngines, PowerBalance, PowerAllWeapons, PowerAllShields, PowerAllEngines,
 		// Travel

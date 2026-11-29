@@ -24,6 +24,7 @@
 #include "Combat/SubsystemTargets.h" // US-T833
 #include "Combat/FleetCoordination.h" // US-T403
 #include "Embodiment/FighterSeat.h"
+#include "Input/KeyBindings.h" // US-T996
 #include "Ships.h"
 
 #include <algorithm>
@@ -200,6 +201,229 @@ namespace SpaceGod::UI
 			if (h < 0.7) return Color(1.0f, 0.78f, 0.35f, 1.0f);
 			return Color(0.55f, 1.0f, 0.62f, 1.0f);
 		}
+
+		// ---------------------------------------------------------------- US-T996: the subsystem picker
+
+		constexpr float PickerW = 420, PickerHeadH = 40, PickerGroupH = 18, PickerRowH = 20;
+
+		/// One line of the picker: a group's heading (Index -1) or a pick at Index in SubsystemTargets::Pick's order.
+		struct PickerLine
+		{
+			int Index = -1;
+			cs::String Group, Name, Where;
+			double Health = 1;
+			bool Weak = false;
+		};
+
+		cs::String GroupOf(const cs::Ref<BattleUnit>& t, const cs::Ref<Subsystem>& s)
+		{
+			if (WeakPoints::IsCapital(t) && WeakPoints::SpecOf(s->Kind()) != nullptr && WeakPoints::On(t).Contains(s)) return "WEAK POINTS";
+			switch (s->Kind())
+			{
+				case SubsystemKind::Bridge:
+				case SubsystemKind::Hangar:
+				case SubsystemKind::Reactor: return "COMMAND & POWER";
+				case SubsystemKind::ShieldGenerator: return "SHIELD GENERATORS";
+				case SubsystemKind::Engine: return "ENGINES";
+				default: return "WEAPONS & TURRETS";
+			}
+		}
+
+		/// The picker's lines for <paramref name="t"/>: a heading wherever the group changes, read only (the array is shown
+		/// whole until picked, never made here).
+		std::vector<PickerLine> PickerLines(const cs::Ref<BattleUnit>& t, int& picks)
+		{
+			std::vector<PickerLine> lines;
+			auto list = SubsystemTargets::Hardpoints(t);
+			cs::String group;
+			auto add = [&](PickerLine l)
+			{
+				if (l.Group != group)
+				{
+					group = l.Group;
+					PickerLine head;
+					head.Group = group;
+					lines.push_back(head);
+				}
+				lines.push_back(l);
+			};
+			for (int i = 0; i < list.Count(); i++)
+			{
+				const auto& s = list[i];
+				PickerLine l;
+				l.Index = i;
+				l.Group = GroupOf(t, s);
+				l.Name = cs::Strings::ToUpperInvariant(WeakPoints::Label(s));
+				l.Where = Side(s->Def);
+				l.Health = s->Health();
+				l.Weak = l.Group == "WEAK POINTS";
+				add(l);
+			}
+			picks = list.Count();
+			if (SubsystemTargets::ArrayPickable(t))
+			{
+				PickerLine l;
+				l.Index = picks++;
+				l.Group = "COMMS";
+				l.Name = "BROADCAST ARRAY";
+				l.Where = "DORSAL";
+				l.Health = BroadcastArrays::Health(t);
+				add(l);
+			}
+			return lines;
+		}
+
+		/// Where <paramref name="pick"/> stands in the picker's order (-1: not there).
+		int IndexOfPick(const cs::Ref<BattleUnit>& t, const cs::Ref<Subsystem>& pick)
+		{
+			if (pick == nullptr || pick->Destroyed()) return -1;
+			auto list = SubsystemTargets::Hardpoints(t);
+			int i = list.IndexOf(pick);
+			if (i >= 0) return i;
+			return BroadcastArrays::Is(t, pick) && SubsystemTargets::ArrayPickable(t) ? list.Count() : -1;
+		}
+	}
+
+	void Hud::UpdateSubsystemPicker(bool keysFree)
+	{
+		auto& in = app->Input;
+		if (subsystemPickPending >= 0)
+		{
+			in.SubsystemPick = subsystemPickPending;
+			subsystemPickPending = -1;
+		}
+		if (!keysFree || !app->AtControls())
+		{
+			subsystemPickerOpen = false;
+			return;
+		}
+		cs::Ref<Battle> battle;
+		auto me = HeldUnit(battle);
+		auto t = me != nullptr ? me->PlayerLockTarget : nullptr;
+		if (in.OpenSubsystemPicker())
+		{
+			subsystemPickerOpen = true;
+			subsystemPickerRow = -1;
+			subsystemPickerWait = 0;
+			if (t == nullptr) in.LockTarget = true; // nothing locked: lock first (a helm's lock key toggles, so only then)
+			return;
+		}
+		if (!subsystemPickerOpen) return;
+		if (in.Escape || in.LockTarget || in.NumberKey == 0)
+		{
+			// Esc and 0 only close it; a tap of R or T closes it and locks as ever.
+			if (!in.LockTarget) in.Escape = false;
+			if (in.NumberKey == 0) in.NumberKey = -1;
+			subsystemPickerOpen = false;
+			return;
+		}
+		if (me == nullptr || battle == nullptr)
+		{
+			subsystemPickerOpen = false;
+			app->ShowToast("Subsystems: not in a fight");
+			return;
+		}
+		if (t == nullptr || !t->Present())
+		{
+			if (++subsystemPickerWait > 3)
+			{
+				subsystemPickerOpen = false;
+				app->ShowToast("Subsystems: nothing hostile near the crosshair to lock");
+			}
+			return;
+		}
+		int picks = 0;
+		auto lines = PickerLines(t, picks);
+		if (picks == 0)
+		{
+			subsystemPickerOpen = false;
+			app->ShowToast(cs::Cat("Subsystems: nothing on ", t->Name(), " to pick"));
+			return;
+		}
+		if (subsystemPickerRow < 0 || subsystemPickerRow >= picks) subsystemPickerRow = std::max(0, IndexOfPick(t, me->PlayerSubTarget));
+		// The arrows step the rows here, not the reactor; Enter picks, not the FTL drive.
+		if (in.PowerKey == 1 || in.PowerKey == 4) subsystemPickerRow = (subsystemPickerRow + picks - 1) % picks;
+		else if (in.PowerKey == 6) subsystemPickerRow = (subsystemPickerRow + 1) % picks;
+		in.PowerKey = -1;
+		int pick = -1;
+		if (in.NumberKey >= 1 && in.NumberKey <= 9)
+		{
+			if (in.NumberKey <= picks) pick = in.NumberKey - 1;
+			in.NumberKey = -1;
+		}
+		if (in.EngageFtl)
+		{
+			pick = subsystemPickerRow;
+			in.EngageFtl = false;
+		}
+		if (pick >= 0)
+		{
+			in.SubsystemPick = pick;
+			subsystemPickerOpen = false;
+		}
+	}
+
+	void Hud::DrawSubsystemPicker()
+	{
+		if (!subsystemPickerOpen) return;
+		cs::Ref<Battle> battle;
+		auto me = HeldUnit(battle);
+		auto t = me != nullptr ? me->PlayerLockTarget : nullptr;
+		float x = (SafeLeft() + SafeRight()) * 0.5f - PickerW * 0.5f;
+		if (t == nullptr || !t->Present())
+		{
+			auto r = Rect(x, static_cast<float>(Screen::height) * 0.3f, PickerW, PickerHeadH);
+			RegisterUi(r);
+			if (Event::current().type == EventType::Repaint) GUI::Box(r, GUIContent::none(), panel);
+			DrawLabel("SUBSYSTEMS  \xC2\xB7  locking...", Vector2(r.x + Pad, r.y + 12), Dim, true);
+			return;
+		}
+		int picks = 0;
+		auto lines = PickerLines(t, picks);
+		int current = IndexOfPick(t, me->PlayerSubTarget);
+		float listH = 0;
+		for (const auto& l : lines) listH += l.Index < 0 ? PickerGroupH : PickerRowH;
+		float top = static_cast<float>(HudLayout::TopBarBottom + HudLayout::Margin), screenH = static_cast<float>(Screen::height);
+		float h = std::min(PickerHeadH + listH + Pad, screenH - 2 * top);
+		float y = std::max(top, (screenH - h) * 0.5f);
+		auto r = Rect(x, y, PickerW, h);
+		RegisterUi(r);
+		bool repaint = Event::current().type == EventType::Repaint;
+		if (repaint) GUI::Box(r, GUIContent::none(), panel);
+
+		float w = PickerW - 2 * Pad;
+		DrawLabel(FitText(cs::Cat("SUBSYSTEMS  \xC2\xB7  ", t->Name()), label, w), Vector2(r.x + Pad, r.y + 4), LockColor, false);
+		DrawLabel(FitText("1-9 or click picks  \xC2\xB7  Up/Down, Enter  \xC2\xB7  Esc closes  \xC2\xB7  the guns go for the pick", minorLabel, w),
+			Vector2(r.x + Pad, r.y + 22), Dim, true);
+
+		float ly = r.y + PickerHeadH;
+		float bottom = r.yMax() - Pad;
+		constexpr float barW = 60;
+		for (const auto& l : lines)
+		{
+			float lh = l.Index < 0 ? PickerGroupH : PickerRowH;
+			if (ly + lh > bottom) break;
+			if (l.Index < 0)
+			{
+				DrawLabel(l.Group, Vector2(r.x + Pad, ly + 2), Accent, true);
+				ly += lh;
+				continue;
+			}
+			auto line = Rect(r.x + Pad, ly, w, lh - 2);
+			bool cursor = l.Index == subsystemPickerRow, picked = l.Index == current;
+			if (GUI::Button(line, GUIContent::none(), cursor ? rowSelected : row))
+			{
+				subsystemPickPending = l.Index;
+				subsystemPickerOpen = false;
+			}
+			Color tint = picked ? LockColor : l.Weak ? Accent : UiStyle::Text;
+			cs::String key = l.Index < 9 ? cs::Cat(l.Index + 1) : cs::String(" ");
+			DrawLabel(key, Vector2(line.x + 4, ly + 2), Dim, true);
+			DrawLabel(FitText(cs::Cat(picked ? "> " : "", l.Name, "  \xC2\xB7  ", l.Where), minorLabel, w - barW - 90), Vector2(line.x + 22, ly + 2), tint, true);
+			DrawLabel(Pct(l.Health), Vector2(line.xMax() - barW - 40, ly + 2), HealthTint(l.Health), true);
+			Bar(Rect(line.xMax() - barW - 4, ly + 7, barW, 6), static_cast<float>(l.Health), picked ? LockColor : HealthTint(l.Health));
+			ly += lh;
+		}
 	}
 
 	void Hud::DrawTargetCard()
@@ -230,7 +454,7 @@ namespace SpaceGod::UI
 			kinds.push_back(a);
 		}
 		int patchRows = static_cast<int>((patches.size() + 1) / 2);
-		bool weakLine = fighterSeat || weak != nullptr;
+		bool weakLine = fighterSeat || weak != nullptr || app->IsPiloting(); // US-T996: a helm picks too (R held)
 		bool focusLine = battle->Hostile(me, t); // US-T339: how many of ours are on it, and how long it has left
 		bool prize = focusLine && t->Kind == UnitKind::Ship && Battle::OpenPrize(t); // US-T380: stunned, and whether it lies open to boarding
 		bool stunLine = t->Stunned > 0 || prize;
@@ -419,11 +643,13 @@ namespace SpaceGod::UI
 			else if (BroadcastArrays::Silenced(t))
 				DrawLabel("BROADCAST ARRAY  out: it cannot report", Vector2(x, y), LockColor, true);
 			else
-				DrawLabel(WeakPoints::IsCapital(t) ? "WEAK POINT  none left" : "WEAK POINT  none (a destroyer and up)", Vector2(x, y), Dim, true);
+				DrawLabel(SubsystemTargets::Any(t) ? "SUBSYSTEM  none picked: the guns hit what they hit" : "SUBSYSTEM  none to pick", Vector2(x, y), Dim, true);
 			y += RowH;
-			// US-T96: any ship's broadcast array can be picked while it stands.
+			// US-T96: any ship's broadcast array can be picked while it stands; US-T996: R held lists every subsystem.
 			bool pickable = weak != nullptr || SubsystemTargets::Any(t); // US-T833
-			if (fighterSeat) DrawLabel(FitText(pickable ? "6 next subsystem  \xC2\xB7  T next lock" : "T next lock", minorLabel, w), Vector2(x, y), Dim, true);
+			cs::String key = Input::KeyBindings::Keys(Input::KeyAction::TargetSubsystems);
+			DrawLabel(FitText(pickable ? cs::Cat(key, " held subsystems", fighterSeat ? "  \xC2\xB7  6 next" : "", "  \xC2\xB7  ", key, " next lock") : cs::Cat(key, " next lock"), minorLabel, w),
+				Vector2(x, y), Dim, true);
 		}
 	}
 }

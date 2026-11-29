@@ -307,7 +307,7 @@ namespace SpaceGod
 			input.Roll = Mathf::Clamp(Input.Roll, -1.0f, 1.0f);
 			input.Boost = Input.Boost;
 			input.Manoeuvre = Input.Manoeuvre; // US-T87: the turn-and-burn's flip
-			input.Drift = Input.Drift; // US-T165: R held, a launched craft drifts
+			input.Drift = Input.Drift; // US-T165: Left Alt held (US-T996), a launched craft drifts
 			input.Primary = Input.Fire && !ClickPanelOpen();
 			input.Secondary = Input.LookHeld && !ClickPanelOpen();
 			input.PowerSplit = CraftPower::After(held, Input.PowerKey); // US-T94: the arrows' reactor split, whole
@@ -328,6 +328,7 @@ namespace SpaceGod
 				if (Input.LockAttacker) peer->Submit(cs::Cat("k ", me, " attacker")); // US-T307
 				if (Input.DropMine) peer->Submit(cs::Cat("k ", me, " mine"));
 				if (Input.NumberKey >= 0) peer->Submit(cs::Cat("k ", me, " n ", Wire::I(Input.NumberKey)));
+				if (Input.SubsystemPick >= 0) peer->Submit(cs::Cat("k ", me, " sub ", Wire::I(Input.SubsystemPick))); // US-T996
 			}
 		}
 		else coopLastControl.clear();
@@ -1150,6 +1151,7 @@ namespace SpaceGod
 
 	void UnitySpaceApp::CoopCockpitKey(CoopPeer& peer, int seat, const std::vector<cs::String>& f)
 	{
+		if (f.size() < 3) return; // a truncated "k <seat>" entry: f[2] below would read past the end
 		auto cockpit = cs::As<FighterSeat>(session->State()->SeatOf(PlayerId(seat)));
 		if (cockpit == nullptr)
 		{
@@ -1169,6 +1171,7 @@ namespace SpaceGod
 		else if (f[2] == "attacker") Input.LockAttacker = true; // US-T307
 		else if (f[2] == "mine") Input.DropMine = true;
 		else if (f[2] == "n") Input.NumberKey = Wire::ParseI(f.at(3));
+		else if (f[2] == "sub") Input.SubsystemPick = Wire::ParseI(f.at(3)); // US-T996: the subsystem picker's choice
 		{
 			Count shared(coopShared), mute(coopMuteToasts, !mine);
 			try { UpdateCockpit(cockpit, aim); }

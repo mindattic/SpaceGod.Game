@@ -76,8 +76,8 @@ namespace SpaceGod::Core
 	cs::String HelmControls::StickHint() const
 	{
 		// The string aim (US-T168) and drift (US-T165).
-		return Stick == PilotControl::FreeAim ? "mouse aims anywhere and the hull whips round after it, R held drifts"
+		return Stick == PilotControl::FreeAim ? "mouse aims anywhere and the hull whips round after it, Left Alt held drifts"
 			: Stick == PilotControl::Hauler ? "mouse aims a little ahead of the nose and the hull turns after it"
-			: "mouse aims a little ahead of the nose and the hull turns after it, R held drifts";
+			: "mouse aims a little ahead of the nose and the hull turns after it, Left Alt held drifts";
 	}
 }

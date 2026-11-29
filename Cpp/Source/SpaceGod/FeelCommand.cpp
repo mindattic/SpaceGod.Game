@@ -144,7 +144,7 @@ namespace
 		void RecordRaw()
 		{
 			static const std::pair<Key, const TCHAR*> named[] = { { Key::W, TEXT("W") }, { Key::S, TEXT("S") }, { Key::A, TEXT("A") },
-				{ Key::D, TEXT("D") }, { Key::R, TEXT("R") }, { Key::LeftCtrl, TEXT("Ctrl") }, { Key::LeftShift, TEXT("Shift") } };
+				{ Key::D, TEXT("D") }, { Key::LeftAlt, TEXT("LAlt") }, { Key::LeftCtrl, TEXT("Ctrl") }, { Key::LeftShift, TEXT("Shift") } };
 			FString keys;
 			for (const auto& [k, name] : named)
 				if (Keys.held.count(k) > 0) keys += keys.IsEmpty() ? FString(name) : FString(TEXT("+")) + name;
@@ -318,7 +318,7 @@ namespace
 		push(TEXT("fighter boost drain"), holdUntil({ Key::W, Key::LeftShift }, 0.5, 80.0, [pool](UnitySpaceApp& app) { return pool(app) <= 0; }));
 		push(TEXT("fighter boost refill"), holdUntil({ Key::W }, 0.5, 80.0, [pool](UnitySpaceApp& app) { return pool(app) >= 0.999; }));
 		// US-T831: assist off and drift against docs/FlightFeel.md: F off at top speed and a 10 s coast with no thrust (velocity
-		// kept), F on and back to top; then R held and the mouse swung until the nose faces back along the track (the flip),
+		// kept), F on and back to top; then Left Alt held and the mouse swung until the nose faces back along the track (the flip),
 		// a second's drift with no thrust (velocity kept), and R let go on full throttle (the boost-out on the new facing).
 		auto tap = [r](Key k) { return [r, k](UnitySpaceApp&, double) { r->Keys.Tap(k); return true; }; };
 		push(TEXT("fighter assist off"), tap(Key::F));
@@ -330,11 +330,11 @@ namespace
 		{
 			if (t == 0) *flipFrom = app.PilotForward();
 			bool done = t >= 3.0 || (t > 0 && DVec3::Dot(app.PilotForward(), *flipFrom) <= -0.995);
-			r->Keys.Hold(Key::R);
+			r->Keys.Hold(Key::LeftAlt); // US-T996: Left Alt is the drift
 			if (!done) r->Keys.mouseDelta = SpaceGod::Vector2(12, 0);
 			return done;
 		});
-		push(TEXT("fighter drift hold"), hold({ Key::R }, 1.0));
+		push(TEXT("fighter drift hold"), hold({ Key::LeftAlt }, 1.0));
 		push(TEXT("fighter drift out"), hold({ Key::W }, 2.0));
 
 		// ---- let go: back to the god's free camera, then a swim and a stop

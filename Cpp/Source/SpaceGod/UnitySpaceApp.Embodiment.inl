@@ -324,6 +324,9 @@ private:
 	void UpdateCockpit(const cs::Ref<Core::FighterSeat>& f, Core::DVec3 aim);
 
 	void OrderWing(const cs::Ref<Core::FighterSeat>& f, Core::WingOrder order);
+	/// US-T996: the subsystem picker's choice (Input::SubsystemPick) on the hull <paramref name="me"/> has locked, at a
+	/// cockpit or a helm; on every co-op peer alike.
+	void PickSubsystem(const cs::Ref<Core::BattleUnit>& me, int index);
 	/// US-T834: the first wingman's spoken acknowledgement of an order, through the voice arbiter.
 	void AcknowledgeWingOrder(const cs::Ref<Core::FighterSeat>& f, Core::WingOrder order);
 	bool wingCommsOpen = false;

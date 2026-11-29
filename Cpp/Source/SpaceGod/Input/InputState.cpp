@@ -19,7 +19,11 @@ namespace SpaceGod::Input
 		const InputDevice& mouse = InputDevice::current();
 		Reset();
 		KeyBindings::Tick(); // US-T437: a double-tap's or long press's timing steps on every frame, read or not
-		if (suspended || !kb.present || !mouse.present) return;
+		if (suspended || !kb.present || !mouse.present)
+		{
+			targetDownAt = -1.0f; // US-T996: an R let go while suspended is no tap afterwards
+			return;
+		}
 
 		// US-T249: every key through the action map (Input/KeyBindings.h): the profile's bindings, the original's keys by default.
 		// US-T437: and the mouse's and the pad's bindings with them (the pad's left out while a menu has it).
@@ -48,7 +52,7 @@ namespace SpaceGod::Input
 		Roll = (downKeys(A::RollRight) ? 1.0f : 0.0f) - (downKeys(A::RollLeft) ? 1.0f : 0.0f);
 		padBumpers = (downPad(A::RollRight) ? 1.0f : 0.0f) - (downPad(A::RollLeft) ? 1.0f : 0.0f); // US-T250: rise and sink in command
 		Roll = Mathf::Clamp(Roll + padBumpers, -1.0f, 1.0f);
-		// US-T87: Alt held is the manoeuvre key at the controls (a turn-and-burn's flip); with F9-F11 under capture, and
+		// US-T87: Right Alt held (Left Alt is the drift, US-T996) is the manoeuvre key at the controls (a turn-and-burn's flip); with F9-F11 under capture, and
 		// Shift+Alt+K, Alt keeps its other meanings, which only read it with another key.
 		Manoeuvre = down(A::Manoeuvre);
 		// US-T165: at the controls, held (or pressed on, then off, set to toggle); R alone toggles auto-reorient in command.
@@ -117,6 +121,26 @@ namespace SpaceGod::Input
 		TogglePause = hit(A::TogglePause);
 		ResetTime = hit(A::ResetTime);
 		LockTarget = hit(A::LockTarget);
+		// US-T996: R tapped locks as T does, on its release; held TargetHoldS it opens the subsystem picker instead, once a press.
+		{
+			bool held = down(A::TargetSubsystems);
+			float now = Time::unscaledTime;
+			if (hit(A::TargetSubsystems) || (held && targetDownAt < 0))
+			{
+				targetDownAt = now;
+				targetHeldLong = false;
+			}
+			if (held && !targetHeldLong && now - targetDownAt >= TargetHoldS)
+			{
+				targetHeldLong = true;
+				openSubsystemPicker = true;
+			}
+			if (!held && targetDownAt >= 0)
+			{
+				if (!targetHeldLong) LockTarget = true;
+				targetDownAt = -1.0f;
+			}
+		}
 		LockAttacker = hit(A::LockAttacker); // US-T307
 		ToggleTractor = hit(A::Tractor); // US-T95
 		ToggleOrbits = hit(A::Orbits);
@@ -301,7 +325,7 @@ namespace SpaceGod::Input
 			// The craft has F (flight assist), T (lock), Backspace (up to the host), B (boarding), X (roll), the number
 			// keys; the command view's meanings of them stand aside.
 			Focus = ResetTime = Home = WatchBattle = ToggleNews = CycleShips = CycleBackward = false;
-			ToggleReorient = false; // US-T165: R held is the craft's drift
+			ToggleReorient = false; // US-T996: R is the craft's target key
 			// US-T250: the pad at the controls: the left trigger is the seat's second trigger (the right button's), the d-pad
 			// shares the reactor as the arrows do (left weapons, up shields, right engines, down an even share).
 			if (padSecondary) LookHeld = true;
@@ -328,6 +352,8 @@ namespace SpaceGod::Input
 		if (padBack) Escape = true;
 		// In command nothing is flown: F focuses, T resets time, Backspace goes home, B watches a battle.
 		ToggleFlightAssist = MatchSpeed = WingComms = LockTarget = LockAttacker = MoveToHost = ToggleBoarding = Manoeuvre = JumpToCraft = false; // US-T106: no craft to jump from
+		openSubsystemPicker = false; // US-T996: nothing locked to pick on in command
+		SubsystemPick = -1;
 		Drift = false; // US-T165: R toggles auto-reorient
 		DriftKey::Drop(); // US-T165: a toggled drift ends with the controls
 		PowerKey = -1; // US-T94: nothing to share a reactor of in command
@@ -444,6 +470,8 @@ namespace SpaceGod::Input
 		ToggleRunHot = false;
 		ToggleRollPatches = false;
 		NumberKey = -1;
+		SubsystemPick = -1; // US-T996
+		openSubsystemPicker = false;
 		FireGroupKey = -1; // U.SPC-T277
 		GroupModeKey = -1;
 		HailPolity = false; // US-T70: as Unity's Reset; without it a suspended frame kept F12's last edge and hailed again

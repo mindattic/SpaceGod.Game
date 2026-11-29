@@ -463,8 +463,13 @@ namespace SpaceGod
 		// A fighter locked in this fight is held as its unit; a ship as itself, so the lock outlives the fight.
 		if (pilotLockUnit != nullptr && (!pilotLockUnit->Present() || !ship->Battle->Units.Contains(pilotLockUnit))) pilotLockUnit = nullptr;
 		auto lockUnit = pilotLockUnit ? pilotLockUnit : (pilotLockTarget.IsShip() ? ship->Battle->UnitOf(pilotLockTarget.Ship) : nullptr);
-		if (lockUnit != unit->PlayerLockTarget) unit->LockProgress = 0;
+		if (lockUnit != unit->PlayerLockTarget)
+		{
+			unit->LockProgress = 0;
+			unit->PlayerSubTarget = nullptr; // US-T996: a pick belongs to the hull it was made on
+		}
 		unit->PlayerLockTarget = lockUnit;
+		if (Input.SubsystemPick >= 0) PickSubsystem(unit, Input.SubsystemPick); // US-T996: R held, the picker's choice
 		UpdateSurrenderPrompts(ship->Battle, unit);
 		RecoverPrizeLogs(ship->Battle, unit); // US-T261: a taken hull's log (when Prose wrote one)
 		// A fight aboard, this hull's own or one its marines are in (U.SPC-T468).

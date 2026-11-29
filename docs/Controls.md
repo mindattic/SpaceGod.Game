@@ -19,7 +19,7 @@ command, flight keys (flight assist, lock, flip, drift, power, self-destruct, pi
 **Modifier convention.** Shift makes the "bigger / other" sibling of a key (Shift+F1 dev menu next to F1 help, Shift+V practice
 fighter, Shift+K next sky, Shift+P EVA, Shift+T tractor, Shift+J cruise drive, Shift+F3 go dark, Shift+H comms, Shift+U drawer,
 Shift+Insert run hot, Shift+Del roll patches, Shift+Backspace self-destruct, Shift+/ launched craft, Shift+Tab backwards).
-Ctrl is "fine / slow" (and docking mode at the controls) when held on its own, and the roll's modifier: Ctrl+A / Ctrl+D roll, and a held binding needing more modifiers takes its key from a plainer one while they are held (Ctrl+A rolls only; A alone strafes; Ctrl held as the roll's modifier is not fine movement). A mine is Ctrl+M (US-T445); Z and X are free for systems, power and quick-use slots. Alt is the manoeuvre key (flip, broadside stance); Shift+Alt+K
+Ctrl is "fine / slow" (and docking mode at the controls) when held on its own, and the roll's modifier: Ctrl+A / Ctrl+D roll, and a held binding needing more modifiers takes its key from a plainer one while they are held (Ctrl+A rolls only; A alone strafes; Ctrl held as the roll's modifier is not fine movement). A mine is Ctrl+M (US-T445); Z and X are free for systems, power and quick-use slots. Right Alt is the manoeuvre key (flip, broadside stance) and Left Alt the drift (US-T996); Shift+Alt+K
 reverses the sky cycle. A plain key never changes meaning with Shift unless the table says so.
 
 ## Bindings (US-T249, US-T437)
@@ -117,8 +117,8 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Lateral boost | Shift+A/D, Q/E | light fighters | - |
 | Roll | Ctrl+A / Ctrl+D (US-T445; A/D alone still strafe) | controls | - |
 | Flight assist | F (off: thrust is Newtonian, the hull keeps its velocity; the turn and roll stay rate-held on the family's spin-up, US-T828) | controls | Settings > Dogfighting > assist-off spin-up |
-| Flip (turn and burn) / broadside stance | Alt (hold) | controls / capital | - |
-| Drift | R (hold) | fighters, launched craft | sg.Drift |
+| Flip (turn and burn) / broadside stance | Right Alt (hold; US-T996: Left Alt is the drift) | controls / capital | - |
+| Drift | Left Alt (hold; US-T996, was R) | fighters, launched craft | sg.Drift |
 | Reactor power | Left / Up / Right / Down (Shift: all to one) | controls | - |
 | Docking mode (held) / drop a mine | Ctrl held / Ctrl+M (US-T445) | freighters near a port / combat | - |
 | Tactical cruise | J (hold) | helm, out of a fight | - |
@@ -144,7 +144,8 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Action | Key | Where | Menu path |
 |---|---|---|---|
 | Guns | Left mouse | controls | - |
-| Lock hull | T | controls | - |
+| Lock hull | R tapped, or T | controls | - |
+| Subsystem picker (US-T996): the locked hull's weak points, bridge, hangar, reactor, shield generators, engines, weapons and turrets and broadcast array, by group with their health; the guns (and guided rounds) go for the pick, and its loss is what the crew has to answer for | R held (locks the hull near the crosshair first if none is), then 1-9, Up/Down + Enter or a click; Esc, 0 or a tap of R / T closes; the flight keys still fly | controls, helm or fighter seat | 6 steps to the next pick at a fighter seat |
 | Lock attacker (again: the next one engaging you) | Shift+B (US-T307; controls only, B in command watches a battle) | controls | - |
 | Wing comms menu (US-T834): 1 attack my target, 2 disable, 3 ignore, 4 cover me, 5 form up, 6 engage at will, 7 return to carrier, 0 close; a wingman answers over the radio | Shift+Z, then a number (closes on its own after Settings > Interface > Wing comms menu time, 5 s) | fighter seat | Settings > Controls |
 | Missiles / rockets | Right mouse | controls | - |
@@ -221,7 +222,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | System map: find a world, station, gate, ship or field | Ctrl+F, then Up / Down / Enter (US-T310) | system map | the field at the map's top left |
 | Quicksave / quickload / slots | F5 / F8 / F6 | anywhere | pause menu > Save / Load |
 | Rewind (again within a few seconds: further back) | Shift+F8 (US-T99) | anywhere | sg.Rewind |
-| Hold to rewind: real time, the last seconds play backward (easing up to 3x, up to 10 s, never past the last rewind); let go to play on from there; then a 10 s rest | Shift+R held (US-T409, US-T410; the frame is the rewind's, so R's drift does nothing meanwhile) | flying a hull or watching a fight, single-player | - |
+| Hold to rewind: real time, the last seconds play backward (easing up to 3x, up to 10 s, never past the last rewind); let go to play on from there; then a 10 s rest | Shift+R held (US-T409, US-T410; the frame is the rewind's, so R does nothing else meanwhile) | flying a hull or watching a fight, single-player | - |
 | First-session prompts (a profile's first Quick Start, once: find a fight via MISSIONS or the watch-battle key, Fly this, the pilot key to let go, the scale key; each shows the player's bound keys or pad glyphs and moves on when done; never in a scripted, capture or bench run; off with Settings > Gameplay > Tutorial hints): next / hide them | Shift+Enter / Shift+Esc (US-T901) | while a prompt is up | the card's Next / Hide these buttons |
 | Pause menu | Esc (last in the Esc chain) | anywhere | Resume, Help, Save / Load, Settings > Display, Main Menu, Quit |
 | Pause menu: pick / press a button | Up / Down or W / S, then Enter or Space; Left / Right on the leave question, Stay first (US-T311) | pause menu | - |

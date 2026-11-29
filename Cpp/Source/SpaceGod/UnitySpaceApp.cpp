@@ -538,6 +538,7 @@ namespace SpaceGod
 		if (hud != nullptr && hud->UpdateSystemMapKeys()) Input.Handover(); // US-T310: and the system map's
 		if (hud != nullptr && hud->UpdateHelpKeys()) Input.Handover(); // US-T346: the Help screen's and its ship catalog's step keys, while held
 		if (hud != nullptr && hud->UpdateLogsKeys()) Input.Handover(); // US-T349: and the recovered logs screen's
+		if (hud != nullptr) hud->UpdateSubsystemPicker(!cheatMenu->IsOpen && !commsOpen); // US-T996: R held; takes only its own keys, the craft flies on
 		TutorialKeys(); // US-T254: Shift+Enter / Shift+Esc on the tutorial's card (it never takes the other keys)
 		// US-T409: the rewind key held: the last seconds play backward and the simulation stands still, so the frame only
 		// draws (no commands, no clock, no world, no helm); let go and the frame runs on from the moment reached.
@@ -649,6 +650,7 @@ namespace SpaceGod
 		bool lockCursor = (Input.LookHeld || (AtControls() && !ClickPanelOpen())) && !ModelViewer::CapturesInput() && !cheatMenu->IsOpen; // US-T126
 		if (commsOpen) lockCursor = false; // US-T137: the comms panel takes clicks
 		if (hud != nullptr && hud->DrawerOpen()) lockCursor = false; // US-T200: so does the bottom drawer
+		if (hud != nullptr && hud->SubsystemPickerOpen()) lockCursor = false; // US-T996: and the subsystem picker
 		if (HudMode && ShowHud && !ScreenCleared) lockCursor = false; // US-T439: so does the HUD mode (its drawers take clicks; a click fires only off them)
 		Cursor::lockState = lockCursor ? CursorLockMode::Locked : CursorLockMode::None;
 		Cursor::visible = !lockCursor;
@@ -1394,7 +1396,7 @@ namespace SpaceGod
 		// float products, widened to double after (as C#).
 		double lookRight = look.x * PilotLookSensitivity() * Mathf::Deg2Rad, lookUp = look.y * PilotLookSensitivity() * Mathf::Deg2Rad;
 		double strafeRight = Input.Move.x, strafeUp = Input.Move.y;
-		// Drift (US-T165), R held: a fighter's (light or heavy, a bomber's) dogfight model let go; never a capital's or a
+		// Drift (US-T165), Left Alt held (US-T996): a fighter's (light or heavy, a bomber's) dogfight model let go; never a capital's or a
 		// hauler's, nor under the cruise drive or with the drives knocked out.
 		bool drifting = (Input.Drift || DriftHeldByScript) && (control == PilotControl::FreeAim || control == PilotControl::DirectNose)
 			&& !SystemCruiseActive() && PilotStunSeconds() <= 0;
@@ -1449,7 +1451,7 @@ namespace SpaceGod
 		{
 			pilotFlightAssistOff = !pilotFlightAssistOff;
 			ShowToast(pilotFlightAssistOff
-				? "FLIGHT ASSIST OFF: the hull drifts on its momentum and turns free of its track; W/S raw thrust, Alt flips for a turn and burn  (F to turn it back on)"
+				? "FLIGHT ASSIST OFF: the hull drifts on its momentum and turns free of its track; W/S raw thrust, Right Alt flips for a turn and burn  (F to turn it back on)"
 				: "FLIGHT ASSIST ON: the thrusters cancel drift and it flies where it points");
 		}
 
@@ -1486,7 +1488,7 @@ namespace SpaceGod
 		stick.Fine = Input.Slow;
 		// Alt, the manoeuvre key (US-T87): the turn-and-burn's flip onto the retrograde.
 		stick.Manoeuvre = Input.Manoeuvre;
-		// R held, drift (US-T165): the helm coasts the hull and turns it free; let go, it boosts out along the new facing.
+		// Left Alt held, drift (US-T165, US-T996): the helm coasts the hull and turns it free; let go, it boosts out along the new facing.
 		stick.Drift = drifting;
 		// W and S ring a capital's engine telegraph a step at a time (U.SPC-T499).
 		stick.TelegraphStep = Input.ThrottleStep;

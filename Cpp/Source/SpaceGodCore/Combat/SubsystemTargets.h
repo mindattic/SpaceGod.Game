@@ -1,9 +1,10 @@
 #pragma once
-// US-T833: the subsystems a pilot can pick on the hull locked (FighterSeat.CycleWeakPoint, key 6), and what the player's
-// guns strike when they land by the pick.
+// US-T833: the subsystems a pilot can pick on the hull locked (FighterSeat.CycleWeakPoint, key 6, or the picker R held opens,
+// US-T996), and what the player's guns strike when they land by the pick.
 //
-// The cycle runs through the hull's weak points (WeakPoints.On, a destroyer and up), then its bridge and hangar, then its
-// weapon mounts in hardpoint order, then its broadcast array while it stands (BroadcastArrays). Guided rounds home on any
+// The cycle runs through the hull's weak points (WeakPoints.On, a destroyer and up), then its bridge, hangar and reactor, its
+// shield generators and engines (US-T996), then its weapon mounts in hardpoint order, then its broadcast array while it
+// stands (BroadcastArrays). Guided rounds home on any
 // pick. A gun's hit that lands near the pick strikes it instead of the hardpoint nearest the hit, and the hull section it
 // tears at is the pick's. Only the player's own fire on the hull locked reaches a pick: nothing changes for a fight the
 // player is not in.
@@ -31,6 +32,15 @@ namespace SpaceGod::Core
 
 		/// <summary>Whether <paramref name="target"/> has anything to pick, without making its broadcast array.</summary>
 		static bool Any(const cs::Ref<BattleUnit>& target);
+
+		/// <summary>US-T996: what <see cref="On"/> lists, read only: the hardpoints in cycle order, and whether the broadcast
+		/// array follows them (it is not made here, so a screen may call this every frame without touching the battle).</summary>
+		static cs::List<cs::Ref<Subsystem>> Hardpoints(const cs::Ref<BattleUnit>& target);
+		static bool ArrayPickable(const cs::Ref<BattleUnit>& target);
+
+		/// <summary>US-T996: the pick at <paramref name="index"/> in <see cref="On"/>'s order (the array one past the
+		/// hardpoints, made whole here); null when the index is out of range.</summary>
+		static cs::Ref<Subsystem> Pick(const cs::Ref<BattleUnit>& target, int index);
 
 		/// <summary>The next (or previous) pick on <paramref name="target"/> after <paramref name="current"/>, wrapping. Null if
 		/// there is nothing to pick.</summary>

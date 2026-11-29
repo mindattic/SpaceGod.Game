@@ -270,6 +270,17 @@ namespace SpaceGod::Input
 		/// <summary>US-T307: Shift+B at the controls, a lock on the hostile engaging the hull (again: the next one engaging it).</summary>
 		bool LockAttacker = false;
 
+		/// <summary>US-T996: the subsystem picker's choice this frame, an index into SubsystemTargets::Pickable of the hull
+		/// locked (-1: none). Set by the app from the picker, never by Poll, so co-op carries it as it carries key 6.</summary>
+		int SubsystemPick = -1;
+
+		/// <summary>US-T996: R (Combat: target / subsystems) held long enough this frame to open the subsystem picker. A tap
+		/// is <see cref="LockTarget"/> instead, on its release. Local to this machine: the picker is this screen's.</summary>
+		bool OpenSubsystemPicker() const { return openSubsystemPicker; }
+
+		/// <summary>US-T996: how long R must be held before it opens the picker instead of locking.</summary>
+		static constexpr float TargetHoldS = 0.3f;
+
 		/// <summary>US-T95: Shift+T at the controls, the tractor beam on the nearest cargo pod in reach (or off). T alone locks.</summary>
 		bool ToggleTractor = false;
 
@@ -322,6 +333,10 @@ namespace SpaceGod::Input
 		/// US-T97: when Shift+Backspace went down (-1 while it is not held) and whether this press has armed already.
 		float selfDestructDownAt = -1.0f;
 		bool selfDestructArmed = false;
+		/// US-T996: when R went down (-1 while it is not held), whether this press opened the picker, and this frame's open.
+		float targetDownAt = -1.0f;
+		bool targetHeldLong = false;
+		bool openSubsystemPicker = false;
 		/// US-T250: this frame's pad meanings that depend on who owns the frame, kept for Arbitrate: the right stick's look
 		/// (the command view's orbit), the secondary trigger (a seat's right button), the bumpers (roll at the controls, rise
 		/// and sink in command), the d-pad press (0 left, 1 up, 2 right, 3 down; -1 none: the reactor at the controls, time

@@ -267,6 +267,24 @@ private:
 	/// card sizes itself to the rest.
 	void DrawTargetCard();
 
+public:
+	/// US-T996 (Hud.Target.cpp): the subsystem picker R held opens at the controls, over the flight (which flies on): the
+	/// hull locked's turrets, engines, shield generators, bridge, hangar, reactor, weak points and array, by kind. 1-9, Up /
+	/// Down and Enter or a click picks what the guns go for (as Input::SubsystemPick, so co-op lands it on every peer); Esc,
+	/// 0 or a tap of R or T closes it. Takes only the keys it uses. Called each frame before the craft reads its keys.
+	void UpdateSubsystemPicker(bool keysFree);
+	bool SubsystemPickerOpen() const { return subsystemPickerOpen; }
+	/// US-T996: what R held and a row picked do, for a scripted run (sg.PlayLoop) with no keyboard.
+	void OpenSubsystemPickerNow() { subsystemPickerOpen = true; subsystemPickerRow = -1; subsystemPickerWait = 0; }
+	void PickSubsystemNow(int index) { subsystemPickPending = index; subsystemPickerOpen = false; }
+
+private:
+	void DrawSubsystemPicker();
+	bool subsystemPickerOpen = false;
+	int subsystemPickerRow = -1;
+	int subsystemPickPending = -1; // a click on a row, handed to the next frame's input
+	int subsystemPickerWait = 0;   // frames waited for the lock R held asked for
+
 	/// US-T367 (Hud.Plot.cpp): in a fight, a small top-down plot at the left edge of every hull around the one held, by
 	/// side, its lock ringed and its standing fire, paint and cripple calls marked. Read only; on until Shift+F10 turns it off.
 	void DrawBattlePlot();

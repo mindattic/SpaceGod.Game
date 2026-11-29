@@ -230,10 +230,10 @@ namespace SpaceGod::UI
 
 	cs::String Hud::ControlHint(PilotControl control)
 	{
-		return control == PilotControl::FreeAim ? "WASD throttle/strafe, mouse aims (anywhere, even astern), the hull whips round after it, R held drifts"
+		return control == PilotControl::FreeAim ? "WASD throttle/strafe, mouse aims (anywhere, even astern), the hull whips round after it, Left Alt held drifts"
 			: control == PilotControl::Helm ? "W/S ring the engine telegraph, A/D Q/E turn the hull, Ctrl+A/D roll, mouse looks around, 1-9 0 captain's orders"
 			: control == PilotControl::Hauler ? "WASD throttle/strafe, mouse aims a little ahead of the nose, the hull turns after it"
-			: "WASD throttle/strafe, mouse aims a little ahead of the nose, the hull turns after it, R held drifts";
+			: "WASD throttle/strafe, mouse aims a little ahead of the nose, the hull turns after it, Left Alt held drifts";
 	}
 
 	float Hud::SafeLeft() { return (Screen::width - SafeWidth()) * 0.5f; }

@@ -1256,12 +1256,12 @@ namespace SpaceGod::Smoke::FeatureAudit
 			cs::String detail;
 			bool held = CameraHeldAtControls(earth, detail) && app->SpaceCamera->PilotLocked;
 			Result(cs::Cat(id, ".focus-never-grabs"), held, detail);
-			kb->Hold(Key::R);
+			kb->Hold(Key::LeftAlt); // US-T996: Left Alt is the drift
 			frames(12);
 			bool drifting = Contains(app->PilotFlightNote, "DRIFT");
-			kb->Release(Key::R);
+			kb->Release(Key::LeftAlt);
 			frames(2);
-			Result(cs::Cat(id, ".drift"), drifting == canDrift, cs::Cat("R held at the helm of the ", ToString(cls), ": drifting ", B(drifting), ", expected ", B(canDrift)));
+			Result(cs::Cat(id, ".drift"), drifting == canDrift, cs::Cat("Left Alt held at the helm of the ", ToString(cls), ": drifting ", B(drifting), ", expected ", B(canDrift)));
 			ToCommand();
 		}
 

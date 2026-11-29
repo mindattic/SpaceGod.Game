@@ -10,7 +10,7 @@ namespace SpaceGod::Input
 	const cs::Ref<ChoiceSetting>& DriftKey::ModeSetting()
 	{
 		static const cs::Ref<ChoiceSetting> value = cs::New<ChoiceSetting>("controls.driftMode", SettingGroups::Controls,
-			"Drift key (R)", cs::List<cs::String>{ "Hold", "Toggle" }, static_cast<int>(Mode::Hold),
+			"Drift key (Left Alt)", cs::List<cs::String>{ "Hold", "Toggle" }, static_cast<int>(Mode::Hold),
 			"Hold: a fighter drifts while R is held and boosts out when you let go. Toggle: R starts the drift and R again ends it.",
 			"drift hold toggle fighter rcs r key")->Applying([](int) { latched = false; });
 		return value;
