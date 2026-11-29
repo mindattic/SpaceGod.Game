@@ -798,9 +798,18 @@ namespace SpaceGod::UI
 				w.peek = false;
 			}
 		}
-		float pw = narrow ? 20.0f : 52.0f;
+		// US-T995: the Pin button is a thumbtack, lit in the accent while pinned.
+		float pw = 22.0f;
 		bx -= pw + 3;
-		if (GUI::Button(Rect(bx, by, pw, bh), narrow ? "P" : w.pinned ? "PINNED" : "PIN", w.pinned ? st.buttonActive : st.button)) w.pinned = !w.pinned;
+		if (GUI::Button(Rect(bx, by, pw, bh), "", w.pinned ? st.buttonActive : st.button)) w.pinned = !w.pinned;
+		{
+			float s = Mathf::Max(6.0f, Mathf::Min(pw, bh) - 4);
+			Color ink = w.pinned ? UiStyle::Accent : UiStyle::Dim;
+			auto oldColor = GUI::color;
+			GUI::color = Color(oldColor.r * ink.r, oldColor.g * ink.g, oldColor.b * ink.b, oldColor.a * ink.a);
+			GUI::DrawTexture(Rect(bx + (pw - s) * 0.5f, by + (bh - s) * 0.5f, s, s), UiStyle::PinIcon());
+			GUI::color = oldColor;
+		}
 		if (w.members.size() > 1)
 		{
 			float mw = narrow ? 20.0f : 50.0f;

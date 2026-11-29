@@ -57,7 +57,7 @@ A drawer lives in a **window**. A window holds one drawer, or several docked to 
 | Tabs or stack | A group's TABS / STACK button: one drawer at a time under a strip of tabs, or all of them one over another, each with its own header |
 | Tear one off a group | Drag its tab (or, stacked, its header) out |
 | Tear off from an edge tab | Drag the edge tab out: the drawer floats under the pointer |
-| Pin | The PIN button: the window stays on screen in the minimal HUD |
+| Pin | The thumbtack button (lit while pinned): the window stays on screen in the minimal HUD |
 | Close | The x button: back to its edge tab |
 | Size (keys) | PgUp / PgDn on a drawer opened by its key: its window a step bigger or smaller (smaller than the least closes it) |
 

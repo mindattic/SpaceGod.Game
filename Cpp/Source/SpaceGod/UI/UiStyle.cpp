@@ -168,6 +168,46 @@ namespace SpaceGod::UI::UiStyle
 		return cs::Cat(open ? Glyph::FoldOpen : Glyph::FoldShut, "  ", titleText);
 	}
 
+	const cs::Ref<Texture2D>& PinIcon()
+	{
+		static cs::Ref<Texture2D> icon;
+		if (icon) return icon;
+		auto box = [](Vector2 p, Vector2 c, Vector2 half)
+		{
+			Vector2 d(Mathf::Abs(p.x - c.x) - half.x, Mathf::Abs(p.y - c.y) - half.y);
+			Vector2 out(Mathf::Max(d.x, 0.0f), Mathf::Max(d.y, 0.0f));
+			return out.magnitude() + Mathf::Min(Mathf::Max(d.x, d.y), 0.0f);
+		};
+		// Upright in q (cap, grip, flange, needle down), turned 45 degrees so the needle points down-left.
+		auto sdf = [&](Vector2 p)
+		{
+			constexpr float k = 0.70710678f;
+			Vector2 q(p.x * k - p.y * k, p.x * k + p.y * k);
+			float cap = box(q, Vector2(0, 0.62f), Vector2(0.30f, 0.09f));
+			float grip = box(q, Vector2(0, 0.38f), Vector2(0.16f, 0.18f));
+			float flange = box(q, Vector2(0, 0.14f), Vector2(0.36f, 0.07f));
+			float needle = box(q, Vector2(0, -0.38f), Vector2(0.04f, 0.46f));
+			return Mathf::Min(Mathf::Min(cap, grip), Mathf::Min(flange, needle));
+		};
+		constexpr int n = 64;
+		icon = cs::New<Texture2D>(n, n, TextureFormat::RGBA32, true);
+		icon->hideFlags = HideFlags::DontSave;
+		icon->wrapMode = TextureWrapMode::Clamp;
+		icon->filterMode = FilterMode::Trilinear;
+		auto px = cs::NewArray<Color32>(n * n);
+		const float aa = 1.5f * 2.0f / n;
+		for (int y = 0; y < n; y++)
+			for (int x = 0; x < n; x++)
+			{
+				Vector2 p((x + 0.5f) / n * 2 - 1, (y + 0.5f) / n * 2 - 1);
+				float a = Mathf::Clamp01(0.5f - sdf(p) / aa);
+				px[y * n + x] = Color32(255, 255, 255, static_cast<uint8_t>(a * 255));
+			}
+		icon->SetPixels32(px);
+		icon->Apply(true, true);
+		return icon;
+	}
+
 	cs::Ref<Texture2D> Flat(Color fill, Color edge)
 	{
 		return NewTexture(8, false, fill, edge, Color::clear());

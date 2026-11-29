@@ -121,6 +121,10 @@ namespace SpaceGod::UI::UiStyle
 	/// "<mark>  TITLE": a collapsible panel's title bar text.
 	cs::String Fold(bool open, const cs::String& titleText);
 
+	/// US-T995: a drawer's Pin button mark, a thumbtack leaning with its point down-left (no WGL4 glyph is one). White,
+	/// tinted at draw time through GUI::color.
+	const cs::Ref<Texture2D>& PinIcon();
+
 	// ---------------------------------------------------------------- high contrast
 
 	/// Accessibility > High contrast (US-T638): on, every texture and style built below is redrawn in place, so the menus
