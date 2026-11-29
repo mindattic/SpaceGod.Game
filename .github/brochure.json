@@ -1,0 +1,69 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "SpaceGod",
+  "kind": "game",
+  "tagline": "Be the unseen god of a living galaxy. Then take the stick.",
+  "summary": "SpaceGod is a co-op space game in Unreal Engine 5.8 and C++: watch a simulated galaxy from a god's-eye view, then drop into any ship in a fight and fly it, in true scale or a playable game scale.",
+  "pitchTitle": "A real solar system you can possess",
+  "pitch": [
+    "SpaceGod starts with the real Sol system. Planets, dwarf planets, moons and asteroids sit where JPL orbital elements put them for the game's date, and beyond Sol a procedural galaxy of polities, trade lanes, raiders and gate links keeps running whether you watch or not.",
+    "You are not a pilot: you are the god looking down on all of it. Swim freely through planets and hulls, read a world's economy at a glance, and when something catches your eye, press **Fly this**. A faint energy crosses from your view into the hull, and you see what that pilot sees: a fighter in a dogfight, a carrier's launch tube, a turret, a station. Let go and the god's view returns.",
+    "One key, **G**, slides the whole game between realistic scale and a playable game scale, and every feature is built to work at both ends. Friends join over the network on one shared clock, so everyone sees the planets in the same places and anyone can warp or pause time.",
+    "Underneath is an engine-independent C++20 simulation core, ported file for file from the original Unity game and checked bit for bit against it by a headless Bench on every change."
+  ],
+  "audience": [
+    { "title": "Space-sim players", "text": "A galaxy that runs on its own, with economies, wars and missions you can watch or jump straight into." },
+    { "title": "Co-op crews", "text": "Host a listen server on the main menu and fly the same system together on one shared clock." },
+    { "title": "Fans of real astronomy", "text": "Sol as it really is for the game's date, with an honest true-scale view one key away." },
+    { "title": "Unreal C++ developers", "text": "A complete game built at runtime on an empty map, with a pure C++20 core kept separate from the engine layer." }
+  ],
+  "features": [
+    { "title": "The real Sol system", "text": "Bodies are placed from JPL orbital elements for the game's date; each one shows its radius, orbit, period, gravity, settlements and economy." },
+    { "title": "God view with no walls", "text": "The free camera swims through planets, stars and hulls; from inside, the skin turns see-through and the interior draws as wireframe." },
+    { "title": "Fly this", "text": "Take any seat (a helm, a launched fighter, a gun, a station, an EVA worker) and the view becomes what that pilot perceives, with a short possession effect going in and out." },
+    { "title": "Dogfights and carriers", "text": "Carrier flight decks and launch tubes, dogfight AI, hit and kill feedback, and a combat radar for the fighter loop." },
+    { "title": "Careers and missions", "text": "Named pilots with careers, missions offered from what the galaxy is actually doing, and briefings and debriefings that book your part in each battle." },
+    { "title": "Two scales, one key", "text": "**G** blends between realistic and gameplay scale, and every feature is held to working at both." },
+    { "title": "A galaxy map with news lag", "text": "Territory, traffic, fronts, raiders and gate construction, each system known only as recently as its news has reached you." },
+    { "title": "Co-op on one clock", "text": "One host owns the date, time warp and pause; everyone can change time and everyone is told who did." },
+    { "title": "Light-speed comms radio", "text": "Radio messages travel at the speed of light from where they were sent, voiced by Piper text to speech on a background thread." }
+  ],
+  "stepsTitle": "From the god's view to the cockpit",
+  "steps": [
+    { "title": "Quick Start in Sol", "text": "The game builds the whole system at runtime and drops you into the god view." },
+    { "title": "Find a fight", "text": "Read the news feed, the opportunities board and the galaxy map, or accept a mission." },
+    { "title": "Fly this", "text": "Possess a fighter, launch from a carrier where one is present, and fight with clear hit and kill feedback." },
+    { "title": "Debrief and rise", "text": "See the battle resolve, your career update, and the god's view return." }
+  ],
+  "quickstart": {
+    "title": "Build and play from source",
+    "text": "Needs Unreal Engine 5.8 and Visual Studio 2022 with the C++ game workload. A fresh clone builds with nothing else; recording needs the MindAttic.Media.Capture checkout beside it.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/SpaceGod.Unreal.git\ncd SpaceGod.Unreal\n./tools/build.ps1                                   # the editor target\n./tools/play.ps1                                    # a game window\n./tools/play.ps1 -Mode host                         # host co-op on UDP 7777\n./tools/play.ps1 -Mode join -Address <HOST_IP>      # join a host\n./tools/bench.ps1                                   # headless Bench, digests checked"
+  },
+  "screenshots": [
+    { "src": "docs/images/cpp-ui-hud.png", "caption": "The god view near Earth: live news, opportunities, time controls and a body's full readout.", "alt": "SpaceGod HUD with Earth, ships and stations labelled, a news feed and an info panel" },
+    { "src": "docs/images/cpp-ui-galaxy-map.png", "caption": "The galaxy map: holders, gate links, fronts and raiders, as known from Sol.", "alt": "Galaxy map of nearby stars with polity colours and gate links" },
+    { "src": "docs/images/cpp-ui-market-cargo.png", "caption": "A settlement's market: stock, price and daily flow for every good.", "alt": "Market panel for Earth Orbital listing goods, stock and prices" },
+    { "src": "docs/images/cpp-views-sol.png", "caption": "Earth and the Moon where JPL's elements put them.", "alt": "Earth and the Moon against a star field with an orbit line" }
+  ],
+  "stack": ["Unreal Engine 5.8", "C++20", "Windows", "Listen-server co-op"],
+  "ecosystem": {
+    "text": [
+      "SpaceGod.Unreal is the one true SpaceGod. It was ported twice from the original Unity game, once in C++ and once in C#, and the two ports raced head to head; the C++ track won and was promoted, and the other copies are kept only as history.",
+      "It loads the shared MindAttic Unreal plugin for common helpers and a headless launch mode, and records play sessions through MindAttic.Media.Capture when asked with `-capture`."
+    ],
+    "related": [
+      { "name": "Unreal.Shared", "text": "The shared plugin every MindAttic Unreal game loads" },
+      { "name": "MindAttic.Media.Capture", "text": "Video, screenshots and replays of play sessions" },
+      { "name": "Prose", "text": "Catalogues the universe for story and lore" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "Working toward SpaceGod 1.0: the Fly-this combat loop",
+    "text": "God view, possession, Fly this into battles, carrier decks and launch tubes, dogfight AI, combat radar, pilot careers and missions, and the scale toggle are all on main, with more than 880 tickets closed. The milestone is one complete loop a player can sit down and play without help, in both scales.",
+    "milestone": "SpaceGod 1.0: Quick Start in Sol, find a fight or mission, Fly this, fight, debrief, and back to the god view, in either scale."
+  },
+  "callToAction": "Take the stick"
+}
