@@ -591,7 +591,7 @@ namespace SpaceGod::Views
 					: ShipMeshFactory::GetPart(sub->Kind(), Ship->Faction, false), "Base"));
 			SubsystemKind k = sub->Kind();
 			part->Turret = !d->Spinal && (k == SubsystemKind::HeavyLaser || k == SubsystemKind::LaserTurret || k == SubsystemKind::PointDefense ||
-				k == SubsystemKind::PlasmaCannon || k == SubsystemKind::FlakCannon || k == SubsystemKind::VulcanCannon);
+				k == SubsystemKind::PlasmaCannon || k == SubsystemKind::FlakCannon || k == SubsystemKind::VulcanCannon || k == SubsystemKind::AutoTurret /* US-T1000 */);
 			if (part->Turret)
 			{
 				auto barrels = NewGameObject("Barrels")->transform;

@@ -146,6 +146,27 @@ Hooks for what comes next: every hull piece is its own GameObject (`Hull:<Atlas>
 real box in the model frame (shield arrays, US-T102); `UscKit::ModelOf` and `UscKit::Turret` are where a refit or the
 Mechlab (US-T89) would choose another hull or gun.
 
+### Every hardpoint skinned (US-T1000)
+
+The pack has eight modules (turret base, gun, thruster, cargo; pirate base, cannon, laser, thruster), so every other
+hardpoint is fitted from them too (`UscKit::Turret`), sized to the procedural part's footprint:
+
+| Hardpoint | Kit fitting |
+| --- | --- |
+| Lasers, plasma, flak, point defence, vulcan, automated turret | turret base and barrels (traversing) |
+| Missile, hive, interceptor, EMP, mine, countermeasure, boarding-pod launchers, slung torpedo | a cargo module as the armoured launcher housing |
+| Torpedo tube, antimatter launcher | cargo housing and a gun module as the tube |
+| Rocket pod | a thruster module turned muzzle forward |
+| Autocannon, fighter guns, light railgun | a low turret base and one gun barrel, fixed |
+| Hull-mounted railgun, coilgun, tachyon lance | a cargo capacitor block and a long gun barrel |
+| Drill | a gun module as the drill shaft |
+| Phaser array | a long low cargo strip |
+| Shield generator, nanite foundry | a turret base, with the procedural emitter disc or vents lit on top |
+| Bridge | a cargo block, with the procedural mast and lit window strip |
+| Radiator | a cargo module flattened into the panel |
+
+A hangar stays its procedural lit bay door, and a spinal gun (laid the length of the keel) its procedural trunk.
+
 The order is USC, then Star Sparrow, then procedural: without USC (or with `-NoUSC`) the Star Sparrow kit draws them,
 without that too (or headless) the procedural hulls. `-SpaceGodShipLineup=<dir>` adds a `usc-models` sheet of every
 model the classes use.

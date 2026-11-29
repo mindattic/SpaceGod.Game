@@ -4,6 +4,7 @@
 #include "Rendering/HullLighting.h"
 #include "Rendering/Materials.h"
 #include "Rendering/ShipMeshFactory.h"
+#include "Rendering/ShipModels.h"
 #include "Rendering/StarSparrowKit.h"
 #include "SpaceGodLog.h"
 
@@ -515,9 +516,17 @@ namespace SpaceGod::Rendering
 	bool UscKit::Turret(const cs::Ref<Transform>& parent, SubsystemKind kind, const cs::Ref<Faction>& faction, bool barrels, cs::List<cs::Ref<Renderer>>& into)
 	{
 		if (!Available()) return false;
+		bool pirate = Pirate(faction);
+		auto material = Livery(pirate ? "VoidWhale_Parts" : "GalacticLeopard_Parts", faction);
+		// US-T1000: the box modules (cargo, thruster, gun) only come in the Galactic Leopard set; a pirate's take its parts
+		// atlas in the pirate's own wash.
+		auto boxMaterial = Livery("GalacticLeopard_Parts", faction);
+		cs::String baseModule = pirate ? "VoidWhaleTurretBase" : "GalacticLeopardTurret";
+		auto add = [&into](const cs::Ref<MeshRenderer>& mr) { if (!mr) return false; into.Add(mr); return true; };
+
 		// Sized as ShipMeshFactory::GetPart's turrets, so the barrels' height (ShipView) still sits on the base.
-		float w;
-		int guns;
+		float w = 0;
+		int guns = 0;
 		switch (kind)
 		{
 			case SubsystemKind::HeavyLaser: w = 0.05f; guns = 3; break;
@@ -525,28 +534,67 @@ namespace SpaceGod::Rendering
 			case SubsystemKind::LaserTurret: w = 0.034f; guns = 2; break;
 			case SubsystemKind::FlakCannon: w = 0.04f; guns = 2; break;
 			case SubsystemKind::PointDefense: w = 0.022f; guns = 1; break;
-			default: return false;
+			// US-T1000: the rotary guns and the automated turret traverse too (ShipView's Turret parts).
+			case SubsystemKind::VulcanCannon: w = 0.024f; guns = 1; break;
+			case SubsystemKind::AutoTurret: w = 0.03f; guns = 2; break;
+			default: break;
 		}
-		bool pirate = Pirate(faction);
-		auto material = Livery(pirate ? "VoidWhale_Parts" : "GalacticLeopard_Parts", faction);
-		auto root = NewChild(parent, barrels ? "KitBarrels" : "KitBase");
-		if (!barrels)
+		if (w > 0)
 		{
-			auto mr = Module(root, pirate ? "VoidWhaleTurretBase" : "GalacticLeopardTurret", Vector3(0, w * 0.2f, 0), Vector3(w, w * 0.5f, w * 1.15f), material);
-			if (!mr) return false;
-			into.Add(mr);
+			auto root = NewChild(parent, barrels ? "KitBarrels" : "KitBase");
+			if (!barrels) return add(Module(root, baseModule, Vector3(0, w * 0.2f, 0), Vector3(w, w * 0.5f, w * 1.15f), material));
+			bool laser = kind == SubsystemKind::HeavyLaser || kind == SubsystemKind::LaserTurret || kind == SubsystemKind::PointDefense;
+			cs::String barrel = pirate ? (laser ? "VoidWhaleLazer" : "VoidWhaleCannon") : "GalacticLeopardGun";
+			float length = w * 1.3f, spacing = w * 0.24f;
+			float thick = kind == SubsystemKind::VulcanCannon ? 0.3f : 0.14f;
+			for (int g = 0; g < guns; g++)
+				if (!add(Module(root, barrel, Vector3((g - (guns - 1) * 0.5f) * spacing, 0, length * 0.5f), Vector3(w * thick, w * 0.18f, length), material)))
+					return false;
 			return true;
 		}
-		bool laser = kind == SubsystemKind::HeavyLaser || kind == SubsystemKind::LaserTurret || kind == SubsystemKind::PointDefense;
-		cs::String barrel = pirate ? (laser ? "VoidWhaleLazer" : "VoidWhaleCannon") : "GalacticLeopardGun";
-		float length = w * 1.3f, spacing = w * 0.24f;
-		for (int g = 0; g < guns; g++)
+		// Every other hardpoint is fixed: its whole fitting is drawn on the base call (ShipView asks for barrels only of a turret).
+		if (barrels) return false;
+		auto root = NewChild(parent, "KitFitting");
+		// A launcher's armoured housing: a cargo module, footprint as ShipMeshFactory::GetPart's box.
+		auto housing = [&](Vector3 at, Vector3 size) { return add(Module(root, "GalacticLeopardCargo", at, size, boxMaterial)); };
+		auto gun = [&](Vector3 at, Vector3 size) { return add(Module(root, pirate ? "VoidWhaleCannon" : "GalacticLeopardGun", at, size, pirate ? material : boxMaterial)); };
+		auto base = [&](Vector3 at, Vector3 size) { return add(Module(root, baseModule, at, size, material)); };
+		// The procedural part's lit details (hatches, coils, emitter discs) kept over a kit body that encloses its plain one.
+		auto accent = [&]() { into.Add(ShipModels::Part(root, ShipMeshFactory::GetPart(kind, faction, false), "Accent")); return true; };
+		switch (kind)
 		{
-			auto mr = Module(root, barrel, Vector3((g - (guns - 1) * 0.5f) * spacing, 0, length * 0.5f), Vector3(w * 0.14f, w * 0.18f, length), material);
-			if (!mr) return false;
-			into.Add(mr);
+			case SubsystemKind::MissileLauncher: return housing(Vector3(0, 0.009f, 0), Vector3(0.03f, 0.018f, 0.05f));
+			case SubsystemKind::HiveLauncher: return housing(Vector3(0, 0.008f, 0), Vector3(0.03f, 0.016f, 0.036f));
+			case SubsystemKind::InterceptorMissile: return housing(Vector3(0, 0.006f, 0), Vector3(0.026f, 0.012f, 0.026f));
+			case SubsystemKind::EmpLauncher:
+			case SubsystemKind::Countermeasures:
+			case SubsystemKind::MineLayer:
+			case SubsystemKind::BoardingPods:
+			case SubsystemKind::Torpedo: return housing(Vector3(0, 0.007f, 0), Vector3(0.024f, 0.014f, 0.032f));
+			case SubsystemKind::RocketPod: return add(Module(root, "GalacticLeopardThruster", Vector3(0, 0.008f, 0), Vector3(0.016f, 0.016f, 0.034f), boxMaterial, Vector3(0, 180, 0)));
+			case SubsystemKind::TorpedoTube:
+				return housing(Vector3(0, 0.008f, -0.012f), Vector3(0.03f, 0.016f, 0.04f)) && gun(Vector3(0, 0.008f, 0.018f), Vector3(0.018f, 0.018f, 0.03f));
+			case SubsystemKind::AntimatterTorpedo:
+				return housing(Vector3(0, 0.01f, -0.014f), Vector3(0.036f, 0.02f, 0.044f)) && gun(Vector3(0, 0.01f, 0.02f), Vector3(0.022f, 0.022f, 0.034f));
+			case SubsystemKind::Autocannon:
+			case SubsystemKind::FighterGuns:
+			case SubsystemKind::LightRailgun:
+				return base(Vector3(0, 0.004f, 0), Vector3(0.02f, 0.01f, 0.024f)) && gun(Vector3(0, 0.009f, 0.02f), Vector3(0.006f, 0.006f, 0.036f));
+			case SubsystemKind::Railgun:
+			case SubsystemKind::Coilgun:
+			case SubsystemKind::TachyonLance:
+				// A hull-mounted (not spinal) heavy gun: a capacitor block and one long barrel.
+				return housing(Vector3(0, 0.014f, -0.01f), Vector3(0.05f, 0.03f, 0.05f)) && gun(Vector3(0, 0.014f, 0.06f), Vector3(0.018f, 0.018f, 0.14f));
+			case SubsystemKind::Drill: return gun(Vector3(0, 0.006f, 0.015f), Vector3(0.012f, 0.012f, 0.04f));
+			case SubsystemKind::PhaserArray: return housing(Vector3(0, 0.004f, 0), Vector3(0.07f, 0.008f, 0.02f));
+			case SubsystemKind::ShieldGenerator: return base(Vector3(0, 0.0075f, 0), Vector3(0.026f, 0.015f, 0.026f)) && accent();
+			case SubsystemKind::NaniteRepair: return base(Vector3(0, 0.006f, 0), Vector3(0.022f, 0.012f, 0.022f)) && accent();
+			// The block stops short of the procedural bridge's lit window strip (z 0.010 to 0.014), which stays in front of it.
+			case SubsystemKind::Bridge: return housing(Vector3(0, 0.005f, -0.004f), Vector3(0.024f, 0.01f, 0.024f)) && accent();
+			case SubsystemKind::Radiator: return housing(Vector3(0, 0, 0), Vector3(0.11f, 0.003f, 0.07f));
+			// A hangar is its lit bay door in the hull: the procedural glow is the whole of it.
+			default: return false;
 		}
-		return true;
 	}
 
 	bool UscKit::Extent(ShipClass cls, CivilCraft civil, int id, const cs::Ref<Faction>& faction, Vector3& min, Vector3& max)

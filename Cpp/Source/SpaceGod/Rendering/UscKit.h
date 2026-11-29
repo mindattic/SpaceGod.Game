@@ -61,7 +61,10 @@ namespace SpaceGod::Rendering
 
 		/// <summary>A gun turret from the pack's modules: the traversing base or the barrels, sized as ShipMeshFactory::GetPart's,
 		/// upright (+Y) and facing +Z in ship lengths. Navies get the Galactic Leopard turret, pirates the Void Whale one.
-		/// False for a hardpoint the pack does not draw, or without the pack.</summary>
+		/// US-T1000: a fixed hardpoint (launchers, fixed and hull-mounted guns, phaser strip, shield generator, nanite foundry,
+		/// bridge block, radiator) is its whole fitting on the base call, from the same modules, with the procedural part's
+		/// lit details kept where the kit body leaves them showing. False for a hardpoint the pack does not draw (a hangar's
+		/// bay door, a spinal gun), or without the pack.</summary>
 		static bool Turret(const cs::Ref<Transform>& parent, Core::SubsystemKind kind, const cs::Ref<Core::Faction>& faction, bool barrels,
 			cs::List<cs::Ref<Renderer>>& into);
 
