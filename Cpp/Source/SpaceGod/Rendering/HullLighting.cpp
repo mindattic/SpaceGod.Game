@@ -1,6 +1,7 @@
 // US-T172: real light on the prebuilt hulls (see HullLighting.h).
 #include "Rendering/HullLighting.h"
 #include "Rendering/HullMaterial.h"
+#include "Rendering/ImportedGeometry.h"
 #include "Rendering/Materials.h"
 #include "Rendering/MeshFactory.h"
 #include "Rendering/SpaceLighting.h"
@@ -448,7 +449,8 @@ namespace SpaceGod::Rendering
 			{
 				FPositionVertexBuffer& pb = rd->LODResources[0].VertexBuffers.PositionVertexBuffer;
 				uint32 n = pb.GetNumVertices();
-				if (n > 0 && pb.GetVertexData() != nullptr)
+				// US-T1002: a cooked mesh without CPU access drops its CPU copy once uploaded but keeps the pointer to it.
+				if (n > 0 && ImportedGeometry::CpuReadable(pb))
 				{
 					for (int a = 0; a < 6; a++) e.P[a] = pb.VertexPosition(0);
 					for (uint32 i = 1; i < n; i++)

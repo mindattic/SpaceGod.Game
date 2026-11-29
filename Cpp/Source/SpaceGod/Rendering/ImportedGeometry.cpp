@@ -8,6 +8,13 @@
 
 namespace SpaceGod::Rendering
 {
+	bool ImportedGeometry::CpuReadable(const FPositionVertexBuffer& pb)
+	{
+		// US-T1002: a cooked mesh keeps its CPU copy only when it allows CPU access; otherwise the copy is freed after the
+		// upload while GetVertexData() still returns the old pointer, and reading it crashed the packaged build.
+		return pb.GetVertexData() != nullptr && (!FPlatformProperties::RequiresCookedData() || pb.GetAllowCPUAccess());
+	}
+
 	const ImportedGeometry* ImportedGeometry::Of(const cs::Ref<Mesh>& mesh)
 	{
 		if (!mesh || mesh->ImportedAsset.empty()) return nullptr;
@@ -24,7 +31,7 @@ namespace SpaceGod::Rendering
 			const FStaticMeshLODResources& lod = rd->LODResources[0];
 			const FPositionVertexBuffer& pb = lod.VertexBuffers.PositionVertexBuffer;
 			uint32 n = pb.GetNumVertices();
-			if (n > 0 && pb.GetVertexData() != nullptr)
+			if (n > 0 && CpuReadable(pb))
 			{
 				// Unreal (x, y, z) cm is Unity (x, z, -y) / 100 (UnrealSpace); the mesh draws it at ImportedScale per cm.
 				float k = mesh->ImportedScale;

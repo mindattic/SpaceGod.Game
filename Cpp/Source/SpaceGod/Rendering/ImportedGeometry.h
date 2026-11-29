@@ -5,6 +5,8 @@
 
 #include <vector>
 
+class FPositionVertexBuffer;
+
 namespace SpaceGod::Rendering
 {
 	/// <summary>
@@ -26,5 +28,9 @@ namespace SpaceGod::Rendering
 
 		/// <summary>The surface of <paramref name="mesh"/> when it draws an imported asset (cached per asset), else null.</summary>
 		static const ImportedGeometry* Of(const cs::Ref<Mesh>& mesh);
+
+		/// <summary>US-T1002: whether <paramref name="pb"/>'s positions are really on the CPU (always in an editor build; in a
+		/// cooked one only for a mesh that allows CPU access, else the pointer it keeps is to freed memory).</summary>
+		static bool CpuReadable(const FPositionVertexBuffer& pb);
 	};
 }
