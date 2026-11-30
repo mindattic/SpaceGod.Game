@@ -13,6 +13,12 @@ to be the one `SpaceGod` project going forward; the C# and original-Unity copies
 reference. Nothing here reads a sibling repo: a fresh clone builds and runs with only Unreal Engine 5.8 and Visual
 Studio's C++ tools.
 
+## Scope
+
+The whole finished product (every epic, feature and story, built or not, and what is never in it) is
+[docs/SPEC.md](SPEC.md). The current finish line, SpaceGod 1.0's playable Fly-this loop, is
+[docs/RELEASE.md](RELEASE.md); co-op 1.1 and the finished game 1.2 follow it.
+
 ## Deploy and play
 
 | Script | What it does |

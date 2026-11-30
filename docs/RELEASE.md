@@ -34,24 +34,24 @@ is an archive.
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
-| 1100 | US-T964 Light Society foundation | The agent-society foundation of "Modeling Earth-Scale Human-Like Societies with One Billion Agents" (agents with profile/internal/external state, CSR social graph, batched event queue, six simulation operations, mixture-of-models router over an in-engine teacher, distilled surrogates and lookup tables), self-contained, at game scale, fed by and feeding the live game | (filed from the design pass) |
-| 1000 | US-T942 Live Sol sandbox: inhabit anything | Sol runs live; fly as god; inhabit any ship, station or mech, ride along with its job or take over; hunt pirates, turn on your own clan, rob ships on the lanes; then the full suite and a lossless 1080p60 tour film | US-T947 Inhabit anything (1090), US-T948 Ride along or take over (1080), US-T949 Hunt pirates (1070), US-T950 Pirate life (1060), US-T951 Proof: sg.Inhabit (1050), US-T943 Final gate: tests then tour film (1010) |
-| 900 | US-T891 Deploy and launch | Shipping and DebugGame packages deploy from the run menu, launch, and hold frame rate in a carrier fight | US-T895 Run menu packages (990: US-T873, US-T889, US-T874), US-T896 Frame budget in a fight (980: US-T897, US-T898) |
-| 800 | US-T892 The Fly-this loop | Quick Start to a fight or mission, fly it, see it resolve and the debrief, back to the god view | US-T899 Into the fight (890: US-T900, US-T901), US-T902 Mission fight resolves (880: US-T903, US-T904), US-T905 Debrief and back (870: US-T906) |
-| 700 | US-T893 Both scales | Every loop step works in gameplay and realistic scale, including toggling mid-fight | US-T907 Loop audit in both scales (790: US-T908), US-T909 Scale toggle mid-fight (780: US-T910, US-T911) |
-| 600 | US-T894 Prebuilt art in the loop | Loop ships and stations drawn from USC, Star Sparrow and SSC prebuilts | US-T912 Prebuilt hulls (690: US-T913), US-T914 Prebuilt stations (680: US-T915) |
+| built | US-T964 Light Society foundation | The agent-society foundation of "Modeling Earth-Scale Human-Like Societies with One Billion Agents", self-contained, at game scale, fed by and feeding the live game (closed: US-T965..T967) | — |
+| 1000 | US-T942 Live Sol sandbox: inhabit anything | Sol runs live; inhabit any ship, station or mech, ride along or take over; hunt pirates, turn on your own clan, rob ships on the lanes (built: US-T947..T951); then the lossless 1080p60 tour film | US-T943 Final gate: tests then tour film (1010: US-T946 open; US-T944, US-T945 done) |
+| 900 | US-T891 Deploy and launch | Shipping and DebugGame packages deploy from the run menu, launch as a normal game, and hold frame rate in a carrier fight | US-T895 Run menu packages (built), US-T896 Frame budget in a fight (980: US-T897, US-T898), US-T1005 Plays as a normal game (970: US-T993, US-T1003) |
+| built | US-T892 The Fly-this loop | Quick Start to a fight or mission, fly it, see it resolve and the debrief, back to the god view | US-T899, US-T902, US-T905 (all closed) |
+| 700 | US-T893 Both scales | Every loop step works in gameplay and realistic scale, including toggling mid-fight | US-T907, US-T909 (built), US-T1004 Role probes green (790: US-T941) |
+| built | US-T894 Prebuilt art in the loop | Loop ships and stations drawn from USC, Star Sparrow and SSC prebuilts | US-T912, US-T914 (both closed) |
+
+After this milestone come MS-148 "1.1: the loop in co-op" (epic US-T1006, 600) and MS-149 "1.2: the finished game"
+(epic US-T1015, 500); `docs/SPEC.md` holds the whole product.
 
 ## 5. Out of scope (not before this milestone)
-A new request that lands here is filed `proposed`, never approved automatically.
-- Civilization dynamics (decline, famine, epidemics, secession, schisms, fiscal and succession crises, dark ages;
-  the former U.SPC-T396..T409, T437..T439, T607..T642) — a galaxy-scale simulation layer, not part of the loop.
-- Open-ended galaxy systems: new polity, economy, Kardashev, lore, Prose and encyclopedia features beyond what the
-  loop already shows.
-- New embodiable roles (mech, marine, EVA, satellite, station) beyond keeping the existing ones working; the 1.0 loop
-  is the fighter (and the carrier it launches from).
-- Procedural or Lego-assembled ship and station art where a purchased USC, SSC or Star Sparrow prebuilt fits.
-- Co-op features beyond what already works; walkable interiors; rewind branching; LLM stories.
-- Soak, bughunt and "continuous" audit loops.
+A new request that lands here is filed `proposed`, never approved automatically. Permanent rejections (walkable
+interiors, procedural art where a prebuilt fits, rewind branching, ghost loops, named civilisation crises, new roles,
+LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the product".
+- Co-op work beyond what already works: MS-148.
+- Frontier relic salvage and trade, and keeping more than one replaced fight in a rewind: MS-149.
+- New galaxy systems (polity, economy, Kardashev, lore, Prose, encyclopedia) beyond what `docs/SPEC.md` lists: not
+  in the product unless the owner adds them to the spec.
 
 ## 6. Current verified state
 - On main: god view and possession (docs/GodView.md, docs/Possession.md), Fly this into a battle (US-T806), carrier
@@ -73,4 +73,7 @@ A new request that lands here is filed `proposed`, never approved automatically.
 - 2026-11-28 — the owner set a goal (US-T964): build the Light Society paper's foundation into the simulation at game
   scale. Agent-society dynamics, which the out-of-scope list below excludes as galaxy-scale civ dynamics, are in for that
   foundation; the named crises (famine, secession and the rest) stay out.
+- 2026-11-30 — MAT-T360 consolidation: 16 open → done 2 (US-T939, US-T940), superseded 2 (US-T933, US-T937 by
+  US-T941), wont-do 0, kept 12; US-T942 added to MS-14; spec: built 35, active 6, next milestones 8 stories plus 2
+  docs tasks (MS-148, MS-149).
 - Triage: SpaceGod.Unreal 4 open (US-T873, US-T874, US-T889 kept; US-T890 is the triage job itself) plus 25 new tickets (4 epics incl. US-T891, 9 features, 12 tasks). Archive copies: Unity.SpaceGod 55 open, SpaceGod.Unity.CSharp 1, SpaceGod.Unreal.CSharp 1, SpaceGod.Unreal.Cpp 0, Unreal.SpaceGod 0; all 57 closed wont-do (civ dynamics out of scope, or archive-repo upkeep), none re-filed because none is core to the loop.
