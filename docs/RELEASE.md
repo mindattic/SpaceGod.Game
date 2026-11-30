@@ -36,9 +36,9 @@ is an archive.
 |---|---|---|---|
 | built | US-T964 Light Society foundation | The agent-society foundation of "Modeling Earth-Scale Human-Like Societies with One Billion Agents", self-contained, at game scale, fed by and feeding the live game (closed: US-T965..T967) | — |
 | 1000 | US-T942 Live Sol sandbox: inhabit anything | Sol runs live; inhabit any ship, station or mech, ride along or take over; hunt pirates, turn on your own clan, rob ships on the lanes (built: US-T947..T951); then the lossless 1080p60 tour film | US-T943 Final gate: tests then tour film (1010: US-T946 open; US-T944, US-T945 done) |
-| 900 | US-T891 Deploy and launch | Shipping and DebugGame packages deploy from the run menu, launch as a normal game, and hold frame rate in a carrier fight | US-T895 Run menu packages (built), US-T896 Frame budget in a fight (980: US-T897, US-T898), US-T1005 Plays as a normal game (970: US-T993, US-T1003) |
+| 900 | US-T891 Ships as a normal game | Shipping and DebugGame packages installed on R: start like a normal game and hold frame rate in a carrier fight | US-T895 Run menu packages (built), US-T896 Frame budget in a fight (980: US-T897, US-T898), US-T1005 Plays as a normal game (970: US-T993, US-T1003) |
 | built | US-T892 The Fly-this loop | Quick Start to a fight or mission, fly it, see it resolve and the debrief, back to the god view | US-T899, US-T902, US-T905 (all closed) |
-| 700 | US-T893 Both scales | Every loop step works in gameplay and realistic scale, including toggling mid-fight | US-T907, US-T909 (built), US-T1004 Role probes green (790: US-T941) |
+| 700 | US-T893 Both scales | Every loop step works in gameplay and realistic scale, including toggling mid-fight | US-T907, US-T909 (built), US-T1004 Every loop role at both scales (790: US-T941) |
 | built | US-T894 Prebuilt art in the loop | Loop ships and stations drawn from USC, Star Sparrow and SSC prebuilts | US-T912, US-T914 (both closed) |
 
 After this milestone come MS-148 "1.1: the loop in co-op" (epic US-T1006, 600) and MS-149 "1.2: the finished game"
@@ -77,3 +77,4 @@ LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the 
   US-T941), wont-do 0, kept 12; US-T942 added to MS-14; spec: built 35, active 6, next milestones 8 stories plus 2
   docs tasks (MS-148, MS-149).
 - Triage: SpaceGod.Unreal 4 open (US-T873, US-T874, US-T889 kept; US-T890 is the triage job itself) plus 25 new tickets (4 epics incl. US-T891, 9 features, 12 tasks). Archive copies: Unity.SpaceGod 55 open, SpaceGod.Unity.CSharp 1, SpaceGod.Unreal.CSharp 1, SpaceGod.Unreal.Cpp 0, Unreal.SpaceGod 0; all 57 closed wont-do (civ dynamics out of scope, or archive-repo upkeep), none re-filed because none is core to the loop.
+- 2026-11-30 — MAT-T462 source-to-sea pass: names made outcome/capability-level, buckets dissolved where present, release-sequence `requires` links added (see SPEC §8).

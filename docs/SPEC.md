@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+Place in the ecosystem (`docs/ECOSYSTEM.md`): a product, one of the studio's games.
+
 SpaceGod is a co-op space game in Unreal Engine 5.8 (C++ only) where the player is an unseen god over a simulated
 galaxy who can drop into any ship, craft, station, mech or suit and fly it, with one button switching between true
 scale and a playable game scale. Sol is real (JPL orbital elements for the game date, from 3026-01-01); the galaxy
@@ -226,7 +228,7 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
     asked for. Acceptance: Given `sg.Tour auto quit`, when it ends, then ffprobe shows ffv1, 1920x1080, 60/1 fps and
     no valve stop.
 
-### E10. Deploy and launch — US-T891 — MS-14 (priority 900)
+### E10. Ships as a normal game — US-T891 — MS-14 (priority 900)
 - **F10.1 Run menu packages** — US-T895 — built: SpaceGod.Unreal on run menu (US-T873), SpaceGod C: cleanup (US-T874).
 - **F10.2 Frame budget in a fight** — US-T896 — MS-14 (980)
   - **Measure carrier fight frame time** — US-T897 — MS-14
@@ -246,7 +248,7 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 - **F11.1 Loop audit in both scales** — US-T907 — built: Role probes in both scales (US-T908).
 - **F11.2 Scale toggle mid-fight** — US-T909 — built: G mid-dogfight keeps the fight (US-T910), Tube launch in both
   scales (US-T911).
-- **F11.3 Role probes green** — US-T1004 — MS-14 (790)
+- **F11.3 Every loop role at both scales** — US-T1004 — MS-14 (790)
   - **Fix the FreeRole stale index** — US-T941 — MS-14
     As the owner, I want the stale-index throw in ResetToNow after the dogfight demo fixed, so that roles.gameplay.*
     and roles.realistic.* pass in one audit run and the launched-craft seat is taken on the staged carrier.
@@ -299,6 +301,7 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 - Third-party assets are never committed (docs/ThirdPartyArt.md). Saves load across versions (docs/PERSISTENCE.md).
 
 ## 6. Interfaces and dependencies
+- **Platform, by concern (ECOSYSTEM.md 2.1):** engine kit Unreal.Shared (`MindAtticShared` plugin, enabled in `SpaceGod.uproject`); shipping MindAttic.Deploy + the shared run menu; capture MindAttic.Media.Capture; credentials MindAttic.Vault (only if a key is ever needed). No platform concern is re-implemented here.
 - **MindAttic.Media.Capture:** the Unreal plugin and capture agent (the one sibling checkout the build uses).
 - **SpaceGod.Studio:** edits `Data/Vehicles/Vehicles.json`; the game owns the schema.
 - **Prose:** consumer kit push/pull of the `spacegod` universe; the Light Society library keeps a boundary so it can
@@ -318,3 +321,4 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, design docs, git log and the ticket history; built work filed as US-T1023..T1083; the US-T933..T940 duplicate chain consolidated into US-T941; MS-148 and MS-149 added | MAT-T389 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: US-T891 and US-T1004 renamed to outcomes/capabilities; 0 buckets; requires added: 1.1 co-op (US-T1006) after every 1.0 epic, 1.2 (US-T1015) after the 1.1 polish (US-T1013), each polish feature after the features it polishes; single-feature epic US-T893 kept (its one capability is the whole outcome) | MAT-T472 |
