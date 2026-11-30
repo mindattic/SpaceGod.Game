@@ -293,6 +293,10 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
   As the owner, I want to play the whole game end to end from the Shipping package (Quick Start, fights, missions,
   inhabiting, frontier, rewind), solo and co-op, both scales, with every docs page current.
 
+### Added by MAT-T477 (owner stories and cross-repo links)
+- **F US-T1086 Art imports through the shared pipeline** (epic US-T891, MS-14)
+  - S US-T1087 Imports art through AssetForge's mesh normalisation: requires AssetForge AF-T28; spacegod_import_resources.py keeps no mesh fix-ups of its own.
+
 ## 5. Non-functional requirements
 - Windows, Unreal Engine 5.8, C++20; a fresh clone builds with UE 5.8 and VS C++ tools only (LAW-5).
 - Both scales for every feature (LAW-1); roles never collide (LAW-3); tunables are settings (LAW-6).
@@ -322,3 +326,4 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, design docs, git log and the ticket history; built work filed as US-T1023..T1083; the US-T933..T940 duplicate chain consolidated into US-T941; MS-148 and MS-149 added | MAT-T389 |
 | 2026-11-30 | MAT-T462 source-to-sea pass: US-T891 and US-T1004 renamed to outcomes/capabilities; 0 buckets; requires added: 1.1 co-op (US-T1006) after every 1.0 epic, 1.2 (US-T1015) after the 1.1 polish (US-T1013), each polish feature after the features it polishes; single-feature epic US-T893 kept (its one capability is the whole outcome) | MAT-T472 |
+| 2026-11-30 | MAT-T477 owner story for AssetForge adoption | MAT-T477 |
