@@ -325,5 +325,5 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, design docs, git log and the ticket history; built work filed as US-T1023..T1083; the US-T933..T940 duplicate chain consolidated into US-T941; MS-148 and MS-149 added | MAT-T389 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: US-T891 and US-T1004 renamed to outcomes/capabilities; 0 buckets; requires added: 1.1 co-op (US-T1006) after every 1.0 epic, 1.2 (US-T1015) after the 1.1 polish (US-T1013), each polish feature after the features it polishes; single-feature epic US-T893 kept (its one capability is the whole outcome) | MAT-T472 |
+| 2026-11-30 | MAT-T462 single-source pass: US-T891 and US-T1004 renamed to outcomes/capabilities; 0 buckets; requires added: 1.1 co-op (US-T1006) after every 1.0 epic, 1.2 (US-T1015) after the 1.1 polish (US-T1013), each polish feature after the features it polishes; single-feature epic US-T893 kept (its one capability is the whole outcome) | MAT-T472 |
 | 2026-11-30 | MAT-T477 owner story for AssetForge adoption | MAT-T477 |
