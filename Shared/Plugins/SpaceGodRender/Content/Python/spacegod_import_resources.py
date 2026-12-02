@@ -10,21 +10,24 @@ Unity facade (CSharp/Script/.../UnityCompat/UnityResources.cs, Resources.Roots) 
                          (from its .meta: maxTextureSize, sRGB; relief maps and the plating raw, not BC5 normal maps,
                          as SpaceGodRender's README asks).
   - Skyboxes/*.jpg       the panoramas (8k), wrap U / clamp V, as Unity's.
-  - Ships/*.glb          the five Kenney Space Kit craft (CC0) as static meshes; their glTF material names and base
-                         colours, and the rotation/scale that brings Unreal's import back to the mesh Unity's glTF
-                         importer made (one unit long on +Z, nose +Z), go to Content/Resources/Data/ShipModels.json (this plugin).
+  - Ships/*.glb          the five Kenney Space Kit craft (CC0) as static meshes, normalised by AssetForge
+                         (`assetforge mesh normalize --engine unity --yaw 180 --axis Z`, AF-T28/US-T1087) before this
+                         script ever imports them, so this script only places them; their glTF material names and base
+                         colours go to Content/Resources/Data/ShipModels.json (this plugin).
   - Data/asteroids.bytes copied as is to Content/Resources/Data (this plugin; read as a file by both tracks).
 Commit the .uasset files and the Data folder. Re-running skips what exists (pass --force to re-import).
 
 Run headless (one UE process, no UI):
   UnrealEditor-Cmd <repo>/CSharp/UnrealSpaceGodCSharp.uproject -run=pythonscript
       -script="<repo>/Shared/Plugins/SpaceGodRender/Content/Python/spacegod_import_resources.py" -unattended -nosplash
-Set UNITY_SPACEGOD_DIR to the Unity checkout if it is not next to this repo.
+Set UNITY_SPACEGOD_DIR to the Unity checkout if it is not next to this repo. Set ASSETFORGE_EXE if assetforge.exe is
+not at R:\MindAttic\Apps\AssetForge\Release\assetforge.exe (Redeploy builds it there).
 """
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 import unreal
@@ -111,13 +114,38 @@ def _glb(file):
     return json.loads(data[20:20 + length].decode("utf-8"))
 
 
+ASSETFORGE_EXE = os.environ.get("ASSETFORGE_EXE") or r"R:\MindAttic\Apps\AssetForge\Release\assetforge.exe"
+
+
+def _normalize_ship(file, out_dir):
+    """Runs one Kenney glb through AssetForge's engine-profile mesh normalisation (AF-T28) before Unreal ever
+    imports it, so AssetForge is the one place that sets pivot, scale and facing (US-T1087) and this script only
+    places the result. --engine unity matches ShipModels.cs's own convention (root on the ground, 1 unit long) that
+    this plugin's UnityCompat facade expects; --yaw 180 is Kenney's own per-pack facing fix (EngineProfile.cs);
+    --axis Z measures the hull length specifically, not whichever axis happens to be largest."""
+    if not os.path.isfile(ASSETFORGE_EXE):
+        raise RuntimeError(f"SpaceGod import: assetforge not found at {ASSETFORGE_EXE} (set ASSETFORGE_EXE, or Redeploy AssetForge)")
+    name = os.path.splitext(os.path.basename(file))[0]
+    out = os.path.join(out_dir, f"{name}.glb")
+    result = subprocess.run([ASSETFORGE_EXE, "mesh", "normalize", file, out,
+                              "--engine", "unity", "--yaw", "180", "--axis", "Z"],
+                             capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"SpaceGod import: assetforge mesh normalize failed for {file}: {result.stderr.strip()}")
+    return out
+
+
 def import_ships():
-    """Each Kenney glb is four nodes (identity transforms), one mesh and one material each. Unity's glTF import makes a
-    GameObject with one child renderer per node, in node order; Interchange makes one static mesh per node (the first
+    """Each Kenney glb is four nodes (one mesh and one material each, sharing AssetForge's normalised root transform).
+    Unity's glTF import makes a GameObject with one child renderer per node, in node order; Interchange makes one static mesh per node (the first
     named after the file, the rest <file>_node_<i> under <file>/StaticMeshes). ShipModels.json lists those parts in node
-    order with their glTF material (name, baseColorFactor), so the C# Resources facade rebuilds Unity's hierarchy."""
+    order with their glTF material (name, baseColorFactor), so the C# Resources facade rebuilds Unity's hierarchy.
+    AssetForge has already set each mesh's pivot, scale and facing (_normalize_ship, AF-T28); this only places them."""
     source = os.path.join(SOURCE, "Ships")
-    files = [os.path.join(source, f) for f in sorted(os.listdir(source)) if f.lower().endswith(".glb")]
+    normalized_dir = os.path.join(REPO, "Intermediate", "AssetForge", "Ships")
+    os.makedirs(normalized_dir, exist_ok=True)
+    sources = [os.path.join(source, f) for f in sorted(os.listdir(source)) if f.lower().endswith(".glb")]
+    files = [_normalize_ship(f, normalized_dir) for f in sources]
     destination = f"{ROOT}/Ships"
     _import(files, destination)
     models = {}
@@ -127,7 +155,6 @@ def import_ships():
         materials = doc.get("materials", [])
         nodes = [n for n in doc["scenes"][doc.get("scene", 0)]["nodes"]]
         parts = []
-        k = None
         for order, node_index in enumerate(nodes):
             node = doc["nodes"][node_index]
             path = f"{destination}/{name}" if order == 0 else f"{destination}/{name}/StaticMeshes/{name}_node_{order}"
@@ -139,12 +166,6 @@ def import_ships():
             mat = materials[prim["material"]] if "material" in prim else {"name": "default"}
             pbr = mat.get("pbrMetallicRoughness", {})
             color = pbr.get("baseColorFactor", [1, 1, 1, 1])
-            if k is None:
-                acc = doc["accessors"][prim["attributes"]["POSITION"]]
-                gltf_z = acc["max"][2] - acc["min"][2]
-                box = mesh.get_bounding_box()
-                ue_y = box.max.y - box.min.y
-                k = ue_y / gltf_z if gltf_z > 0 else 1.0
             parts.append({"mesh": f"{path}.{path.rsplit('/', 1)[1]}", "material": mat.get("name", "default"),
                           "baseColor": [float(c) for c in color],
                           # The rest of the glTF material, as glTFast hands it to URP Lit (US-T57).
@@ -152,11 +173,9 @@ def import_ships():
                           "roughness": float(pbr.get("roughnessFactor", 1.0)),
                           "emissive": [float(c) for c in mat.get("emissiveFactor", [0, 0, 0])]})
             eal.save_asset(path, only_if_is_dirty=False)
-        # Unity's import (glTFast) is glTF with x negated: (-x, y, z), nose +Z (AssetForge). Interchange's is glTF as
-        # (x, z, y) (GLTFCore ConversionUtilities ConvertVec3) times its unit scale k. With UnrealSpace
-        # (Unreal = Unity (x, -z, y)), the rotation C with P*R*C*P^-1 * M = P*R (M: Unity -> this import) is
-        # C = M * P = diag(-1, 1, -1): half a turn about Unity's Y; the scale undoes k.
-        models[name] = {"parts": parts, "correctionEuler": [0.0, 180.0, 0.0], "correctionScale": 1.0 / (k or 1.0)}
+        # AssetForge's normalisation is the one source of truth for pivot, scale and facing (AF-T28): no runtime
+        # correction left to derive here, so both stay identity.
+        models[name] = {"parts": parts, "correctionEuler": [0.0, 0.0, 0.0], "correctionScale": 1.0}
     os.makedirs(DATA_OUT, exist_ok=True)
     with open(os.path.join(DATA_OUT, "ShipModels.json"), "w", encoding="utf-8") as f:
         json.dump(models, f, indent=2)
