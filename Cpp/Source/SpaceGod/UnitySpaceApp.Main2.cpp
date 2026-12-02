@@ -63,10 +63,12 @@
 #include "Systems/SpaceFeatures.h"
 #include "Settings/GameSetting.h"
 #include "Systems/AlphaCentauri.h"
+#include "Systems/Frontier.h" // US-T1118: Frontier::IsRelic
 #include "Systems/Galaxy.h"
 #include "Systems/GateNetwork.h"
 #include "Systems/GateTransit.h"
 #include "Systems/JumpGate.h"
+#include "Systems/Relics.h" // US-T1118: cutting a relic alongside
 #include "Systems/StarSystemBuilder.h"
 
 #include "UnityCompat/UnityRendering.h"
@@ -357,6 +359,7 @@ namespace SpaceGod
 		UpdateTractor(ship, dt); // US-T95: the tractor beam works in a fight too
 		UpdateMining(ship); // US-T264: the mining beam's notices and readout (the helm cut this frame's ore)
 		if (ship->Battle != nullptr && Salvage != nullptr) EndSalvage("Clamps released: battle stations");
+		if (ship->Battle != nullptr && relicCutSeconds > 0) { relicCutSeconds = 0; relicCutBody = -1; ShowToast("Cutting abandoned: battle stations"); } // US-T1118
 		if (ship->Battle != nullptr) SalvageApproach = cs::String();
 		if (ship->Battle == nullptr)
 		{
@@ -577,6 +580,7 @@ namespace SpaceGod
 	bool UnitySpaceApp::UpdateSalvage(const cs::Ref<Core::Ship>& ship, float dt)
 	{
 		if (Salvage != nullptr) return UpdateLatched(ship, dt);
+		if (relicCutSeconds > 0) return UpdateRelicCut(ship, dt);
 
 		// The nearest hulk in reach of the readout.
 		cs::Ref<Core::Ship> derelict;
@@ -605,12 +609,7 @@ namespace SpaceGod
 			rel = pilotOffsetKm() - off;
 			relVel = pilotVelKmS() - vel;
 		}
-		if (derelict == nullptr && wreck == nullptr)
-		{
-			SalvageApproach = cs::String();
-			salvagePrompted = nullptr;
-			return false;
-		}
+		if (derelict == nullptr && wreck == nullptr) return UpdateRelicApproach(ship, dt);
 
 		cs::String name = derelict != nullptr ? cs::Cat("DERELICT ", derelict->Name) : cs::Cat("WRECK ", wreck->Name);
 		double hulkLength = derelict != nullptr ? derelict->LengthKm() : wreck->LengthKm;
@@ -639,6 +638,110 @@ namespace SpaceGod
 		salvageLogShown = 0;
 		SalvageApproach = cs::String();
 		ShowSalvageLog();
+		return true;
+	}
+
+	bool UnitySpaceApp::UpdateRelicApproach(const cs::Ref<Core::Ship>& ship, float dt)
+	{
+		// The nearest relic (US-T1102/US-T1109) within the readout's reach, same shape as the hulk search above.
+		auto world = World();
+		auto cat = Catalog();
+		Core::DVec3 at;
+		int nearest = -1;
+		double aboveSurfaceKm = RelicApproachKm;
+		if (world != nullptr && world->Fleet != nullptr && world->Ephemeris != nullptr && cat != nullptr
+			&& world->Fleet->HeldPoseOf(ship, world->Jd, at))
+		{
+			for (int i = 0; i < cat->Count(); i++)
+			{
+				auto b = (*cat)[i];
+				if (b == nullptr || !Core::Frontier::IsRelic(*b)) continue;
+				double d = (world->Ephemeris->HelioAt(i, world->Jd) - at).Length() - b->RadiusKm;
+				if (d >= aboveSurfaceKm) continue;
+				aboveSurfaceKm = d;
+				nearest = i;
+			}
+		}
+		if (nearest < 0)
+		{
+			SalvageApproach = cs::String();
+			salvagePrompted = nullptr;
+			return false;
+		}
+
+		cs::String name = cs::Cat("RELIC ", (*cat)[nearest]->Name);
+		int reach = Core::Relics::Reach(ship, world);
+		if (reach != nearest)
+		{
+			// US-T1118: Reach gives no reason of its own -- the minimal recompute, off Relics' own constants.
+			salvagePrompted = nullptr;
+			constexpr double h = 1e-4;
+			Core::DVec3 bodyVel = (world->Ephemeris->HelioAt(nearest, world->Jd + h) - world->Ephemeris->HelioAt(nearest, world->Jd - h)) / (2 * h);
+			Core::DVec3 relKmS = (world->Fleet->HelioVelocityOf(ship, world->Jd) - bodyVel) / Core::Astro::SecondsPerDay;
+			bool tooFar = aboveSurfaceKm > Core::Relics::SalvageKm;
+			cs::String how = tooFar
+				? cs::Cat("come within ", Num(Core::Relics::SalvageKm, "0"), " km to cut")
+				: cs::Cat("match velocity: ", Num(relKmS.Length() * 1000, "0"), " m/s, under ", Num(Core::Relics::MatchSpeedKmS * 1000, "0"), " to cut");
+			SalvageApproach = cs::Cat(name, "   ", Num(aboveSurfaceKm, "0.0"), " km   ", how);
+			return false;
+		}
+
+		// Already gone (ledger state only, no time held -- Cut reports "stripped bare" for free at seconds 0).
+		cs::String stripped = Galaxy != nullptr && ActiveSystem != nullptr ? Core::Relics::Cut(*Galaxy, world, ActiveSystem, ship, 0, Clock->Jd) : cs::String();
+		if (!stripped.empty())
+		{
+			salvagePrompted = nullptr;
+			SalvageApproach = cs::Cat(name, "   ", stripped);
+			return false;
+		}
+
+		SalvageApproach = cs::Cat(name, "   ", Num(aboveSurfaceKm, "0.0"), " km   [1] CUT");
+		cs::Ref<void> hulk = (*cat)[nearest];
+		if (salvagePrompted != hulk)
+		{
+			salvagePrompted = hulk;
+			ShowToast(cs::Cat("Alongside the relic ", (*cat)[nearest]->Name, ", velocity matched:  1 cut"));
+		}
+		if (SalvageKey() != 1) return true;
+		relicCutSeconds = dt;
+		relicCutBody = nearest;
+		return true;
+	}
+
+	bool UnitySpaceApp::UpdateRelicCut(const cs::Ref<Core::Ship>& ship, float dt)
+	{
+		auto world = World();
+		int body = world != nullptr ? Core::Relics::Reach(ship, world) : -1;
+		if (body != relicCutBody || Galaxy == nullptr || ActiveSystem == nullptr)
+		{
+			// Leaving range (or the hull's own destruction) cancels the cut, same as a hulk's clamps releasing.
+			relicCutSeconds = 0;
+			relicCutBody = -1;
+			SalvageApproach = cs::String();
+			salvagePrompted = nullptr;
+			ShowToast("Cutting abandoned: out of reach of the relic");
+			return false;
+		}
+
+		relicCutSeconds += dt;
+		cs::String name = cs::Cat("RELIC ", (*Catalog())[body]->Name);
+		if (relicCutSeconds < Core::Relics::CutSeconds)
+		{
+			SalvageApproach = cs::Cat(name, "   cutting...   ", Num(relicCutSeconds, "0"), "/", Num(Core::Relics::CutSeconds, "0"), " s");
+			return true;
+		}
+
+		auto ledger = Core::Relics::Of(*Galaxy);
+		int before = ledger->Held.Count();
+		cs::String result = Core::Relics::Cut(*Galaxy, world, ActiveSystem, ship, relicCutSeconds, Clock->Jd);
+		relicCutSeconds = 0;
+		relicCutBody = -1;
+		SalvageApproach = cs::String();
+		salvagePrompted = nullptr;
+		if (!result.empty())
+			ShowToast(ledger->Held.Count() > before
+				? cs::Cat(result, " (worth ", cs::Fmt(ledger->Held[ledger->Held.Count() - 1]->Value, "N0"), " cr)")
+				: result);
 		return true;
 	}
 

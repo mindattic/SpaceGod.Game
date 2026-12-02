@@ -242,6 +242,14 @@ private:
 	/// <summary>The piloted ship's offset from the hulk it is latched to, held fixed while the clamps are on.</summary>
 	Core::DVec3 salvageLatchOffsetKm;
 
+	/// <summary>Seconds the beam has held on <see cref="relicCutBody"/> toward <see cref="Core::Relics::CutSeconds"/>
+	/// (see <see cref="UpdateSalvage"/>'s relic branch); 0 while not cutting one.</summary>
+	double relicCutSeconds = 0;
+
+	/// <summary>The catalogue body being cut (<see cref="Core::Relics::Reach"/>), while <see cref="relicCutSeconds"/> is
+	/// running; -1 otherwise. Leaving its reach (or battle stations, <see cref="UpdatePilotBattle"/>) cancels the cut.</summary>
+	int relicCutBody = -1;
+
 public:
 	bool ShowOrbits = true;
 	bool ShowLabels = true;

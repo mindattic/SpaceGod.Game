@@ -91,6 +91,24 @@ private:
 
 	bool UpdateLatched(const cs::Ref<Core::Ship>& ship, float dt);
 
+	/// <summary>
+	/// US-T1118: when no derelict or wreck is nearer, the nearest relic (<see cref="Core::Frontier::IsRelic"/>) within
+	/// <see cref="RelicApproachKm"/> gets the same approach readout and key 1, reading "RELIC &lt;name&gt; ... [1] CUT"
+	/// once <see cref="Core::Relics::Reach"/> is satisfied, else why not (too far, match speed, or already stripped
+	/// bare, read straight off <see cref="Core::Relics::Cut"/> with no time held). Pressing 1 starts the cut
+	/// (<see cref="relicCutSeconds"/>, <see cref="UpdateRelicCut"/>).
+	/// </summary>
+	bool UpdateRelicApproach(const cs::Ref<Core::Ship>& ship, float dt);
+
+	/// <summary>How far past a relic's cutting range (<see cref="Core::Relics::SalvageKm"/>, 5000 km) its approach
+	/// readout still shows, so closing in on one reads "too far" rather than nothing at all.</summary>
+	static constexpr double RelicApproachKm = 20000;
+
+	/// <summary>While <see cref="relicCutSeconds"/> is running: holds it on the same body another <c>dt</c>, cancelling
+	/// (clamps-off style) if the hull leaves its reach; once it reaches <see cref="Core::Relics::CutSeconds"/>, cuts it
+	/// (<see cref="Core::Relics::Cut"/>) and toasts the artefact and its worth.</summary>
+	bool UpdateRelicCut(const cs::Ref<Core::Ship>& ship, float dt);
+
 	/// <summary>Toasts each new line of the latched session's log.</summary>
 	void ShowSalvageLog();
 
