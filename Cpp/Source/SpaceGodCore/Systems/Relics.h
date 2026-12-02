@@ -16,6 +16,7 @@
 namespace SpaceGod::Core
 {
 	class Galaxy;
+	class Settlement;
 	class Ship;
 	class StarSystem;
 	class World;
@@ -151,6 +152,43 @@ namespace SpaceGod::Core
 		/// <summary>Runs <see cref="Update"/> on the galaxy's ledger, making it only once a hull is embodied somewhere (so a
 		/// galaxy nobody flies in, the Bench's, never gains one).</summary>
 		static void Run(Galaxy& galaxy, double jd);
+
+		/// <summary>A collector's port: lawful, a colony or station, and at least this many people (mirrors
+		/// <see cref="Exploration::CartographerPopulation"/>).</summary>
+		static constexpr double CollectorPopulation = 20000;
+
+		/// <summary>Standing a traded artefact earns with the port's faction, through <see cref="Law::Credit"/> (as
+		/// <see cref="Contracts::CompleteStanding"/> credits a completed job).</summary>
+		static constexpr double TradeStanding = 2;
+
+		/// <summary>Whether <paramref name="port"/> keeps a collector of relics (see <see cref="CollectorPopulation"/>),
+		/// mirroring <see cref="Exploration::IsCartographer"/>.</summary>
+		static bool IsCollector(const cs::Ref<Settlement>& port);
+
+		/// <summary>What <paramref name="port"/>'s collector would pay for <paramref name="artefact"/>: its full value,
+		/// or zero while it is not held or <paramref name="port"/> keeps no collector.</summary>
+		double OfferAt(const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact) const;
+
+		/// <summary>
+		/// Sells <paramref name="artefact"/> to <paramref name="port"/>'s collector at full value, paid into the hull's
+		/// owners' treasury; removed from <see cref="Held"/>. Returns the pay (0: not sold).
+		/// </summary>
+		double SellAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact, double jd);
+
+		/// <summary>
+		/// Fences <paramref name="artefact"/> at a pirate haven or black-market station (<see cref="BlackMarket::Takes"/>):
+		/// its fences pay their own share (<see cref="BlackMarket::HavenShare"/> or <see cref="BlackMarket::StationShare"/>)
+		/// and ask no questions, none of <see cref="SellAt"/>'s lawful checks. Paid into the hull's owners' treasury;
+		/// removed from <see cref="Held"/>. Returns the pay (0: not fenced).
+		/// </summary>
+		double FenceAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact, double jd);
+
+		/// <summary>
+		/// Trades <paramref name="artefact"/> to <paramref name="port"/>'s faction for standing (<see cref="TradeStanding"/>,
+		/// through <see cref="Law::Credit"/>) instead of credits; removed from <see cref="Held"/>. Returns the standing
+		/// paid (0: not traded).
+		/// </summary>
+		double TradeAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact, double jd);
 
 		SG_SERIALIZABLE(Relics);
 	};

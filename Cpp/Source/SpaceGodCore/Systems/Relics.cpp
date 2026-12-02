@@ -9,6 +9,9 @@
 #include "Ships.h"
 #include "World.h"
 #include "Comms/Pilots.h"
+#include "Economy/BlackMarket.h"
+#include "Economy/Settlement.h"
+#include "Law/Law.h"
 #include "Persistence/ObjectGraph.h"
 #include "Systems/Exploration.h"
 #include "Systems/Frontier.h"
@@ -198,6 +201,67 @@ namespace SpaceGod::Core
 			if (pilot != nullptr) chars->Act(pilot, LifeEventKind::Discovered, jd, 0.2, { "place", system->Name, "ship", hull->Name });
 		}
 		return strippedNow ? cs::Cat(subject, ": the relic is stripped bare") : subject;
+	}
+
+	bool Relics::IsCollector(const cs::Ref<Settlement>& port)
+	{
+		return port != nullptr && port->Owner != nullptr && !port->Owner->IsPirate && port->Kind != SettlementKind::Haven
+			&& port->Kind != SettlementKind::MiningOutpost && port->Population >= CollectorPopulation;
+	}
+
+	double Relics::OfferAt(const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact) const
+	{
+		if (!IsCollector(port) || artefact == nullptr || !Held.Contains(artefact)) return 0;
+		return artefact->Value;
+	}
+
+	double Relics::SellAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact, double jd)
+	{
+		if (!IsCollector(port) || artefact == nullptr) return 0;
+		int i = Held.IndexOf(artefact);
+		if (i < 0) return 0;
+		double paid = cs::Math::Round(artefact->Value);
+		if (artefact->Hull != nullptr && artefact->Hull->Faction != nullptr) artefact->Hull->Faction->Treasury += paid;
+		Held.RemoveAt(i);
+		Sold++;
+		Earned += paid;
+		if (world != nullptr)
+			world->Log(jd, cs::Cat(port->Name, "'s collectors buy ", ArtefactName(artefact->Kind), " cut from the ", artefact->Place,
+				" for ", cs::Fmt(paid, "N0"), " cr"), WorldEventKind::Info, port->Body);
+		return paid;
+	}
+
+	double Relics::FenceAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact, double jd)
+	{
+		if (!BlackMarket::Takes(port) || artefact == nullptr) return 0;
+		int i = Held.IndexOf(artefact);
+		if (i < 0) return 0;
+		double share = port->Kind == SettlementKind::Haven ? BlackMarket::HavenShare : BlackMarket::StationShare;
+		double paid = cs::Math::Round(artefact->Value * share);
+		if (port->Owner != nullptr) port->Owner->Treasury -= paid;
+		if (artefact->Hull != nullptr && artefact->Hull->Faction != nullptr) artefact->Hull->Faction->Treasury += paid;
+		Held.RemoveAt(i);
+		Sold++;
+		Earned += paid;
+		if (world != nullptr)
+			world->Log(jd, cs::Cat(port->Name, "'s fences take ", ArtefactName(artefact->Kind), " cut from the ", artefact->Place,
+				" off the ", artefact->Hull != nullptr ? artefact->Hull->Name : cs::String(), " for ", cs::Fmt(paid, "N0"), " cr, no questions asked"),
+				WorldEventKind::Info, port->Body);
+		return paid;
+	}
+
+	double Relics::TradeAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& port, const cs::Ref<Artefact>& artefact, double jd)
+	{
+		if (port == nullptr || port->Owner == nullptr || port->Owner->IsPirate || port->Fallen || artefact == nullptr) return 0;
+		int i = Held.IndexOf(artefact);
+		if (i < 0) return 0;
+		if (world == nullptr || world->Law == nullptr || artefact->Hull == nullptr) return 0;
+		world->Law->Credit(artefact->Hull, port->Owner, TradeStanding);
+		Held.RemoveAt(i);
+		Traded++;
+		world->Log(jd, cs::Cat(ArtefactName(artefact->Kind), " cut from the ", artefact->Place, " traded to ", port->Name,
+			" for standing with ", port->Owner->Name), WorldEventKind::Info, port->Body);
+		return TradeStanding;
 	}
 
 	void Relics::Update(Galaxy& galaxy, double jd)
