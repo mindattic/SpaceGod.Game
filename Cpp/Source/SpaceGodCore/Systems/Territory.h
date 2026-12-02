@@ -26,6 +26,7 @@ namespace SpaceGod::Core
 	class Society;
 	class Civilization;
 	class Exploration;
+	class Relics;
 	class Settlement;
 	class Ship;
 	class StarSystem;
@@ -171,6 +172,11 @@ namespace SpaceGod::Core
 		/// bought, the first discoveries; see <see cref="Exploration"/>), kept here so it saves with the territory; null until
 		/// the first find (and in older saves).</summary>
 		cs::Ref<SpaceGod::Core::Exploration> Exploration;
+
+		/// <summary>US-T1102: the relic artefact ledger (artefacts cut from frontier relics, held aboard hulls until
+		/// sold or traded, see <see cref="Relics"/>), kept here so it saves with the territory; null until the first
+		/// artefact (and in older saves).</summary>
+		cs::Ref<SpaceGod::Core::Relics> Relics;
 
 	private:
 		/// <summary>Who held each system at the last review.</summary>

@@ -17,6 +17,7 @@
 #include "Systems/Civilization/Civilization.h" // US-T274
 #include "Systems/Exploration.h" // US-T260
 #include "Systems/Polities.h"
+#include "Systems/Relics.h" // US-T1102
 #include "World.h"
 
 #include <unordered_map>
@@ -326,5 +327,6 @@ namespace SpaceGod::Core
 		SG_OPT(Consequences), // US-T105, absent from older saves
 		SG_OPT(Society), // US-T273, absent from older saves
 		SG_OPT(Civilization), // US-T274, absent from older saves
-		SG_OPT(Exploration)) // US-T260, absent from older saves
+		SG_OPT(Exploration), // US-T260, absent from older saves
+		SG_OPT(Relics)) // US-T1102, absent from older saves
 }
