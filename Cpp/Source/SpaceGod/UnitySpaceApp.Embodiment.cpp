@@ -587,8 +587,10 @@ namespace SpaceGod
 			if (seat == nullptr && side >= 0) seat = FreeFighterIn(battle, -1, nearKm);
 			if (seat == nullptr)
 			{
-				ShowToast(cs::Cat("No free fighter in ", battle->Name, Coop::CoopPeer::Current() != nullptr
-					? cs::String(", and launching from the god view is single player only") : cs::String(", and no carrier there has one aboard to launch")));
+				// US-T1135: in co-op the launch just sent (LaunchForPlayer's "flylaunch") toasts for itself when its own
+				// frame comes; nothing more to say here than single player's genuine "nothing to fly" would.
+				if (Coop::CoopPeer::Current() == nullptr)
+					ShowToast(cs::Cat("No free fighter in ", battle->Name, ", and no carrier there has one aboard to launch"));
 				return;
 			}
 		}
@@ -612,6 +614,14 @@ namespace SpaceGod
 			bool taken = false;
 			for (const auto& e : held)
 				if (e.Subject.Unit == u) taken = true;
+			// US-T1135: any co-op seat already in it, session-wide (host and client this way land in different
+			// fighters), not just this machine's own EmbodiedNow.
+			if (!taken)
+				for (const auto& p : session->Players())
+				{
+					auto heldSeat = session->State()->SeatOf(p);
+					if (heldSeat != nullptr && heldSeat->Subject().Unit == u) { taken = true; break; }
+				}
 			if (taken) continue;
 			auto seat = Embodiables::FighterOf(battle, u);
 			if (seat == nullptr || !seat->CanEmbody()) continue;
@@ -623,8 +633,23 @@ namespace SpaceGod
 
 	cs::Ref<FighterSeat> UnitySpaceApp::LaunchForPlayer(const cs::Ref<Battle>& battle, int side, DVec3 nearKm)
 	{
-		// The launch is a direct order to the carrier, as its helm's is; co-op has no command to carry it from the god view.
-		if (battle == nullptr || Coop::CoopPeer::Current() != nullptr) return nullptr;
+		if (battle == nullptr) return nullptr;
+		// US-T1135: the launch is a direct order to the carrier, as its helm's is; co-op carries it to every peer at its
+		// frame instead (CoopExecute's "flylaunch", CoopDeployMech's shape), the asker seated in whatever it finds there.
+		if (Coop::CoopPeer::Current() != nullptr)
+		{
+			const auto& battles = World()->War->Battles;
+			int b = battles.IndexOf(battle);
+			if (b >= 0 && CoopSends("flylaunch", cs::Cat(b, " ", side, " ", Coop::Wire::D(nearKm.X), " ",
+				Coop::Wire::D(nearKm.Y), " ", Coop::Wire::D(nearKm.Z))))
+				ShowToast("Asking for a launch...");
+			return nullptr;
+		}
+		return LaunchCarrierFighter(battle, side, nearKm);
+	}
+
+	cs::Ref<FighterSeat> UnitySpaceApp::LaunchCarrierFighter(const cs::Ref<Battle>& battle, int side, DVec3 nearKm)
+	{
 		auto carriers = cs::List<std::tuple<double, cs::Ref<BattleUnit>>>();
 		for (const auto& u : battle->Units)
 		{

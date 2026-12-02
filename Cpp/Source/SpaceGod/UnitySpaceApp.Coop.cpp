@@ -1226,6 +1226,8 @@ namespace SpaceGod
 		}
 		else if (verb == "tanker") CallTanker();
 		else if (verb == "mech") CoopDeployMech(peer, seat, Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1))); // US-T270: Shift+N
+		else if (verb == "flylaunch") CoopLaunchFighter(peer, seat, Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1)),
+			DVec3(Wire::ParseD(a.at(2)), Wire::ParseD(a.at(3)), Wire::ParseD(a.at(4)))); // US-T1135: "Fly this" from the god view
 		else if (verb == "civ") CoopCivHand(peer, seat, args); // US-T293: the SpaceGod's hand in people's affairs, sg.Civ's or the Society screen's
 		else if (verb == "ftlplot")
 		{
@@ -1336,6 +1338,24 @@ namespace SpaceGod
 		session->Submit(cs::New<TakeSeatCommand>(PlayerId(seat), session->IdOf(mech)));
 		session->ApplyPending();
 		CoopPeer::Log(cs::Cat(peer.NameOf(seat), " (player ", seat + 1, ") sends out ", mech->Name(), " at frame ", peer.Frame()));
+	}
+
+	void UnitySpaceApp::CoopLaunchFighter(CoopPeer& peer, int seat, int battleIndex, int side, DVec3 nearKm)
+	{
+		// US-T1135: every peer runs the same carrier search and launch at this frame (LaunchCarrierFighter, as
+		// CoopDeployMech runs MechWalker::Deploy) and seats the asker in whatever it finds there.
+		const auto& battles = World()->War->Battles;
+		auto battle = battleIndex >= 0 && battleIndex < battles.Count() ? battles[battleIndex] : nullptr;
+		auto fighter = battle != nullptr ? LaunchCarrierFighter(battle, side, nearKm) : nullptr;
+		if (fighter == nullptr)
+		{
+			CoopPeer::Log(cs::Cat(peer.NameOf(seat), "'s launch refused: no carrier there has one aboard to launch"));
+			ShowToast("No carrier there has one aboard to launch");
+			return;
+		}
+		session->Submit(cs::New<TakeSeatCommand>(PlayerId(seat), session->IdOf(fighter)));
+		session->ApplyPending();
+		CoopPeer::Log(cs::Cat(peer.NameOf(seat), " (player ", seat + 1, ") launches ", fighter->Name(), " at frame ", peer.Frame()));
 	}
 
 	void UnitySpaceApp::CoopSpawnPractice(CoopPeer& peer, int seat, const std::vector<cs::String>& a, int at)

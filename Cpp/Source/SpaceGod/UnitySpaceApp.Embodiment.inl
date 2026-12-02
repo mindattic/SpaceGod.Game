@@ -179,8 +179,9 @@ public:
 	/// the hand-off camera (<see cref="TakeSeat"/>). In a fight: the craft picked, if it is one and free; else the free
 	/// fighter of the picked unit's side nearest it (any side for a world); else a squadron launched from that side's
 	/// nearest carrier (<see cref="Core::HelmAbilities::Use"/>, through its flight decks and launch tubes, so a tube's craft
-	/// is flown from the breech, US-T786), the player in its lead. Out of a fight: the ship's own helm. Player-only: launching
-	/// is single player (co-op has no command for it), and the AI never calls this.
+	/// is flown from the breech, US-T786), the player in its lead. Out of a fight: the ship's own helm. In co-op the launch
+	/// goes out as "flylaunch" (<see cref="LaunchForPlayer"/>, US-T1135), carried out on every peer at its frame and the
+	/// asker seated in whatever it finds there; the AI never calls this.
 	/// </summary>
 	void FlyThis(const Target& t);
 
@@ -191,12 +192,21 @@ public:
 
 private:
 	/// <summary>US-T806: the free fighter of <paramref name="side"/> (-1 any) in <paramref name="battle"/> nearest
-	/// <paramref name="nearKm"/> (battle-local): flying, not held by anyone, not on its way home, not a boarding shuttle.</summary>
+	/// <paramref name="nearKm"/> (battle-local): flying, not held by anyone (US-T1135: any co-op seat, session-wide, not
+	/// just this machine's own <see cref="EmbodiedNow"/>), not on its way home, not a boarding shuttle.</summary>
 	cs::Ref<Core::FighterSeat> FreeFighterIn(const cs::Ref<Core::Battle>& battle, int side, Core::DVec3 nearKm);
 
 	/// <summary>US-T806: a squadron out of the carrier of <paramref name="side"/> (-1 any) nearest <paramref name="nearKm"/> that
-	/// has craft aboard fit to fly, fighters first; its lead's seat, or null with none launched.</summary>
+	/// has craft aboard fit to fly, fighters first; its lead's seat, or null with none launched. In co-op (US-T1135) the
+	/// search itself runs on every peer instead, through <see cref="LaunchCarrierFighter"/>: this sends "flylaunch" and
+	/// returns null at once, the seat following later through <see cref="Coop::CoopSessionEvent"/> when the asker's own
+	/// frame grants it.</summary>
 	cs::Ref<Core::FighterSeat> LaunchForPlayer(const cs::Ref<Core::Battle>& battle, int side, Core::DVec3 nearKm);
+
+	/// <summary>US-T1135: the carrier search and launch itself (<see cref="LaunchForPlayer"/>'s single-player body), run
+	/// alike on every peer in co-op (<see cref="UnitySpaceApp::CoopLaunchFighter"/>) so each peer's session finds the same
+	/// fighter.</summary>
+	cs::Ref<Core::FighterSeat> LaunchCarrierFighter(const cs::Ref<Core::Battle>& battle, int side, Core::DVec3 nearKm);
 
 public:
 	/// <summary>Shift+1..0 at the helm (US-T106): the ability in that slot of the hull's bar, the number key spent so it is not

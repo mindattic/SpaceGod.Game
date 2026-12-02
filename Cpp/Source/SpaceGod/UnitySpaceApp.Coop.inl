@@ -81,6 +81,10 @@ public:
 	cs::String CoopSeatKey(const cs::Ref<Core::IEmbodiable>& seat);
 	/// <summary>US-T270: a Shift+N entry carried out: the mech out of that hull's bay, the asker seated in it, on every peer.</summary>
 	void CoopDeployMech(Coop::CoopPeer& peer, int seat, int battleIndex, int unitIndex);
+	/// <summary>US-T1135: a "flylaunch" entry carried out: the same carrier search and launch run on every peer
+	/// (<see cref="LaunchCarrierFighter"/>, as <see cref="CoopDeployMech"/> runs <see cref="Core::MechWalker::Deploy"/>),
+	/// the asker seated in whatever it finds there.</summary>
+	void CoopLaunchFighter(Coop::CoopPeer& peer, int seat, int battleIndex, int side, Core::DVec3 nearKm);
 	cs::Ref<Core::IEmbodiable> CoopResolveSeat(const cs::String& key);
 
 	/// A selection as every peer can read it back: "n", "b <body>", "s <ship id>", "u <battle> <unit>", else "o <kind>".
