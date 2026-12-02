@@ -30,6 +30,7 @@
 #include "Combat/CombatState.h"
 #include "Combat/LaneInterdictors.h" // US-T983
 #include "Combat/PilotCareer.h" // US-T1136
+#include "Combat/TacticalWriteBack.h" // US-T1138
 #include "Combat/War.h"
 #include "Economy/Economy.h"
 #include "Economy/Settlement.h"
@@ -745,9 +746,13 @@ namespace SpaceGod
 			sb += '\n';
 		}
 		for (const auto& b : world->War->Battles)
+		{
+			// US-T1138: the fight's outcome, as the war settles it (Battle::Over/Winner).
+			sb += cs::Cat("battle ", b->Id, b->Over ? " over " : " - ", b->Winner, "\n");
 			for (const auto& u : b->Units)
 				sb += cs::Cat("unit ", u->Id, u->Present() ? " p " : " - ", Wire::D(u->Pos.X), " ", Wire::D(u->Pos.Y), " ", Wire::D(u->Pos.Z), " ",
-					u->Combat != nullptr ? Wire::D(u->Combat->Hull) : cs::String("-"), "\n");
+					u->Combat != nullptr ? Wire::D(u->Combat->Hull) : cs::String("-"), u->PlayerFlown ? " pf" : "", "\n");
+		}
 		for (const auto& p : session->Players()) sb += cs::Cat("seat ", p.Seat, " ", session->State()->SeatIdOf(p), "\n");
 		// US-T43: the helm, as every peer flies it: who, which hull, where and how fast, its tanks and hold, the course.
 		sb += cs::Cat("helm ", coopHelmSeat, " ", Piloted.IsNone() ? -1 : Piloted.Ship->Id);
@@ -763,6 +768,28 @@ namespace SpaceGod
 		sb += cs::Cat(" ", Course != nullptr && Course->Destination != nullptr ? Course->Destination->Name : cs::String("-"), " ",
 			PlottedCourse != nullptr ? "ftl" : "-", InFtlCruise() ? " cruise" : "", "\n");
 		CoopDigestStatecraft(sb); // US-T47
+		// US-T1138: PilotCareer and TacticalWriteBack are C++-only (US-T809/US-T812, no Unity.SpaceGod counterpart), so
+		// the C# track's digest has nothing matching the writeback/career lines below. DebriefPending and any other
+		// HUD-local state (the HUD's own read/unread tracking, not the shared core) are left out on purpose.
+		auto writeBack = world->War->WriteBack;
+		if (writeBack != nullptr)
+		{
+			sb += cs::Cat("writeback ", writeBack->Records.Count());
+			for (const auto& r : writeBack->Records)
+				sb += cs::Cat(" ", r->BattleId, ":", r->Won ? 1 : 0, ":", r->Lost ? 1 : 0, ":", r->Kills, ":", r->CraftKills, ":",
+					r->Losses, ":", r->CraftLost, ":", r->CapitalsCrippled, ":", r->CarriersSaved);
+			sb += '\n';
+		}
+		auto career = PilotCareer::Find(world);
+		if (career != nullptr)
+		{
+			sb += cs::Cat("career ", Wire::D(career->Merit), " ", career->Rank, " ", career->Sorties, " ", career->Victories, " ",
+				career->Defeats, " ", career->Kills, " ", career->CraftKills, " ", career->MissionsWon, " ", career->MissionsFailed,
+				" ", career->History.Count());
+			for (const auto& m : career->Missions) sb += cs::Cat(" ", m->Id, ":", ToString(m->State));
+			cs::String newestDebriefing = career->History.Count() > 0 ? career->History[career->History.Count() - 1]->Debriefing : cs::String();
+			sb += cs::Cat(" ", Wire::Hex(Wire::Fnv1a64(newestDebriefing)), "\n");
+		}
 		sb += cs::Cat("light ", Wire::Hex(Core::Populace::ReadoutHashOf(*Galaxy)), "\n"); // US-T977: the populace's readout
 		return sb;
 	}
