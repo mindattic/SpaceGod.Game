@@ -770,6 +770,9 @@ def finish_meshes(meshes, instance):
                     nanite += 1
                 except Exception as error:  # the fighter still imports, drawn without Nanite
                     _fail(f"{path}: Nanite: {error}")
+            # US-T1003: a packaged build drops a mesh's CPU vertex copy on upload unless it keeps CPU access; without
+            # it HullLighting::ExtremesOf and ImportedGeometry skip this mesh (US-T1002) instead of reading its hull.
+            mesh.set_editor_property("allow_cpu_access", True)
             eal.save_asset(path, only_if_is_dirty=False)
         except Exception as error:  # keep going; the summary names every failure
             _fail(f"{path}: {error}")

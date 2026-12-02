@@ -681,6 +681,9 @@ def import_meshes(pieces):
                 nanite += 1
             except Exception as error:  # the mesh still imports, drawn without Nanite
                 _fail(f"{name}: Nanite: {error}")
+        # US-T1003: a packaged build drops a mesh's CPU vertex copy on upload unless it keeps CPU access; without
+        # it HullLighting::ExtremesOf and ImportedGeometry skip this mesh (US-T1002) instead of reading its hull.
+        mesh.set_editor_property("allow_cpu_access", True)
         eal.save_asset(path, only_if_is_dirty=False)
         box = mesh.get_bounding_box()
         size = box.max - box.min
