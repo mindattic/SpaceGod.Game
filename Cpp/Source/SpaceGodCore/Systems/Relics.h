@@ -1,9 +1,10 @@
 #pragma once
-// US-T1102: relic artefacts. A frontier relic (FrontierKind::Relic, docs/Frontier.md) can be cut for a handful of rare
-// goods -- not a new tradeable Good (that would lengthen every per-good array across the codebase and move the
+// US-T1102/US-T1109: relic artefacts. A frontier relic (FrontierKind::Relic, docs/Frontier.md) can be cut for a handful
+// of rare goods -- not a new tradeable Good (that would lengthen every per-good array across the codebase and move the
 // Bench's digests), but artefacts, carried aboard the cutting hull like survey data until they are sold, traded away,
-// or lost with it. The cutting itself (what a relic yields, and when) is later work (US-T1109); this is only the
-// ledger it will keep its artefacts on.
+// or lost with it. What a relic yields (Relics::KindsOf) comes only from its system's own seed (StarSystem::SeedOf) and
+// how deep it lies in the frontier (Frontier::Depth), so every co-op peer works it out the same; the cutting itself
+// (Relics::Reach, Relics::Cut) comes only from where the embodied hull's helm reports it, same as Exploration's finds.
 //
 // Galaxy state, kept on the territory (Territory.Relics) so it saves with the galaxy, and changed only by the
 // simulation: an artefact is never made without a piloted hull (the Bench flies none, so its digests never see one),
@@ -16,6 +17,8 @@ namespace SpaceGod::Core
 {
 	class Galaxy;
 	class Ship;
+	class StarSystem;
+	class World;
 
 	/// <summary>What a relic artefact is (US-T1102).</summary>
 	enum class ArtefactKind : int
@@ -66,7 +69,8 @@ namespace SpaceGod::Core
 	class SPACEGODCORE_API Relics final
 	{
 	public:
-		/// <summary>Every relic cut so far, by key, and when (a relic is cut once, by whoever cuts it first).</summary>
+		/// <summary>Every relic cut from so far, by key, and how many artefacts have come off it (<see cref="KindsOf"/>'s
+		/// yield, once it is reached: stripped bare).</summary>
 		cs::Dictionary<cs::String, double> Taken;
 
 		/// <summary>Artefacts aboard hulls, not sold or traded yet, oldest first.</summary>
@@ -94,8 +98,59 @@ namespace SpaceGod::Core
 		/// <summary>The base worth of a kind of artefact, credits.</summary>
 		static double BaseValue(ArtefactKind kind);
 
+		/// <summary>How near a relic's own radius the embodied hull must come to cut it, km (on top of the body's radius,
+		/// the salvage clamps' own convention).</summary>
+		static constexpr double SalvageKm = 5000;
+
+		/// <summary>The fastest the hull may still be closing with or drawing off the relic for the cut to hold, km/s.</summary>
+		static constexpr double MatchSpeedKmS = 0.05;
+
+		/// <summary>Seconds the beam must hold on a relic for one artefact to come free.</summary>
+		static constexpr double CutSeconds = 20;
+
+		/// <summary>The fewest artefacts a relic yields, at the frontier's edge (<see cref="Frontier::Depth"/> 0).</summary>
+		static constexpr double MinYield = 2;
+
+		/// <summary>How many more a relic yields at its deepest (<see cref="Frontier::Depth"/> 1), spread by a Poisson
+		/// draw on top of <see cref="MinYield"/>.</summary>
+		static constexpr double DepthYield = 4;
+
+		/// <summary>The most artefacts a relic ever yields, however deep it lies.</summary>
+		static constexpr int MaxYield = 8;
+
+		/// <summary>
+		/// What a relic yields: the kind cut each time (<see cref="Taken"/> counts how many of this list are already
+		/// gone), from <paramref name="systemSeed"/> (<see cref="StarSystem::SeedOf"/>) and how deep in the frontier it
+		/// lies, <paramref name="depth"/> (<see cref="Frontier::Depth"/>) alone -- rarer kinds more likely the deeper it
+		/// is. A pure function of the two: every co-op peer working it out from the same galaxy agrees, and nothing here
+		/// draws from the shared stream.
+		/// </summary>
+		static cs::List<ArtefactKind> KindsOf(int systemSeed, double depth);
+
+		/// <summary>
+		/// The relic within reach of <paramref name="hull"/> in <paramref name="world"/>: close enough to its surface
+		/// (<see cref="SalvageKm"/>) and moving slowly enough alongside it (<see cref="MatchSpeedKmS"/>) to cut. The
+		/// catalogue body, or -1 for none in reach.
+		/// </summary>
+		static int Reach(const cs::Ref<Ship>& hull, const cs::Ref<World>& world);
+
+		/// <summary>
+		/// Cuts one artefact from the relic <paramref name="hull"/> has reached (<see cref="Reach"/>) in
+		/// <paramref name="system"/>, once <paramref name="seconds"/> of cutting reaches <see cref="CutSeconds"/>: aboard
+		/// the hull at the kind's base value raised by how far past charted space the relic lies
+		/// (<see cref="Exploration::DistanceFactor"/>). The first cut from it, like <see cref="Exploration::Record"/>, is
+		/// credited in the news and the pilot's story. What happened, for the HUD -- empty while the hull is not reaching
+		/// it or has not held on long enough, else what was cut, ending "stripped bare" once the yield is gone.
+		/// </summary>
+		static cs::String Cut(Galaxy& galaxy, const cs::Ref<World>& world, const cs::Ref<StarSystem>& system, const cs::Ref<Ship>& hull,
+			double seconds, double jd);
+
 		/// <summary>Runs with the galaxy: drops the artefacts aboard hulls it has lost.</summary>
 		void Update(Galaxy& galaxy, double jd);
+
+		/// <summary>Runs <see cref="Update"/> on the galaxy's ledger, making it only once a hull is embodied somewhere (so a
+		/// galaxy nobody flies in, the Bench's, never gains one).</summary>
+		static void Run(Galaxy& galaxy, double jd);
 
 		SG_SERIALIZABLE(Relics);
 	};
