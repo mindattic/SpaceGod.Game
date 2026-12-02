@@ -187,7 +187,9 @@ public:
 
 	/// <summary>US-T812: takes up mission <paramref name="id"/> from the board (<see cref="Core::PilotCareer.Accept"/>) and, when its
 	/// fight is under way, drops the player into it on the mission's side through <see cref="FlyThis"/>; an escort or an intercept
-	/// with no fight yet is flown to by its opportunity's marker. Single player only, like launching from the god view.</summary>
+	/// with no fight yet is flown to by its opportunity's marker. In co-op the accept goes out as "mission <id>" (US-T1136,
+	/// <see cref="UnitySpaceApp::CoopAcceptMission"/>, as launching from the god view goes out as "flylaunch"), carried out on
+	/// every peer at its frame, and only the asker flies into it.</summary>
 	void AcceptMission(int id);
 
 private:

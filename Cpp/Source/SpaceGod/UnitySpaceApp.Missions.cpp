@@ -1,7 +1,9 @@
 // US-T812: missions taken up from the board (Core's Combat/PilotCareer.h) and flown through "Fly this" (US-T806), and
 // sg.Missions: sg.Missions lists the pilot's career and the board, sg.Missions accept <n> takes mission n up (dropping into
 // its fight when one is under way), sg.Missions callsign <name> renames the pilot, sg.Missions show opens the board.
-// Taking a mission up changes the world, so like launching from the god view it is single player only for now.
+// Taking a mission up and setting the callsign write the one shared War::Career, so in co-op (US-T1136) they go out as
+// CoopSends' "mission <id>" and "callsign <name>" and land on every peer in frame order, as launching from the god view
+// does (US-T1135).
 
 #include "UnitySpaceApp.h"
 
@@ -32,7 +34,7 @@ namespace SpaceGod
 		}
 		if (Coop::CoopPeer::Current() != nullptr)
 		{
-			ShowToast("Missions are taken up in single player only for now");
+			CoopSends("mission", Coop::Wire::I(id));
 			return;
 		}
 		if (!career->Accept(m)) return;
@@ -111,7 +113,8 @@ namespace
 		{
 			if (Coop::CoopPeer::Current() != nullptr)
 			{
-				UE_LOG(LogSpaceGod, Warning, TEXT("sg.Missions: the callsign is set in single player only for now"));
+				FString name = FString::Join(TArray<FString>(args.GetData() + 1, args.Num() - 1), TEXT(" "));
+				app->CoopSends("callsign", cs::String(TCHAR_TO_UTF8(*name)));
 				return;
 			}
 			auto c = Core::PilotCareer::Of(app->World());

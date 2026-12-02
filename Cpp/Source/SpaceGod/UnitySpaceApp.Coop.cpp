@@ -29,6 +29,7 @@
 #include "Combat/Battle.h"
 #include "Combat/CombatState.h"
 #include "Combat/LaneInterdictors.h" // US-T983
+#include "Combat/PilotCareer.h" // US-T1136
 #include "Combat/War.h"
 #include "Economy/Economy.h"
 #include "Economy/Settlement.h"
@@ -1228,6 +1229,8 @@ namespace SpaceGod
 		else if (verb == "mech") CoopDeployMech(peer, seat, Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1))); // US-T270: Shift+N
 		else if (verb == "flylaunch") CoopLaunchFighter(peer, seat, Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1)),
 			DVec3(Wire::ParseD(a.at(2)), Wire::ParseD(a.at(3)), Wire::ParseD(a.at(4)))); // US-T1135: "Fly this" from the god view
+		else if (verb == "mission") CoopAcceptMission(peer, seat, Wire::ParseI(a.at(0))); // US-T1136: sg.Missions accept
+		else if (verb == "callsign") CoopSetCallsign(peer, seat, args); // US-T1136: sg.Missions callsign
 		else if (verb == "civ") CoopCivHand(peer, seat, args); // US-T293: the SpaceGod's hand in people's affairs, sg.Civ's or the Society screen's
 		else if (verb == "ftlplot")
 		{
@@ -1356,6 +1359,50 @@ namespace SpaceGod
 		session->Submit(cs::New<TakeSeatCommand>(PlayerId(seat), session->IdOf(fighter)));
 		session->ApplyPending();
 		CoopPeer::Log(cs::Cat(peer.NameOf(seat), " (player ", seat + 1, ") launches ", fighter->Name(), " at frame ", peer.Frame()));
+	}
+
+	// ---------------------------------------------------------------- missions
+
+	void UnitySpaceApp::CoopAcceptMission(CoopPeer& peer, int seat, int id)
+	{
+		// US-T1136: every peer takes the mission up at this frame (PilotCareer::Accept on the one shared War::Career, as
+		// CoopDeployMech runs MechWalker::Deploy), and only the asking seat then flies into it, as AcceptMission does.
+		auto career = PilotCareer::Find(World());
+		auto m = career != nullptr ? career->OpenMission(id) : nullptr;
+		if (m == nullptr)
+		{
+			CoopPeer::Log(cs::Cat(peer.NameOf(seat), "'s mission accept refused: no longer on the board"));
+			if (seat == peer.LocalSeat()) ShowToast("That mission is no longer on the board");
+			return;
+		}
+		if (!career->Accept(m)) return;
+		CoopPeer::Log(cs::Cat(peer.NameOf(seat), " (player ", seat + 1, ") accepts mission ", m->Title, " at frame ", peer.Frame()));
+		if (seat != peer.LocalSeat()) return;
+		if (m->Battle != nullptr && !m->Battle->Over)
+		{
+			cs::Ref<BattleUnit> unitAt;
+			for (const auto& u : m->Battle->Units)
+				if (u->Side == m->Side && u->Present())
+				{
+					unitAt = u;
+					break;
+				}
+			ShowToast(cs::Cat(m->Title, ": launch"));
+			ShowMissions = false;
+			FlyThis(unitAt != nullptr ? Target::OfUnit(m->Battle, unitAt) : Target::OfBody(m->Battle->Body));
+			return;
+		}
+		ShowToast(cs::Cat(m->Title, " accepted: fly to ", m->Ship != nullptr ? m->Ship->Name : cs::String("the marker"), " (its marker is on the HUD)"));
+	}
+
+	void UnitySpaceApp::CoopSetCallsign(CoopPeer& peer, int seat, const cs::String& name)
+	{
+		// US-T1136: the one shared War::Career's callsign, set alike on every peer; only the asker sees the toast.
+		auto career = PilotCareer::Of(World());
+		if (career == nullptr) return;
+		career->Callsign = name;
+		CoopPeer::Log(cs::Cat(peer.NameOf(seat), " (player ", seat + 1, ") sets the callsign to ", name, " at frame ", peer.Frame()));
+		if (seat == peer.LocalSeat()) ShowToast(cs::Cat("Callsign: ", name));
 	}
 
 	void UnitySpaceApp::CoopSpawnPractice(CoopPeer& peer, int seat, const std::vector<cs::String>& a, int at)

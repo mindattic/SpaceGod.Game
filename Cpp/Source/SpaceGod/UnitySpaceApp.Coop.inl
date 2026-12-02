@@ -186,6 +186,11 @@ private:
 	void CoopExecute(Coop::CoopPeer& peer, int seat, const cs::String& verb, const cs::String& args);
 	void CoopSpawnShip(Coop::CoopPeer& peer, int seat, Core::ShipClass cls, bool hostile, const std::vector<cs::String>& a, int at);
 	void CoopSpawnPractice(Coop::CoopPeer& peer, int seat, const std::vector<cs::String>& a, int at);
+	/// US-T1136: a "mission <id>" entry carried out: PilotCareer::Accept on every peer, the asker alone then flown into it
+	/// through FlyThis (as CoopLaunchFighter runs LaunchCarrierFighter and CoopDeployMech runs MechWalker::Deploy).
+	void CoopAcceptMission(Coop::CoopPeer& peer, int seat, int id);
+	/// US-T1136: a "callsign <name>" entry carried out: the one shared War::Career's Callsign set on every peer.
+	void CoopSetCallsign(Coop::CoopPeer& peer, int seat, const cs::String& name);
 	void CoopRetake(const std::vector<std::pair<int, cs::String>>& seats);
 	/// A client's load asks the host to load that slot of its own (true: asked).
 	bool CoopRoutesLoad(const cs::String& slot);
