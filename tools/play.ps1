@@ -306,6 +306,14 @@ if ($Mode -eq 'coop-smoke') {
   $clientText = if (Test-Path -LiteralPath $clientLog) { Get-Content -LiteralPath $clientLog -Raw } else { '' }
   $syncs = @([regex]::Matches($hostText, 'sync #(\d+) at frame (\d+) \(([^)]*)\)') | ForEach-Object { "#$($_.Groups[1].Value) at $($_.Groups[2].Value): $($_.Groups[3].Value)" })
   function Both([string]$pattern) { ($hostText -match $pattern) -and ($clientText -match $pattern) }
+  # The client's own clock catching up to the host's (CoopSmoke.cpp's warp line and its done line), and how far behind
+  # the host's frames the client's backlog ever got: CoopPeer::MaxBacklog (900) is where the client would ask for a
+  # resync, so staying under it here means its clock shared the host's without ever falling that far behind.
+  $warpShared = [regex]::Match($clientText, "smoke: client's warp (\S.*?) -> (\S.*?) \(the host's clock\) at frame (\d+)")
+  $clockDone = [regex]::Match($clientText, '(\d+) clock corrections, at most (\d+) frames behind the host')
+  $maxBacklog = 900
+  $mostBehind = if ($clockDone.Success) { [int]$clockDone.Groups[2].Value } else { -1 }
+  "co-op smoke: clock shared: $(if ($clockDone.Success) { $clockDone.Groups[1].Value } else { '?' }) corrections, at most $mostBehind frames behind the host"
   $checks = [ordered]@{
     'every digest identical'                    = $frames.Count -ge 10 -and $differ.Count -eq 0
     'no DESYNC'                                 = -not ($hostText -cmatch 'DESYNC at')
@@ -317,6 +325,7 @@ if ($Mode -eq 'coop-smoke') {
     'cockpit keys carried out (both peers)'     = Both "cockpit key 'n 7'"
     'party trip (both peers), arrival'          = (Both "action 'travel ") -and ($clientText -match 'arrived in .* with the host''s frame')
     'client load asked of the host'             = $hostText -match "asked: load quick"
+    'client shares the host''s clock (warp caught up, backlog under the resync threshold)' = $warpShared.Success -and $clockDone.Success -and $mostBehind -ge 0 -and $mostBehind -lt $maxBacklog
     # US-T47: the galaxy map's screens and the hail, from the client, carried out on both peers.
     'speaker picked in the frames (both peers)' = Both "action 'speak "
     'strategy orders (both peers)'              = (Both "action 'production ") -and (Both "action 'objective ")
