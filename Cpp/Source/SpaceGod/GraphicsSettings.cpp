@@ -124,7 +124,6 @@ namespace SpaceGod
 			return value;
 		}
 
-
 		const cs::List<cs::String>& Levels()
 		{
 			static const cs::List<cs::String> value{ "Low", "Medium", "High", "Epic" };

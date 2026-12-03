@@ -376,6 +376,8 @@ namespace SpaceGod::Core
 		catch (const InvalidDataException&) { return nullptr; }
 		catch (const cs::FormatException&) { return nullptr; }
 		catch (const cs::ArgumentException&) { return nullptr; }
+		catch (const std::bad_alloc&) { return nullptr; }  // a garbage string length too big to allocate
+		catch (const std::length_error&) { return nullptr; }
 	}
 
 	cs::List<cs::Ref<SaveHeader>> SaveSlots::List() const

@@ -35,9 +35,10 @@ if (-not $SkipPrepare) {
   }
   if (-not $Blender -or -not (Test-Path -LiteralPath $Blender)) { throw 'Blender not found (pass -Blender <path to blender.exe>, 3.3 or later).' }
   $ErrorActionPreference = 'Continue'
-  & $Blender -b --factory-startup --python (Join-Path $PSScriptRoot 'manalith_prepare.py') -- $Source $pieces $Faces 2>&1 |
+  & $Blender -b --factory-startup --python-exit-code 1 --python (Join-Path $PSScriptRoot 'manalith_prepare.py') -- $Source $pieces $Faces 2>&1 |
     ForEach-Object { "$_" } | Where-Object { $_ -match '^MANALITH' }
   $ErrorActionPreference = 'Stop'
+  if ($LASTEXITCODE) { throw "Blender failed (exit $LASTEXITCODE)." }
 }
 if (-not (Test-Path -LiteralPath (Join-Path $pieces 'manalith-satellite-00.fbx'))) { throw "No prepared model in $pieces." }
 

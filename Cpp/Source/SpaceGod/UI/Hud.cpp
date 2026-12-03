@@ -714,7 +714,16 @@ namespace SpaceGod::UI
 	void Hud::DrawMissionResult()
 	{
 		auto career = Core::PilotCareer::Find(app->World());
-		if (career == nullptr || career->History.Count() == 0) return;
+		if (career == nullptr) return;
+		if (career.get() != missionResultCareer)
+		{
+			// A career just loaded or begun: what it already settled is not news.
+			missionResultCareer = career.get();
+			missionResultSeen = career->History.Count() > 0 ? career->History[career->History.Count() - 1]->Id : 0;
+			missionResultUntil = 0;
+			return;
+		}
+		if (career->History.Count() == 0) return;
 		auto m = career->History[career->History.Count() - 1];
 		if (m->Id != missionResultSeen)
 		{

@@ -517,7 +517,7 @@ namespace SpaceGod::Coop
 			else if (kind == "ack")
 			{
 				auto f = Wire::Split(rest, ' ');
-				if (Wire::ParseI(f[0]) == r.SyncId) r.Acked = std::max(r.Acked, Wire::ParseI(f[1]));
+				if (f.size() >= 2 && Wire::ParseI(f[0]) == r.SyncId) r.Acked = std::max(r.Acked, Wire::ParseI(f[1]));
 			}
 			else if (kind == "synced")
 			{

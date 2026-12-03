@@ -572,6 +572,7 @@ namespace SpaceGod::UnityCompat
 		constexpr int LitSlots = 3;
 		using LitValues = std::array<FLinearColor, LitSlots * 2>;
 		TMap<TWeakObjectPtr<UMaterialInstanceDynamic>, LitValues> LitPushed;
+		int LitPushedPruneAt = 4096; // the size at which LitPushed next drops its dead entries
 
 		const FName& LitParam(int i)
 		{
@@ -636,6 +637,13 @@ namespace SpaceGod::UnityCompat
 			if (slot > 0) Building.KeyLit = true;
 			if (const LitValues* old = LitPushed.Find(mid); old && *old == v) return;
 			for (int i = 0; i < static_cast<int>(v.size()); i++) mid->SetVectorParameterValue(LitParam(i), v[i]);
+			// Materials come and go with renderers and ships: drop the dead ones' entries before the map grows without bound.
+			if (LitPushed.Num() > LitPushedPruneAt)
+			{
+				for (auto it = LitPushed.CreateIterator(); it; ++it)
+					if (!it.Key().IsValid()) it.RemoveCurrent();
+				LitPushedPruneAt = FMath::Max(4096, LitPushed.Num() * 2);
+			}
 			LitPushed.Add(mid, v);
 		}
 

@@ -490,6 +490,7 @@ namespace SpaceGod::Core
 			uint8_t b;
 			do
 			{
+				if (shift == 35) throw cs::FormatException("Too many bytes in what should have been a 7-bit encoded integer.");
 				b = U8();
 				v |= static_cast<uint32_t>(b & 0x7f) << shift;
 				shift += 7;

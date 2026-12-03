@@ -273,8 +273,10 @@ void AUnitySpaceAppActor::ApplyCursor()
 	const bool bLocked = Cursor::lockState == CursorLockMode::Locked;
 	if (PC->bShowMouseCursor != Cursor::visible) PC->bShowMouseCursor = Cursor::visible;
 	static int LastMode = -1;
+	static TWeakObjectPtr<APlayerController> LastPC; // a new controller (a scene load, another PIE run) needs the mode set again
 	const int Mode = bLocked ? 1 : 0;
-	if (Mode == LastMode) return;
+	if (Mode == LastMode && LastPC.Get() == PC) return;
+	LastPC = PC;
 	LastMode = Mode;
 	if (bLocked)
 	{

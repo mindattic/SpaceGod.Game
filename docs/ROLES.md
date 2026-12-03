@@ -96,7 +96,6 @@ frame: the craft's at the controls, the command view's otherwise.
    lawful jurisdiction, and `tune.law.pirateKillStanding` (default 2) standing with it per hull, with a toast. A hull whose
    commander is wanted is left to that bounty (`Outlaws::ClaimInBattle`); a pirate hull, a pilot wanted there, or a
    fight with no lawful jurisdiction is paid nothing. Only the piloted hull is paid, so the bench digests never see it.
-
 10. **Robbed cargo is yours** (US-T962, `War::TakeIntoPilotHold`). When a hull surrenders its cargo, or is looted as a
    prize, and the piloted hull fought on the captor's side (its faction, or the side that faction leads), the whole load
    goes into the pilot's `Ship::Plunder` instead of the clan's haven and treasury (or the lawful captor's prize money),

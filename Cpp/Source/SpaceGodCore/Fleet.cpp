@@ -49,7 +49,11 @@ namespace SpaceGod::Core
 	void Fleet::SetCoarse(bool value)
 	{
 		coarse = value;
-		if (value) evasion.Clear();
+		if (!value) return;
+		evasion.Clear();
+		// A Mid batch still in flight would write its offsets back on the first fine frame: drop it, and the stale step clocks.
+		if (midSidestep != nullptr) MergeMidSidestep(false);
+		avoidedJd.Clear();
 	}
 
 	DVec3 Fleet::EvasionOf(cs::Ref<Ship> ship)

@@ -60,7 +60,11 @@ namespace SpaceGod::UI
 			if (GUI::Button(Rect(r.x + 12, y, w - 220, rowH - 2), cs::Cat(m->Title, "   ", Core::ToString(m->Kind), "   for ", patron, taken ? "   (accepted)" : ""), button))
 				missionShown = m->Id;
 			if (GUI::Button(Rect(r.x + w - 200, y, 88, rowH - 2), "Brief", button)) missionShown = m->Id;
-			if (GUI::Button(Rect(r.x + w - 104, y, 92, rowH - 2), taken ? "Launch" : "Accept", button)) app->AcceptMission(m->Id);
+			if (GUI::Button(Rect(r.x + w - 104, y, 92, rowH - 2), taken ? "Launch" : "Accept", button))
+			{
+				debriefReturn = false; // launching from a debriefing must not bounce the new sortie back to command
+				app->AcceptMission(m->Id);
+			}
 			y += rowH;
 		}
 		if (rows == 0) y += rowH;

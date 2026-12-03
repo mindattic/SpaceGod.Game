@@ -16,7 +16,7 @@ param(
 
 <#
 .SYNOPSIS
-The race's in-game run (US-T46, docs/RACE.md): starts the packaged game (Builds/Cpp/Windows/SpaceGod.Unreal.Cpp.exe)
+The race's in-game run (US-T46, docs/RACE.md): starts the packaged game (Builds/Cpp/Windows/SpaceGod.exe)
 with -SpaceGodRace, a scripted tour at a fixed start and seed (New Game, Sol idle, a staged battle, three saves and loads,
 a year at the highest warp, the trip to Alpha Centauri), every frame 1/60 s of game time (-UseFixedTimeStep -FPS=60)
 with no frame cap or VSync, and the shared frame sampler (SpaceGodRender's SpaceGodRace.cpp) writing one JSON per run.
@@ -62,7 +62,7 @@ for ($n = 1; $n -le $Runs; $n++) {
     $runArgs = @("`"$($project.FullName)`"", '/Engine/Maps/Entry', '-game', '-log') + $runArgs
   } else {
     $dir = if ($PackageDir) { $PackageDir } else { Join-Path $repo 'Builds\Cpp\Windows' }
-    $exe = Join-Path $dir 'SpaceGod.Unreal.Cpp.exe'
+    $exe = Join-Path $dir 'SpaceGod.exe'
   }
   $sw = [Diagnostics.Stopwatch]::StartNew()
   $p = Start-Process -FilePath $exe -ArgumentList $runArgs -PassThru

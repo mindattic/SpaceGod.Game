@@ -166,6 +166,7 @@ private:
 	/// US-T903: MISSION COMPLETE / MISSION FAILED over the view for a few seconds after the newest mission settles.
 	void DrawMissionResult();
 	int missionResultSeen = 0;
+	const void* missionResultCareer = nullptr; // the career missionResultSeen was primed from (a load swaps it)
 	float missionResultUntil = 0;
 
 	void DrawWorldOverlay();

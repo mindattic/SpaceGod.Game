@@ -46,16 +46,18 @@ if (-not $SkipPrepare) {
   if (-not $Blender -or -not (Test-Path -LiteralPath $Blender)) { throw 'Blender not found (pass -Blender <path to blender.exe>, 3.3 or later).' }
   # Blender writes harmless notices to stderr, which Windows PowerShell would otherwise turn into a terminating error.
   $ErrorActionPreference = 'Continue'
-  & $Blender -b --factory-startup --python (Join-Path $PSScriptRoot 'usc_prepare.py') -- $source $pieces 2>&1 |
+  & $Blender -b --factory-startup --python-exit-code 1 --python (Join-Path $PSScriptRoot 'usc_prepare.py') -- $source $pieces 2>&1 |
     ForEach-Object { "$_" } | Where-Object { $_ -match '^USC' }
   $ErrorActionPreference = 'Stop'
+  if ($LASTEXITCODE) { throw "Blender failed (exit $LASTEXITCODE)." }
   if (-not (Get-ChildItem -LiteralPath $pieces -Filter '*.fbx' -ErrorAction SilentlyContinue)) { throw 'The Blender step wrote no pieces.' }
   # US-T432: each ship's own engine nozzles (its glowing exhausts) into the table UscKit marks them from.
   $ports = Join-Path $repo 'Cpp\Source\SpaceGod\Rendering\UscPorts.inl'
   $ErrorActionPreference = 'Continue'
-  & $Blender -b --factory-startup --python (Join-Path $PSScriptRoot 'usc_ports.py') -- $source $pieces $ports 2>&1 |
+  & $Blender -b --factory-startup --python-exit-code 1 --python (Join-Path $PSScriptRoot 'usc_ports.py') -- $source $pieces $ports 2>&1 |
     ForEach-Object { "$_" } | Where-Object { $_ -match '^USC' }
   $ErrorActionPreference = 'Stop'
+  if ($LASTEXITCODE) { throw "Blender failed (exit $LASTEXITCODE)." }
 }
 
 $engine = Find-UnrealEngine $EngineVersion

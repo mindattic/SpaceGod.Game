@@ -155,8 +155,13 @@ namespace SpaceGod
 		/// Each post-process row calls this as it changes: applies at once and keeps the ticker for as long as it is needed.
 		void PostChanged()
 		{
-			if (ApplyPost(0) && !ticker.IsValid())
-				ticker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&ApplyPost), 0.0f);
+			FTSTicker::FDelegateHandle had = ticker;
+			if (ApplyPost(0))
+			{
+				if (!ticker.IsValid()) ticker = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateStatic(&ApplyPost), 0.0f);
+			}
+			// ApplyPost forgot the handle; outside the ticker's own call it is still registered, so take it off here.
+			else if (had.IsValid()) FTSTicker::GetCoreTicker().RemoveTicker(had);
 		}
 	}
 

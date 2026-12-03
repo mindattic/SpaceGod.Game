@@ -263,6 +263,13 @@ namespace SpaceGod::Core
 		// leaves the fleet, which would hand them over to the marker it leaves behind.
 		cs::Dictionary<cs::Ref<Ship>, cs::Ref<Ship>> aboard;
 		auto escorts = Wing(world, ship, aboard);
+		// Checked before war and trade let go of a hull, so one that cannot leave the fleet keeps its bookkeeping.
+		auto inFleet = [&](const cs::Ref<Ship>& s) { const auto& all = world->Fleet->Ships(); return s->Id >= 0 && s->Id < all.Count() && all[s->Id] == s; };
+		if (!inFleet(ship))
+		{
+			Abort("The " + ship->Name + " is not in " + here->Name + "'s fleet to jump from");
+			return nullptr;
+		}
 		if (world->War) world->War->Forget(ship);
 		if (world->Economy) world->Economy->Release(ship);
 		// The hull itself goes, not a copy: its place in this fleet keeps a marker so no other id moves.
@@ -276,6 +283,7 @@ namespace SpaceGod::Core
 		cs::HashSet<cs::Ref<Ship>> hired;
 		for (const auto& e : escorts)
 		{
+			if (!inFleet(e)) continue;
 			if (world->Escorts != nullptr && world->Escorts->IsHired(e))
 			{
 				hired.Add(e);

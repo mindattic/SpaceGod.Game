@@ -46,9 +46,10 @@ if (-not $SkipPrepare) {
   if (-not $Blender -or -not (Test-Path -LiteralPath $Blender)) { throw 'Blender not found (pass -Blender <path to blender.exe>, 3.3 or later).' }
   # Blender writes harmless notices to stderr, which Windows PowerShell would otherwise turn into a terminating error.
   $ErrorActionPreference = 'Continue'
-  & $Blender -b --factory-startup --python (Join-Path $PSScriptRoot 'usc_prepare.py') -- $source $pieces ssc 2>&1 |
+  & $Blender -b --factory-startup --python-exit-code 1 --python (Join-Path $PSScriptRoot 'usc_prepare.py') -- $source $pieces ssc 2>&1 |
     ForEach-Object { "$_" } | Where-Object { $_ -match '^SSC' }
   $ErrorActionPreference = 'Stop'
+  if ($LASTEXITCODE) { throw "Blender failed (exit $LASTEXITCODE)." }
   if (-not (Get-ChildItem -LiteralPath $pieces -Filter '*.fbx' -ErrorAction SilentlyContinue)) { throw 'The Blender step wrote no pieces.' }
 }
 

@@ -538,7 +538,7 @@ namespace SpaceGod::Core
 				if (c->Cold() || c->Level < ContactLevel::Class) continue;
 				auto raider = c->Ship->Controller();
 				if (raider->Faction == nullptr || !raider->Faction->IsPirate) continue;
-				int body = raider->Phase == ShipPhase::Parked ? raider->Orbit->Body : raider->Phase == ShipPhase::Transit ? raider->DestinationBody : -1;
+				int body = raider->Phase == ShipPhase::Parked && raider->Orbit != nullptr ? raider->Orbit->Body : raider->Phase == ShipPhase::Transit ? raider->DestinationBody : -1;
 				cs::Ref<Settlement> haven;
 				if (body < 0 || !hidden.TryGetValue(body, haven) || haven->KnownTo.Contains(f)) continue;
 				cs::String who = c->Level == ContactLevel::Identified ? cs::Cat("the ", raider->Name) : cs::Cat("an unidentified ", cs::Strings::ToLowerInvariant(raider->Spec->DisplayName));
