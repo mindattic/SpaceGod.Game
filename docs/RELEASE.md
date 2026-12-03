@@ -15,7 +15,7 @@ is an archive.
 
 ## 2. The milestone: SpaceGod 1.0, the Fly-this slice {#milestone}
 - **Milestone:** MS-14, "SpaceGod 1.0: playable Fly-this combat loop"
-- **Published means:** an internal game build at `R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe`
+- **Published means:** an internal game build at `<Release folder>\SpaceGod.Game\SpaceGod.exe`
   (Shipping), started from the `SpaceGod` Desktop shortcut through `run.ps1`.
 - **The natural stopping point:** the owner can sit down and play one complete core loop without help: Quick Start
   in Sol, find a fight or accept a mission from the god view, Fly this into a fighter (launching from a carrier
@@ -27,7 +27,7 @@ is an archive.
 ## 3. Done when (acceptance checks)
 1. build — `tools/build.ps1` builds the editor target clean on main, and `tools/bench.ps1` matches
    `Bench/expected-digests.json`.
-2. exists — `R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe` (Shipping) exists and launches.
+2. exists — `<Release folder>\SpaceGod.Game\SpaceGod.exe` (Shipping) exists and launches.
 3. signoff — the owner plays the loop end to end (Quick Start, Fly this or a mission, fight, debrief, back to the
    god view) in both gameplay and realistic scale.
 
@@ -59,7 +59,7 @@ LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the 
   (US-T751, US-T866, US-T867, US-T880), combat radar (US-T853), pilot career and missions with briefings and
   debriefings (US-T812), tactical write-back (US-T809), joystick and pad curves (US-T826, US-T827), USC, SSC and Star
   Sparrow imports (docs/ThirdPartyArt.md), the scale toggle (G / backtick, docs/Controls.md).
-- Deploy: `run.ps1 -Redeploy` packages DebugGame to `R:\MindAttic\Apps\SpaceGod.Unreal\Debug` (done); the Shipping
+- Deploy: `run.ps1 -Redeploy` packages Shipping to `<Release folder>\SpaceGod.Game` (`/release`); the Shipping
   package is US-T889 (in progress).
 - 884 tickets closed by 2026-11-27.
 

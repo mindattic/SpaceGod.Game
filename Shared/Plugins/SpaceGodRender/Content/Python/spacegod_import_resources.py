@@ -21,7 +21,7 @@ Run headless (one UE process, no UI):
   UnrealEditor-Cmd <repo>/CSharp/UnrealSpaceGodCSharp.uproject -run=pythonscript
       -script="<repo>/Shared/Plugins/SpaceGodRender/Content/Python/spacegod_import_resources.py" -unattended -nosplash
 Set UNITY_SPACEGOD_DIR to the Unity checkout if it is not next to this repo. Set ASSETFORGE_EXE if assetforge.exe is
-not at R:\MindAttic\Apps\AssetForge\Release\assetforge.exe (Redeploy builds it there).
+not at <Release folder>\AssetForge\assetforge.exe (AssetForge's /release builds it there).
 """
 import json
 import os
@@ -114,7 +114,23 @@ def _glb(file):
     return json.loads(data[20:20 + length].decode("utf-8"))
 
 
-ASSETFORGE_EXE = os.environ.get("ASSETFORGE_EXE") or r"R:\MindAttic\Apps\AssetForge\Release\assetforge.exe"
+def _setup_value(name):
+    try:
+        with open(os.path.join(os.environ["LOCALAPPDATA"], "MindAttic", "Setup", "setup.json"), encoding="utf-8-sig") as f:
+            return json.load(f).get(name) or None
+    except Exception:
+        return None
+
+
+def _release_folder():
+    """The MindAttic Release folder: MINDATTIC_RELEASE, setup.json's ReleaseFolder, else <Temp folder>\\Apps."""
+    v = os.environ.get("MINDATTIC_RELEASE") or _setup_value("ReleaseFolder")
+    if v:
+        return v
+    return os.path.join(os.environ.get("MINDATTIC_TEMP") or _setup_value("TempFolder") or "R:\\", "Apps")
+
+
+ASSETFORGE_EXE = os.environ.get("ASSETFORGE_EXE") or os.path.join(_release_folder(), "AssetForge", "assetforge.exe")
 
 
 def _normalize_ship(file, out_dir):

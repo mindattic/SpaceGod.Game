@@ -1,11 +1,13 @@
 @echo off
-rem Asks first: 1) Deploy & Run packages DebugGame and Shipping into R:\MindAttic\Apps\SpaceGod.Unreal\{Debug,Release}
+rem Asks first: 1) Deploy & Run packages Shipping into <Release folder>\SpaceGod.Game (Get-MindAtticRelease)
 rem and starts the Release copy (run.ps1 -Redeploy -RunRelease); 2) Run starts the Release copy without deploying
-rem (deploying first if there is none). "deploy.bat --deploy" skips the menu and only deploys (the /deploy hook).
+rem (deploying first if there is none). "deploy.bat --deploy" skips the menu and only deploys (what /release runs).
 rem run.bat beside it opens run.ps1's full menu (1 Redeploy, 2 Run Debug, 3 Run Release).
 setlocal
 title SpaceGod
-set "EXE=R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe"
+set "RELEASE=%MINDATTIC_RELEASE%"
+if not defined RELEASE for /f "usebackq delims=" %%R in (`powershell -NoProfile -Command ". '%~dp0..\mindattic-agent-standard\shared\paths.ps1'; Get-MindAtticRelease"`) do set "RELEASE=%%R"
+set "EXE=%RELEASE%\SpaceGod.Game\SpaceGod.exe"
 set "STEPS=-Redeploy -RunRelease"
 if /i "%~1"=="--deploy" (
     set "STEPS=-Redeploy"

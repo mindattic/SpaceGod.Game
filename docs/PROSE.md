@@ -39,7 +39,7 @@ $kit = 'D:\Projects\MindAttic\Prose\consumer-kit\kit.ps1'
 
 The kit needs Python 3.9+ on PATH; it talks only to the Prose Hub at `http://127.0.0.1:5900` (writes with the
 `X-Prose-Key` header from `%LOCALAPPDATA%\MindAttic\Prose\Settings.json`), and starts the deployed
-`C:\Apps\MindAttic\Prose\Hub.exe` when the Hub is down. Nothing in the game's build or run needs Prose or the Hub: the
+`<Release folder>\Prose\Hub.exe` when the Hub is down. Nothing in the game's build or run needs Prose or the Hub: the
 committed `Data/Lore` files are what ships.
 
 ### Files

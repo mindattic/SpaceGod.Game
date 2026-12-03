@@ -25,7 +25,7 @@ The whole finished product (every epic, feature and story, built or not, and wha
 |---|---|
 | `run.bat` | The Desktop shortcut's target: opens `run.ps1`'s menu. Arguments pass through to `run.ps1`. |
 | `deploy.bat` | Asks **1) Deploy & Run** (`run.ps1 -Redeploy -RunRelease`) or **2) Run** (`run.ps1 -RunRelease`; deploys first if there is none). `deploy.bat --deploy` only deploys. |
-| `run.ps1` | The MindAttic run menu (deploy-lib `Invoke-AppRun`): **1) Redeploy** packages DebugGame and Shipping (`tools/package.ps1`) into `R:\MindAttic\Apps\SpaceGod.Unreal\Debug` and `\Release` and refreshes the Desktop shortcut `SpaceGod`; **2) Run Debug**; **3) Run Release**. `-Redeploy`, `-RunDebug`, `-RunRelease` skip the menu; `-DryRun` shows the steps. |
+| `run.ps1` | The MindAttic run menu (deploy-lib `Invoke-AppRun`): **1) Redeploy** packages Shipping (`tools/package.ps1`) into the one flat Release copy at `<Release folder>\SpaceGod.Game` (what `/release` does) and refreshes the Desktop shortcut `SpaceGod`; **2) Run Debug** opens the project in the Unreal Editor; **3) Run Release**. `-Redeploy`, `-RunDebug`, `-RunRelease` skip the menu; `-DryRun` shows the steps. |
 
 Every game these scripts start records: they pass `-capture video hq` (see Recording below).
 

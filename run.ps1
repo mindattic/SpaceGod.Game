@@ -6,10 +6,10 @@
 .DESCRIPTION
     A thin wrapper over the shared deploy-lib.ps1 (Invoke-AppRun, Publish-Unreal; US-T873). run.bat beside it
     (written by deploy-lib.ps1's Write-RunBat) opens the same menu on a double-click.
-      1) Redeploy     tools\package.ps1 packages DebugGame and Shipping into Builds\Cpp\Windows, each copied to
-                      R:\MindAttic\Apps\SpaceGod.Unreal\{Debug,Release}
-      2) Run Debug    R:\...\Debug\SpaceGod.exe in this console; extra arguments pass through
-      3) Run Release  R:\...\Release\SpaceGod.exe, started the way a double-click would start it
+      1) Redeploy     tools\package.ps1 packages Shipping into Builds\Cpp\Windows, copied to the one flat Release copy
+                      at <Release folder>\SpaceGod.Game (what /release does)
+      2) Run Debug    opens the project in the Unreal Editor; Debug is never deployed
+      3) Run Release  <Release folder>\SpaceGod.Game\SpaceGod.exe, started the way a double-click would start it
 
     SpaceGod's own differences, in the override block below:
       - tools\package.ps1 does the packaging beyond UAT: the exe renamed SpaceGod.exe, the MindAttic.Media.Capture
@@ -20,7 +20,7 @@
 
 .EXAMPLE
     .\run.ps1                    the menu
-    .\run.ps1 -Redeploy          package and deploy both configs
+    .\run.ps1 -Redeploy          package and deploy Shipping
     .\run.ps1 -Redeploy -RunRelease
     .\run.ps1 -Redeploy -DryRun
 #>

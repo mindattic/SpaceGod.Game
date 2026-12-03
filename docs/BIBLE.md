@@ -69,8 +69,8 @@ Inherits `MindAttic.HouseRules.md` by reference.
    compiling; one editor build at a time. {#US-LAW-7}
 
 ## 6. Verified state {#US-§6}
-- Deploys with `run.ps1 -Redeploy` to `R:\MindAttic\Apps\SpaceGod.Unreal\{Debug,Release}`; the DebugGame package is
-  there, Shipping is pending US-T889.
+- Deploys with `run.ps1 -Redeploy` to `<Release folder>\SpaceGod.Game` (one flat Shipping copy; Debug is never deployed);
+  Shipping is pending US-T889.
 - Implemented on main (see git log): god view with no-collision camera, possession show and ghost transitions,
   Fly this into battles (US-T806), carrier decks and launch tubes, dogfight AI, hit/kill feedback and combat radar,
   pilot career and missions (US-T812), tactical write-back (US-T809), joystick and pad curves, Kardashev tiers,

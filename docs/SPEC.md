@@ -17,7 +17,7 @@ galaxy who can drop into any ship, craft, station, mech or suit and fly it, with
 scale and a playable game scale. Sol is real (JPL orbital elements for the game date, from 3026-01-01); the galaxy
 beyond is procedural; polities trade, war and grow, and their people hold opinions that move their worlds. The owner's
 north star is **make flying fun** (US-T170). The finished product is that game, packaged as a normal Windows game at
-`R:\MindAttic\Apps\SpaceGod.Unreal\Release\SpaceGod.exe`, played solo or co-op over a listen server, with its core
+`<Release folder>\SpaceGod.Game\SpaceGod.exe`, played solo or co-op over a listen server, with its core
 loop (Quick Start, Fly this or a mission, fight, debrief, back to the god view) and the live-Sol sandbox (inhabit
 anything, ride along or take over, hunt pirates or turn pirate) polished in both scales.
 
