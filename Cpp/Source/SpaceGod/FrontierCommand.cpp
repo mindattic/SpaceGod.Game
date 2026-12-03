@@ -2,8 +2,9 @@
 // system of each strange kind (Core::Frontier), each is built and travelled to in turn, and shot twice: as the arrival
 // shows it (its overview) and up close on what makes it strange (the pulsar, the black hole, the relic...). Each stop logs
 // what it is, how deep into the frontier, how many of its worlds are still uncharted and what the survey reveals. Last, the
-// galaxy map in its Exploration mode, with the frontier gradient about Sol.
-//   sg.Frontier [shot <dir>] [quit]
+// galaxy map in its Exploration mode, with the frontier gradient about Sol. US-T1124: salvage puts a helm alongside the
+// relic stop and cuts it bare, then quotes the nearest collector's offer for what was cut, without travelling there.
+//   sg.Frontier [shot <dir>] [salvage] [quit]
 
 #include "UnitySpaceApp.h"
 
@@ -18,11 +19,14 @@
 
 #include "BodyCatalog.h"
 #include "BodyDefinition.h"
+#include "Economy/Economy.h"
+#include "Economy/Settlement.h"
 #include "Embodiment/Influence.h"
 #include "Systems/DiscoveryLog.h"
 #include "Systems/Frontier.h"
 #include "Systems/Galaxy.h"
 #include "Systems/ProceduralSystems.h"
+#include "Systems/Relics.h"
 #include "Systems/SpaceFeatures.h"
 #include "Systems/StarSystemSpec.h"
 #include "Systems/SystemSources.h"
@@ -194,11 +198,12 @@ namespace
 	void Start(const TArray<FString>& args)
 	{
 		FString dir;
-		bool quit = false;
+		bool quit = false, salvage = false;
 		for (int i = 0; i < args.Num(); i++)
 		{
 			if (args[i].Equals(TEXT("shot"), ESearchCase::IgnoreCase) && i + 1 < args.Num()) dir = args[++i];
 			else if (args[i].Equals(TEXT("quit"), ESearchCase::IgnoreCase)) quit = true;
+			else if (args[i].Equals(TEXT("salvage"), ESearchCase::IgnoreCase)) salvage = true;
 		}
 		auto run = std::make_shared<Run>();
 		run->quit = quit;
@@ -305,6 +310,80 @@ namespace
 					return true;
 				});
 			}
+			if (salvage && kind == FrontierKind::Relic)
+			{
+				// US-T1124: the relic stop, salvaged -- the same "put the helm at the camera's spot" cheat sg.Harvest drives
+				// headlessly (SpawnPracticeFighter), right alongside the relic ("close on the relic" just focused the camera on it).
+				push(TEXT("helm alongside the relic"), [scene](UnitySpaceApp& app, double)
+				{
+					if (scene->system == nullptr || Heart(app, FrontierKind::Relic) < 0) return true;
+					if (!app.IsPiloting()) app.SpawnPracticeFighter();
+					return app.IsPiloting();
+				});
+				push(TEXT("salvage: cutting the relic"), [scene](UnitySpaceApp& app, double)
+				{
+					auto ship = app.Piloted.Ship;
+					auto world = app.World();
+					if (scene->system == nullptr || ship == nullptr || world == nullptr || app.Galaxy == nullptr) return true;
+					auto ledger = Relics::Of(*app.Galaxy);
+					int cuts = 0;
+					double total = 0;
+					for (;;)
+					{
+						int before = ledger->Held.Count();
+						cs::String result = Relics::Cut(*app.Galaxy, world, scene->system, ship, Relics::CutSeconds, app.Clock->Jd);
+						if (result.empty()) break; // out of reach after all: nothing more this run can do
+						if (ledger->Held.Count() > before)
+						{
+							cuts++;
+							total += ledger->Held[ledger->Held.Count() - 1]->Value;
+							UE_LOG(LogSpaceGod, Display, TEXT("sg.Frontier: salvage: %s, %d cut, %s cr total"), *T(result), cuts, *T(cs::Fmt(total, "N0")));
+						}
+						if (result.find("stripped bare") != cs::String::npos) break;
+					}
+					if (cuts == 0) UE_LOG(LogSpaceGod, Display, TEXT("sg.Frontier: salvage: nothing to cut, already stripped bare"));
+					return true;
+				});
+				push(TEXT("salvage: the nearest collector's offer"), [scene](UnitySpaceApp& app, double)
+				{
+					if (scene->system == nullptr || app.Galaxy == nullptr) return true;
+					auto ledger = Relics::Find(*app.Galaxy);
+					auto ship = app.Piloted.Ship;
+					auto held = ledger != nullptr && ship != nullptr ? ledger->HeldBy(ship) : cs::List<cs::Ref<Artefact>>();
+					if (held.Count() == 0)
+					{
+						UE_LOG(LogSpaceGod, Display, TEXT("sg.Frontier: salvage: nothing held, no offer to quote"));
+						return true;
+					}
+					// The nearest collector among the systems already charted (Galaxy::Systems), same "nearest known" shape as
+					// Search() above -- a quote, not a trip: nothing here travels or changes the ledger.
+					cs::Ref<Settlement> port;
+					double bestLy = cs::Double::PositiveInfinity;
+					for (const auto& s : app.Galaxy->Systems)
+					{
+						if (s == nullptr || s->World == nullptr || s->World->Economy == nullptr) continue;
+						double ly = (s->PositionLy - scene->system->PositionLy).Length();
+						if (ly >= bestLy) continue;
+						for (const auto& candidate : s->World->Economy->Settlements)
+						{
+							if (!Relics::IsCollector(candidate)) continue;
+							bestLy = ly;
+							port = candidate;
+							break;
+						}
+					}
+					if (port == nullptr)
+					{
+						UE_LOG(LogSpaceGod, Display, TEXT("sg.Frontier: salvage: no collector charted yet to quote"));
+						return true;
+					}
+					double offer = 0;
+					for (const auto& a : held) offer += ledger->OfferAt(port, a);
+					UE_LOG(LogSpaceGod, Display, TEXT("sg.Frontier: salvage: %s would offer %s cr for the %d artefact(s) held, %.1f ly off (no trip made)"),
+						*T(port->Name), *T(cs::Fmt(offer, "N0")), held.Count(), bestLy);
+					return true;
+				});
+			}
 			push(TEXT("logged"), [](UnitySpaceApp& app, double t)
 			{
 				if (t < 0.5) return false;
@@ -344,9 +423,10 @@ namespace
 
 	FAutoConsoleCommand GFrontierCommand(
 		TEXT("sg.Frontier"),
-		TEXT("US-T449: sg.Frontier [shot <dir>] [quit] searches the generated galaxy outward from Sol for one system of each strange "
-			"frontier kind (pulsar, black hole, white dwarf, brown dwarf pair, rogue planet, binary, triple, nebula, comet cloud, relic, "
-			"wandering worlds), travels to each and screenshots its overview and a close-up, then the galaxy map's Exploration mode "
-			"with the frontier gradient."),
+		TEXT("US-T449: sg.Frontier [shot <dir>] [salvage] [quit] searches the generated galaxy outward from Sol for one system of each "
+			"strange frontier kind (pulsar, black hole, white dwarf, brown dwarf pair, rogue planet, binary, triple, nebula, comet cloud, "
+			"relic, wandering worlds), travels to each and screenshots its overview and a close-up, then the galaxy map's Exploration mode "
+			"with the frontier gradient. US-T1124: salvage puts a helm alongside the relic stop, cuts it bare and logs the nearest "
+			"collector's offer for what was cut, without travelling there."),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args) { Start(args); }));
 }
