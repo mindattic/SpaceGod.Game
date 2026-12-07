@@ -74,6 +74,34 @@ Each placed name sits on a faint dark backing so the contact rings crowding a st
   black hole and 250,000 for a relic, raised as every survey is by how far past known space it lies; sold to a
   cartographer as before (US-T260). The worlds of uncharted ground are surveyed as before too.
 
+### Relic salvage and rare goods (US-T1017)
+
+A relic can be cut for artefacts, rare goods carried aboard the cutting hull like survey data until they are sold, traded
+away or lost with it (`Systems/Relics.h`, the galaxy's ledger `Relics`, kept on the territory and saved with the galaxy).
+
+- **What a relic yields.** `Relics::KindsOf` works it out from the system's own seed and its `Frontier::Depth` alone:
+  at least `Relics::MinYield` (2) artefacts, up to `Relics::DepthYield` (4) more spread by depth, never more than
+  `Relics::MaxYield` (8), the rarer kinds likelier the deeper it lies. The kinds and their base worth
+  (`Relics::BaseValue`): a ring-alloy plate 40,000 cr, a lattice shard 70,000, an archive core 150,000, a drive fragment
+  220,000, each raised by how far past charted space the relic lies (`Exploration::DistanceFactor`). Nothing draws a
+  random number, so every co-op peer agrees.
+- **Cutting it.** Within 20,000 km of a relic the helm's salvage line reads `RELIC <name>  <km>  [1] CUT`
+  (`UnitySpaceApp::UpdateRelicApproach`); within `Relics::SalvageKm` (5,000 km) of its surface and moving under
+  `Relics::MatchSpeedKmS` (50 m/s) against it (`Relics::Reach`), 1 starts the beam. Every `Relics::CutSeconds` (20 s) held
+  cuts one artefact aboard (`Relics::Cut`, `UnitySpaceApp::UpdateRelicCut`); the first cut from a relic is credited in
+  the news and the pilot's story. Leaving its reach or going to battle stations abandons the cut. Once its yield is gone
+  the relic reads "stripped bare" (`Relics::Taken`) for everyone.
+- **Selling it.** The market board (M) at a port shows an artefacts line under the survey data line: how many are
+  aboard, their worth, and the collector's offer or "(no collector here)" (`Hud::DrawMarket`, `Hud::ClickRelics`).
+  - **Sell**: a collector, any lawful colony or station of `Relics::CollectorPopulation` (20,000) people or more
+    (`Relics::IsCollector`), pays full value into the hull's owners' treasury (`Relics::SellAt`, `Relics::OfferAt`).
+  - **Fence**: a pirate haven or black-market station (`BlackMarket::Takes`) pays its fences' share, half at a haven and
+    80% at a station, no questions asked (`Relics::FenceAt`).
+  - **Trade for standing**: any lawful port that has not fallen takes them instead for `Relics::TradeStanding` (+2) standing with
+    its faction each (`Relics::TradeAt`, through `Law::Credit`).
+- Artefacts aboard a hull that is destroyed are lost with it (`Relics::Update`). The Bench flies no hull, so it never
+  makes a ledger and its digests are unchanged.
+
 ## Determinism, saves and the Bench
 
 - Whether a generated star is strange, and how, comes from its own seed and its place on a separately salted stream, so
@@ -91,17 +119,25 @@ Each placed name sits on a faint dark backing so the contact rings crowding a st
 ./tools/play.ps1 -Offscreen -Capture '' -Seconds 600 -ExecCmds "sg.Frontier shot R:/Temp/frontier quit"
 ```
 
-`sg.Frontier [shot <dir>] [quit]` (`FrontierCommand.cpp`) searches outward from Sol for the nearest generated star of each
+`sg.Frontier [shot <dir>] [salvage] [quit]` (`FrontierCommand.cpp`) searches outward from Sol for the nearest generated star of each
 kind, builds each and travels there, and screenshots its overview (`frontier-<kind>-overview.png`) and a close-up of what
 makes it strange (`frontier-<kind>.png`: the pulsar, the black hole, the white dwarf, a brown dwarf, the rogue, a star of
 the pair or triple, the nebula's star, the relic), logging the depth, oddity, star, body counts, how many worlds are still
 uncharted and the nebulae, ice fields and discs; then the galaxy map in its Exploration mode with the frontier gradient
 (`frontier-galaxy-map.png`).
 
+```
+./tools/play.ps1 -Offscreen -Capture '' -Seconds 600 -ExecCmds "sg.Frontier salvage quit"
+```
+
+`salvage` (US-T1124) adds three steps at the relic stop: the helm is put alongside the relic (`SpawnPracticeFighter` at
+the close-up's camera spot, as `sg.Harvest` does), `Relics::Cut` is run until the relic is stripped bare, logging each
+artefact and the running total, and the nearest charted collector's offer for what is held (`Relics::OfferAt`) is logged
+with its distance -- a quote only, nothing travels or is sold.
+
 ## Limits
 
 - The strangeness is the generated galaxy's alone: no real catalogue star became a pulsar or a black hole.
-- Relics pay as survey data; there is no salvage or rare goods trade from them yet.
 - A black hole's lensing is suggested (a photon ring), not ray-traced: the disc's far side is not bent up over
   the shadow. The pulsar's sweep is slowed to read.
 - The "BIO MASS CONTACT" line in the close-ups is not the frontier's: the Bio Mass seeps into every system (three globules

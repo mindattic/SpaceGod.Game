@@ -560,6 +560,14 @@ namespace SpaceGod::Core
 				  "name, it enters their story, and it earns a little Influence. Shift+O opens the discoveries screen, a dated "
 				  "list of everything you have found, by kind, with live readings and a description, and Select, Focus and Plot "
 				  "course buttons for each."),
+				T("Relic salvage and rare goods", // US-T1125
+				  "A relic out on the frontier can be cut for artefacts: ring-alloy plates, lattice shards, archive cores and drive "
+				  "fragments, the deeper relics giving more and rarer ones, worth more the further past charted space they lie. Come "
+				  "within 5,000 km of its surface, match its velocity to under 50 m/s and press 1 to CUT: every 20 seconds of cutting "
+				  "frees one artefact aboard, until the relic is stripped bare. Leaving it or going to battle stations stops the cut. "
+				  "The market board (M) shows the artefacts aboard: Sell them to a collector (a lawful colony or station of 20,000 "
+				  "people or more) at full value, Fence them at a pirate haven or black-market station for less and no questions, "
+				  "or Trade them to a lawful port for standing with its faction. Losing the hull loses them."),
 				T("Contracts",
 				  "Every lawful port posts jobs from what the system needs: freight, passengers and colonists, escorts, "
 				  "patrols, surveys and bounties (F7). Completing one pays and raises standing with the patron; failing one costs it."),
