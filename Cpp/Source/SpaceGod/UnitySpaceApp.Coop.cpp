@@ -261,7 +261,9 @@ namespace SpaceGod
 		auto pose = next->PoseAt(Clock->Jd);
 		seatAim = ToVector(pose.Forward.SwapYZ()).normalized();
 		Clock->SetWarp(0);
-		RideCameraRig(next, pose, false); // US-T135: the seat's own camera rig
+		RideCameraRig(next, pose, coopTakeFromControls); // US-T135: the seat's own camera rig
+		coopTakeFromControls = false;
+		BeginSeatTransition(-1); // US-T1153: the drift starts where co-op grants the seat
 		ShowToast(cs::Cat(next->RolePanel().Verb, " ", next->Name(), ", ", Clock->Warp().Label, SeatKeys(next)));
 	}
 
@@ -275,6 +277,7 @@ namespace SpaceGod
 			ShowToast(cs::Cat("Can't share ", next->Name(), " in co-op: man a gun, a fighter, a station, a mech or a satellite"));
 			return true;
 		}
+		coopTakeFromControls = AtControls() || coopHelmSeat == peer->LocalSeat(); // US-T1153: TakeSeat let go of the helm already
 		// Id 0: the sender's session must not name the seat (that would hand out an id the others never saw).
 		peer->Submit(cs::Cat("s ", CommandCodec::Write(cs::New<TakeSeatCommand>(session->LocalPlayer(), 0)), " @", key));
 		ShowToast(cs::Cat("Asking for ", next->Name(), "..."));
@@ -1038,6 +1041,7 @@ namespace SpaceGod
 		try { EnterPiloting(Target::OfShip(ship)); }
 		catch (...) { CoopUpFrame.reset(); throw; }
 		CoopUpFrame.reset();
+		if (seat == peer.LocalSeat()) BeginSeatTransition(-1); // US-T1153: only this machine's own take drifts its view
 		CoopPeer::Log(cs::Cat(peer.NameOf(seat), " (player ", seat + 1, ") takes the helm of ", ship->Name, " (ship ", ship->Id, ") at frame ", peer.Frame()));
 	}
 

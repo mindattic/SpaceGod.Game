@@ -127,6 +127,9 @@ private:
 	/// The player flying the helm (the app's one pilot loop, Piloted), or -1. Every peer flies it, on that player's input;
 	/// only that player's machine treats it as its own (IsPiloting outside the shared steps, its view, its toasts).
 	int coopHelmSeat = -1;
+	/// US-T1153: this machine's player was at the controls (a seat, or the helm it flew) when it asked for the seat a frame
+	/// will grant: the view goes seat to seat in a blink (RideCameraRig's switching) instead of a glide.
+	bool coopTakeFromControls = false;
 	/// Above 0 inside a step every peer runs alike on the shared state (the pilot loop, a frame's entry carried out, a
 	/// synced load): there the helm is everyone's.
 	int coopShared = 0;
