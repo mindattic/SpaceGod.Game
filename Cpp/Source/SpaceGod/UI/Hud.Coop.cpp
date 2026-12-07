@@ -151,6 +151,12 @@ namespace SpaceGod::UI
 			if (market != nullptr && world->PilotedShip != nullptr) ClickSellPlunder(market);
 			return true;
 		}
+		if (verb == "relics") // US-T1155: artefacts sold, fenced or traded for standing at the port (Hud::ClickRelics)
+		{
+			auto market = Port(a.at(0));
+			if (market != nullptr && world->PilotedShip != nullptr && a.size() > 1) ClickRelics(market, Wire::ParseI(a.at(1)));
+			return true;
+		}
 		if (verb == "observe")
 		{
 			auto market = Port(a.at(0));
