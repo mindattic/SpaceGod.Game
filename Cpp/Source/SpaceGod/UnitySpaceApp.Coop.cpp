@@ -41,6 +41,8 @@
 #include "Embodiment/MountedTurret.h"
 #include "Embodiment/MechWalker.h" // US-T270: a mech in co-op
 #include "Embodiment/RepairWorker.h" // US-T135
+#include "Embodiment/SatelliteSeat.h" // US-T1130
+#include "Infrastructure/Infrastructure.h" // US-T1130: the constellations
 #include "Views/EmbodiedShine.h" // US-T136: seat colours
 #include "UI/CoopNames.h" // US-T564
 #include "Embodiment/StationSeat.h"
@@ -270,7 +272,7 @@ namespace SpaceGod
 		cs::String key = CoopSeatKey(next);
 		if (key.empty())
 		{
-			ShowToast(cs::Cat("Can't share ", next->Name(), " in co-op: man a gun, a fighter or a station"));
+			ShowToast(cs::Cat("Can't share ", next->Name(), " in co-op: man a gun, a fighter, a station, a mech or a satellite"));
 			return true;
 		}
 		// Id 0: the sender's session must not name the seat (that would hand out an id the others never saw).
@@ -478,6 +480,11 @@ namespace SpaceGod
 			int b = IndexOfRef(battles, m->Battle), u = m->Battle != nullptr ? IndexOfRef(m->Battle->Units, m->Carrier) : -1;
 			return b < 0 || u < 0 ? cs::String() : cs::Cat("M ", b, " ", u);
 		}
+		if (auto sat = cs::As<SatelliteSeat>(seat)) // US-T1130: a constellation satellite, by its constellation and slot
+		{
+			int c = World()->Infrastructure != nullptr ? IndexOfRef(World()->Infrastructure->Constellations, sat->Constellation) : -1;
+			return c < 0 ? cs::String() : cs::Cat("SAT ", c, " ", sat->Index);
+		}
 		return cs::String();
 	}
 
@@ -534,6 +541,13 @@ namespace SpaceGod
 				for (const auto& m : MechWalker::DeployedIn(b))
 					if (m->Carrier == u) return m;
 				return nullptr;
+			}
+			if (f[0] == "SAT") // US-T1130
+			{
+				auto infra = World()->Infrastructure;
+				int c = Wire::ParseI(f.at(1)), i = Wire::ParseI(f.at(2));
+				if (infra == nullptr || c < 0 || c >= infra->Constellations.Count() || i < 0 || i >= infra->Constellations[c]->Count()) return nullptr;
+				return SatelliteSeat::Of(World(), infra->Constellations[c], i);
 			}
 		}
 		catch (const std::exception& e)
