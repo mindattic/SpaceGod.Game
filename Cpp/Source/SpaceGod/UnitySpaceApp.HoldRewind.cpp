@@ -588,6 +588,20 @@ namespace SpaceGod
 		{
 			double T = 0;
 			std::function<void()> Fire;
+			/// <summary>US-T1104: the fight whose hooks held it back.</summary>
+			const Battle* Fight = nullptr;
+		};
+
+		/// <summary>US-T1104: a fight whose hooks hold the world's bookings back, with the hooks the world had hung on it and
+		/// the lived seconds its end has been held (HrNone: it has not, or it was fought on since).</summary>
+		struct HrHook
+		{
+			cs::Ref<Battle> Fight;
+			decltype(Battle::UnitDestroyed) OrigDestroyed;
+			decltype(Battle::UnitCaptured) OrigCaptured;
+			decltype(Battle::UnitSurrendered) OrigSurrendered;
+			decltype(Battle::SurrenderDecided) OrigDecided;
+			double EndHeldSince = HrNone;
 		};
 
 		/// <summary>US-T1100: a fight a born one replaced while it goes on, with the entry it was watched by then (its
@@ -702,14 +716,23 @@ namespace SpaceGod
 		/// through is never revisited).</summary>
 		double FloorT = HrNone;
 
-		/// <summary>US-T410: the world's bookings held back, oldest first, and the fight whose hooks hold them (with the
-		/// hooks the world had hung on it).</summary>
+		/// <summary>US-T410: the world's bookings held back, oldest first, and the fights whose hooks hold them (US-T1104: one
+		/// record per fight, every kept replaced fight's, else the fight watched).</summary>
 		std::deque<HrBooking> Bookings;
-		cs::Ref<Battle> Hooked;
-		decltype(Battle::UnitDestroyed) OrigDestroyed;
-		decltype(Battle::UnitCaptured) OrigCaptured;
-		decltype(Battle::UnitSurrendered) OrigSurrendered;
-		decltype(Battle::SurrenderDecided) OrigDecided;
+		std::vector<HrHook> Hooked;
+		HrHook* HookOf(const Battle* b)
+		{
+			for (auto& k : Hooked)
+				if (k.Fight.get() == b) return &k;
+			return nullptr;
+		}
+		/// <summary>US-T419: the hooked fight that would be over, its end held back (the first), or null.</summary>
+		const HrHook* EndHeldHook() const
+		{
+			for (const auto& k : Hooked)
+				if (k.Fight->EndHeld && k.EndHeldSince != HrNone) return &k;
+			return nullptr;
+		}
 		double KeyframeWaitSince = -1;
 
 		bool Active = false, KeyWasDown = false, Releasing = false;
@@ -748,10 +771,6 @@ namespace SpaceGod
 			const void* Orbit = nullptr;
 		};
 		std::vector<ShipWas> ShipsWere;
-
-		/// <summary>US-T419: lived seconds the fight watched first would have ended (HrNone: it has not, or it was fought on
-		/// since): its end waits until this is older than the window.</summary>
-		double EndHeldSince = HrNone;
 
 		/// <summary>US-T421: the effects' clock (Time::unscaledTime) at the press, the effects' clock of the moment a hold
 		/// played on from, and a count of holds ended, for the views that draw effects by their age (BattleFx).</summary>
@@ -974,14 +993,18 @@ namespace SpaceGod
 
 	// ------------------------------------------------------------------------------------------- the held-back bookings
 
-	void UnitySpaceApp::BookHoldRewindUpTo(double uptoS)
+	void UnitySpaceApp::BookHoldRewindUpTo(double uptoS, const Battle* only)
 	{
 		if (holdRewind == nullptr) return;
 		auto& h = *holdRewind;
-		while (!h.Bookings.empty() && h.Bookings.front().T <= uptoS)
+		for (;;)
 		{
-			auto b = std::move(h.Bookings.front());
-			h.Bookings.pop_front();
+			// The oldest due (of the one fight's, with only): found afresh each time, as a booking made may book others.
+			auto it = h.Bookings.begin();
+			while (it != h.Bookings.end() && it->T <= uptoS && only != nullptr && it->Fight != only) ++it;
+			if (it == h.Bookings.end() || it->T > uptoS) break;
+			auto b = std::move(*it);
+			h.Bookings.erase(it);
 			// Booked now: the world holds it, so no resume may go back before it.
 			if (b.T > h.BarrierT)
 			{
@@ -1015,29 +1038,45 @@ namespace SpaceGod
 		return false;
 	}
 
-	void UnitySpaceApp::HookHoldRewindBookings(const cs::Ref<Battle>& fight)
+	void UnitySpaceApp::HookHoldRewindBookings(const std::vector<cs::Ref<Battle>>& fights)
 	{
 		if (holdRewind == nullptr) holdRewind = std::make_shared<HoldRewindState>();
 		auto& h = *holdRewind;
-		if (h.Hooked == fight) return;
-		if (h.Hooked != nullptr)
+		auto wanted = [&fights](const cs::Ref<Battle>& b) { return HrTuning::DeferBookings && std::find(fights.begin(), fights.end(), b) != fights.end(); };
+		for (size_t i = 0; i < h.Hooked.size();)
 		{
+			if (wanted(h.Hooked[i].Fight))
+			{
+				i++;
+				continue;
+			}
 			// The fight leaves the rewind's eye: what it held back is booked, and the world's own hooks go back on.
-			BookHoldRewindUpTo(std::numeric_limits<double>::max());
-			h.Hooked->UnitDestroyed = h.OrigDestroyed;
-			h.Hooked->UnitCaptured = h.OrigCaptured;
-			h.Hooked->UnitSurrendered = h.OrigSurrendered;
-			h.Hooked->SurrenderDecided = h.OrigDecided;
-			h.Hooked->Ending = nullptr;
-			h.Hooked->HoldEnd = nullptr; // US-T419: a fight held open ends on its next step
-			h.Hooked = nullptr;
+			HrHook k = std::move(h.Hooked[i]);
+			h.Hooked.erase(h.Hooked.begin() + i);
+			BookHoldRewindUpTo(std::numeric_limits<double>::max(), k.Fight.get());
+			k.Fight->UnitDestroyed = k.OrigDestroyed;
+			k.Fight->UnitCaptured = k.OrigCaptured;
+			k.Fight->UnitSurrendered = k.OrigSurrendered;
+			k.Fight->SurrenderDecided = k.OrigDecided;
+			k.Fight->Ending = nullptr;
+			k.Fight->HoldEnd = nullptr; // US-T419: a fight held open ends on its next step
 		}
-		if (fight == nullptr || !HrTuning::DeferBookings) return;
-		h.Hooked = fight;
-		h.OrigDestroyed = fight->UnitDestroyed;
-		h.OrigCaptured = fight->UnitCaptured;
-		h.OrigSurrendered = fight->UnitSurrendered;
-		h.OrigDecided = fight->SurrenderDecided;
+		if (!HrTuning::DeferBookings) return;
+		for (const auto& fight : fights)
+			if (fight != nullptr && h.HookOf(fight.get()) == nullptr) HookHoldRewindFight(fight);
+	}
+
+	void UnitySpaceApp::HookHoldRewindFight(const cs::Ref<Battle>& fight)
+	{
+		auto& h = *holdRewind;
+		HrHook rec;
+		rec.Fight = fight;
+		rec.OrigDestroyed = fight->UnitDestroyed;
+		rec.OrigCaptured = fight->UnitCaptured;
+		rec.OrigSurrendered = fight->UnitSurrendered;
+		rec.OrigDecided = fight->SurrenderDecided;
+		h.Hooked.push_back(rec);
+		const Battle* key = fight.get();
 		// Held back unless it is the player's own hull (the game must answer that at once: the seat, the session) or terms
 		// being settled (cargo and prizes change hands): those are booked now, after everything held back, as a barrier.
 		// US-T417: with DeferOwnFate the player's own hull waits out the window too (the helm is held dead meanwhile,
@@ -1047,7 +1086,7 @@ namespace SpaceGod
 			if (HrTuning::DeferOwnFate) return false;
 			return u != nullptr && (u->PlayerControlled() || (u->Ship != nullptr && World() != nullptr && u->Ship == World()->PilotedShip));
 		};
-		auto book = [this](bool now, std::function<void()> fire)
+		auto book = [this, key](bool now, std::function<void()> fire)
 		{
 			auto& st = *holdRewind;
 			if (now)
@@ -1064,39 +1103,40 @@ namespace SpaceGod
 			}
 			// The moment it happened: within the frame lived after LivedS (a resume point taken at the end of that frame
 			// already shows it, one before does not).
-			st.Bookings.push_back(HrBooking { st.LivedS + 1e-6, std::move(fire) });
+			st.Bookings.push_back(HrBooking { st.LivedS + 1e-6, std::move(fire), key });
 		};
-		auto destroyed = h.OrigDestroyed;
+		auto destroyed = rec.OrigDestroyed;
 		fight->UnitDestroyed = [mine, book, destroyed](cs::Ref<Battle> b, cs::Ref<BattleUnit> u)
 		{
 			book(mine(u), [destroyed, b, u] { if (destroyed) destroyed(b, u); });
 		};
-		auto captured = h.OrigCaptured;
+		auto captured = rec.OrigCaptured;
 		fight->UnitCaptured = [mine, book, captured](cs::Ref<Battle> b, cs::Ref<BattleUnit> u, cs::Ref<Faction> captor)
 		{
 			book(mine(u), [captured, b, u, captor] { if (captured) captured(b, u, captor); });
 		};
-		auto surrendered = h.OrigSurrendered;
+		auto surrendered = rec.OrigSurrendered;
 		fight->UnitSurrendered = [mine, book, surrendered](cs::Ref<Battle> b, cs::Ref<BattleUnit> u)
 		{
 			book(mine(u), [surrendered, b, u] { if (surrendered) surrendered(b, u); });
 		};
-		auto decided = h.OrigDecided;
+		auto decided = rec.OrigDecided;
 		fight->SurrenderDecided = [book, decided](cs::Ref<Battle> b, cs::Ref<BattleUnit> u, cs::Ref<Faction> captor, SurrenderTerms terms)
 		{
 			book(!HrTuning::DeferOwnFate, [decided, b, u, captor, terms] { if (decided) decided(b, u, captor, terms); });
 		};
 		// The fight over: everything held back is booked before the war settles it (War::Resolve reads what was booked).
-		fight->Ending = [this](cs::Ref<Battle>) { BookHoldRewindUpTo(std::numeric_limits<double>::max()); };
+		fight->Ending = [this, key](cs::Ref<Battle>) { BookHoldRewindUpTo(std::numeric_limits<double>::max(), key); };
 		// US-T419: the fight's end waits out the window like the losses in it, a mop-up meanwhile, so a hold can undo a win
 		// (or a defeat). Timed from the first step it would have ended on; a resume to before that starts it afresh.
 		fight->HoldEnd = [this](cs::Ref<Battle> b)
 		{
 			if (holdRewind == nullptr || !HrTuning::DeferFightEnd) return false;
 			auto& st = *holdRewind;
-			if (st.Hooked != b) return false;
-			if (st.EndHeldSince == HrNone) st.EndHeldSince = st.LivedS;
-			return st.LivedS - st.EndHeldSince < HrTuning::WindowS;
+			auto k = st.HookOf(b.get());
+			if (k == nullptr) return false;
+			if (k->EndHeldSince == HrNone) k->EndHeldSince = st.LivedS;
+			return st.LivedS - k->EndHeldSince < HrTuning::WindowS;
 		};
 	}
 
@@ -1109,7 +1149,7 @@ namespace SpaceGod
 		{
 			// The world clock, if a hold had it set back for the drawing, comes back to now first.
 			if (h.Active && Clock != nullptr && HrTuning::ViewSystemBack) Clock->SetJd(h.JdAtPress);
-			HookHoldRewindBookings(nullptr);
+			HookHoldRewindBookings({});
 		}
 		// (A load: the bookings and the hooked fight are the old world's, thrown away with it.)
 		double cooldown = h.CooldownUntil, frameClock = h.FrameClock;
@@ -1229,7 +1269,7 @@ namespace SpaceGod
 		// Single player, in a run that keeps a rewind at all (not the tour, a capture or -norewind).
 		if ((!coop && !rewindEnabled) || Clock == nullptr || World() == nullptr)
 		{
-			if (!h.Clock.empty() || h.Fight != nullptr || h.Hooked != nullptr) ClearHoldRewind();
+			if (!h.Clock.empty() || h.Fight != nullptr || !h.Hooked.empty()) ClearHoldRewind();
 			return;
 		}
 		// Nothing lived: the clock stopped, or between the stars (a barrier, through the seat, once flying again).
@@ -1259,7 +1299,8 @@ namespace SpaceGod
 			World()->War->Battles.Contains(h.Fight))
 			fight = h.Fight;
 		// US-T419: fought on since it would have ended (or put back to before): its end, if it comes again, starts afresh.
-		if (h.Hooked == nullptr || !h.Hooked->EndHeld) h.EndHeldSince = HrNone;
+		for (auto& k : h.Hooked)
+			if (!k.Fight->EndHeld) k.EndHeldSince = HrNone;
 		bool entering = false;
 		auto warHolds = [this](const cs::Ref<Battle>& b) { return b != nullptr && !b->Over && World()->War != nullptr && World()->War->Battles.Contains(b); };
 		// US-T443: a fight a born one replaced, once it is over or gone, is no longer kept.
@@ -1296,7 +1337,11 @@ namespace SpaceGod
 		}
 		// US-T410: the bookings of the fight in view wait out the window. US-T443: while a born fight has replaced one still
 		// going on, the replaced one's stay held (it is the one with a past to undo; the newborn's are booked as they come).
-		HookHoldRewindBookings(!h.Kept.empty() ? h.Kept.front().Fight : fight);
+		// US-T1104: every kept one's stay held, each with its own hooks.
+		std::vector<cs::Ref<Battle>> hooked;
+		for (const auto& k : h.Kept) hooked.push_back(k.Fight);
+		if (hooked.empty()) hooked.push_back(fight);
+		HookHoldRewindBookings(hooked);
 		HrCensus census = HrTakeCensus(fight, bodyShip, pilotFrameBody, piloting);
 		if (coop) census.Coop = CoopHoldRewindSeats();
 		// US-T424: the fight entered is no barrier (only what else changed this frame): the census before it counted none.
@@ -1889,7 +1934,7 @@ namespace SpaceGod
 			// What it held back never happened now; its hooks go back to the world's (nothing left to book). US-T443: with a
 			// replaced fight the hooks are that one's, which stays watched: they stay on (its earlier bookings still wait).
 			while (!h.Bookings.empty() && h.Bookings.back().T > best->T) h.Bookings.pop_back();
-			if (replaced == nullptr) HookHoldRewindBookings(nullptr);
+			if (replaced == nullptr) HookHoldRewindBookings({});
 			if (h.EnteredBorn && World()->War != nullptr && World()->War->Unstart(fight, Clock->Jd))
 			{
 				if (battleTimeFor == fight) battleTimeFor = replaced;
@@ -1929,7 +1974,7 @@ namespace SpaceGod
 			h.Entered = nullptr;
 			h.EnteredT = HrNone;
 			h.EnteredBorn = false;
-			h.EndHeldSince = HrNone;
+			for (auto& k : h.Hooked) k.EndHeldSince = HrNone;
 		}
 		putBack(*best);
 		coopLog(cs::Cat("from ", cs::Fmt(h.PressT - best->T, "F2"), " s back", clamped ? cs::Cat(" (no further: ", h.BarrierWhy, ")") : cs::String(), beforeFight));
@@ -2036,12 +2081,12 @@ namespace SpaceGod
 				h.Text->fontSize = 15;
 			}
 			// US-T419: the fight would be over, its end held back: the outcome, and how long is left to undo it.
-			else if (h.Hooked != nullptr && h.Hooked->EndHeld && h.EndHeldSince != HrNone)
+			else if (const HrHook* held = h.EndHeldHook())
 			{
-				double left = std::max(0.0, HrTuning::WindowS - (h.LivedS - h.EndHeldSince));
+				double left = std::max(0.0, HrTuning::WindowS - (h.LivedS - held->EndHeldSince));
 				auto bodyShip = HrBodyShip(HeldSeat());
-				auto me = bodyShip != nullptr ? h.Hooked->UnitOf(bodyShip) : nullptr;
-				int winner = h.Hooked->Winner;
+				auto me = bodyShip != nullptr ? held->Fight->UnitOf(bodyShip) : nullptr;
+				int winner = held->Fight->Winner;
 				cs::String what = winner < 0 ? "BOTH SIDES BREAK OFF" : me == nullptr ? "THE FIGHT IS DECIDED" : winner == me->Side ? "VICTORY" : "DEFEAT";
 				cs::String how = wall < h.CooldownUntil
 					? cs::Cat("rewind ready in ", static_cast<int>(std::ceil(h.CooldownUntil - wall)), " s")
@@ -2866,7 +2911,7 @@ namespace SpaceGod
 				t.ShotWall = -1;
 				selfCheck(t.Fight->EndHeld && !t.Fight->Over, "a won fight's end is held back: still open (a mop-up), not settled");
 				selfCheck(t.Fight->Winner == t.SeatUnit->Side, "and its winner is known: your side");
-				selfCheck(h.EndHeldSince != HrNone, "and the readout says there is still time to undo it");
+				selfCheck(h.EndHeldHook() != nullptr, "and the readout says there is still time to undo it");
 				selfCheck(HoldRewindBattle() == t.Fight, "and the rewind still keeps the fight");
 				t.Target = t.EndMarkT;
 				t.ForceDown = true;

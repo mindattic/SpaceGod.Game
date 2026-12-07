@@ -190,13 +190,16 @@ private:
 	/// back are made first (<paramref name="book"/>), unless the world they belong to is being thrown away (a load).</summary>
 	void ClearHoldRewind(bool book = true);
 
-	/// <summary>US-T410: wraps the fight's hooks so the world's bookings wait out the window (or unwraps them, booking
-	/// what waited, for null).</summary>
-	void HookHoldRewindBookings(const cs::Ref<Core::Battle>& fight);
+	/// <summary>US-T410: wraps the fights' hooks so the world's bookings wait out the window. US-T1104: a fight hooked before
+	/// and not among <paramref name="fights"/> is unwrapped, booking what it held back (none: every one is).</summary>
+	void HookHoldRewindBookings(const std::vector<cs::Ref<Core::Battle>>& fights);
+	/// <summary>US-T1104: one fight's hook record (HookHoldRewindBookings' body for a fight not hooked yet).</summary>
+	void HookHoldRewindFight(const cs::Ref<Core::Battle>& fight);
 
 	/// <summary>US-T410: makes the bookings held back whose moment is at or before <paramref name="uptoS"/> (lived
-	/// seconds; all for the highest double). A resume never goes back past the newest made.</summary>
-	void BookHoldRewindUpTo(double uptoS);
+	/// seconds; all for the highest double). A resume never goes back past the newest made. US-T1104: with
+	/// <paramref name="only"/>, only that fight's.</summary>
+	void BookHoldRewindUpTo(double uptoS, const Core::Battle* only = nullptr);
 
 	/// <summary>US-T410: before any save or keyframe: the held-back bookings are made so the save holds them.</summary>
 	void BookHoldRewindBeforeSave();
