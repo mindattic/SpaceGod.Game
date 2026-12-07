@@ -69,6 +69,45 @@ frame: the craft's at the controls, the command view's otherwise.
 | Ship catalog handling (7d618e9) | n/a | each hull flies its catalog turn, roll, thrust and braking | same | same | same | n/a | craft's catalog | n/a | n/a |
 | Esc | closes panels, then leaves focus, then deselects, then the pause menu | panels, then the pause menu (never leaves the chase) | same | same | same | same | same | same | same |
 
+## Co-op seats (US-T1095)
+
+In a co-op session every peer is a player (`PlayerId`) with its own `EmbodimentSession`, all held by one `SeatAuthority`
+(`Session/SeatAuthority.h`) that every peer runs alike on the host's frames. The roles above are the same; what co-op adds
+is who may hold them and how a seat is asked for.
+
+- **One holder per seat.** A take (`TakeSeatCommand`, or `MoveToHostCommand` for a gun up to its station) goes through
+  `SeatAuthority::Take`. If another player holds the seat it is refused with "<seat> is held by <player>"
+  (`CommandRefused`). The asker sees the toast "Can't: ..." and every peer logs the refusal. Taking the seat you already
+  hold is not a change. A seat is the same seat for every peer by what it controls (`SeatAuthority::IdOf`), so a fresh
+  wrapper round the same gun has the same id.
+- **The same embody gate for all.** `Take` weighs the seat against every player's held seat with `Embodiables::MayEmbody`
+  (the machines-only rule included), so a refusal is the same on every peer. Free possession is the host's setting, held
+  by every peer (docs/Possession.md).
+- **Letting go hands the seat back.** `ReleaseSeatCommand` runs `EmbodimentSession::Release`, which calls the seat's
+  `HandBack()`: the unit's own AI picks up where the player left it, and `SeatReleased` is raised. A seat that can no
+  longer be embodied (its hull destroyed, say) is handed back the same way by `SeatAuthority::Advance`, with the reason;
+  that peer returns to the god's view with the reason shown. A release with nothing held is dropped, not sent.
+- **The helm is its own path.** A hull's helm is taken and released by an `h` frame entry (`CoopRoutesHelmTake`,
+  `CoopRoutesHelmRelease`, `CoopHelmEntry`), not a `TakeSeatCommand`, and the party flies one hull: while one peer has the
+  helm (or is in an FTL cruise) another asking gets "<name> has the helm: the party flies one hull (man a gun, a fighter
+  or a station meanwhile)". Letting go hands the hull back to its crew. A hull that is gone or cannot be embodied is
+  refused.
+- **Which seats are shared.** A seat travels as a key (`UnitySpaceApp::CoopSeatKey`, resolved back by
+  `CoopResolveSeat`), because each peer numbers seats as the frames name them. Keys exist for a fighter or launched craft
+  (`FighterSeat`, `F`), a gun (`MountedTurret`, `T`), a station (`StationSeat`, `S`, or `SB` in a battle), a repair robot
+  (`RepairWorker`, `W`), a mech (`MechWalker`, `M`) and a satellite (`SatelliteSeat`, `SAT`). A seat with no key is not
+  taken in co-op: the toast says "Can't share ... in co-op". The round trip over all of them is checked by
+  `sg.CoopSeatKeys` (`CoopSeatKeysCommand.cpp`).
+- **Each seat is flown from its own peer.** A holder's controls go as `SeatControlCommand` (the stick, the reactor split,
+  self-destruct and helm ability once each), every peer steps every player's seat, and a peer that has not changed its
+  controls sends nothing.
+- **The time dial is the host's.** The clock runs from the host's frames. A peer's `,` `.` Space and a seat taken (which
+  drops warp to real time) go to the host as a request, and the host applies it for everyone ("<name>: time ..." toast).
+  The slow-to-standstill of a seat change never runs in co-op (docs/Possession.md).
+- **Matrix cells.** Every column keeps its cells in co-op, with two differences: the Time dial row is the host's shared
+  clock, and a take's cell is "yes, unless a peer holds it" (the helm: unless a peer has it). The free SpaceGod is per
+  peer: each peer has its own god's view and selection, and a Rider's view is local and touches no frame.
+
 ## Rules that keep the features apart
 
 1. **One owner per input.** At the controls F, T, Backspace, B, X, Tab, R and the number keys are the craft's; in command the
