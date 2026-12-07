@@ -242,7 +242,7 @@ namespace SpaceGod::UI
 		AddPanel(floating(DrawerBountiesId, "BOUNTIES", "BOUNTY", 120, Vector2(768, 300)), [this] { DrawBounties(); }, &app->ShowBounties);
 		AddPanel(floating(DrawerContractsId, "CONTRACTS", "JOBS", 120, Vector2(868, 300)), [this] { DrawContracts(); }, &app->ShowContracts);
 		{
-			// US-T812: a new debriefing opens the board. US-T906: one read in the seat (solo or the co-op host) sends the
+			// US-T812: a new debriefing opens the board. US-T906: one read in the seat (solo or any co-op player) sends the
 			// player back to command through the ghost when it closes, the board reopened on the next offer's briefing.
 			auto s = floating(DrawerMissionsId, "MISSIONS", "MISSIONS", 120, Vector2(768, 420));
 			s.available = [this, screenFree]
@@ -262,8 +262,9 @@ namespace SpaceGod::UI
 				if (career != nullptr && career->DebriefPending)
 				{
 					app->ShowMissions = true;
-					auto peer = Coop::CoopPeer::Current();
-					if (app->AtControls() && (peer == nullptr || peer->IsHost())) debriefReturn = true;
+					// US-T1137: a co-op client too: ReturnToCommand lets go through the frames (ReleaseSeat's CoopRoutes, the
+					// helm's CoopRoutesHelmRelease), so the seat goes back to its AI on every peer in frame order.
+					if (app->AtControls()) debriefReturn = true;
 				}
 				return true;
 			};
