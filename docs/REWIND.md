@@ -680,8 +680,9 @@ the readout's centre line on every peer, and a co-op log line whenever who holds
   per machine), single-player too (it only stops while the pause menu is open; the self-test's phases keep their own
   wall timing). The recording, the hold and the resume run as shared steps (`coopShared`), so the helm is everyone's
   there; the fight kept is the host's (its frame names it by index: the helm's fight, else the one its camera
-  watches); only the shared helm's seat is recorded and put back, and any player's seat or the helm changing is a
-  barrier (`HrCensus::Coop`), so a resume never needs another player's seat back. During a hold no frame steps the
+  watches); the shared helm's seat is put back as before, and any player's seat or the helm changing is a
+  barrier (`HrCensus::Coop`). US-T1107 and US-T1112 then record and put back every player's seat (see "Co-op seats"
+  below). During a hold no frame steps the
   clock, so a client's clock is never "corrected" against the host's set-back date. A machine's own saves (autosave,
   quicksave, keyframe) do not book the held-back fates in co-op (they wait out the window on every peer alike); a sync
   starts the recording afresh on every peer (a hold under way back to its press, the bookings made into the sync's
@@ -723,8 +724,7 @@ unit; their schedules run on underneath), and the war lists it, numbers it, coun
   flew clear is), and one that only came into view goes on from now (its units, moved by the playback, are put back
   as they were at the press). Either way the helm plays on from back there.
 - **What stays.** What the start set off elsewhere: the danger it raised at the body, and traders already turned away
-  round it (`World::DivertAround`). Single-player only: in co-op entering a fight still clears the resume points
-  (the barrier as before).
+  round it (`World::DivertAround`). In co-op too (see "Co-op too (US-T428)" below).
 - **Proved** by `sg.HoldRewind selftest birth quit`. It takes the helm of a cruiser spawned off Uranus with no fight
   about, flies 3 s, marks a moment, and brings a Reach squadron alongside so the fight begins on the hull. After 2 s
   of fighting it holds back to the mark. The checks: the fight was seen born after the mark; the playback drew the
@@ -815,7 +815,8 @@ the cooldown, so another such run will say why.
 ### A fight born while another is watched (US-T443)
 
 When a fight born in the window (`BornS`) replaces one the rewind is watching that is still going on
-(`KeepReplacedFight`), the first fight is kept as `HoldRewindState::Prev`.
+(`KeepReplacedFight`), the first fight is kept in the list `HoldRewindState::Kept` (US-T1100; it was a single `Prev`
+until then).
 
 - **What is kept:** its tracks and resume points stay, its units, missiles, rounds and decoys keep being recorded and
   played back, and its held-back bookings stay held. The newborn fight's own bookings are made as they come.
@@ -829,10 +830,32 @@ When a fight born in the window (`BornS`) replaces one the rewind is watching th
   - A hold to the mark takes the newborn back and watches the first again. Its clock was put back from 10.22 s at the
     press to 7.02 s, the resume point at or before the 7.50 s mark.
 
-### Not yet (later stages)
+### Several replaced fights kept (US-T1100, US-T1104, US-T1106)
 
-- A replaced fight is kept for one replacement: a third fight born while the second is kept replaces it outright (a
-  barrier, as before).
+- **A list, not one.** `HoldRewindState::Kept` holds each replaced fight with its entry time and whether it was born
+  (`HrKeptFight`), oldest first, and every resume point carries one `Also` capture per kept fight (US-T1100).
+- **The cap.** `HrTuning::KeepReplacedMax` = 4 (US-T1106). A fight born while that many are kept, and one replacing the
+  watched fight, replaces outright: a barrier, its tracks and resume points cleared, as before US-T443. A kept fight is
+  dropped once its replacement's start is out of reach of the window.
+- **Bookings per fight (US-T1104).** Each kept fight has a hook record (its own world hooks and held end), and held-back
+  bookings are tagged by fight. A fight leaving the kept list books what it held and gets the world's hooks back.
+- **A hold back past several starts (US-T1106).** The resume takes each born fight back, newest first, and watches the
+  newest kept fight begun before the moment reached, with its own entry restored.
+- **Proof pending.** The solo self-test's birth phases 114-121 (US-T1111: a mark, a second and a third fight born in
+  turn, a hold back past the third's start only, then past the second's) are written but have not been run. No result
+  is claimed here until a run is.
+
+### Co-op seats (US-T1107, US-T1112)
+
+- **Recorded (US-T1107).** In co-op each resume point and the press anchor record every session player's seat from the
+  session state (`HrCaptureCoopSeats`, `HrAnchor::CoopSeats`), never the local `HeldNonHelm`. A seat lost to the fight
+  (the session ended it, its craft shot down) is no longer a barrier in the census (`CoopHoldRewindSeats`); a seat
+  taken or let go is still one.
+- **Put back on play-on (US-T1112).** On a co-op resume every peer, inside the shared scope, takes back or lets go of each
+  player's recorded seat through the session's `SeatAuthority` (`TakeSeatCommand` or `ReleaseSeatCommand`), in seat
+  order, the fight restored first and again over it. The shared helm keeps its own path. The `played on` log line names
+  each player's seat (`; seats P1 <id>, P2 <id>`).
+- **Proof pending.** The co-op smoke run for this (US-T1117) has not been run; no digests are quoted here.
 
 ### Co-op too (US-T428)
 
