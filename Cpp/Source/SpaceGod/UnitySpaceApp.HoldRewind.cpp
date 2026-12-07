@@ -872,7 +872,11 @@ namespace SpaceGod
 	{
 		if (holdRewind == nullptr || !holdRewind->Active || battle == nullptr) return false;
 		const auto& h = *holdRewind;
-		return h.EnteredBorn && h.Entered == battle && h.Tau < h.EnteredT;
+		if (h.EnteredBorn && h.Entered == battle && h.Tau < h.EnteredT) return true;
+		// US-T1106: a kept fight born in the window, before it began.
+		for (const auto& k : h.Kept)
+			if (k.Born && k.Fight == battle && h.Tau < k.EnteredT) return true;
+		return false;
 	}
 
 	void UnitySpaceApp::HoldRewindReattach()
@@ -1305,6 +1309,19 @@ namespace SpaceGod
 		auto warHolds = [this](const cs::Ref<Battle>& b) { return b != nullptr && !b->Over && World()->War != nullptr && World()->War->Battles.Contains(b); };
 		// US-T443: a fight a born one replaced, once it is over or gone, is no longer kept.
 		h.Kept.erase(std::remove_if(h.Kept.begin(), h.Kept.end(), [&](const HrKeptFight& k) { return !warHolds(k.Fight); }), h.Kept.end());
+		// US-T1106: ...nor once the start of the fight that replaced it is older than the window and the floor (no resume
+		// point can reach before it, so it is never watched again by a hold). Oldest first: the starts only grow.
+		{
+			double reach = std::max(t - HrTuning::WindowS, h.FloorT);
+			size_t drop = 0;
+			while (drop < h.Kept.size())
+			{
+				double replacedAt = drop + 1 < h.Kept.size() ? h.Kept[drop + 1].EnteredT : h.Entered != nullptr && h.Entered == h.Fight ? h.EnteredT : HrNone;
+				if (replacedAt >= reach) break;
+				drop++;
+			}
+			h.Kept.erase(h.Kept.begin(), h.Kept.begin() + drop);
+		}
 		if (fight != h.Fight)
 		{
 			bool born = fight != nullptr && fight->Seconds <= HrTuning::BornS && warHolds(fight);
@@ -1926,8 +1943,9 @@ namespace SpaceGod
 		// US-T424: a resume point from before the fight watched was entered: the fight is taken back if it was born in the
 		// window, let go of by the hull if the hull joined one already under way, or (one that only came into view) left to
 		// go on from now; either way the helm plays on from back there, outside it.
+		// US-T1106: and again for each kept fight watched again whose own start is after the resume point, newest first.
 		cs::String beforeFight;
-		if (h.Entered != nullptr && h.Entered == h.Fight && best->T < h.EnteredT)
+		while (h.Entered != nullptr && h.Entered == h.Fight && best->T < h.EnteredT)
 		{
 			auto fight = h.Fight;
 			auto replaced = !h.Kept.empty() ? h.Kept.back().Fight : nullptr; // US-T443: the fight it replaced, still going on (or null)
@@ -1938,7 +1956,7 @@ namespace SpaceGod
 			if (h.EnteredBorn && World()->War != nullptr && World()->War->Unstart(fight, Clock->Jd))
 			{
 				if (battleTimeFor == fight) battleTimeFor = replaced;
-				beforeFight = cs::Cat(": before ", fight->Name, " began", replaced != nullptr ? cs::Cat(" (", replaced->Name, " watched again)") : cs::String());
+				beforeFight = cs::Cat(beforeFight, ": before ", fight->Name, " began", replaced != nullptr ? cs::Cat(" (", replaced->Name, " watched again)") : cs::String());
 			}
 			else
 			{
@@ -1951,9 +1969,9 @@ namespace SpaceGod
 					// The hull joined it in the window: out of it again, as a hull that flew clear of a fight is.
 					mine->Fled = true;
 					ship->Battle = nullptr;
-					beforeFight = cs::Cat(": before you joined ", fight->Name);
+					beforeFight = cs::Cat(beforeFight, ": before you joined ", fight->Name);
 				}
-				else beforeFight = cs::Cat(": before ", fight->Name, " came into view (it goes on from now)");
+				else beforeFight = cs::Cat(beforeFight, ": before ", fight->Name, " came into view (it goes on from now)");
 			}
 			// US-T443: with a replaced fight, that one is the fight watched again, its tracks and resume points kept.
 			if (replaced == nullptr || !World()->War->Battles.Contains(replaced))
@@ -1963,17 +1981,24 @@ namespace SpaceGod
 				h.Rounds.clear();
 				h.Decoys.clear();
 				h.Fight = nullptr;
+				h.Kept.clear();
+				h.Entered = nullptr;
+				h.EnteredT = HrNone;
+				h.EnteredBorn = false;
 			}
 			else
 			{
 				h.Fight = replaced;
 				// Its own time with it, as the resume point put it back (the marks held the newborn's clock since then).
 				h.FightSince = std::min(h.FightSince, best->T);
+				// US-T1106: watched again with the entry it had when it was replaced, so a resume before its own start (this
+				// one, or a later hold's) takes it back in turn.
+				HrKeptFight k = h.Kept.back();
+				h.Kept.pop_back();
+				h.Entered = k.EnteredT != HrNone ? replaced : nullptr;
+				h.EnteredT = k.EnteredT;
+				h.EnteredBorn = k.EnteredT != HrNone && k.Born;
 			}
-			if (!h.Kept.empty()) h.Kept.pop_back();
-			h.Entered = nullptr;
-			h.EnteredT = HrNone;
-			h.EnteredBorn = false;
 			for (auto& k : h.Hooked) k.EndHeldSince = HrNone;
 		}
 		putBack(*best);
@@ -2007,6 +2032,10 @@ namespace SpaceGod
 		while (!h.Anchors.empty() && h.Anchors.back()->T > best->T) h.Anchors.pop_back();
 		for (auto& a : h.Anchors) a->T += by;
 		if (h.BarrierT > HrNone) h.BarrierT += by;
+		// US-T1106: the starts of the fight watched and of those kept move up with them.
+		if (h.EnteredT > HrNone) h.EnteredT += by;
+		for (auto& k : h.Kept)
+			if (k.EnteredT > HrNone) k.EnteredT += by;
 		h.FloorT = h.LivedS;
 		h.HasLast = false;
 		// The world clock in the marks kept: what is drawn of the system on the next hold is the world as it was when kept.

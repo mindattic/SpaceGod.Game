@@ -55,7 +55,7 @@ public:
 		static constexpr bool KeepReplacedFight = true;
 		/// <summary>US-T1100: how many replaced fights are kept at once (KeepReplacedFight); a born fight replacing the watched
 		/// one while this many are kept replaces outright (a barrier, its tracks and resume points cleared).</summary>
-		static constexpr size_t KeepReplacedMax = 1;
+		static constexpr size_t KeepReplacedMax = 4;
 		/// <summary>US-T410: true: while held, the whole system is drawn as it was (the world clock set back for the drawing
 		/// only: planets, ships in orbit and on the lanes, gates), and put back to now on letting go.</summary>
 		static constexpr bool ViewSystemBack = true;
