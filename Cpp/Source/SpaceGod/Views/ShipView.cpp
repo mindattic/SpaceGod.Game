@@ -655,6 +655,9 @@ namespace SpaceGod::Views
 		for (const auto& r : renderers)
 		{
 			if (!r || !r->transform()) continue;
+			// Only what is drawn: a bow or stern lost in battle (UpdateLostSections) or an empty container slot stays in
+			// the list, hidden, and a destroyer with its bow gone is just its stern.
+			if (!r->gameObject() || !r->gameObject()->activeInHierarchy() || (visible && !r->enabled)) continue;
 			auto mesh = r->DrawnMesh();
 			if (!mesh) continue;
 			auto m = WorldMatrix::Of(*r->transform());
