@@ -28,6 +28,7 @@
 #include "World.h"
 
 #include "PlayerOptions.h"
+#include "Settings/GameSetting.h" // US-T1128: Free possession's value, the host's in co-op
 
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
@@ -58,6 +59,7 @@ namespace SpaceGod
 
 		int scenarioCount = 0;
 		bool freePossessionWaived = false; // US-T952: the waiver on the world is Free possession's own
+		int freePossessionLogged = -1; // US-T1128: the value the session last logged (-1 none yet)
 	}
 
 	// ---------------------------------------------------------------- the frame
@@ -66,9 +68,17 @@ namespace SpaceGod
 	{
 		session->SetGateWorld(World());
 		if (HarnessRun() && World() != nullptr) SpaceGodInfluence::Of(World())->Waived = true;
-		// US-T952: Free possession waives the embody limits as the harness does, single player only: the co-op gate is weighed on
-		// every peer alike, so a session keeps the limits. Turned off (or a session joined), the waiver it gave is taken back.
-		bool free = !HarnessRun() && PlayerOptions::PossessesFreely() && Coop::CoopPeer::Current() == nullptr;
+		// US-T952: Free possession waives the embody limits as the harness does. Turned off, the waiver it gave is taken back.
+		// US-T1128: in co-op the gate is weighed on every peer alike, so it follows the host's setting (the Gameplay group is
+		// shared: a client holds the host's value once its sync is in), never a peer's own scripted-run state.
+		Coop::CoopPeer* peer = Coop::CoopPeer::Current();
+		bool free = !HarnessRun() && (peer != nullptr ? PlayerOptions::FreePossession()->Value : PlayerOptions::PossessesFreely());
+		if (peer == nullptr) freePossessionLogged = -1;
+		else if ((peer->IsHost() || peer->HaveClientSyncState) && freePossessionLogged != (PlayerOptions::FreePossession()->Value ? 1 : 0))
+		{
+			freePossessionLogged = PlayerOptions::FreePossession()->Value ? 1 : 0;
+			Coop::CoopPeer::Log(cs::Cat("free possession: ", freePossessionLogged == 1 ? "on" : "off", " (host's)"));
+		}
 		if (World() != nullptr && (free || freePossessionWaived))
 			if (auto inf = SpaceGodInfluence::Of(World())) inf->Waived = free;
 		freePossessionWaived = free;

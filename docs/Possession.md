@@ -163,9 +163,13 @@ before its in-battle and Influence rules; the Influence meter reads FREE POSSESS
 taken back and the old refusals return (the dev menu's Embody limits toggle still works then). `Waived` is never saved,
 so nothing reaches a save or the simulation's digest.
 
-It is single player only. A co-op seat take is weighed by `SeatAuthority::Take` on every peer alike, so a waiver held by
-one peer's profile would split the session; in a session (`CoopPeer::Current`) the setting is ignored and the limits
-apply. A scripted run (`PlayerOptions::ScriptedRun`) ignores it too, so its gate is whatever the run sets.
+In co-op it is the host's (US-T1128). A co-op seat take is weighed by `SeatAuthority::Take` on every peer alike, so a
+waiver held by one peer's own profile would split the session. The setting sits in the Gameplay group, which
+`CoopSettings` shares: every peer holds the host's value once its sync is in, and a host's change reaches every peer as a
+frame entry. So in a session (`CoopPeer::Current`) `UpdateInfluence` waives the limits on every peer exactly when the
+host's Free possession is on, and each peer logs one CoopPeer line `free possession: on|off (host's)` at session start
+(again if the host changes it). A single-player scripted run (`PlayerOptions::ScriptedRun`) ignores the setting, so its
+gate is whatever the run sets.
 
 ## Checking it
 
