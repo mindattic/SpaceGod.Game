@@ -95,12 +95,16 @@ is who may hold them and how a seat is asked for.
 - **Which seats are shared.** A seat travels as a key (`UnitySpaceApp::CoopSeatKey`, resolved back by
   `CoopResolveSeat`), because each peer numbers seats as the frames name them. Keys exist for a fighter or launched craft
   (`FighterSeat`, `F`), a gun (`MountedTurret`, `T`), a station (`StationSeat`, `S`, or `SB` in a battle), a repair robot
-  (`RepairWorker`, `W`), a mech (`MechWalker`, `M`) and a satellite (`SatelliteSeat`, `SAT`). A seat with no key is not
-  taken in co-op: the toast says "Can't share ... in co-op". The round trip over all of them is checked by
+  (`RepairWorker`, `W`), a mech (`MechWalker`, `M`) and a satellite (`SatelliteSeat`, `SAT <constellation> <slot>`,
+  resolved back through `SatelliteSeat::Of`, US-T1130), so a satellite is shared in co-op like any other seat. A seat with
+  no key is not taken in co-op: the toast says "Can't share ... in co-op". The round trip over all of them is checked by
   `sg.CoopSeatKeys` (`CoopSeatKeysCommand.cpp`).
 - **Each seat is flown from its own peer.** A holder's controls go as `SeatControlCommand` (the stick, the reactor split,
   self-destruct and helm ability once each), every peer steps every player's seat, and a peer that has not changed its
   controls sends nothing.
+- **Every seat change is the one transition (US-T1153).** A take granted by the host's frame, the helm's included, starts
+  the same seat transition as a solo take (docs/Possession.md), on the peer whose own player it is and nowhere else. A
+  take asked for from the controls goes seat to seat in a blink instead of a glide.
 - **The time dial is the host's.** The clock runs from the host's frames. A peer's `,` `.` Space and a seat taken (which
   drops warp to real time) go to the host as a request, and the host applies it for everyone ("<name>: time ..." toast).
   The slow-to-standstill of a seat change never runs in co-op (docs/Possession.md).

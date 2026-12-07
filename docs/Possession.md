@@ -167,7 +167,10 @@ Every peer plays its own player's seat; the rules of who may hold what are in do
   the view does not move yet (`CoopTakeSeat`). The seat is held, and the show and the seat transition start, only when the
   host's frame grants it to this peer's own player: `CoopSeatTakenHere` sets the aim, drops warp to 1x, rides the seat's
   camera rig, begins the transition and toasts the verb, the seat's name and its keys. A helm take is the same through
-  the `h` frame (`CoopRoutesHelmTake`, `CoopHelmEntry`); only the peer that takes it drifts its view.
+  the `h` frame (`CoopRoutesHelmTake`, `CoopHelmEntry`); only the peer that takes it drifts its view (US-T1153: a helm
+  take starts its drift only on the machine whose own player it is). A take asked for while this player is at the
+  controls (a seat held, or the helm flown) goes seat to seat in a blink rather than a glide (`coopTakeFromControls`,
+  `RideCameraRig`'s switching). A satellite is a shared seat like the rest (`SAT <constellation> <slot>`, US-T1130).
 - **Fly this** picks the seat as it does alone, with one difference: a fighter or carrier launch is a `flylaunch` frame
   entry rather than a direct order, and a seat already held by any player (not just this machine) is skipped
   (`FreeFighterIn`). Time then follows the host (below).

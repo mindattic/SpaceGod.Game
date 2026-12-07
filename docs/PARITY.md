@@ -37,9 +37,9 @@ anything. The scripts were throwaway, and every flagged item is accounted for be
 | Hail and statecraft (F12, envoy screen) | `UI/GalaxyMapScreen.cs`, `Input/InputState.cs` | same files | **fixed here (`InputState::Reset` now clears `HailPolity`)** |
 | Display options (resolution, window mode, vsync; Keep / Revert) | `UI/DisplayOptions.cs` | `UI/DisplayOptions.cpp`, `UI/DisplayBackend.cpp` | same (Unreal applies them through `UGameUserSettings`) |
 | Icons and ship thumbnails | `UI/Icons.cs`, `Rendering/ShipThumbnails.cs` | `UI/Icons.cpp`, `Rendering/ShipThumbnails.cpp` | same |
-| Camera: orbit, focus (F), scale toggle (G / \`), home (Home / Backspace), auto-reorient (R), look sensitivity, invert look | `Camera/SpaceCamera.cs`, `UnitySpaceApp.cs` | `Camera/SpaceCamera.cpp`, `UnitySpaceApp.Main2.cpp` | same |
+| Camera: orbit, focus (F), scale toggle (G), home (Home / Backspace), auto-reorient (R), look sensitivity, invert look | `Camera/SpaceCamera.cs`, `UnitySpaceApp.cs` | `Camera/SpaceCamera.cpp`, `UnitySpaceApp.Main2.cpp` | same |
 | Time: warp steps (. = + / , - −), pause (Space / Pause), reset (T), starting warp setting | `UnitySpaceApp.cs` | `UnitySpaceApp.cpp`, `Main2.cpp` | same |
-| Piloting: take the helm (P), WASD/QE/ZX, boost and slow, cruise (J), flight assist (F), capital ship engine telegraph (W/S steps), fire, EMP (middle mouse), mines (Ctrl), silent running (F3) | `UnitySpaceApp.cs`, `Input/InputState.cs` | `UnitySpaceApp.Main2.cpp`, `Input/InputState.cpp` | same |
+| Piloting: take the helm (P), WASD/QE, roll (Ctrl+A / Ctrl+D, US-T445), match speed (Z, US-T736), boost and slow, cruise (J), flight assist (F), capital ship engine telegraph (W/S steps), fire, EMP (middle mouse), mines (Ctrl), silent running (F3) | `UnitySpaceApp.cs`, `Input/InputState.cs` | `UnitySpaceApp.Main2.cpp`, `Input/InputState.cpp` | same |
 | Battle: watch (B), seats (' ;), man a gun (/), move to host (Backspace), phasers (Insert), run hot (Shift+Insert), roll the weak patches (Shift+Delete), boarding (B), power to weapons/shields/engines (7/8/9/0) | `UnitySpaceApp.Embodiment.cs`, `.Broadsides.cs`, `.Boarding.cs` | the same names `.cpp` | same |
 | Collisions | `UnitySpaceApp.Collisions.cs` | `UnitySpaceApp.Collisions.cpp` | same |
 | Course and lanes (N), haulers | `UnitySpaceApp.Course.cs`, `.Lanes.cs`, `.Hauler.cs` | the same names `.cpp` | same |
@@ -135,9 +135,16 @@ entries a C# save carries.
 - **Audit:** 85 rows; clean runs are 80 / 0 / 5 INFO (above).
 - **Bench:** sol-idle and high-warp re-checked identical. These changes leave the Core untouched, and the 5 digests
   were identical at `ad93e37`.
-- **Still to do:** the Shipping package, its co-op smoke and the `run.ps1 -Force` redeploy. The machine's low-memory
-  guard stopped that run on 2026-11-04. `C:\Apps\SpaceGod` still holds `ad93e37`; its window title reads
-  "SpaceGod". Writing C# delegate names from C++ would add nothing a load uses.
+- **Still to do** (each is an open ticket, nothing here is claimed as passed):
+  - The Shipping package, `tools/package.ps1 -Configuration Shipping -Verify` (US-T1105).
+  - The co-op smoke on that package, `tools/play.ps1 -Mode coop-smoke -PackageDir Builds/Cpp/Windows`, its result to be
+    recorded here (US-T1110).
+  - The redeploy with `run.ps1 -Redeploy` to the one flat Release copy (US-T1115, US-T1127). The old `C:\Apps\SpaceGod`
+    install is superseded by it.
+  - The co-op smoke runs added since (seats script, Fly this together, rewind with several kept fights: US-T1117, US-T1132
+    to US-T1134, US-T1139, US-T1140) and the owner's playthrough (US-T1098, US-T1129).
+
+  Writing C# delegate names from C++ would add nothing a load uses.
 
 ## Recording through MindAttic.Media.Capture (US-T72)
 
