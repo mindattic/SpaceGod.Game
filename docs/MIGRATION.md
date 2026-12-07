@@ -1,13 +1,23 @@
 # Unity.SpaceGod → Unreal.SpaceGod migration
 
+> **Status today.** The race is over (docs/RACE.md, US-T69): this repo, `SpaceGod.Game` (named `SpaceGod` until US-T451),
+> is the C++ track alone. The translation rules and Core sections below still describe how `Cpp/Source/SpaceGodCore/`
+> is built and are the rule for any new port. The C# track (the `CSharp/` folder, `Bench.CSharp`, UnrealSharp, the
+> packaging and co-op notes written for it) lives in the archived repos SpaceGod.Unreal.CSharp and SpaceGod.Unity.CSharp,
+> kept as history; the sections about it are a record, not instructions for this checkout. In this checkout there is no
+> `CSharp/`, `Bench/CSharp` or `tools/build-managed.ps1`; the Bench is `Bench/Cpp` run by `tools/bench.ps1 -Track Cpp`
+> (the only value), and the packaged exe is `Builds/Cpp/Windows/SpaceGod.exe`, not `Unreal.SpaceGod.Cpp.exe` (see
+> `tools/package.ps1`). The Bench's expected digests are re-recorded from the C++ Core when a simulation change moves
+> them (`Bench/expected-digests.json`).
+
 Goal (US-T4): a **perfect replica of Unity.SpaceGod in Unreal Engine 5.8, built twice** — once in native C++,
 once in C# — both **co-op**, then raced against each other to see whether either has a real advantage.
 
 | Track | Folder | Packaged exe | Core simulation | Engine side |
 |---|---|---|---|---|
-| C++ | `Cpp/` | `Unreal.SpaceGod.Cpp.exe` | `Cpp/Source/SpaceGodCore/`: Unity.SpaceGod's Core translated file-for-file to C++20 against `Cs/Cs.h` | `Cpp/Source/SpaceGod/`: UE C++ (rendering, HUD, input, camera, co-op) |
-| C# | `CSharp/` | `Unreal.SpaceGod.CSharp.exe` | Unity.SpaceGod's own `Assets/UnitySpace/Core/**/*.cs`, compiled unchanged (as its `Tests/UnitySpace.Core` csproj does) | UnrealSharp (C# in UE5): the Runtime layer rewritten for Unreal in C# |
-| Bench | `Bench/` | `Bench.Cpp.exe`, `Bench.CSharp.exe` | Headless runners over the two Cores | Same scenarios, same seeds; compare state hashes and timings |
+| C++ (this repo) | `Cpp/` | `SpaceGod.exe` (was `Unreal.SpaceGod.Cpp.exe`) | `Cpp/Source/SpaceGodCore/`: Unity.SpaceGod's Core translated file-for-file to C++20 against `Cs/Cs.h` | `Cpp/Source/SpaceGod/`: UE C++ (rendering, HUD, input, camera, co-op) |
+| C# (archived repos) | was `CSharp/` | was `Unreal.SpaceGod.CSharp.exe` | Unity.SpaceGod's own `Assets/UnitySpace/Core/**/*.cs`, compiled unchanged (as its `Tests/UnitySpace.Core` csproj does) | UnrealSharp (C# in UE5): the Runtime layer rewritten for Unreal in C# |
+| Bench | `Bench/` | `Bench.Cpp.exe` (and `Bench.CSharp.exe` while the C# track was here) | Headless runners over the two Cores | Same scenarios, same seeds; compare state hashes and timings |
 
 The source of truth is **Unity.SpaceGod** (`D:\Projects\MindAttic\Unity.SpaceGod`, cloned next to this repo),
 plus its dependency **Unity.Shared** (`Runtime/Core`: JSON and player profiles). Faithful-port rule: reproduce
@@ -1157,7 +1167,7 @@ Core self-contained (with the .NET 10 runtime) into `<archive>/UnrealSpaceGodCSh
 folder the packaged plugin loads from (`ProjectDir/Binaries/Managed/net10.0`). `-Verify` (or `-VerifyOnly` on an
 existing package) boots the packaged exe with `-nullrhi -unattended` (+ `-SpaceGodSmoke` for CSharp) and prints its log.
 
-**Exe names.** A UE target name is a C# class name, so it cannot be `Unreal.SpaceGod.Cpp`. UAT archives a small
+**Exe names (as of US-T25; the Cpp exe is `SpaceGod.exe` now, see "Status today").** A UE target name is a C# class name, so it cannot be `Unreal.SpaceGod.Cpp`. UAT archives a small
 bootstrap launcher `<Target>.exe` next to `<Target>/Binaries/Win64/<Target>.exe` (the real game). The launcher reads
 the real exe's relative path from an embedded resource, not from its own name, and the real exe finds its content
 from its own folder and its compiled-in project name, so the script **renames the launcher** to

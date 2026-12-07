@@ -3,6 +3,22 @@
 > **Concluded (US-T69):** the recommendation below was followed. The C++ track was promoted to this repo, `SpaceGod`;
 > the C# and original-Unity copies are kept archived, unchanged, as the losing candidates.
 
+**Status today (read this before reusing a number or a command below).** This page is a record of one measurement, taken
+on 2026-11-04 at `30a963b`; the figures are not refreshed.
+
+- This repo is now `SpaceGod.Game` (named `SpaceGod` until US-T451) and is C++ only. The C# candidates,
+  SpaceGod.Unreal.CSharp and SpaceGod.Unity.CSharp, are archived repos kept only as history. There is no `CSharp/`
+  folder and no `Bench.CSharp` here, so the C# side of every command below (`-Track CSharp`, `-Track Both`, `-DotNet`)
+  no longer exists: `tools/bench.ps1`, `tools/package.ps1`, `tools/play.ps1` and `tools/race.ps1` accept `-Track Cpp`
+  only (kept for old command lines). The game exe is `Builds/Cpp/Windows/SpaceGod.exe` (the commands below name the old
+  `Unreal.SpaceGod.Cpp.exe`).
+- The "keep it building as the parity check" advice under the verdict was not followed; the C++ Core is the reference now
+  and `Bench/expected-digests.json` is re-recorded from it when a simulation change legitimately moves it.
+- The Bench digests quoted below (`B30509691F52C9E0` and the rest) were the ones at that commit. They have since been
+  re-recorded; the current ones are in `Bench/expected-digests.json`.
+- Still here: `tools/race.ps1` (the in-game race tour, `-Runs`, `-PackageDir`, `-Out`), `tools/play.ps1 -Mode coop-smoke`,
+  `tools/imgdiff.py` and `docs/race-quiet-stats.csv`. `Builds/Race/quiet/` is gitignored and was not kept.
+
 Unreal.SpaceGod is Unity.SpaceGod remade in Unreal Engine 5.8 twice (docs/MIGRATION.md):
 
 - **C++** (`Cpp/`): the original's Core translated file for file into C++20 and kept bit-identical to it, the Runtime
@@ -57,7 +73,7 @@ pinned by commit) with its build-time and packaging workarounds.
 Runtime unchanged, so it is the reference the C++ translation is checked against: the Bench's five digests compare the
 C++ Core with the original's own code bit for bit, and the C# game shows what the original's Runtime does on Unreal
 whenever the C++ track's behaviour is in doubt. Keep it building as that parity check (it needs no translation, only its facade kept in step),
-not as a second game to finish features in.
+not as a second game to finish features in. (Superseded: US-T69 archived the C# repos instead.)
 
 ## Quiet-machine statistics (US-T60)
 
@@ -637,6 +653,8 @@ stops updating the rest of the frame.
   AssemblyLoadContext in the running editor; the C++ track rebuilds and relinks a module (Live Coding in the editor).
 
 ## Reproduce
+
+The block is as it was at the race; only the `-Track Cpp` lines still run (see "Status today" at the top).
 
 ```powershell
 tools/bench.ps1 -Track Both                                # headless (Bench/README.md); interleave rounds by hand

@@ -185,7 +185,7 @@ the surrogate would not train or the gap is not finite.
 
 ## Knobs
 
-All are registered with `TuningScope::Simulation`.
+All are registered with `TuningScope::Simulation` through `Tuning::Knob("light", ...)`, so the full key is `tune.light.<name>` (for example `tune.light.distillDays`) on the Developer screen; the table gives the short name.
 
 | Name | Default | Range | Unit | Meaning                                                                                                           |
 |---|---|---|---|-----------------------------------------------------------------------------------------------------------------------------------|

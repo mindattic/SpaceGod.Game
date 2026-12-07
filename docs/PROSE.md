@@ -137,7 +137,7 @@ invent a stub entity); the exporter drops any it cannot resolve and says how man
 The Hub's graph view still keys nodes by name (PRS-T916), so same-named entities (two pilots called alike, a hundred
 "Earth Orbital Cab"s) are one graph node there; the leak check compares in those terms.
 
-The CLI does the same by hand: `prose --universe-import D:\Projects\MindAttic\SpaceGod\Data\Prose\spacegod.universe.json
+The CLI does the same by hand: `prose --universe-import D:\Projects\MindAttic\SpaceGod.Game\Data\Prose\spacegod.universe.json
 --replace`, `prose --universe-export spacegod <path>`.
 
 ## 3. Querying it from a session here

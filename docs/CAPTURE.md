@@ -4,8 +4,9 @@
 
 
 The one spec all three copies follow: SpaceGod.Unity.CSharp (the reference, written here first),
-SpaceGod.Unreal.CSharp and SpaceGod. A copy that differs from this file is wrong. Change it here first,
-then in the other two.
+SpaceGod.Unreal.CSharp and this repo, SpaceGod.Game (the C++ copy, named SpaceGod until US-T451). A copy that differs
+from this file is wrong. Change it here first, then in the other two. The sections below name this copy's own code in
+"C++ code points" (section 3); the file and line points in "Unity code points" are the reference copy's.
 
 Capture is a development tool for footage (trailers, devlogs, bug repro). It is **off unless `-capture` is literally
 on the command line**: a plain launch is a plain launch in every copy, nothing is auto-loaded and there is no
@@ -22,7 +23,7 @@ digests stay identical, and the co-op smoke stays 15/15.
 | `-capture video 8h` | Stops recording after that long (MindAttic.Media.Capture's shut-off valve can stop it sooner). |
 | `-capture-config <path>` | The player's own capture.json, used **instead of** the game's shipped defaults (section 4). |
 | `-demo` with `-capture` | The scripted tour (CaptureRunner/SceneTour) plays and quits as before; with `-capture` on, each tour stop's screenshot goes through MindAttic.Media.Capture (`ScreenshotAsync(<stop name>)`) into the session folder. Without `-capture` the tour still plays, with no screenshots. |
-| `-capture` and saves | Autosave is off while `-capture` (or `-demo`) is on, as before (UnitySpaceApp.Saves `InitSaves`). Manual saves still work and raise `game-saved`. |
+| `-capture` and saves | Autosave is off while `-capture` (or `-demo`) is on, as before (`UnitySpaceApp.Saves.cpp`, `autosaveEnabled`). Manual saves still work and raise `game-saved`. The rewind ring (docs/REWIND.md) is off too, as with `-norewind` (`UnitySpaceApp.Rewind.cpp`, `rewindEnabled`). |
 | `-preview` or `-preview=<ticket>` with `-demo -capture` | Unreal copies only (US-T695): the tour makes a preview set at its start (`capture set new`, titled "SpaceGod tour" and the date, tagged with the ticket when given), puts each stop's screenshot into it captioned with the stop's name, and opens the set in MindAttic.Media.Viewer when the tour quits. Without `-preview` the tour behaves as above. The `sg.Shot [caption]` console command takes a screenshot into the same current set (made on first use), so a bug can be filed with a set. |
 | `-capturedir=<dir>` | Unreal copies only, kept for tools/play.ps1: where their tour PNGs also go. Not a MindAttic.Media.Capture flag. |
 | `-RenderOffScreen` with `-capture` | This copy only (US-T163): no window opens, the GPU still renders; the game reads its frames back and feeds them to the capture host, so video, screenshots, markers and events work as with a window (`tools/play.ps1 -Offscreen`; [README.md](../README.md), "Recording"). `-capture-source=frames` does the same with a window; `-capture-source=window` forces window capture. `-nullrhi` renders nothing, so it has no images. |
@@ -49,8 +50,9 @@ frame: no held or dropped frames, and a slow lossless encoder slows the game dow
 ## 2. Output
 
 - Root: `R:\MindAttic\Media\Capture\{RepoName}\`. If `R:` is missing: `%USERPROFILE%\Videos\MindAttic\Capture\{RepoName}\`.
-- `{RepoName}` is the copy's own repo name: `SpaceGod.Unity.CSharp`, `SpaceGod.Unreal.CSharp`, `SpaceGod`,
-  so the three never write into one folder. Unity stamps it into `StreamingAssets/mindattic-capture-app.txt` at build time.
+- `{RepoName}` is the copy's own capture name: `SpaceGod.Unity.CSharp`, `SpaceGod.Unreal.CSharp`, `SpaceGod` (this copy:
+  `Cpp/Config/DefaultGame.ini`, `[/Script/MindAtticMediaCapture.MindAtticCaptureSettings]`, US-T692), so the three never
+  write into one folder. Unity stamps it into `StreamingAssets/mindattic-capture-app.txt` at build time.
 - Per session, MindAttic.Media.Capture's standard layout: the session video (`.mkv`, `.mp4`), every screenshot, clip and
   replay (`.png`, `.mp4`), a `.json` sidecar beside each file, `session.json` (the manifest, with every marker as a
   chapter), `{RepoName}_{start}.log` and `.stats.csv`.
@@ -127,6 +129,20 @@ the polled ones in this order: `system-arrival`, `time-warp`, `player-ship-destr
 | `coop-joined` | Coop/CoopPeer.cs:630 |
 | polled events, `star-discovered`, `war-declared`, `peace` | CaptureEvents.cs |
 
+**C++ code points** (`Cpp/Source/SpaceGod/`, this repo):
+
+| Hook | Code point |
+|---|---|
+| `CaptureEvents::Attach` / `Detach` | `UnitySpaceApp.cpp` (end of startup; again on every `GalaxyRebuilt`) / `UnitySpaceAppActor.cpp` |
+| `Tick` | `UnitySpaceAppActor.cpp` (after the app's update) |
+| hotkeys | `UnitySpaceApp.cpp` (`CaptureEvents::Hotkeys(Input)`); `Input/InputState.cpp` (Alt+F9/F10/F11) |
+| `hail` | `UnitySpaceApp.cpp` |
+| `gate-departure` | `UnitySpaceApp.Main2.cpp` (`CaptureEvents::GateDeparture`) |
+| `game-saved` / `game-loaded` | `UnitySpaceApp.Saves.cpp` |
+| `trade` | `UI/Hud.Boards.cpp` (buy and sell) |
+| `coop-resync`, `coop-left`, `coop-joined` | `Coop/CoopPeer.cpp` |
+| polled events, `star-discovered`, `war-declared`, `peace` | `CaptureEvents.cpp` |
+
 Contracts are not in the catalogue. The game has no single seam for accepting or completing a contract that a player
 would film. Add one here first if it is wanted.
 
@@ -134,7 +150,8 @@ would film. Add one here first if it is wanted.
 
 Every copy ships the same `capture.json`:
 - Unity: `Assets/StreamingAssets/SpaceGod.capture.json`, which a player build puts in `<exe>_Data/StreamingAssets/`;
-- Unreal: the packaged game's `<Project>/Content/Capture/SpaceGod.capture.json`, staged as a non-UFS file, or beside
+- Unreal: the packaged game's `<Project>/Content/Capture/SpaceGod.capture.json` (this repo: `Cpp/Content/Capture/`,
+  named by `DefaultsFile` in `Cpp/Config/DefaultGame.ini` and staged by `DirectoriesToAlwaysStageAsNonUFS`), or beside
   the exe.
 
 **When it applies:** only while `-capture` is on and no `-capture-config` was given. The game loads it into the capture
@@ -172,13 +189,15 @@ those before game code can add to them, and only the game's input can stop the p
 
 **Why Alt, not Ctrl:**
 - F9 (take-charge picker), F10 (fleet), F11 (clear screen) and F12 (hail) are game keys.
-- Ctrl is a game key too. Holding it is `Slow`, and pressing it is `DropMine`, so Ctrl+F9 would drop a mine in battle
-  before the screenshot.
-- Alt alone is bound to nothing; the game reads it only as part of Shift+Alt+K (sky back).
+- Ctrl is a game key too. Holding it is `Slow` (and the roll's modifier), so Ctrl+F9 would act as a game chord. The mine
+  is Ctrl+M (`DropMine`).
+- Alt with an F key is free. In this copy Left Alt held is the fighter's drift and Right Alt held the flip (US-T996), so
+  tapping F9 to F11 while holding Alt also moves a flown hull as those holds do; the game reads Alt otherwise only in
+  chords such as Shift+Alt+K (sky back) and Alt+1-9 (fire groups).
 
-**While capture is running and Alt is held:** F9, F10 and F11 do only the capture command. The picker, fleet screen
-and clear screen do not toggle, because `InputState` clears `TogglePicker`, `ToggleFleet` and `ClearScreen` on that
-frame.
+**While capture is running and Alt (either) is held:** F9, F10 and F11 do only the capture command. The picker, fleet
+screen and clear screen do not toggle, because `InputState` clears `TogglePicker`, `ToggleFleet` and `ClearScreen` on
+that frame.
 
 **Without capture:** Alt+F9/F10/F11 behave exactly as before; Alt is ignored and the plain key acts.
 
@@ -204,16 +223,18 @@ other peers.
 
 ## 7. Scripted check
 
-`tools/coop-smoke.ps1 -CaptureHost` (Unity) runs the co-op smoke with `-capture video` on the host, so one scripted
-session raises most of the catalogue on the host: `coop-joined`, `coop-resync`, `trade`, `system-arrival` (the party trip),
+`tools/play.ps1 -Mode coop-smoke -CaptureHost` (this copy; the Unity copy has `tools/coop-smoke.ps1 -CaptureHost`) runs
+the co-op smoke with `-capture video` on the host, in a 960x540 window rather than headless, so one scripted session
+raises most of the catalogue on the host: `coop-joined`, `coop-resync`, `trade`, `system-arrival` (the party trip),
 `game-loaded`, `time-warp` and `coop-left`. The smoke's hail is the client's, so `hail` is raised on the client, not
-the host (only the peer whose player hailed raises it). The Unreal copies give their own smoke the same switch.
+the host (only the peer whose player hailed raises it). The Unreal copies give their own smoke the same switch (here `Smoke/SpaceGodSmoke.cpp` is the in-game side).
 
 ## 8. Proof
 
 Each copy, after a change to anything here:
-- **Bench:** the Bench's five digests.
-- **Audit:** 80 PASS, 0 FAIL, 5 INFO.
-- **Co-op smoke:** 15/15.
+- **Bench:** the Bench's five digests (`tools/bench.ps1` against `Bench/expected-digests.json`).
+- **Audit:** `tools/play.ps1 -Mode audit`, no FAIL (the shared probes are the 85 that every copy runs, row for row, per
+  `tools/play.ps1`; `-AuditFacade` adds this copy's own).
+- **Co-op smoke:** `tools/play.ps1 -Mode coop-smoke`, every check passing.
 - **Recording:** a short `-demo -capture video screen 10` run. Its session folder must hold the `.mkv`/`.mp4`, the
   PNGs, the sidecars and a `session.json` with markers. Its log must have `[capture] event` lines.

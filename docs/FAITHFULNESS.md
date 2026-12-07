@@ -1,5 +1,14 @@
 # Faithfulness audit: both remakes against Unity.SpaceGod (US-T48)
 
+> **Status today.** This page is the audit as it stood on 2026-11-03 and 2026-11-04, while both tracks lived in one
+> repo. The race is over (docs/RACE.md, US-T69): this repo, `SpaceGod.Game`, is the C++ track alone, and the C# track
+> (`CSharp/`, its `FeatureAudit.cs`, `-Track CSharp`) lives in the archived SpaceGod.Unreal.CSharp repo. Read the C#
+> columns and counts as history. What still runs here: `tools/play.ps1 -Mode audit` (`-Track` accepts `Cpp` only), the
+> probes in `Cpp/Source/SpaceGod/Smoke/FeatureAudit*.cpp` (their count has grown past the 47 and 91 below: the shared
+> probes are 85, row for row with the C# copies, and `-AuditFacade` adds the C++ copy's own, per `tools/play.ps1`), and the
+> Bench's five digests against `Bench/expected-digests.json`. Features added since (co-op seats, relics, rewind, the
+> machines-only embodiment of US-T1152 and the rest) are not in the checklist; docs/SPEC.md is the current feature list.
+
 The goal is a perfect replica of Unity.SpaceGod in C++ (`Cpp/`) and in C# (`CSharp/`). This audit checks every feature
 the original ships against both tracks. The checklist comes from the original's `docs/USER_STORIES.md` (the 166 closed
 feature stories and the fixes that changed behaviour), `Core/GameManual.cs` (its 14 chapters), `Core/ControlsHelp.cs`
@@ -38,7 +47,7 @@ wire it?), and by running it headless wherever a script can drive it.
   US-T54 draws the C# GUI through Slate as the C++ track does, at most 3.6% (Help 0.01%, galaxy map 0.02%; what is
   left is world labels and lines, MIGRATION.md "Visual parity").
 
-## The binding audit (`tools/play.ps1 -Track <Cpp|CSharp> -Mode audit`)
+## The binding audit (`tools/play.ps1 -Track <Cpp|CSharp> -Mode audit`; today `tools/play.ps1 -Mode audit`)
 
 `-SpaceGodAudit` runs after the smoke. `CSharp/Script/.../Runtime/Audit/FeatureAudit.cs` and
 `Cpp/Source/SpaceGod/Smoke/FeatureAudit.cpp` run the same probes, in the same order, with the same ids. Each

@@ -8,8 +8,15 @@ declares its fields once, with `SG_SERIALIZE`. This document says what each port
 integration ticket can add the registrations across Core.
 
 Files: `Persistence/Serializable.h` (the one-line friend macro), `Persistence/ObjectGraph.h/.cpp` (registry, codecs,
-writer, reader), `Persistence/SaveGame.h/.cpp` (save file, slots, DEFLATE), `Persistence/Profiles.h/.cpp`.
+writer, reader), `Persistence/SaveGame.h/.cpp` (save file, slots, DEFLATE), `Persistence/Profiles.h` and
+`Persistence/PersistenceProfiles.cpp`, and `Persistence/Registrations/` (every other type, section 9).
+`Persistence/RewindRing.*`, `InterventionLog.*` and `HoldRewind*.h` build on the same graph for rewind (docs/REWIND.md).
 Worked examples: the registrations at the bottom of `Law/Law.cpp`, `Law/Outlaws.cpp` and `Persistence/SaveGame.cpp`.
+
+"The C# build" below means the original Unity.SpaceGod Core and the archived candidate repos (SpaceGod.Unreal.CSharp,
+SpaceGod.Unity.CSharp; docs/RACE.md). They are not in this repo: the `CSharp/` paths named in sections 11 and 3 are in
+those repos, and the cross-track proofs there were made while both tracks were live. This repo reads and writes the
+format the same way.
 
 ## 1. The format (identical in both builds)
 
@@ -33,9 +40,11 @@ types in the same order and numbers entries the same way, so with complete regis
 (delegates aside, section 5). Writing compacts every dictionary and set it passes (cleared and refilled in its own
 order), as the C# does, so a save never forks the timeline.
 
-The save file (`SaveGame`) is `string "USS-SAVE"`, `int32 Format 1`, the header (slot, label, `SavedUtc.ToBinary()`,
-`SimJd`, active system, piloted ship, credits), then the object graph compressed with **raw DEFLATE** (RFC 1951:
-.NET's `DeflateStream`, no zlib/gzip header). See section 7.
+The save file (`SaveGame`) is `string "USS-SAVE"`, `int32 Format 2`, the header (slot, label, `SavedUtc.ToBinary()`,
+`SimJd`, active system, piloted ship, credits, and since format 2 the setup string, `SaveHeader::Setup`, US-T247: how the
+game began, for Load Game's line), then the object graph compressed with **raw DEFLATE** (RFC 1951: .NET's
+`DeflateStream`, no zlib/gzip header). A format 1 save (no setup string) still loads; `ObjectGraph`'s own `Version` is
+still 1. See section 7.
 
 ## 2. What every serialisable class declares
 
@@ -203,15 +212,18 @@ base chains and orders fields once all registrations have run.
 
 ## 9. The registrations as built (US-T36)
 
-All in `Persistence/Registrations/` (new files, so the folders' own `.cpp` files stay as ported):
+All in `Persistence/Registrations/` (new files, so the folders' own `.cpp` files stay as ported). The counts below are
+those at US-T36; types added to the Core since have their registrations written by hand beside them:
 
-- `<Folder>.cpp` (Combat, Economy, Embodiment, Events, Information, Infrastructure, Root, Sensors, Systems): every type a
-  save reaches from `SaveData` (through every field's type, generic arguments, array elements and every implementer of
-  an interface a field is declared as): 262 types (66 enums, 23 structs, 1 interface, 172 classes), each listing every C#
-  instance field by .NET name. **Generated** from `Unity.SpaceGod.Core.dll`'s metadata (reflection over the C# build, the
-  same `GetFields(Instance | Public | NonPublic | DeclaredOnly)` FieldsOf uses); Law, Outlaws and SaveGame keep their
-  hand-written registrations in their own `.cpp`. Checked by a probe that resolves every registered field's key and
-  declared .NET type in the C++ build and diffs them against the C# metadata: all 2,285 fields match.
+- One file per area: `Combat.cpp`, `EconomyRegistrations.cpp`, `EmbodimentRegistrations.cpp`, `Events.cpp`,
+  `Information.cpp`, `InfrastructureRegistrations.cpp`, `Root.cpp`, `SensorsRegistrations.cpp`, `Systems.cpp`: every type
+  a save reaches from `SaveData` (through every field's type, generic arguments, array elements and every implementer of
+  an interface a field is declared as): 262 types at US-T36 (66 enums, 23 structs, 1 interface, 172 classes), each
+  listing every C# instance field by .NET name. **Generated** from `Unity.SpaceGod.Core.dll`'s metadata (reflection over
+  the C# build, the same `GetFields(Instance | Public | NonPublic | DeclaredOnly)` FieldsOf uses); Law, Outlaws and
+  SaveGame keep their hand-written registrations in their own `.cpp`. Checked then by a probe that resolved every
+  registered field's key and declared .NET type in the C++ build and diffed them against the C# metadata: all 2,285
+  fields matched.
 - `Registrations.h`: `SG_TUPLE` for the C++ structs that stand for C# value tuples (`Appraisal::Reason`,
   `InterstellarTraffic::AtGateEntry`/`ExpeditionWanted`, `InterstellarWars::TakenGate`, `Statecraft::FactionPair`/`WarBegun`,
   `War::LanePass`: they save as `System.ValueTuple`N`), and helpers for fields declared as a type the C++ member does not
@@ -312,11 +324,13 @@ saves load and are repaired the same way. Decks no visit holds are rebuilt fresh
 
 ## 12. Shipped defaults (US-T512)
 
-`Cpp/Content/Settings/shipped-defaults.json` is a flat JSON object of setting key to the text the setting writes in a
-profile (`GameSetting::Format`). `GameSettingsHost::Bind` reads it and calls `SettingsRegistry::ApplyShippedDefaults`
-before binding the profile, so each key it names ships as that setting's default while a value the player chose still
-stands over it. With no file the declared defaults stand; a damaged file is logged and ignored. The file is staged
-beside the paks (`DirectoriesToAlwaysStageAsNonUFS`, `Settings`).
+`Content/Settings/shipped-defaults.json` (under `Cpp/`) is a flat JSON object of setting key to the text the setting
+writes in a profile (`GameSetting::Format`). `GameSettingsHost::Bind` reads it and calls
+`SettingsRegistry::ApplyShippedDefaults` before binding the profile, so each key it names ships as that setting's
+default while a value the player chose still stands over it. With no file the declared defaults stand; a damaged file is
+logged and ignored. The file is staged beside the paks (`DirectoriesToAlwaysStageAsNonUFS`, `Settings`, in
+`Cpp/Config/DefaultGame.ini`). **No such file is committed today**, so every setting ships at its declared default until
+`sg.Settings lockin` writes one.
 
 `sg.Settings lockin [group|key]` writes every setting there that is not at its default (all of them when none is
 named) into the file and makes it the default, forgetting it in the profile; `sg.Settings unlock <group|key|all>`

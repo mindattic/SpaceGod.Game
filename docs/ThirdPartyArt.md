@@ -282,8 +282,8 @@ The ISS and Tiangong (`CrewedStation`) keep their real shapes: they are real sta
 
 ## The kit part catalogue (US-T763)
 
-`Data/ModularParts.json` indexes every modular part of the three kits: the parts of each `*Modules.fbx` (USC's 18 sets,
-Star Sparrow's 8 parts, Space Station Creator's 4 sets), 298 in all. It holds names and numbers only, nothing of the art,
+`Data/ModularParts.json` indexes every modular part of the three kits: the parts of each `*Modules.fbx` (USC's 16 sets that
+have one, 225 parts; Star Sparrow's 8 parts; Space Station Creator's 4 sets, 65 parts), 298 in all. It holds names and numbers only, nothing of the art,
 so it is committed; it is the catalogue the seeded hull assembler (US-T765) picks from. Rebuild it on a machine with the
 packs extracted with `tools/index-kit-parts.ps1` or the console command `sg.IndexKitParts [blender=<exe>]` (both run
 `tools/index_kit_parts.py` in Blender 3.3+, the command as a hidden low-priority child process).
