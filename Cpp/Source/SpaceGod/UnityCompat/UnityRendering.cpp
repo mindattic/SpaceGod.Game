@@ -892,6 +892,9 @@ namespace SpaceGod::UnityCompat
 			cs::String Path;
 			TArray<uint8> Bytes;
 			std::atomic<bool> Done{ false };
+			/// The streamable load (a texture or a model's meshes): done once it has completed, without waiting for its
+			/// delegate, which the StreamableManager holds back to the next engine tick (s.StreamableDelegateDelayFrames).
+			TSharedPtr<FStreamableHandle> Handle;
 		};
 
 		std::vector<std::shared_ptr<PendingLoad>>& PendingLoads()
@@ -913,7 +916,7 @@ namespace SpaceGod::UnityCompat
 			{
 				FSoftObjectPath asset(ToF(ObjectPath(path)));
 				if (!FPackageName::DoesPackageExist(asset.GetLongPackageName())) return nullptr;
-				Streamable().RequestAsyncLoad(asset, FStreamableDelegate::CreateLambda([load] { load->Done = true; }), priority);
+				load->Handle = Streamable().RequestAsyncLoad(asset, FStreamableDelegate::CreateLambda([load] { load->Done = true; }), priority);
 				break;
 			}
 			case ResourceType::GameObject:
@@ -923,7 +926,7 @@ namespace SpaceGod::UnityCompat
 				if (it == specs.end()) return nullptr;
 				TArray<FSoftObjectPath> parts;
 				for (const auto& part : it->second.Parts) parts.Add(FSoftObjectPath(part.Mesh));
-				Streamable().RequestAsyncLoad(parts, FStreamableDelegate::CreateLambda([load] { load->Done = true; }));
+				load->Handle = Streamable().RequestAsyncLoad(parts, FStreamableDelegate::CreateLambda([load] { load->Done = true; }));
 				break;
 			}
 			default:
@@ -947,10 +950,15 @@ namespace SpaceGod::UnityCompat
 	void Resources::Pump()
 	{
 		auto& pending = PendingLoads();
+		// US-T1164: frames stepped within one engine tick (the smoke and the audit step the app themselves) get no engine
+		// async-loading pass, so the loads are pumped here, a few ms a frame.
+		static uint64 lastEngineFrame = ~0ull;
+		if (!pending.empty() && GFrameCounter == lastEngineFrame && IsAsyncLoading()) ProcessAsyncLoading(true, false, 0.005);
+		lastEngineFrame = GFrameCounter;
 		std::vector<std::shared_ptr<PendingLoad>> done;
 		for (auto it = pending.begin(); it != pending.end();)
 		{
-			if ((*it)->Done)
+			if ((*it)->Done || ((*it)->Handle && ((*it)->Handle->HasLoadCompleted() || (*it)->Handle->WasCanceled())))
 			{
 				done.push_back(*it);
 				it = pending.erase(it);
