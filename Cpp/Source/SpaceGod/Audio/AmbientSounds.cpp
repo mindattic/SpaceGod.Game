@@ -247,17 +247,19 @@ namespace SpaceGod::Audio::AmbientSounds
 
 		SoundClip SuitBed()
 		{
-			// A person in a pressure suit: slow breathing (in bright, out longer and darker, twice a loop), the suit's fan and
-			// the radio's faint hiss.
-			NoiseGen in(115), out(116), fan(117), hiss(118);
+			// US-T1158: a humanoid repair robot on the plating (machines only, US-T1152), not a person breathing in a suit: its
+			// power cell's low hum, two short servo whirs as it shifts its weight (twice a loop), its cooling fan and the
+			// radio's faint hiss.
+			NoiseGen whirA(115), whirB(116), fan(117), hiss(118);
 			return FinishLoop(Fill([&](double t)
 			{
 				const double c = std::fmod(t, 4.0);
 				auto bell = [](double x) { const double s = std::sin(3.141592653589793 * std::clamp(x, 0.0, 1.0)); return static_cast<float>(s * s); };
-				const float inhale = c < 1.4 ? bell(c / 1.4) : 0.0f;
-				const float exhale = c >= 1.7 && c < 3.6 ? bell((c - 1.7) / 1.9) : 0.0f;
-				const float breath = in.Band(0.45f, 0.12f) * 1.1f * inhale + out.Band(0.25f, 0.05f) * 1.4f * exhale;
-				return breath + Sin(220.0, t) * 0.04f + Sin(440.0, t) * 0.015f + fan.Low(0.2f) * 0.08f + hiss.Band(0.9f, 0.5f) * 0.02f;
+				const float shiftA = c >= 0.3 && c < 0.75 ? bell((c - 0.3) / 0.45) : 0.0f;
+				const float shiftB = c >= 2.2 && c < 2.8 ? bell((c - 2.2) / 0.6) : 0.0f;
+				const float servo = (Sin(310.0 + 140.0 * shiftA, t) * 0.05f + whirA.Band(0.6f, 0.2f) * 0.25f) * shiftA
+					+ (Sin(260.0 + 110.0 * shiftB, t) * 0.05f + whirB.Band(0.55f, 0.2f) * 0.25f) * shiftB;
+				return servo + Sin(120.0, t) * 0.05f + Sin(240.0, t) * 0.015f + fan.Low(0.2f) * 0.08f + hiss.Band(0.9f, 0.5f) * 0.02f;
 			}), "AmbientSuit", 0.5f);
 		}
 
@@ -326,7 +328,7 @@ namespace SpaceGod::Audio::AmbientSounds
 			case EmbodimentKind::Fighter: p.Inside = Ambient::Interior::Cockpit; fallback = 0.15; break;
 			case EmbodimentKind::Satellite: p.Inside = Ambient::Interior::Cockpit; fallback = 0.05; break;
 			case EmbodimentKind::Mech: p.Inside = Ambient::Interior::Cockpit; fallback = 0.25; break;
-			default: p.Inside = Ambient::Interior::Suit; break; // a repair worker, an ejected pilot, a marine
+			default: p.Inside = Ambient::Interior::Suit; break; // a repair robot (US-T1152: people are not held)
 			}
 			const bool flies = seat->Kind() == EmbodimentKind::Ship || seat->Kind() == EmbodimentKind::Fighter;
 			p.HullMassScale = flies && flown > 0 ? FlightFeelProfile::MassScale(flown) : fallback;
