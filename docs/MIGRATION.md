@@ -1157,6 +1157,21 @@ Shipping package runs (54-55 digests each, all identical; the client at most 163
 **Not co-op yet**, after this: nothing the player does writes the Core outside the frames that the smoke or a read of
 the ported app has found; seats in a fight retaken by position and `-CoopNoHostReload` stay as above.
 
+### Co-op seats in both scales (US-T1134)
+
+`play.ps1 -Mode coop-smoke -CoopScript seats -CoopScale gameplay|realistic` puts host and client in that scale before
+step 1. Scale is local to each machine, not a shared request: each peer sets its own, and the script checks both did.
+Run at 65e29a7 (2026-12-07), one run per scale:
+
+```
+gameplay:  [host] seats: scale gameplay on the host at frame 1     [client] seats: scale gameplay on the client at frame 510
+           [host] seats: summary 4/4                               [client] seats: summary 4/4
+realistic: [host] seats: scale realistic on the host at frame 1    [client] seats: scale realistic on the client at frame 557
+           [client] seats: step 120 waited 80 frames for the scale (to frame 696)
+           [host] seats: summary 4/4                               [client] seats: summary 4/4
+both:      every digest identical: True; no DESYNC: True; every step passed (both peers): True; both peers in the asked-for scale: True
+```
+
 ## Packaging (US-T25)
 
 `tools/package.ps1 -Track Cpp|CSharp [-Configuration Development|Shipping] [-Verify]` builds the editor target (the
