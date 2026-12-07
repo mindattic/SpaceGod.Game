@@ -28,6 +28,7 @@
 #include "BodyDefinition.h"
 #include "Combat/Battle.h"
 #include "Combat/CombatState.h"
+#include "Combat/Fighters.h" // US-T1103: a flown craft's stick, for the digest
 #include "Combat/LaneInterdictors.h" // US-T983
 #include "Combat/PilotCareer.h" // US-T1136
 #include "Combat/TacticalWriteBack.h" // US-T1138
@@ -769,7 +770,32 @@ namespace SpaceGod
 			for (const auto& u : b->Units)
 				sb += cs::Cat("unit ", u->Id, u->Present() ? " p " : " - ", Wire::D(u->Pos.X), " ", Wire::D(u->Pos.Y), " ", Wire::D(u->Pos.Z), " ",
 					u->Combat != nullptr ? Wire::D(u->Combat->Hull) : cs::String("-"), u->PlayerFlown ? " pf" : "", "\n");
+			// US-T1103: every craft a player flies and every gun a player mans in it, in unit and mount order (the dictionaries'
+			// own order is a hash's): its seat, where it is and points, and its hull.
+			int bi = IndexOfRef(world->War->Battles, b);
+			for (int ui = 0; ui < b->Units.Count(); ui++)
+			{
+				const auto& u = b->Units[ui];
+				cs::String hull = u->Combat != nullptr ? Wire::D(u->Combat->Hull) : cs::String("-");
+				cs::Ref<FighterControl> stick;
+				if (b->Flown.TryGetValue(u, stick) && stick != nullptr)
+					sb += cs::Cat("flown ", u->Id, " F ", bi, " ", ui, " ", Wire::D(u->Pos.X), " ", Wire::D(u->Pos.Y), " ", Wire::D(u->Pos.Z), " ",
+						Wire::D(stick->Aim.X), " ", Wire::D(stick->Aim.Y), " ", Wire::D(stick->Aim.Z), " ", Wire::D(stick->Throttle), " ", hull, "\n");
+				if (u->Combat == nullptr) continue;
+				for (int m = 0; m < u->Combat->Subsystems.Count(); m++)
+				{
+					cs::Ref<MountControl> hands;
+					if (!b->Manned.TryGetValue(u->Combat->Subsystems[m], hands) || hands == nullptr) continue;
+					sb += cs::Cat("manned ", u->Id, " T ", bi, " ", ui, " ", m, " ", Wire::D(u->Pos.X), " ", Wire::D(u->Pos.Y), " ", Wire::D(u->Pos.Z), " ",
+						Wire::D(hands->Aim.X), " ", Wire::D(hands->Aim.Y), " ", Wire::D(hands->Aim.Z), hands->Trigger ? " fire " : " - ", hull, "\n");
+				}
+			}
 		}
+		// US-T1103: the hold rewind as this frame runs it (in co-op the fight it keeps is the frame's, coopHrFight): a peer
+		// whose rewound fight drifts desyncs within DigestEvery frames.
+		auto kept = coopHrFight != nullptr && !coopHrFight->Over ? coopHrFight : nullptr;
+		sb += cs::Cat("hr ", HoldRewindActive() ? 1 : 0, " ", kept != nullptr ? kept->Name : cs::String("-"), " ",
+			kept != nullptr ? Wire::Hex(HoldRewindFightDigest(kept)) : cs::String("-"), "\n");
 		for (const auto& p : session->Players()) sb += cs::Cat("seat ", p.Seat, " ", session->State()->SeatIdOf(p), "\n");
 		// US-T43: the helm, as every peer flies it: who, which hull, where and how fast, its tanks and hold, the course.
 		sb += cs::Cat("helm ", coopHelmSeat, " ", Piloted.IsNone() ? -1 : Piloted.Ship->Id);
