@@ -164,9 +164,9 @@ namespace SpaceGod
 			PilotState Pilot;
 			cs::Ref<Ship> PilotShip;
 			int PilotFrame = -1;
-			/// <summary>US-T443: the fight watched before a fight born in the window replaced it (still going on), as it was at
-			/// this moment, put back with this one.</summary>
-			std::shared_ptr<HrAnchor> Also;
+			/// <summary>US-T443: the fights watched before a fight born in the window replaced each (still going on), as they
+			/// were at this moment, put back with this one (US-T1100: one per kept fight, oldest first).</summary>
+			std::vector<std::shared_ptr<HrAnchor>> Also;
 		};
 
 		/// <summary>What a resume cannot put back: who is in the fight and in what state, the seats. Any change between
@@ -590,6 +590,15 @@ namespace SpaceGod
 			std::function<void()> Fire;
 		};
 
+		/// <summary>US-T1100: a fight a born one replaced while it goes on, with the entry it was watched by then (its
+		/// EnteredT, HrNone when it was not entered with none watched before, and whether it was born then).</summary>
+		struct HrKeptFight
+		{
+			cs::Ref<Battle> Fight;
+			double EnteredT = HrNone;
+			bool Born = false;
+		};
+
 		/// <summary>The self-test's bookkeeping (sg.HoldRewind selftest).</summary>
 		struct HrSelfTest
 		{
@@ -662,10 +671,11 @@ namespace SpaceGod
 		cs::Ref<Battle> Entered;
 		double EnteredT = HrNone;
 		bool EnteredBorn = false;
-		/// <summary>US-T443: the fight watched when a fight born in the window took its place, while it goes on: still
-		/// recorded and played back, its held-back bookings still held, and put back with every resume point, so a hold
-		/// back past the new fight's start takes that one back and watches this one again.</summary>
-		cs::Ref<Battle> Prev;
+		/// <summary>US-T443: the fights watched when a fight born in the window took their place, while they go on: still
+		/// recorded and played back, their held-back bookings still held, and put back with every resume point, so a hold
+		/// back past the new fight's start takes that one back and watches the newest kept again. US-T1100: oldest first,
+		/// at most HrTuning::KeepReplacedMax.</summary>
+		std::vector<HrKeptFight> Kept;
 		/// <summary>US-T424: while a hold plays back a moment before the fight entered was born, its ships are let out of it
 		/// (their Battle cleared, so everything that reads it, the HUD's fight panels and status lines too, sees no fight);
 		/// these are put back in before anything else when the moment reached is after its start again, or the hold ends.</summary>
@@ -1252,14 +1262,15 @@ namespace SpaceGod
 		if (h.Hooked == nullptr || !h.Hooked->EndHeld) h.EndHeldSince = HrNone;
 		bool entering = false;
 		auto warHolds = [this](const cs::Ref<Battle>& b) { return b != nullptr && !b->Over && World()->War != nullptr && World()->War->Battles.Contains(b); };
-		// US-T443: the fight a born one replaced, once it is over or gone, is no longer kept.
-		if (h.Prev != nullptr && !warHolds(h.Prev)) h.Prev = nullptr;
+		// US-T443: a fight a born one replaced, once it is over or gone, is no longer kept.
+		h.Kept.erase(std::remove_if(h.Kept.begin(), h.Kept.end(), [&](const HrKeptFight& k) { return !warHolds(k.Fight); }), h.Kept.end());
 		if (fight != h.Fight)
 		{
 			bool born = fight != nullptr && fight->Seconds <= HrTuning::BornS && warHolds(fight);
 			// US-T443: a fight born while another is watched, the other still going on: both are kept (the other's tracks,
 			// resume points and held-back bookings stay), so a hold back past the new one's start takes it back.
-			bool replacing = HrTuning::UndoFightStart && HrTuning::KeepReplacedFight && born && h.Prev == nullptr && warHolds(h.Fight);
+			bool replacing = HrTuning::UndoFightStart && HrTuning::KeepReplacedFight && born && h.Kept.size() < HrTuning::KeepReplacedMax &&
+				warHolds(h.Fight);
 			if (!replacing)
 			{
 				// Another fight (or none): its tracks start now, and nothing before now can be played on from...
@@ -1273,7 +1284,8 @@ namespace SpaceGod
 			// fight that only came into view going on from now).
 			// (In co-op too: every peer sees the same fight entered at the same frame, and takes it back at the same frame.)
 			entering = HrTuning::UndoFightStart && fight != nullptr && (h.Fight == nullptr || replacing);
-			h.Prev = replacing ? h.Fight : nullptr;
+			if (replacing) h.Kept.push_back(HrKeptFight { h.Fight, h.Entered == h.Fight ? h.EnteredT : HrNone, h.Entered == h.Fight && h.EnteredBorn });
+			else h.Kept.clear();
 			h.Entered = entering ? fight : nullptr;
 			h.EnteredT = entering ? t : HrNone;
 			h.EnteredBorn = entering && born;
@@ -1284,7 +1296,7 @@ namespace SpaceGod
 		}
 		// US-T410: the bookings of the fight in view wait out the window. US-T443: while a born fight has replaced one still
 		// going on, the replaced one's stay held (it is the one with a past to undo; the newborn's are booked as they come).
-		HookHoldRewindBookings(h.Prev != nullptr ? h.Prev : fight);
+		HookHoldRewindBookings(!h.Kept.empty() ? h.Kept.front().Fight : fight);
 		HrCensus census = HrTakeCensus(fight, bodyShip, pilotFrameBody, piloting);
 		if (coop) census.Coop = CoopHoldRewindSeats();
 		// US-T424: the fight entered is no barrier (only what else changed this frame): the census before it counted none.
@@ -1356,7 +1368,8 @@ namespace SpaceGod
 			}
 		};
 		recordFight(fight, s);
-		if (h.Prev != nullptr && h.Prev != fight) recordFight(h.Prev, h.Prev->Seconds);
+		for (const auto& k : h.Kept)
+			if (k.Fight != fight) recordFight(k.Fight, k.Fight->Seconds);
 		if (piloting) h.Pilot.push_back(HrPilotPose { t, pilot(), pilotFrameBody });
 
 		// US-T424: a resume point every AnchorS even with no fight or helm (an empty one: nothing of a fight to put back), so
@@ -1364,8 +1377,9 @@ namespace SpaceGod
 		if (t >= h.NextAnchorAt)
 		{
 			h.Anchors.push_back(HrCaptureAnchor(t, fight, piloting, pilot(), ship, pilotFrameBody, heldNonHelm));
-			// US-T443: the replaced fight as it is now, put back with this one.
-			if (h.Prev != nullptr && h.Prev != fight) h.Anchors.back()->Also = HrCaptureAnchor(t, h.Prev, false, PilotState(), nullptr, -1, nullptr);
+			// US-T443: the replaced fights as they are now, put back with this one.
+			for (const auto& k : h.Kept)
+				if (k.Fight != fight) h.Anchors.back()->Also.push_back(HrCaptureAnchor(t, k.Fight, false, PilotState(), nullptr, -1, nullptr));
 			h.NextAnchorAt = t + HrTuning::AnchorS;
 			// The self-test's mark: the state this resume point holds, hashed now (it is the live state this instant).
 			if (h.Test.On && h.Test.Phase == 1 && h.Test.M < 0 && fight != nullptr && fight == h.Test.Fight)
@@ -1544,7 +1558,8 @@ namespace SpaceGod
 			Coop::CoopPeer* peer = Coop::CoopPeer::Current();
 			// US-T423: in co-op no seat but the shared helm is put back (any player's seat changed is a barrier instead).
 			h.AtPress = HrCaptureAnchor(h.LivedS, h.Fight, piloting, pilot(), piloting ? h.PilotShip : nullptr, pilotFrameBody, peer != nullptr ? nullptr : HeldNonHelm());
-			if (h.Prev != nullptr && h.Prev != h.Fight) h.AtPress->Also = HrCaptureAnchor(h.LivedS, h.Prev, false, PilotState(), nullptr, -1, nullptr); // US-T443
+			for (const auto& k : h.Kept) // US-T443
+				if (k.Fight != h.Fight) h.AtPress->Also.push_back(HrCaptureAnchor(h.LivedS, k.Fight, false, PilotState(), nullptr, -1, nullptr));
 			h.Active = true;
 			h.Releasing = false;
 			h.PressT = h.LivedS;
@@ -1695,10 +1710,11 @@ namespace SpaceGod
 			HrPlayProjectiles(h.Fight->Rounds, h.Rounds, tau, interval);
 			HrPlayProjectiles(h.Fight->Decoys, h.Decoys, tau, interval);
 		}
-		// US-T443: the fight a born one replaced plays back too (every resume point puts it back with the fight watched).
-		if (h.Prev != nullptr && h.Prev != h.Fight)
+		// US-T443: the fights born ones replaced play back too (every resume point puts them back with the fight watched).
+		for (const auto& k : h.Kept)
 		{
-			for (const auto& u : h.Prev->Units)
+			if (k.Fight == h.Fight) continue;
+			for (const auto& u : k.Fight->Units)
 			{
 				if (u == nullptr) continue;
 				auto found = h.Units.find(u.get());
@@ -1713,9 +1729,9 @@ namespace SpaceGod
 				u->Docked = p.Docked;
 			}
 			double interval = 1.0 / HrTuning::CraftHz;
-			HrPlayProjectiles(h.Prev->Missiles, h.Missiles, tau, interval);
-			HrPlayProjectiles(h.Prev->Rounds, h.Rounds, tau, interval);
-			HrPlayProjectiles(h.Prev->Decoys, h.Decoys, tau, interval);
+			HrPlayProjectiles(k.Fight->Missiles, h.Missiles, tau, interval);
+			HrPlayProjectiles(k.Fight->Rounds, h.Rounds, tau, interval);
+			HrPlayProjectiles(k.Fight->Decoys, h.Decoys, tau, interval);
 		}
 		if (!h.Pilot.empty() && IsPiloting() && World()->PilotedShip == h.PilotShip)
 		{
@@ -1805,8 +1821,9 @@ namespace SpaceGod
 			// since by any player is a barrier, so the seats are already as they were).
 			if (peer == nullptr) RestoreHoldRewindSeat(a.Seat, a.HasPilot, a.PilotShip);
 			HrRestoreFight(a);
-			// US-T443: the fight a born one replaced, as it was then (while the war still holds it).
-			if (a.Also != nullptr && a.Also->Live != nullptr && World()->War != nullptr && World()->War->Battles.Contains(a.Also->Live)) HrRestoreFight(*a.Also);
+			// US-T443: the fights born ones replaced, as they were then (while the war still holds them).
+			for (const auto& also : a.Also)
+				if (also != nullptr && also->Live != nullptr && World()->War != nullptr && World()->War->Battles.Contains(also->Live)) HrRestoreFight(*also);
 			if (a.HasPilot && IsPiloting() && World()->PilotedShip == a.PilotShip && a.PilotFrame >= 0)
 			{
 				// US-T422: in the frame it was taken in (a crossing into another body's space since is undone with it), as a
@@ -1868,7 +1885,7 @@ namespace SpaceGod
 		if (h.Entered != nullptr && h.Entered == h.Fight && best->T < h.EnteredT)
 		{
 			auto fight = h.Fight;
-			auto replaced = h.Prev; // US-T443: the fight it replaced, still going on (or null)
+			auto replaced = !h.Kept.empty() ? h.Kept.back().Fight : nullptr; // US-T443: the fight it replaced, still going on (or null)
 			// What it held back never happened now; its hooks go back to the world's (nothing left to book). US-T443: with a
 			// replaced fight the hooks are that one's, which stays watched: they stay on (its earlier bookings still wait).
 			while (!h.Bookings.empty() && h.Bookings.back().T > best->T) h.Bookings.pop_back();
@@ -1908,7 +1925,7 @@ namespace SpaceGod
 				// Its own time with it, as the resume point put it back (the marks held the newborn's clock since then).
 				h.FightSince = std::min(h.FightSince, best->T);
 			}
-			h.Prev = nullptr;
+			if (!h.Kept.empty()) h.Kept.pop_back();
 			h.Entered = nullptr;
 			h.EnteredT = HrNone;
 			h.EnteredBorn = false;
@@ -2413,7 +2430,7 @@ namespace SpaceGod
 				{
 					if (h.Fight != t.Fight) return true;
 					if (h.LivedS - h.EnteredT < 2.0) return true;
-					selfCheck(h.EnteredBorn && h.Prev == t.PrevFight, "a fight born while another is watched keeps the other (still recorded)");
+					selfCheck(h.EnteredBorn && !h.Kept.empty() && h.Kept.back().Fight == t.PrevFight, "a fight born while another is watched keeps the other (still recorded)");
 					selfCheck(h.BarrierT < t.ReplaceMarkT, "and its start is no barrier");
 					t.PrevSecondsAtPress = t.PrevFight->Seconds;
 					t.Target = t.ReplaceMarkT;

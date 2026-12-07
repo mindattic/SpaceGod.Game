@@ -53,6 +53,9 @@ public:
 		/// the other stays recorded, played back and put back with every resume point, and a hold back past the new one's
 		/// start takes it back and watches the other again. False: the new fight replacing the other is a barrier.</summary>
 		static constexpr bool KeepReplacedFight = true;
+		/// <summary>US-T1100: how many replaced fights are kept at once (KeepReplacedFight); a born fight replacing the watched
+		/// one while this many are kept replaces outright (a barrier, its tracks and resume points cleared).</summary>
+		static constexpr size_t KeepReplacedMax = 1;
 		/// <summary>US-T410: true: while held, the whole system is drawn as it was (the world clock set back for the drawing
 		/// only: planets, ships in orbit and on the lanes, gates), and put back to now on letting go.</summary>
 		static constexpr bool ViewSystemBack = true;
