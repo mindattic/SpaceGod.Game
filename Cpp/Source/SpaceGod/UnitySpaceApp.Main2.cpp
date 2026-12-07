@@ -1127,6 +1127,8 @@ namespace SpaceGod
 		bool backwards = now < Clock->Jd;
 		// Rebuilding the systems mid-trip would leave the trip pointing at the old ones: land first.
 		if (backwards && Travel->Active) Travel->Finish();
+		// US-T941: a seat change still easing time (a seat just let go) would put its warp back over the reset's.
+		if (backwards) EndSeatTransition(false);
 		Clock->SetJd(now);
 		Clock->SetWarp(Core::SimClock::DefaultWarpIndex);
 		if (backwards)
@@ -1135,6 +1137,9 @@ namespace SpaceGod
 			cs::String activeName = ActiveSystem != nullptr ? ActiveSystem->Name : cs::String();
 			auto cameraAt = SpaceCamera->ScenePosition;
 			auto cameraRotation = SpaceCamera->Rotation;
+			// US-T941: as a load does (ApplyLoaded): the seat table, the lock, the ride, salvage, the gate and threat held
+			// are the old galaxy's hulls, battles and indices, which the frames after the rebuild would read.
+			DropSession();
 			// US-T863: the same game's galaxy again, from its seed, keeping how it began.
 			auto old = Galaxy;
 			Galaxy = Core::Galaxy::CreateDefault(now, old->Seed);
@@ -1160,6 +1165,7 @@ namespace SpaceGod
 		ShowToast(cs::Cat("Time back to the game's start, ", Core::NewGameSetup::FormatDate(now)));
 		UE_LOG(LogSpaceGod, Display, TEXT("AUDIT STEP reset.6 before RewindAfterLoad")); // US-T940
 		RewindAfterLoad(); // US-T504: a reset is not replayed, so it starts a new timeline as a load does (no keyframes of the old galaxy, no years of session time)
+		if (backwards) RadioReset(); // US-T941: the radio's system index, channels and tuner were the old galaxy's, as on a load
 		UE_LOG(LogSpaceGod, Display, TEXT("AUDIT STEP reset.7 done")); // US-T940
 	}
 
