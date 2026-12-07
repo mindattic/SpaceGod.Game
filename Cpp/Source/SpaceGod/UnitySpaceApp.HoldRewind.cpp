@@ -691,6 +691,10 @@ namespace SpaceGod
 			cs::Ref<Battle> PrevFight;
 			double ReplaceMarkT = HrNone, PrevSecondsAtMark = 0, PrevSecondsAtPress = 0;
 			bool MovedClear = false;
+			/// <summary>US-T1111: the three-fight check: the second and third fights born, the moment marked between their
+			/// starts, the second's clock then and at the press, and the newest fight still kept when a resume put one back.</summary>
+			cs::Ref<Battle> SecondFight, ThirdFight, KeptAtResume;
+			double SecondMarkT = HrNone, SecondSecondsAtMark = 0, SecondSecondsAtPress = 0;
 			cs::String BirthName;
 		};
 	}
@@ -2079,6 +2083,7 @@ namespace SpaceGod
 			// US-T410: the floor this resume sets is h.LivedS at this instant (h.FloorT = h.LivedS below); snapshot it,
 			// since by the time the self-test's own tick checks it, h.LivedS has moved on with real play.
 			h.Test.FloorAtResume = h.LivedS;
+			h.Test.KeptAtResume = !h.Kept.empty() ? h.Kept.back().Fight : nullptr; // US-T1111
 		}
 		// The world's bookings from after the resume point never happened now: dropped. The rest move up with the tracks.
 		while (!h.Bookings.empty() && h.Bookings.back().T > best->T) h.Bookings.pop_back();
@@ -2600,6 +2605,104 @@ namespace SpaceGod
 					selfCheck(t.PrevFight->Seconds < t.PrevSecondsAtPress - 0.5 && t.PrevFight->Seconds <= t.PrevSecondsAtMark + HrTuning::AnchorS + 0.1,
 						cs::Cat("put back as it was at the resume point (its clock ", cs::Fmt(t.PrevFight->Seconds, "F2"), " s, was ", cs::Fmt(t.PrevSecondsAtPress, "F2"),
 							" s at the press, ", cs::Fmt(t.PrevSecondsAtMark, "F2"), " s at the mark)"));
+					t.PhaseWall = wall;
+					t.Phase = 114;
+					return true;
+				}
+				// US-T1111: three fights. The first watched again (above), a second born in its place, a moment marked, a third
+				// born; a hold back past the third's start only watches the second again (the first still kept), then after the
+				// cooldown a hold back past the second's start watches the first again, both newborns gone from the war.
+				case 114:
+				{
+					if (!HoldRewindRefusal().empty() || h.Fight != t.PrevFight || wall - t.PhaseWall < 1.5) return true;
+					auto saturn = (*Catalog())["Saturn"];
+					auto fight = saturn != nullptr ? SceneTour::TriggerSkirmish(*this, saturn->Index, World()->Sol, World()->Reach,
+						cs::List<ShipClass>{ ShipClass::Cruiser, ShipClass::Destroyer, ShipClass::Frigate }) : nullptr;
+					if (fight == nullptr) return finish("the second fight for the three-fight check did not start");
+					WatchBattle(fight);
+					t.SecondFight = fight;
+					t.PhaseWall = wall;
+					t.Phase = 115;
+					return true;
+				}
+				case 115: // The second watched: a moment marked, then a third born in its place.
+				{
+					if (h.Fight != t.SecondFight || h.LivedS - h.EnteredT < 1.5) return true;
+					if (t.SecondMarkT == HrNone)
+					{
+						t.SecondMarkT = h.LivedS;
+						t.SecondSecondsAtMark = t.SecondFight->Seconds;
+						t.PhaseWall = wall;
+						return true;
+					}
+					if (wall - t.PhaseWall < 0.7) return true;
+					auto jupiter = (*Catalog())["Jupiter"];
+					auto fight = jupiter != nullptr ? SceneTour::TriggerSkirmish(*this, jupiter->Index, World()->Sol, World()->Reach,
+						cs::List<ShipClass>{ ShipClass::Cruiser, ShipClass::Destroyer, ShipClass::Frigate }) : nullptr;
+					if (fight == nullptr) return finish("the third fight for the three-fight check did not start");
+					WatchBattle(fight);
+					t.ThirdFight = fight;
+					t.PhaseWall = wall;
+					t.Phase = 116;
+					return true;
+				}
+				case 116: // Born in the second's place: all three kept; fight 2 s, then hold back to the mark (past the third's start only).
+				{
+					if (h.Fight != t.ThirdFight || h.LivedS - h.EnteredT < 2.0) return true;
+					selfCheck(h.EnteredBorn && h.Kept.size() == 2 && h.Kept[0].Fight == t.PrevFight && h.Kept[1].Fight == t.SecondFight,
+						cs::Cat("a third fight born keeps both others, oldest first (", h.Kept.size(), " kept)"));
+					selfCheck(h.BarrierT < t.SecondMarkT, "and neither newborn's start is a barrier");
+					t.SecondSecondsAtPress = t.SecondFight->Seconds;
+					t.Target = t.SecondMarkT;
+					t.ForceDown = true;
+					t.SettleFrames = 0;
+					t.PhaseWall = wall;
+					t.Phase = 117;
+					return true;
+				}
+				case 117:
+				case 120:
+				{
+					if (!h.Active) return true;
+					if (h.Tau > std::max(t.Target, h.Oldest) + 1e-6) return true;
+					if (++t.SettleFrames < 3) return true;
+					t.ForceDown = false;
+					t.HaveResume = false;
+					t.PhaseWall = wall;
+					t.Phase++;
+					return true;
+				}
+				case 118: // Played on from between the two starts: the third gone, the second watched again, the first still kept.
+				{
+					if (!t.HaveResume) return true;
+					selfCheck(t.ResumedAnchorT <= t.SecondMarkT + HrTuning::AnchorS + 1e-6, "the third fight's start does not block a resume to before it");
+					selfCheck(!World()->War->Battles.Contains(t.ThirdFight), "the third fight is taken back");
+					selfCheck(World()->War->Battles.Contains(t.SecondFight) && h.Fight == t.SecondFight, "the second fight is watched again");
+					selfCheck(t.SecondFight->Seconds < t.SecondSecondsAtPress - 0.5 && t.SecondFight->Seconds <= t.SecondSecondsAtMark + HrTuning::AnchorS + 0.1,
+						cs::Cat("with its clock put back (", cs::Fmt(t.SecondFight->Seconds, "F2"), " s, was ", cs::Fmt(t.SecondSecondsAtPress, "F2"),
+							" s at the press, ", cs::Fmt(t.SecondSecondsAtMark, "F2"), " s at the mark)"));
+					selfCheck(t.KeptAtResume == t.PrevFight && World()->War->Battles.Contains(t.PrevFight), "and the first fight still kept");
+					t.PhaseWall = wall;
+					t.Phase = 119;
+					return true;
+				}
+				case 119: // After the cooldown, a hold back past the second fight's start.
+				{
+					if (!HoldRewindRefusal().empty() || h.Entered != t.SecondFight || h.LivedS - h.FloorT < 2.0) return true;
+					t.Target = h.EnteredT - HrTuning::AnchorS;
+					t.ForceDown = true;
+					t.SettleFrames = 0;
+					t.PhaseWall = wall;
+					t.Phase = 120;
+					return true;
+				}
+				case 121: // Played on from before the second began: both newborns gone, the first watched again.
+				{
+					if (!t.HaveResume) return true;
+					selfCheck(!World()->War->Battles.Contains(t.SecondFight) && !World()->War->Battles.Contains(t.ThirdFight),
+						"a hold back past the second fight's start takes it back too: both newborns gone from the war");
+					selfCheck(World()->War->Battles.Contains(t.PrevFight) && h.Fight == t.PrevFight && HoldRewindBattle() == t.PrevFight,
+						"and the first fight is watched again");
 					return finish(cs::String());
 				}
 				default:
