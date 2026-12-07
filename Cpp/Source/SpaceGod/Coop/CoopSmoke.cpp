@@ -81,6 +81,13 @@ namespace SpaceGod::Coop::CoopSmoke
 		int aloneFrames = 0, aloneActive = 0;
 		// US-T424: the fight born for the birth hold.
 		cs::Ref<Battle> bornFight;
+		// US-T1116: the seated hold: the client in a fighter's cockpit (Fly this off a Sol carrier sent into a fresh fight), the
+		// host at a helm in that fight. The host counts the client's let-go asks: after the two holds before it, a client in a
+		// cockpit is its cue to take a helm.
+		int holdsLetGo = 0;
+		long long seatedHoldOverAt = -1;
+		cs::Ref<Ship> seatedCarrier, hostHelm;
+		cs::Ref<FighterSeat> seatedFighter;
 
 		// US-T64: a step that needs an earlier ask carried out waits for it to come back in a host frame. A client's ask
 		// reaches the host while the host is as far ahead as the client's backlog, so it comes back only once the client
@@ -119,6 +126,36 @@ namespace SpaceGod::Coop::CoopSmoke
 			waitingAt = -1;
 			waited = 0;
 			return false;
+		}
+
+		/// US-T1116: what this peer holds, for the seated hold's lines: the seat and the helm.
+		cs::String HeldText(UnitySpaceApp& app)
+		{
+			auto seat = app.Seat();
+			return cs::Cat(seat != nullptr ? seat->Name() : cs::String("no seat"), cs::Is<FighterSeat>(seat) ? " (a cockpit)" : "", ", the helm ",
+				app.Piloted.Ship != nullptr ? cs::Cat(app.Piloted.Ship->Name, " (helm seat ", app.CoopHelmSeat(), ")") : cs::String("flown by nobody"));
+		}
+
+		/// US-T1116: on the host, once the client sits in a fighter's cockpit after the two holds: the helm of a ship on the
+		/// cockpit's side of that fight.
+		void HostTakesHelm(CoopPeer& peer, UnitySpaceApp& app)
+		{
+			cs::Ref<FighterSeat> cockpit;
+			for (const auto& u : app.EmbodiedNow())
+				if (u.Player.Seat != 0 && !u.Helm)
+					if (auto f = cs::As<FighterSeat>(u.Seat)) cockpit = f;
+			if (cockpit == nullptr || cockpit->Battle == nullptr || cockpit->Unit == nullptr) return;
+			for (const auto& u : cockpit->Battle->Units)
+			{
+				if (!u->Present() || u->Side != cockpit->Unit->Side || u->Ship == nullptr || u->Ship->Destroyed) continue;
+				auto helm = Embodiables::HelmOf(app.World(), u->Ship);
+				if (helm == nullptr || !helm->CanEmbody()) continue;
+				hostHelm = u->Ship;
+				CoopPeer::Log(cs::Cat("smoke: seated hold: the client is in the cockpit of ", cockpit->Name(), "; the host takes the helm of ", hostHelm->Name,
+					" in ", cockpit->Battle->Name, " at frame ", peer.Frame()));
+				app.PickSeat(helm);
+				return;
+			}
 		}
 
 		void Finish(const cs::String& why, CoopPeer& peer, UnitySpaceApp* app)
@@ -161,6 +198,7 @@ namespace SpaceGod::Coop::CoopSmoke
 		if (CoopSeatsSmoke::HostAsked(down)) return; // US-T1132
 		if (down == hostHoldsRewind) return;
 		hostHoldsRewind = down;
+		if (!down) holdsLetGo++; // US-T1116
 		CoopPeer::Log(cs::Cat("smoke: host ", down ? "holds" : "lets go of", " Shift+R (the client asked)"));
 	}
 
@@ -182,6 +220,11 @@ namespace SpaceGod::Coop::CoopSmoke
 			bool saved = app->SaveTo(SaveSlots::Quick, "Quicksave");
 			CoopPeer::Log(cs::Cat("smoke: host quicksaves at frame ", rec.Frame, ": ", saved ? "True" : "False"));
 		}
+		// US-T1116: the seated hold's helm, and what the host plays on with after it.
+		if (app != nullptr && holdsLetGo >= 2 && hostHelm == nullptr) HostTakesHelm(peer, *app);
+		if (app != nullptr && hostHelm != nullptr && holdsLetGo >= 3 && seatedHoldOverAt < 0) seatedHoldOverAt = rec.Frame + 30;
+		if (app != nullptr && rec.Frame == seatedHoldOverAt)
+			CoopPeer::Log(cs::Cat("smoke: seated hold: the host plays on with ", HeldText(*app), " at frame ", peer.Frame()));
 		if (peer.AnyBye() && byeAt < 0) { byeAt = rec.Frame; byeSeconds = Since(); }
 		// US-T47: and 5 s, so the client (30 of its own ticks, slower than the host's frames when catching up) quits first:
 		// a client whose host has gone goes back to the start map, which is no end for the smoke.
@@ -252,6 +295,15 @@ namespace SpaceGod::Coop::CoopSmoke
 		// US-T424: the birth hold waits for the cooldown to let it start, then for it to end.
 		if (Waits(3960, app.HoldRewindActive(), "the birth hold to start with every player holding", peer)) return;
 		if (Waits(4160, !app.HoldRewindActive(), "the birth hold to end", peer)) return;
+		// US-T1116: the seated hold waits for the carrier's helm, its hand-back, the cockpit, the host's helm, the fight
+		// recorded a while, then for the hold to start and to end.
+		if (Waits(4300, app.Piloted.Ship != nullptr, "the Sol carrier's helm", peer)) return;
+		if (Waits(4330, app.Piloted.IsNone(), "the carrier's helm handed back", peer)) return;
+		if (Waits(4460, cs::Is<FighterSeat>(app.Seat()), "the fighter's cockpit (Fly this)", peer)) return;
+		if (Waits(4520, app.CoopHelmSeat() == 0, "the host at a helm in the fight", peer)) return;
+		if (Waits(4700, app.HoldRewindRecordedS() >= 4.0, "the fight recorded for the seated hold", peer)) return;
+		if (Waits(4710, app.HoldRewindActive(), "the seated hold to start with every player holding", peer)) return;
+		if (Waits(4870, !app.HoldRewindActive(), "the seated hold to end", peer)) return;
 		long long n = ++replayed;
 		if (n > 3100 && n <= 3190)
 		{
@@ -533,6 +585,69 @@ namespace SpaceGod::Coop::CoopSmoke
 			case 4170:
 				CoopPeer::Log(cs::Cat("smoke: after the birth hold the war holds the born fight: ",
 					bornFight != nullptr && app.World()->War->Battles.Contains(bornFight) ? "True" : "False", " at frame ", peer.Frame()));
+				break;
+			// US-T1116: a hold rewind while seated in a shared fight. A fresh fight off Uranus (in the frames, watched on every
+			// peer), a Sol carrier sent into it at the client's camera, its helm handed to its crew, then "Fly this" on it (the
+			// god view's action: a free fighter of its side, else a launch, "flylaunch" in the frames); the host takes a helm in
+			// the fight; after 4 s of it both hold Shift+R, let go, and each says what it plays on with.
+			case 4200:
+				CoopPeer::Log(cs::Cat("smoke: client starts a fight off Uranus for the seated hold at frame ", peer.Frame()));
+				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " hrfight"));
+				break;
+			case 4230:
+			{
+				cs::Ref<Battle> fight;
+				for (const auto& b : app.World()->War->Battles)
+					if (b != nullptr && !b->Over && (fight == nullptr || b->Id > fight->Id)) fight = b;
+				cs::Ref<Ship> sol;
+				if (fight != nullptr)
+					for (const auto& u : fight->Units)
+						if (u->Present() && u->Ship != nullptr && u->Ship->Faction == app.World()->Sol) { sol = u->Ship; break; }
+				CoopPeer::Log(cs::Cat("smoke: seated hold: the fight is ", fight != nullptr ? fight->Name : cs::String("missing"), "; client looks at ",
+					sol != nullptr ? sol->Name : cs::String("nothing"), " at frame ", peer.Frame()));
+				if (sol != nullptr) app.Select(Target::OfShip(sol));
+				break;
+			}
+			case 4240:
+				app.FocusSelected();
+				break;
+			case 4270:
+				CoopPeer::Log(cs::Cat("smoke: seated hold: client spawns a Sol carrier at its camera at frame ", peer.Frame(), "; ", CameraText(app)));
+				app.SpawnShip(ShipClass::Carrier, false);
+				break;
+			case 4300:
+				seatedCarrier = app.Piloted.Ship;
+				CoopPeer::Log(cs::Cat("smoke: seated hold: client's carrier ", seatedCarrier->Name, " is ", seatedCarrier->Battle != nullptr ? cs::Cat("in ", seatedCarrier->Battle->Name)
+					: cs::String("in no fight"), "; hands the helm to its crew at frame ", peer.Frame()));
+				script->Tap(Input::Key::P);
+				break;
+			case 4400:
+				CoopPeer::Log(cs::Cat("smoke: seated hold: client Flies this on ", seatedCarrier != nullptr ? seatedCarrier->Name : cs::String("nothing"), " (",
+					seatedCarrier != nullptr && seatedCarrier->Battle != nullptr ? cs::Cat("in ", seatedCarrier->Battle->Name) : cs::String("in no fight"), ") at frame ", peer.Frame()));
+				if (seatedCarrier != nullptr) app.FlyThis(Target::OfShip(seatedCarrier));
+				break;
+			case 4460:
+				seatedFighter = cs::As<FighterSeat>(app.Seat());
+				CoopPeer::Log(cs::Cat("smoke: seated hold: client in the cockpit of ", seatedFighter->Name(), " (key ", app.CoopSeatKey(seatedFighter), ") in ",
+					seatedFighter->Battle != nullptr ? seatedFighter->Battle->Name : cs::String("no fight"), " at frame ", peer.Frame()));
+				break;
+			case 4700:
+				CoopPeer::Log(cs::Cat("smoke: seated hold: the fight has been recorded ", cs::Fmt(app.HoldRewindRecordedS(), "F1"), " s; the client's fighter lost: ",
+					seatedFighter != nullptr && seatedFighter->Unit != nullptr && seatedFighter->Unit->Dead ? "True" : "False", "; client holds ", HeldText(app),
+					"; client and host hold Shift+R at frame ", peer.Frame()));
+				script->Hold(Input::Key::LeftShift);
+				script->Hold(Input::Key::R);
+				peer.SmokeHostHold(true);
+				break;
+			case 4860:
+				CoopPeer::Log(cs::Cat("smoke: seated hold: held 150 frames: the rewind is ", cs::Fmt(app.HoldRewindBackS(), "F2"), " s back at frame ", peer.Frame(),
+					"; client and host let go"));
+				script->Release(Input::Key::R);
+				script->Release(Input::Key::LeftShift);
+				peer.SmokeHostHold(false);
+				break;
+			case 4900:
+				CoopPeer::Log(cs::Cat("smoke: seated hold: the client plays on with ", HeldText(app), " at frame ", peer.Frame()));
 				break;
 			case ClientFrames:
 				peer.SayBye();
