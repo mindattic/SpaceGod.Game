@@ -66,6 +66,7 @@
 #include "UnrealClient.h"
 #include "Session/ISession.h" // US-T414: the session's refusal events, for the self-test's diagnosis
 #include "Session/SessionEvents.h"
+#include "Session/Commands.h" // US-T1112: a co-op resume puts each player's seat back through the session
 #include "Embodiment/ShipHelm.h" // US-T414: likewise for Ref<ShipHelm>
 #include "Target.h" // US-T414: Target::OfShip, for the self-test's EnterPiloting call
 #include "Persistence/HoldRewindCurve.h"
@@ -1920,9 +1921,28 @@ namespace SpaceGod
 		auto putBack = [this, peer](const HrAnchor& a)
 		{
 			// US-T417: the seat first (its hand-backs and take-charges act on the live fight), then the fight over it, which
-			// then matches the seats it was taken with. US-T423: in co-op no seat is put back (a seat or the helm changed
-			// since by any player is a barrier, so the seats are already as they were).
+			// then matches the seats it was taken with. US-T423: in co-op a seat taken or let go since is a barrier, but
+			// US-T1107's seat lost to the fight is not: US-T1112 puts every player's seat back below.
 			if (peer == nullptr) RestoreHoldRewindSeat(a.Seat, a.HasPilot, a.PilotShip);
+			else if (!a.CoopSeats.empty() && session != nullptr)
+			{
+				// US-T1112 (US-T1010): every player's seat as the resume point recorded it, in seat order, on every peer alike:
+				// the fight as it was first (a craft shot down since can be taken again), then each seat through the session's
+				// SeatAuthority (as a sync's retake does), inside the shared scope so no command or sync is sent; the fight is
+				// then put back over it below. The shared helm keeps its own path (US-T423).
+				HrRestoreFight(a);
+				HrSharedScope shared(coopShared, true);
+				auto state = session->State();
+				for (const auto& was : a.CoopSeats)
+				{
+					auto now = state->SeatOf(was.Player);
+					bool same = was.Seat == nullptr ? now == nullptr : now != nullptr && EmbodiableEquals(was.Seat, now);
+					if (same || cs::Is<ShipHelm>(was.Seat) || cs::Is<ShipHelm>(now)) continue;
+					if (was.Seat == nullptr) session->Submit(cs::New<ReleaseSeatCommand>(was.Player));
+					else session->Submit(cs::New<TakeSeatCommand>(was.Player, session->IdOf(was.Seat)));
+					session->ApplyPending();
+				}
+			}
 			HrRestoreFight(a);
 			// US-T443: the fights born ones replaced, as they were then (while the war still holds them).
 			for (const auto& also : a.Also)
@@ -1948,8 +1968,12 @@ namespace SpaceGod
 		{
 			if (peer == nullptr) return;
 			auto& st = *holdRewind;
+			// US-T1112: and each player's seat after the resume (the session's ids, the same on every peer).
+			cs::String seats;
+			if (session != nullptr)
+				for (const auto& p : session->Players()) seats = cs::Cat(seats, seats.empty() ? "; seats " : ", ", "P", p.Seat + 1, " ", session->State()->SeatIdOf(p));
 			Coop::CoopPeer::Log(cs::Cat("hold rewind: played on ", what, " at frame ", CoopHoldRewindFrameNo(*peer), "; fight digest ",
-				Coop::Wire::Hex(HoldRewindFightDigest(st.Fight))));
+				Coop::Wire::Hex(HoldRewindFightDigest(st.Fight)), seats));
 		};
 		if (h.HeldS < HrTuning::MinHoldS || h.PressT - h.Tau < 1e-3)
 		{
