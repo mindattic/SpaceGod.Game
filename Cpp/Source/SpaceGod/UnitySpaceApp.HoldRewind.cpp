@@ -108,6 +108,9 @@ namespace SpaceGod
 			std::deque<HrPose> Poses;
 			/// <summary>In the fight's list at the latest projectile sample (projectiles only).</summary>
 			bool Alive = false;
+			/// <summary>US-T1162: when it was first recorded (projectiles only): the fight's list is drawn back in this order, its
+			/// own, never the map's (a pointer hash, which differs on every machine and so desynced co-op).</summary>
+			unsigned long long Seq = 0;
 		};
 
 		/// <summary>The clocks at one lived moment: the fight's (S) and the world's (Jd).</summary>
@@ -367,7 +370,12 @@ namespace SpaceGod
 			{
 				if (obj == nullptr) continue;
 				auto& tr = tracks[obj.get()];
-				if (tr.Obj == nullptr) tr.Obj = obj;
+				if (tr.Obj == nullptr)
+				{
+					static unsigned long long nextSeq = 0;
+					tr.Obj = obj;
+					tr.Seq = ++nextSeq;
+				}
 				tr.Alive = true;
 				HrPushProjectile(tr, obj, t, s, samples);
 			}
@@ -377,6 +385,7 @@ namespace SpaceGod
 		template <class T> void HrPlayProjectiles(cs::List<cs::Ref<T>>& list, std::unordered_map<const T*, HrTrack<T>>& tracks, double tau, double interval)
 		{
 			list.Clear();
+			std::vector<HrTrack<T>*> inFlight;
 			for (auto& kv : tracks)
 			{
 				auto& tr = kv.second;
@@ -386,8 +395,10 @@ namespace SpaceGod
 				if (!HrPoseAt(tr.Poses, tau, p)) continue;
 				tr.Obj->Pos = p.Pos;
 				tr.Obj->Vel = p.Vel;
-				list.Add(tr.Obj);
+				inFlight.push_back(&tr);
 			}
+			std::sort(inFlight.begin(), inFlight.end(), [](const HrTrack<T>* a, const HrTrack<T>* b) { return a->Seq < b->Seq; });
+			for (auto* tr : inFlight) list.Add(tr->Obj);
 		}
 
 		/// <summary>Drops a track's poses older than <paramref name="cutoff"/> but the last one before it (the next pose's
@@ -1022,6 +1033,46 @@ namespace SpaceGod
 			}
 		mixU(static_cast<unsigned long long>(fight->Mines.Count()));
 		return h;
+	}
+
+	cs::String UnitySpaceApp::HoldRewindDigestParts(const cs::Ref<Battle>& fight) const
+	{
+		namespace Wire = Coop::Wire;
+		cs::String sb;
+		if (holdRewind != nullptr)
+		{
+			const auto& h = *holdRewind;
+			sb += cs::Cat("hrs ", h.Active ? 1 : 0, " ", Wire::D(h.LivedS), " ", Wire::D(h.Tau), " ", Wire::D(h.HeldS), " ", Wire::D(h.Rate), " ",
+				static_cast<long long>(h.Clock.size()), " ", static_cast<long long>(h.Samples), " ", static_cast<long long>(h.Units.size()), "\n");
+		}
+		if (fight == nullptr) return sb;
+		cs::Random next = fight->Rng();
+		double r0 = next.NextDouble();
+		double r1 = next.NextDouble();
+		sb += cs::Cat("hrf ", Wire::D(fight->Seconds), " ", Wire::D(r0), " ", Wire::D(r1), " ", fight->Missiles.Count(), " ", fight->Rounds.Count(), " ",
+			fight->Decoys.Count(), " ", fight->Mines.Count(), "\n");
+		for (const auto& u : fight->Units)
+		{
+			if (u == nullptr) continue;
+			sb += cs::Cat("hru ", u->Id, " ", (u->Dead ? 1 : 0) | (u->Fled ? 2 : 0) | (u->Docked ? 4 : 0) | (u->Surrendering ? 8 : 0) | (u->Captured ? 16 : 0),
+				" v ", Wire::D(u->Vel.X), " ", Wire::D(u->Vel.Y), " ", Wire::D(u->Vel.Z), " f ", Wire::D(u->Forward.X), " ", Wire::D(u->Forward.Y), " ",
+				Wire::D(u->Forward.Z), " t ", u->Target != nullptr ? u->Target->Id : -1);
+			if (u->Combat != nullptr)
+				for (const auto& s : u->Combat->Subsystems)
+					if (s != nullptr) sb += cs::Cat(" s ", Wire::D(s->Hp), " ", Wire::D(s->Cooldown), " ", s->Ammo, " ", Wire::D(s->Shield));
+			sb += '\n';
+		}
+		auto proj = [&sb](const char* tag, const auto& list)
+		{
+			for (const auto& p : list)
+				if (p != nullptr)
+					sb += cs::Cat(tag, " ", Wire::D(p->Pos.X), " ", Wire::D(p->Pos.Y), " ", Wire::D(p->Pos.Z), " ", Wire::D(p->Vel.X), " ",
+						Wire::D(p->Vel.Y), " ", Wire::D(p->Vel.Z), "\n");
+		};
+		proj("hrm", fight->Missiles);
+		proj("hrr", fight->Rounds);
+		proj("hrd", fight->Decoys);
+		return sb;
 	}
 
 	// ------------------------------------------------------------------------------------------- the held-back bookings

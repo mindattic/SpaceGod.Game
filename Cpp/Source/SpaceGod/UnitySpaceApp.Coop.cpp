@@ -800,6 +800,7 @@ namespace SpaceGod
 		auto kept = coopHrFight != nullptr && !coopHrFight->Over ? coopHrFight : nullptr;
 		sb += cs::Cat("hr ", HoldRewindActive() ? 1 : 0, " ", kept != nullptr ? kept->Name : cs::String("-"), " ",
 			kept != nullptr ? Wire::Hex(HoldRewindFightDigest(kept)) : cs::String("-"), "\n");
+		sb += HoldRewindDigestParts(kept); // US-T1162: its parts, so a digest text diff names the one that drifted
 		for (const auto& p : session->Players()) sb += cs::Cat("seat ", p.Seat, " ", session->State()->SeatIdOf(p), "\n");
 		// US-T43: the helm, as every peer flies it: who, which hull, where and how fast, its tanks and hold, the course.
 		sb += cs::Cat("helm ", coopHelmSeat, " ", Piloted.IsNone() ? -1 : Piloted.Ship->Id);

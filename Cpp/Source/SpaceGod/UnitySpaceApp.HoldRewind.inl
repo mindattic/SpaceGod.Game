@@ -131,6 +131,9 @@ public:
 	/// <summary>US-T410: a hash of the fight's whole state (its clock and random draws to come, every unit's flags, pose,
 	/// hull and mounts, every missile, round, mine and decoy), for the self-test.</summary>
 	static unsigned long long HoldRewindFightDigest(const cs::Ref<Core::Battle>& fight);
+	/// <summary>US-T1162: the co-op digest text's breakdown of the hold: its clocks and track sizes, then the fight's parts
+	/// HoldRewindFightDigest hashes (clock, draws, each unit's motion, target and subsystems, the projectiles).</summary>
+	cs::String HoldRewindDigestParts(const cs::Ref<Core::Battle>& fight) const;
 
 	/// <summary>US-T423: lived seconds the fight in view has been recorded (-1: none in view), for the co-op smoke.</summary>
 	double HoldRewindRecordedS() const;
