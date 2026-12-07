@@ -970,6 +970,10 @@ namespace SpaceGod::Smoke::FeatureAudit
 		/// star with the helm back in hand.
 		void FtlProbes()
 		{
+			// The gate probe leaves its hull out in a foreign system, beside the gate home: a Sol hull at the helm there is
+			// a fight the war opens on it (War::TryStartPlayerBattle) and that never ends while it sits still, so the
+			// autopilot it drops never gets going. Back through the gate first, to plot and cross from home space.
+			if (app->IsPiloting() && StartsWith(Toast(), "In range of")) { kb->Tap(Key::Y); frames(5); }
 			// Beside the hull at the helm (the one the gate probe brought out), 50 km off; else 1 AU out from the star.
 			auto from = app->ActiveSystem;
 			int body = app->Catalog()->Root()->Index;
@@ -1005,15 +1009,20 @@ namespace SpaceGod::Smoke::FeatureAudit
 			}
 			bool cruising = app->InFtlCruise();
 			Result("transit.ftl-engage", cruising && bound != nullptr,
-				cs::Cat("PgDn: '", plotted, "'; End: '", engaged, "'; ", f, " frames on (waited out a fight ", fought, ", re-engaged ", reEngaged, "x): crossing ", B(cruising), ", autopilot ", B(app->FtlAutopilot->Active()), ", in battle ", B(ship->Battle != nullptr), "; toast '", Toast(), "'"));
+				cs::Cat("PgDn: '", plotted, "'; End: '", engaged, "'; ", f, " frames on (waited out a fight ", fought, ", re-engaged ", reEngaged, "x): crossing ", B(cruising), ", autopilot ", B(app->FtlAutopilot->Active()), ", in battle ", ship->Battle ? cs::Cat("'", ship->Battle->Name, "' in ", app->ActiveSystem->Name) : cs::String("False"), "; toast '", Toast(), "'"));
 			if (!cruising) { ToCommand(); return; }
 
 			int c = 0;
+			double cruiseJd = app->Clock->Jd;
 			for (; c < 12000 && app->InFtlCruise(); c++) frames(1);
 			frames(5);
-			Result("transit.ftl-arrive", !app->InFtlCruise() && app->ActiveSystem == bound && app->IsPiloting() && PilotedShip() == ship && StartsWith(Toast(), "Dropped out of FTL"),
+			// From the notice history: at a star at war the fight's toast can take the drop-out's place in the same frame.
+			cs::String dropped;
+			for (const auto& n : app->Notices())
+				if (n.Jd >= cruiseJd && StartsWith(n.Text, "Dropped out of FTL")) dropped = n.Text;
+			Result("transit.ftl-arrive", !app->InFtlCruise() && app->ActiveSystem == bound && app->IsPiloting() && PilotedShip() == ship && StartsWith(dropped, "Dropped out of FTL"),
 				cs::Cat(c, " frames between the stars from ", from->Name, ": in ", app->ActiveSystem->Name, " (bound for ", bound ? bound->Name : cs::String(), "), piloting ",
-					B(app->IsPiloting()), " (", PilotedName(), "); toast '", Toast(), "'"));
+					B(app->IsPiloting()), " (", PilotedName(), "); toast '", dropped, "', then '", Toast(), "'"));
 			ToCommand();
 		}
 
