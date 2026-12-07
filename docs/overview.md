@@ -76,10 +76,30 @@ the original. See Bench/README.md.
 
 ## Co-op
 
-One player hosts a listen server and the others join it. The server owns the simulation clock (the date, the time
-warp and pause), so everyone sees the planets in the same places; any player can change the time, and everyone is told
-who did. Each player flies their own camera and sees the others as green markers labelled with the body they are near.
+One player hosts a listen server and the others join it (menu, flags and console are under Build and run above). The
+host owns the simulation clock (the date, the time warp and pause), so everyone sees the planets in the same places. Any
+player can ask for a time change; the host applies it for everyone and says who asked. Each player flies their own
+camera and sees the others in a CO-OP panel (top right: each player's seat or "in command", their selection, and ALLY,
+HOSTILE or NEUTRAL where players are not on one side) and as a tag by the body they are near, or over the ship they hold.
 The scale switch, orbits and labels are your own and don't affect anyone else.
+
+The 1.1 loop is played together:
+
+- **Fly this together.** Each player picks Fly this on the same fight. The fight is the host's world, so everyone is in
+  it; each is seated in a fighter nobody holds (or one launched from a carrier, asked of the host as a frame entry).
+- **Inhabit seats, one holder each.** A gun, a fighter, a station, a repair robot, a mech or a satellite can each be
+  held by one player at a time; a second player asking is refused and told who holds it. The party flies one hull's
+  helm at a time. People are never taken, only machines. Letting go hands the seat back to its AI.
+  Details: [ROLES.md, Co-op seats](ROLES.md#co-op-seats-us-t1095) and
+  [Possession.md, In co-op](Possession.md#in-co-op-us-t1096).
+- **Both scales.** Each player's view is on the compressed or the true scale as they choose; a resync keeps your system,
+  scale, selection and camera. What is simulated is the same for all.
+- **The Shipping package.** `./tools/package.ps1 -Configuration Shipping` builds `Builds/Cpp/Windows/SpaceGod.exe`, which
+  hosts and joins like any build. `./tools/play.ps1 -Mode coop-smoke -PackageDir Builds/Cpp/Windows` runs two packaged
+  instances, a host and a client on localhost, and checks them: the client joins, asks for time, selects, takes a
+  station's seat and a fighter's cockpit, flies a helm, trades, travels and survives a resync, while both log a digest
+  of the shared state that the host compares (a Shipping build writes its co-op lines to `-SpaceGodCoopLog` files, which
+  the script reads).
 
 ## Recording (MindAttic.Media.Capture)
 
