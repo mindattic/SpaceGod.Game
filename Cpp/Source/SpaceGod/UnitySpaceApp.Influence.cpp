@@ -199,6 +199,7 @@ namespace SpaceGod
 			GUI::Box(r, GUIContent::none(), influenceRefusePanel);
 			cs::String tag = embodyRefusalRule == static_cast<int>(EmbodyRefusal::InBattle) ? cs::String("EMBODY REFUSED  \xC2\xB7  IN BATTLE")
 				: embodyRefusalRule == static_cast<int>(EmbodyRefusal::Influence) ? cs::Cat("EMBODY REFUSED  \xC2\xB7  INFLUENCE ", embodyRefusalHave, " OF ", embodyRefusalNeed)
+				: embodyRefusalRule == static_cast<int>(EmbodyRefusal::Living) ? cs::String("EMBODY REFUSED  \xC2\xB7  MACHINES ONLY") // US-T1152
 				: cs::String("EMBODY REFUSED");
 			auto old = influenceTitle->alignment;
 			influenceTitle->alignment = TextAnchor::MiddleCenter;
