@@ -365,6 +365,20 @@ if ($Mode -eq 'coop-smoke') {
     'hold rewind: a fight born in the window taken back (both peers)' = (Both 'hold rewind smoke: born ') -and
       (Both 'hold rewind: played on from [\d.]+ s back[^\r\n]*: before [^\r\n]* began') -and
       ($clientText -match 'smoke: after the birth hold the war holds the born fight: False')
+    # US-T1145: the seated hold (US-T1116, the third hold): both peers play on at the same frame with the same fight digest and
+    # the same seats, the client is back in a cockpit after it, and no desync follows it.
+    'seated hold: played on at the same frame, fight digest and seats (both peers)' = (& {
+      $hp = @([regex]::Matches($hostText, 'hold rewind: played on [^\r\n]*') | ForEach-Object { $_.Value })
+      $cp = @([regex]::Matches($clientText, 'hold rewind: played on [^\r\n]*') | ForEach-Object { $_.Value })
+      $hp.Count -ge 3 -and $cp.Count -eq $hp.Count -and $hp[-1] -eq $cp[-1] -and $hp[-1] -match 'at frame \d+; fight digest [0-9A-F]+; seats ' })
+    'seated hold: client back in a cockpit after it' = $clientText -match 'smoke: seated hold: the client plays on with [^\r\n]*\(a cockpit\)'
+    'seated hold: no desync after it' = (& {
+      $last = [regex]::Matches($hostText, 'hold rewind: played on [^\r\n]* at frame (\d+);')
+      if ($last.Count -lt 3) { return $false }
+      $at = [long]$last[$last.Count - 1].Groups[1].Value
+      $after = @($frames | Where-Object { $_ -gt $at })
+      $after.Count -ge 1 -and @($after | Where-Object { $digests.host[$_] -ne $digests.client[$_] }).Count -eq 0 -and
+        -not ($hostText.Substring($last[$last.Count - 1].Index) -cmatch 'DESYNC at') })
   } }
   "co-op smoke: syncs: $($syncs -join '; ')"
   foreach ($k in $checks.Keys) { "co-op smoke: $($k): $($checks[$k])" }
