@@ -252,6 +252,9 @@ namespace SpaceGod::Coop
 		long long pilotSentTick = -1;
 		std::map<int, std::vector<PilotFrame>> pilotIn;
 		std::map<int, PilotFrame> pilotLast;
+		/// US-T1146: a hold frame went out since the last frame that stepped: the next one drops the hands given meanwhile.
+		bool heldSinceStep = false;
+		void DropHeldHands();
 		/// US-T423: each other player's hold-rewind key as they last sent it, by seat.
 		std::map<int, bool> holdKeys;
 

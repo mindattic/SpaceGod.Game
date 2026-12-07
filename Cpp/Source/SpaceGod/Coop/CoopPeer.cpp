@@ -324,6 +324,7 @@ namespace SpaceGod::Coop
 		open = std::make_unique<FrameRecord>();
 		open->Frame = ++frameNo;
 		open->Dt = Time::unscaledDeltaTime;
+		if (heldSinceStep) DropHeldHands();
 		open->Entries = std::move(pending);
 		pending.clear();
 		return open.get();
@@ -335,7 +336,24 @@ namespace SpaceGod::Coop
 		open = std::make_unique<FrameRecord>();
 		open->Frame = ++frameNo;
 		open->Dt = Time::unscaledDeltaTime;
+		heldSinceStep = true;
 		return open.get();
+	}
+
+	void CoopPeer::DropHeldHands()
+	{
+		// US-T1146: play-on after a hold: the helm inputs ("s control ...") and cockpit keys ("k ...") queued while it played
+		// are dropped, and every seat's hands forgotten, so the first frame after the resume composes nothing from the past.
+		heldSinceStep = false;
+		size_t before = pending.size();
+		pending.erase(std::remove_if(pending.begin(), pending.end(), [](const cs::String& e)
+			{ return e.rfind("k ", 0) == 0 || e.rfind("s control ", 0) == 0; }), pending.end());
+		size_t pilots = 0;
+		for (const auto& [seat, frames] : pilotIn) pilots += frames.size();
+		pilotIn.clear();
+		pilotLast.clear();
+		Log(cs::Cat("play-on at frame ", frameNo, ": dropped ", static_cast<int>(before - pending.size()), " helm inputs and cockpit keys and ",
+			static_cast<int>(pilots), " pilot frames given during the hold"));
 	}
 
 	std::vector<std::pair<int, cs::String>> CoopPeer::TakeClockRequests()

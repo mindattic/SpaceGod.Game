@@ -321,14 +321,18 @@ namespace SpaceGod
 			input.PowerSplit = CraftPower::After(held, Input.PowerKey); // US-T94: the arrows' reactor split, whole
 			input.SelfDestruct = SelfDestructCommand(held); // US-T97: arm or abort, landed once on every peer
 			cs::String line = CommandCodec::Write(cs::New<SeatControlCommand>(session->LocalPlayer(), input));
-			if (line != coopLastControl)
+			// US-T1146: hands given while a hold plays are none (the host drops any in flight at play-on), and the first frame
+			// after a resume sends the hands as they are, never a line the host dropped.
+			bool holding = HoldRewindActive();
+			if (holding || HoldRewindJustResumed()) coopLastControl.clear();
+			if (!holding && line != coopLastControl)
 			{
 				coopLastControl = line;
 				peer->Submit(cs::Cat("s ", line));
 			}
 			// US-T43: the cockpit's own keys (UpdateCockpit's: flight assist, a lock, flares, the number keys) as commands,
 			// each carried out on every peer at its frame (CoopCockpitKey).
-			if (cs::Is<FighterSeat>(held) && !ClickPanelOpen() && CoopPeer::FreshEdges(coopKeyTick))
+			if (!holding && cs::Is<FighterSeat>(held) && !ClickPanelOpen() && CoopPeer::FreshEdges(coopKeyTick))
 			{
 				cs::String me = Wire::I(peer->LocalSeat());
 				if (Input.ToggleFlightAssist) peer->Submit(cs::Cat("k ", me, " fa"));
