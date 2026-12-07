@@ -126,6 +126,15 @@ namespace SpaceGod
 			int Frame = 0;
 		};
 
+		/// <summary>US-T1107 (US-T1010): one co-op player's seat at a resume point, from the session's own state (the same
+		/// on every peer): its id and the seat itself (0 and null: none held).</summary>
+		struct HrCoopSeat
+		{
+			PlayerId Player;
+			int SeatId = 0;
+			cs::Ref<IEmbodiable> Seat;
+		};
+
 		/// <summary>A resume point: the fight's whole state at one moment, by value, beside the live objects it goes back
 		/// over, and the helm's flight state.</summary>
 		struct HrAnchor
@@ -167,7 +176,20 @@ namespace SpaceGod
 			/// <summary>US-T443: the fights watched before a fight born in the window replaced each (still going on), as they
 			/// were at this moment, put back with this one (US-T1100: one per kept fight, oldest first).</summary>
 			std::vector<std::shared_ptr<HrAnchor>> Also;
+			/// <summary>US-T1107 (US-T1010): in co-op, every session player's seat at this moment, in seat order, from the
+			/// session's state, never the local HeldNonHelm (it differs per peer). The seat's craft (a fighter's cockpit, a
+			/// turret's hull, a mech) is put back by value with the fight above.</summary>
+			std::vector<HrCoopSeat> CoopSeats;
 		};
+
+		/// <summary>US-T1107: every session player's seat into <paramref name="a"/> (co-op only).</summary>
+		void HrCaptureCoopSeats(HrAnchor& a, const cs::Ref<LocalSession>& session)
+		{
+			if (session == nullptr) return;
+			auto state = session->State();
+			for (const auto& p : session->Players())
+				a.CoopSeats.push_back(HrCoopSeat { p, state->SeatIdOf(p), state->SeatOf(p) });
+		}
 
 		/// <summary>What a resume cannot put back: who is in the fight and in what state, the seats. Any change between
 		/// two frames is a barrier. US-T410: with the bookings held back, a hull lost, struck, taken or escaped is put
@@ -690,6 +712,8 @@ namespace SpaceGod
 		/// back past the new fight's start takes that one back and watches the newest kept again. US-T1100: oldest first,
 		/// at most HrTuning::KeepReplacedMax.</summary>
 		std::vector<HrKeptFight> Kept;
+		/// <summary>US-T1107: per player (seat index), the seat id last held, for CoopHoldRewindSeats.</summary>
+		std::unordered_map<int, int> CoopSeatHeld;
 		/// <summary>US-T424: while a hold plays back a moment before the fight entered was born, its ships are let out of it
 		/// (their Battle cleared, so everything that reads it, the HUD's fight panels and status lines too, sees no fight);
 		/// these are put back in before anything else when the moment reached is after its start again, or the hold ends.</summary>
@@ -1199,11 +1223,26 @@ namespace SpaceGod
 		mix(coopHelmSeat + 1);
 		mix(Piloted.IsNone() || Piloted.Ship == nullptr ? -1 : Piloted.Ship->Id);
 		if (session != nullptr)
+		{
+			if (holdRewind == nullptr) holdRewind = std::make_shared<HoldRewindState>();
+			auto& held = holdRewind->CoopSeatHeld;
+			auto state = session->State();
 			for (const auto& p : session->Players())
 			{
 				mix(p.Seat);
-				mix(static_cast<long long>(session->State()->SeatIdOf(p)) + 1);
+				// US-T1107 (US-T1010): a seat taken or let go is still a barrier, but one lost to the fight (the session ended
+				// it, its craft shot down: EndedBecause says why) counts as still held, so a hold can go back before it.
+				int id = state->SeatIdOf(p);
+				if (id != 0) held[p.Seat] = id;
+				else if (state->EndedBecause(p).empty()) held.erase(p.Seat);
+				else
+				{
+					auto was = held.find(p.Seat);
+					if (was != held.end()) id = was->second;
+				}
+				mix(static_cast<long long>(id) + 1);
 			}
+		}
 		return h;
 	}
 
@@ -1439,6 +1478,7 @@ namespace SpaceGod
 		if (t >= h.NextAnchorAt)
 		{
 			h.Anchors.push_back(HrCaptureAnchor(t, fight, piloting, pilot(), ship, pilotFrameBody, heldNonHelm));
+			if (coop) HrCaptureCoopSeats(*h.Anchors.back(), session); // US-T1107
 			// US-T443: the replaced fights as they are now, put back with this one.
 			for (const auto& k : h.Kept)
 				if (k.Fight != fight) h.Anchors.back()->Also.push_back(HrCaptureAnchor(t, k.Fight, false, PilotState(), nullptr, -1, nullptr));
@@ -1620,6 +1660,7 @@ namespace SpaceGod
 			Coop::CoopPeer* peer = Coop::CoopPeer::Current();
 			// US-T423: in co-op no seat but the shared helm is put back (any player's seat changed is a barrier instead).
 			h.AtPress = HrCaptureAnchor(h.LivedS, h.Fight, piloting, pilot(), piloting ? h.PilotShip : nullptr, pilotFrameBody, peer != nullptr ? nullptr : HeldNonHelm());
+			if (peer != nullptr) HrCaptureCoopSeats(*h.AtPress, session); // US-T1107
 			for (const auto& k : h.Kept) // US-T443
 				if (k.Fight != h.Fight) h.AtPress->Also.push_back(HrCaptureAnchor(h.LivedS, k.Fight, false, PilotState(), nullptr, -1, nullptr));
 			h.Active = true;

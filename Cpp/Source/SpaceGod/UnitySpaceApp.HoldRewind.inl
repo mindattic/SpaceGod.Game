@@ -164,8 +164,8 @@ private:
 	/// <summary>US-T423: an Update that ran the hold's step but no clock step: on the host it is a frame of its own
 	/// ("ho"); on a client a hold frame replayed is consumed.</summary>
 	void CoopHoldRewindFrame(bool held);
-	/// <summary>US-T423: the seats every player holds and the helm, hashed: in co-op any change is a barrier (a resume puts
-	/// no seat back).</summary>
+	/// <summary>US-T423: the seats every player holds and the helm, hashed: in co-op a seat taken or let go is a barrier.
+	/// US-T1107: a seat lost to the fight (its craft shot down) is not: it hashes as still held.</summary>
 	unsigned long long CoopHoldRewindSeats();
 	long long CoopHoldRewindFrameNo(Coop::CoopPeer& peer) const;
 	/// <summary>US-T409: the tracks, the resume points and the playback (UnitySpaceApp.HoldRewind.cpp).</summary>
