@@ -119,7 +119,8 @@ and of every class in every livery, drawn by a camera of its own as the model vi
   - `Meshes/SM_USC_*`: those pieces (no collision). Hull pieces are Nanite (US-T802), their fallback mesh kept at every
     triangle so LOD0 stays the whole hull where Nanite is off and for merged designs (`ImportedGeometry` reads it);
     the `SM_USC_Mod_*` modules stay plain meshes. CPU access kept (US-T1003), so `HullLighting::ExtremesOf` and
-    `ImportedGeometry` can read it in a packaged build, not just the editor. LODs: the script asks
+    `ImportedGeometry` can read it in a packaged build, not just the editor; meshes imported before that get it from
+    `tools/reflag-kit-cpu-access.ps1` (USC, SSC and Star Sparrow, in place, no packs needed). LODs: the script asks
     `StaticMeshEditorSubsystem` for two reduced LODs (50 % and 20 %) and logs whether the commandlet had it; when it
     does not, the area streaming's detail rings (US-T133) carry the load, as they do for every other hull.
   - `Textures/T_USC_<Atlas>_<Map>`: per atlas (`GalacticLeopard_Main`, `GalacticLeopard_Parts`, `VoidWhale_Main`,
