@@ -12,7 +12,7 @@ drawer's four, the reactor and the sensors), `UI/Hud.DrawerPanels.cpp` (every ot
 
 ## The HUD key (minimal HUD and HUD mode)
 
-The HUD key is **Caps Lock** by default (`KeyAction::HudMode`; Z, the first idea, is roll left at the controls). Rebind it
+The HUD key is **Caps Lock** by default (`KeyAction::HudMode`; Z, the first idea, is match speed at the controls). Rebind it
 under Settings > Controls > Key bindings, View group, like any action (three slots, any key, mouse button or pad input).
 
 **Minimal HUD (HUD mode off, how a game starts).** The screen shows only:
@@ -111,7 +111,7 @@ Bio Mass warning, the squad's banner, a plotted course, the autopilot offer), wh
 the hold rewind's loud lines (a hold under way, the hull's or the fight's end held back, co-op's wait: centred, as the alerts
 they are); the salvage and boarding prompts, the dock prompt, the tutorial's welcome offer and the outline round what a step
 points at; the seat's sight, deck guide and role panel; the between-the-stars banners (a trip, FTL cruise, a void stop's
-sensors); the mining beam's readout; the full screens (maps, encyclopedia, society, help, logs), which stay full screens. The
+sensors); the mining beam's readout; in co-op the CO-OP panel at the top right (`UnitySpaceApp::CoopGui`, drawn while the HUD is on and the screen not cleared: hosting or joined, the frame, and a line per player in their seat colour with their seat or "in command", their selection and ALLY, HOSTILE or NEUTRAL against you, a `+ P2 name` tag by the body each is near, and, with Settings > Multiplayer's "Show player names over ships" on, their name over the ship they fly, US-T564); the full screens (maps, encyclopedia, society, help, logs), which stay full screens. The
 flight readout ("FLIGHT ASSIST ON") keeps over the bottom edge's drawers and their tabs.
 
 In a group, a tab too narrow for its drawer's title shows its short title (REACTOR is PWR, SENSORS is SNS, the bottom four NAV,

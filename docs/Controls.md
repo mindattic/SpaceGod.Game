@@ -56,7 +56,7 @@ mouse buttons' own fire, select and look, the sticks' movement and aim, the d-pa
 
 **HUD mode** (`KeyAction::HudMode`, `InputState::HudMode`): switches between the minimal HUD (how a game starts) and the full HUD with its
 cursor and pull-out drawers on every edge (US-T439; docs/HUD.md).
-The plan named Z, but Z is roll left at the controls (and every plain key is taken), so it defaults to **Caps Lock** (a key added for
+The plan named Z, but Z is match speed at the controls (and every plain key is taken), so it defaults to **Caps Lock** (a key added for
 it, with the numpad's digits and point); bind Z (or anything) to it on the page.
 
 **HUD layout 1-5** (`KeyAction::Layout1`..`Layout5`, `InputState::LayoutKey`, View group; US-T441): each puts the HUD layout preset in
@@ -94,13 +94,13 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Pause | Space, Pause | anywhere | - |
 | Time warp slower / faster | `,` `.`; also `-` `=` and numpad - + | anywhere | dev menu > Time and scale |
 | Back to the game's start | T, top bar Start | command | dev menu > Time and scale |
-| Gameplay / realistic scale | G, or backtick | anywhere | dev menu > Time and scale |
+| Gameplay / realistic scale | G (the backtick is the developer console) | anywhere | dev menu > Time and scale |
 | Auto-reorient | R (tap) | command | - |
 | Orbits / labels / hyperlanes / satellites | O / L / N / K | anywhere | - |
 | Next sky (back) | Shift+K or numpad * (Shift+Alt+K or numpad /) | anywhere | sg.Skybox |
 | Esc | close panels, leave focus, deselect, then the pause menu | anywhere | - |
-| Swim camera tuning | pending (US-T184) | - | - |
-| Focus / occluders | pending (US-T185) | - | - |
+| Swim camera tuning (US-T184) | Wheel, Shift / Ctrl; free swim scales with the distance to the nearest body (docs/GodView.md) | command | - |
+| Focus / occluders (US-T185) | F: a hull between the camera and the focus is drawn as a see-through ghost | command | sg.Ghost |
 
 ## Helm and flight
 
@@ -116,6 +116,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Strafe, rise | A D, Q E | controls (capital: turn) | - |
 | Lateral boost | Shift+A/D, Q/E | light fighters | - |
 | Roll | Ctrl+A / Ctrl+D (US-T445; A/D alone still strafe) | controls | - |
+| Match speed | Z (sets the throttle to the locked target's speed, US-T736) | controls | - |
 | Flight assist | F (off: thrust is Newtonian, the hull keeps its velocity; the turn and roll stay rate-held on the family's spin-up, US-T828) | controls | Settings > Dogfighting > assist-off spin-up |
 | Flip (turn and burn) / broadside stance | Right Alt (hold; US-T996: Left Alt is the drift) | controls / capital | - |
 | Drift | Left Alt (hold; US-T996, was R) | fighters, launched craft | sg.Drift |
@@ -148,9 +149,10 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Subsystem picker (US-T996): the locked hull's weak points, bridge, hangar, reactor, shield generators, engines, weapons and turrets and broadcast array, by group with their health; the guns (and guided rounds) go for the pick, and its loss is what the crew has to answer for | R held (locks the hull near the crosshair first if none is), then 1-9, Up/Down + Enter or a click; Esc, 0 or a tap of R / T closes; the flight keys still fly | controls, helm or fighter seat | 6 steps to the next pick at a fighter seat |
 | Lock attacker (again: the next one engaging you) | Shift+B (US-T307; controls only, B in command watches a battle) | controls | - |
 | Wing comms menu (US-T834): 1 attack my target, 2 disable, 3 ignore, 4 cover me, 5 form up, 6 engage at will, 7 return to carrier, 0 close; a wingman answers over the radio | Shift+Z, then a number (closes on its own after Settings > Interface > Wing comms menu time, 5 s) | fighter seat | Settings > Controls |
+| Fire group / its fire mode (US-T628) | Alt + a number / Alt+Shift + a number (Shift alone is an ability slot) | controls | - |
 | Missiles / rockets | Right mouse | controls | - |
 | EMP | Middle mouse | controls | - |
-| Mine | Ctrl (press) | controls, fight | - |
+| Mine | Ctrl+M (US-T445) | controls, fight | - |
 | Retune phasers | Insert | controls | - |
 | Run hot | Shift+Insert | big ships | - |
 | Roll weak patches | Shift+Del | capital ships | - |
@@ -175,10 +177,12 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Contracts / bounties / outfitting | F7 / F4 / F2 | port in view | market > Outfit |
 | News feed | X | command | - |
 | Hail polity | F12 | anywhere | galaxy map > Diplomacy |
+| Radio tuner: the dial, this system's channels, tune, monitor or mute each, presets 1-8 | Shift+C | anywhere | docs/COMMS_RADIO.md |
 | Comms: hail the locked ship, or any ship (US-T201) | Shift+H (Up/Down, Enter, 1-9, Esc/Left) | any controls | bottom drawer > Ships in area |
 | Fleet | F10 | anywhere | - |
 | Next / previous seat | `'` / `;` | held unit | - |
 | Man a gun | / | held unit | - |
+| Mech jump jets | Space (held; the pause's Space is theirs while a mech is held) | mech | - |
 | Launched craft | Shift+/ | carrier helm | - |
 | Up to host | Backspace | gun, launched craft | - |
 | Self-destruct | Shift+Backspace (hold 1 s) | any controls | - |
@@ -201,8 +205,8 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Society screen: mark the thing picked (again: clear); another person, house, organisation or business picked then shows beside it | C (US-T344; not while typing in the search) | Society screen | the Mark button under THE SPACEGOD'S HAND |
 | Society screen: the next sort of the Houses, People, Organisations or Worlds list (founding or renown, name, age, wealth or size, reputation or strength...) | S (US-T354; not while typing in the search) | Society screen | the Sort button by the list's heading |
 | Dev menu | Shift+F1 | anywhere (local) | sg.CheatMenu |
-| Spawn menu (dev menu on Spawn) | Shift+F2 (US-T186, landing) | anywhere (local) | dev menu > Spawn |
-| Bottom drawer | Shift+U (US-T200, landing) | anywhere | handle, bottom left |
+| Spawn menu (dev menu on Spawn) | Shift+F2 (US-T186) | anywhere (local) | dev menu > Spawn |
+| Bottom drawer | Shift+U (US-T200) | anywhere | handle, bottom left |
 | Notice history: the last 100 notices with their game time; F (Shift+F back) steps the kind shown | Shift+X (US-T345) | anywhere the drawer shows | the drawer's Notices tab |
 | Battle plot on / off: a top-down plot at the left edge of every hull around you by side, your lock ringed and your fire, paint and cripple calls marked | Shift+F10 (US-T367) | in a fight | the plot (on by default) |
 | HUD on / off | U | anywhere | - |
@@ -245,7 +249,7 @@ Staged checks (US-T218, US-T224), each logging its numbers under LogSpaceGod and
 
 | Command | What it stages |
 |---|---|
-| `sg.Bindings [quit]` | Settings > Controls > Key bindings opened (US-T437): the top, the Combat group, the View group with the HUD mode bound to Z, Mouse 4 and a double-tapped stick (and Z's clash with roll left), and a slot listening; the HUD mode's binding is put back after; `Saved/Screenshots/bindings-*.png` |
+| `sg.Bindings [quit]` | Settings > Controls > Key bindings opened (US-T437): the top, the Combat group, the View group with the HUD mode bound to Z, Mouse 4 and a double-tapped stick (and Z's clash with match speed), and a slot listening; the HUD mode's binding is put back after; `Saved/Screenshots/bindings-*.png` |
 | `sg.Ghost [shot <file>] [quit]` | Two hulls on one line of sight, the far one focused: the near one drawn as the see-through occluder ghost (US-T185); logs each hull's materials; also `<file>-opaque.png` (focus let go) and `<file>-far-alone.png` |
 | `sg.LaneRide [shot <dir>] [quit]` | A fighter flown into a space lane, steered about inside the tube (US-T196), then out past its wall; logs the offset, sideways speed and speed every half second, and the speed bleeding down to the hull's own every quarter second; `lane-1..4-*.png` |
 | `sg.CapitalRoll [shot <dir>] [seconds=60] [preroll=90] [quit]` | The big battle off Uranus run on `preroll` battle seconds, the camera on the capital under the most fire; each second its roll, the threat's bearing and the shield field it shows the threat against its strongest face and every other roll (US-T187); `roll-NN.png` every 5 s |
@@ -254,12 +258,11 @@ Staged checks (US-T218, US-T224), each logging its numbers under LogSpaceGod and
 
 ## Findings and conflicts
 
-- Reserved for work not yet landed, left free: Shift+F2 spawn menu and Shift+U drawer (in progress, listed above as landing),
-  swim camera (US-T184), focus / occluders (US-T185). Hyper-lane steering (US-T196) reuses A D Q E while riding.
+- Hyper-lane steering (US-T196) reuses A D Q E while riding.
 - No two plain keys are bound to conflicting actions in the same context; every shared key is split by `Arbitrate`, by Shift, or by
   a panel that owns the keys (`Input.Handover()` clears the frame once a panel consumes a key, so Shift+H does not also toggle
   Help and Shift+U does not also toggle the HUD).
 - `Cpp/Config/DefaultInput.ini` (the user's, not edited here) has `bF11TogglesFullscreen=True` and `bAltEnterTogglesFullscreen=True`:
   the engine would toggle fullscreen on F11, which the game uses for clear-screen, and on Alt+Enter. Set `bF11TogglesFullscreen=False`.
-  `ConsoleKeys=Tilde` is the same physical key as the game's backtick scale toggle (`Key::Backquote` maps to `EKeys::Tilde`);
-  the console takes it first. Help still lists "G or backtick"; G is the reliable one.
+  `ConsoleKeys=Tilde` is the same physical key as the game's console key (`Key::Backquote` maps to `EKeys::Tilde`, the
+  Console action's default, Developer > Console on); the console takes it. Scale is G only.

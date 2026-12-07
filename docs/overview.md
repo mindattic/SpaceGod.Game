@@ -1,11 +1,13 @@
 # SpaceGod
 
-> This repo is **SpaceGod.Unreal** (renamed from `SpaceGod`, US-T451). Its development tools live in the sibling repo
-> **SpaceGod.Studio**.
+> This repo is **SpaceGod.Game** (`mindattic/SpaceGod.Game`; it was `SpaceGod`, then SpaceGod.Unreal after US-T451). Its
+> development tools live in the sibling repo **SpaceGod.Studio**.
 
-The real Sol system in Unreal Engine 5, played co-op, written in **C++**. The planets, dwarf planets, moons and
-asteroids sit where they really are for today's date, placed from JPL orbital elements, and you and your friends fly
-around them together on one shared clock.
+The real Sol system in Unreal Engine 5, played alone or co-op, written in **C++**. The planets, dwarf planets, moons and
+asteroids are placed from JPL orbital elements for the game's date (a new game opens on 1 January 3026 unless you pick
+a day), and you and your friends fly around them together on one shared clock. You are the SpaceGod: an unseen eye over
+a simulated galaxy that drops into a machine (a ship, a fighter, a gun, a station, a mech, a satellite, a repair robot)
+and flies it. People are never taken, only machines (US-T1152).
 
 This repo was ported twice from `Unity.SpaceGod`, once in C++ and once in C# (UnrealSharp), and the two ports raced
 head to head (docs/RACE.md, US-T60/US-T69). The C++ track won on nearly every measure that mattered and was promoted
@@ -18,6 +20,34 @@ Studio's C++ tools.
 The whole finished product (every epic, feature and story, built or not, and what is never in it) is
 [docs/SPEC.md](SPEC.md). The current finish line, SpaceGod 1.0's playable Fly-this loop, is
 [docs/RELEASE.md](RELEASE.md); co-op 1.1 and the finished game 1.2 follow it.
+
+## The game
+
+What is in the game today, and where it is written down.
+
+- **Start.** The main menu has Continue, New Game... (date, seed, situation, difficulty), Quick Start (the one-click
+  start: the default galaxy, the god view), Load Game, Co-op and Options. A profile's first Quick Start offers the
+  tutorial and then first-session prompts that walk the loop (Settings > Gameplay > Tutorial hints turns them off).
+- **The god view.** Free swim over the system and the galaxy map, selection cards, the bottom drawer and the MISSIONS
+  tab: [GodView.md](GodView.md), [HUD.md](HUD.md).
+- **Fly this and fights.** The selection card's Fly this drops you into a fighter in a fight (launching from a carrier
+  where one is present); fights, carriers, dogfights, hit and kill feedback and the debrief are in
+  [Possession.md](Possession.md), [FLIGHT_MODELS.md](FLIGHT_MODELS.md) and [FlightFeel.md](FlightFeel.md).
+- **Missions and career.** The pilot's rank, callsign, tally and medals, the missions the war offers with briefings,
+  Accept (which drops into the fight through Fly this) and the debrief: the Missions drawer ([HUD.md](HUD.md)).
+- **Inhabiting.** Any ship's helm, a launched craft, a gun, a station, a satellite, a mech or a repair robot; riding
+  along (Ctrl+P); one holder per seat in co-op: [ROLES.md](ROLES.md), [Possession.md](Possession.md).
+- **The frontier.** Past 50 ly the galaxy is less charted, less travelled and stranger: survey data and relic salvage
+  into rare goods (US-T1017): [Frontier.md](Frontier.md).
+- **Rewind.** Shift+F8 rewinds the session to an earlier moment; Shift+R held plays the last seconds backward in real
+  time and lets go to play on from there. A fight left by a rewind is kept for one replacement; a third fight born
+  while the second is kept still replaces it outright (US-T1019 is open): [REWIND.md](REWIND.md).
+- **Solo and co-op.** The same game alone or with friends on one host's clock: see Co-op below.
+- **Both scales.** G (or backtick) switches between gameplay and realistic scale, mid-fight too:
+  [TrueScale.md](TrueScale.md), [ScaleProportions.md](ScaleProportions.md).
+- **Saves.** F5 quicksave, F8 quickload, F6 slots ([PERSISTENCE.md](PERSISTENCE.md)).
+- **Controls and HUD.** [Controls.md](Controls.md) lists every binding (rebindable under Settings > Controls > Key
+  bindings); in game H or F1 shows them. [HUD.md](HUD.md) lists every panel.
 
 ## Deploy and play
 
@@ -156,7 +186,9 @@ The galaxy's people hold opinions on five topics, move the worlds by them and sh
 
 ## Controls
 
-Unity.SpaceGod's own bindings, unchanged (in game, H / F1 shows them all).
+[docs/Controls.md](Controls.md) is the inventory (action, key, where it works, menu path); in game H / F1 shows the
+same list. Keys are the action map's and rebindable under Settings > Controls > Key bindings. The HUD's panels are in
+[docs/HUD.md](HUD.md).
 
 ## Layout
 
