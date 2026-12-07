@@ -119,7 +119,7 @@ namespace SpaceGod::Core
 		return cs::Math::Clamp(s->Hp / (max * Broadsides::FieldRepairCap), 0.0, 1.0);
 	}
 
-	cs::String RepairWorker::Name() const { return cs::Cat(Unit->Name(), " EVA worker ", Team + 1); }
+	cs::String RepairWorker::Name() const { return cs::Cat(Unit->Name(), " repair robot ", Team + 1); } // US-T1152
 
 	cs::Ref<Core::Faction> RepairWorker::Faction() const { return Unit->Faction; }
 
@@ -239,7 +239,7 @@ namespace SpaceGod::Core
 	EmbodimentRolePanel RepairWorker::RolePanel()
 	{
 		EmbodimentRolePanel p;
-		p.Title = "EVA REPAIR";
+		p.Title = "REPAIR ROBOT"; // US-T1152: a humanoid machine, not a person in a suit
 		p.Verb = "Working";
 		auto partName = [](const cs::Ref<Subsystem>& s)
 		{

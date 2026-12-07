@@ -13,12 +13,17 @@ namespace SpaceGod::Core
 		case EmbodimentKind::Turret: return "Turret";
 		case EmbodimentKind::Station: return "Station";
 		case EmbodimentKind::Satellite: return "Satellite";
-		case EmbodimentKind::RepairWorker: return "Worker"; // US-T135
+		case EmbodimentKind::RepairWorker: return "Repair robot"; // US-T135, a machine since US-T1152
 		case EmbodimentKind::Mech: return "Mech";
 		case EmbodimentKind::Marine: return "Marine";
 		case EmbodimentKind::EvaPilot: return "EVA pilot"; // US-T166
 		}
 		return "";
+	}
+
+	bool IsMachine(EmbodimentKind v)
+	{
+		return v != EmbodimentKind::EvaPilot && v != EmbodimentKind::Marine; // US-T1152: people are not taken for now
 	}
 
 	const char* ToString(EmbodimentInputProfile v)

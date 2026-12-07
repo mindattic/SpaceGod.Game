@@ -2,7 +2,7 @@
 
 The command view's free camera (free swim, the god view) has no collision. It swims through planets, moons, stars and
 hulls, and from inside one it draws what it is in from within: the skin see-through and the inside as a wireframe, so
-the player looks out onto the rest of the game. The helm's chase, a seat (a cockpit, a gun, an EVA worker), a focus
+the player looks out onto the rest of the game. The helm's chase, a seat (a cockpit, a gun, a repair robot), a focus
 orbit and star travel draw as ever. It is drawing only: nothing in the simulation changes.
 
 ## No collision

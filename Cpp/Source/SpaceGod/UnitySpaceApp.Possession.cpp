@@ -49,12 +49,12 @@ namespace SpaceGod
 
 		float Bump(float t, float in, float peak, float out) { return t < peak ? Smooth01(in, peak, t) : 1 - Smooth01(peak, out, t); }
 
-		bool IsPersonKind(EmbodimentKind k)
+		bool IsFigureKind(EmbodimentKind k)
 		{
 			return k == EmbodimentKind::RepairWorker || k == EmbodimentKind::EvaPilot || k == EmbodimentKind::Marine || k == EmbodimentKind::Mech;
 		}
 
-		/// <summary>A person's eyes, a hull's sensors: what a seat sees with (the helm's picture is the simulation's own).</summary>
+		/// <summary>A robot's optics, a hull's sensors: what a seat sees with (the helm's picture is the simulation's own).</summary>
 		SensorSuite SuiteOf(const cs::Ref<IEmbodiable>& seat)
 		{
 			auto sub = seat->Subject();
@@ -401,7 +401,7 @@ namespace SpaceGod
 		}
 		else if (s.Seat != nullptr)
 		{
-			// A person or a mech: round the suit as it is drawn.
+			// A figure on the plating (a repair robot, a mech; US-T1152: no people are held): round it as it is drawn.
 			DVec3 at, up, forward;
 			double h = 0;
 			bool person = false;
@@ -417,7 +417,7 @@ namespace SpaceGod
 				s.Placed = true;
 				return true;
 			}
-			if (IsPersonKind(s.Seat->Kind())) return false;
+			if (IsFigureKind(s.Seat->Kind())) return false;
 			t = SeatTarget(s.Seat);
 			if (t.IsNone())
 			{

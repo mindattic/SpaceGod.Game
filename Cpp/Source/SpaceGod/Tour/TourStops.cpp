@@ -327,7 +327,7 @@ namespace SpaceGod::Tour
 		void RegisterStops()
 		{
 			TourRegistry::DeclareChapter("Flight and combat", 10, "the helm in a fight, the heavy fighter, the capital line, the cruise drive");
-			TourRegistry::DeclareChapter("Embodiment", 20, "taking over any unit: seats, guns, the EVA worker, the comms");
+			TourRegistry::DeclareChapter("Embodiment", 20, "taking over any unit: seats, guns, the repair robot, the comms");
 			TourRegistry::DeclareChapter("Places", 30, "the skies, the void stations, the graveyards");
 			TourRegistry::DeclareChapter("Threats", 40, "the Bio Mass");
 			TourRegistry::DeclareChapter("Presentation", 50, "the orbit lines and the two scales");

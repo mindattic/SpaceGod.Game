@@ -204,6 +204,9 @@ namespace SpaceGod::Core
 	EmbodyVerdict Embodiables::MayEmbody(const EmbodyContext& context, const cs::Ref<IEmbodiable>& next)
 	{
 		if (next == nullptr) return EmbodyVerdict::Refuse("nothing there to take");
+		// 0. Machines only (US-T1152), ahead of the waiver: the same on every peer and every path.
+		if (!IsMachine(next->Kind()))
+			return EmbodyVerdict::Refuse(cs::Cat(next->Name(), " is a living person: the SpaceGod inhabits machines only"), EmbodyRefusal::Living);
 		auto influence = SpaceGodInfluence::Find(context.World);
 		if (influence != nullptr && influence->Waived) return EmbodyVerdict::Allow(); // dev only, never saved
 		auto sub = next->Subject();

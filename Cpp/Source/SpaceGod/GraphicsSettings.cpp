@@ -359,7 +359,7 @@ namespace SpaceGod
 	{
 		static const cs::Ref<RangeSetting> value = cs::New<RangeSetting>("graphics.fieldOfView", SettingGroups::Graphics,
 			"Field of view", 60, 50, 100, 1,
-			"The vertical field of view behind the helm; speed and the cruise drive still widen it. The cockpit, a gun mount, a person on EVA and the free view have their own rows; the maps keep their own.",
+			"The vertical field of view behind the helm; speed and the cruise drive still widen it. The cockpit, a gun mount, a robot or mech and the free view have their own rows; the maps keep their own.",
 			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v, "0"), "°"); }), "fov field of view camera chase cockpit wide zoom")
 			->Applying([](double v) { flownFov = static_cast<float>(v); });
 		return value;
@@ -391,8 +391,8 @@ namespace SpaceGod
 	{
 		static const cs::Ref<RangeSetting> value = cs::New<RangeSetting>("graphics.fieldOfViewPerson", SettingGroups::Graphics,
 			"Field of view: person", 70, 50, 100, 1,
-			"The vertical field of view of a person: a worker or pilot on EVA, a mech, a marine.",
-			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v, "0"), "°"); }), "fov field of view camera eva person suit worker mech marine wide zoom")
+			"The vertical field of view of a walker or a figure on the plating: a repair robot on the hull, a mech.",
+			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v, "0"), "°"); }), "fov field of view camera eva person suit worker robot repair mech marine wide zoom")
 			->Applying([](double v) { personFov = static_cast<float>(v); });
 		return value;
 	}

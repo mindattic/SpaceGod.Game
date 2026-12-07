@@ -78,7 +78,8 @@ namespace SpaceGod::UI
 				}
 				GUI::color = Color(0.01f, 0.02f, 0.035f, Tune::VisorAlpha * a);
 				GUI::DrawTexture(Rect(0, 0, sw, sh), visorTexture);
-				caption = "THROUGH THE VISOR  \xC2\xB7  EYES ONLY";
+				// US-T1152: only machines are held, so this is a repair robot's optics (a person's visor before).
+				caption = "THROUGH ITS OPTICS  \xC2\xB7  CAMERAS ONLY";
 				break;
 			}
 			case UnitySpaceApp::PerceptionKind::Panorama:

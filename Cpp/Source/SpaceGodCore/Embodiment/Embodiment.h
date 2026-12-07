@@ -27,20 +27,31 @@ namespace SpaceGod::Core
 		Station,
 		Satellite,
 
-		/// <summary>An EVA repair worker out on a hull, one of its damage control teams (US-T135, <see cref="RepairWorker"/>).</summary>
+		/// <summary>A repair robot out on a hull, one of its damage control teams (US-T135, <see cref="RepairWorker"/>): a humanoid
+		/// machine, not a person in a suit (US-T1152).</summary>
 		RepairWorker,
 
 		/// <summary>A mech (US-T83, the Unreal.Soulslike mech, <see cref="MechWalker"/>): out of a hull's bay, walking its plating
 		/// on <see cref="EmbodimentInputProfile.Walker"/>, its jump jets flying it in open space.</summary>
 		Mech,
 
-		/// <summary>A power-suited marine (US-T82, boarding, not built yet): reserved as <see cref="Mech"/> is.</summary>
+		/// <summary>A power-suited marine (US-T82, boarding, not built yet): a person, so never taken while the SpaceGod inhabits
+		/// machines only (<see cref="IsMachine"/>, US-T1152).</summary>
 		Marine,
 
-		/// <summary>A pilot ejected from a launched craft, out in a pressure suit (US-T166, <see cref="EvaPilot"/>).</summary>
+		/// <summary>A pilot ejected from a launched craft, out in a pressure suit (US-T166, <see cref="EvaPilot"/>): a person, so
+		/// never taken while the SpaceGod inhabits machines only (<see cref="IsMachine"/>, US-T1152).</summary>
 		EvaPilot,
 	};
 	SPACEGODCORE_API const char* ToString(EmbodimentKind v);
+
+	/// <summary>
+	/// Whether a kind is a machine the SpaceGod may inhabit (owner, 2026-12-07, US-T1152: "lets not allow people just yet; lets
+	/// make sure its machines only for now; so humanoid robots are acceptable"). Ships, craft, guns, stations, satellites,
+	/// mechs and the repair robots are; an ejected pilot and a marine are people and are not. The one embody gate
+	/// (<see cref="Embodiables.MayEmbody"/>) checks it first, before any waiver, so every path and every co-op peer refuses alike.
+	/// </summary>
+	SPACEGODCORE_API bool IsMachine(EmbodimentKind v);
 
 	/// <summary>
 	/// Which set of controls a kind takes the keys and mouse on while held (US-T135). The input layer reads the same hands

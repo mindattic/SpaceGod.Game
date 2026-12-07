@@ -182,7 +182,7 @@ namespace SpaceGod
 		for (const auto& w : Embodiables::CrewOn(World(), battle, unit)) workers.Add(w);
 		if (workers.Count() == 0)
 		{
-			ShowToast(cs::Cat("The ", unit->Name(), " has no EVA crew to send out (capital ships and stations do)"));
+			ShowToast(cs::Cat("The ", unit->Name(), " has no repair robots to send out (capital ships and stations do)"));
 			return;
 		}
 		TakeSeat(Embodiables::Cycle(workers, HeldNonHelm(), 1));
@@ -194,6 +194,13 @@ namespace SpaceGod
 		if (cockpit == nullptr)
 		{
 			ShowToast("Shift+Y ejects from a launched craft's cockpit: take one first (' ; in a fight, or Shift+/ from a carrier)");
+			return;
+		}
+		// US-T1152: the SpaceGod inhabits machines only for now, and an ejected pilot is a person: the pilot stays aboard
+		// and the craft stays the SpaceGod's (EvaPilot and its view are kept for when people are allowed).
+		if (!IsMachine(EmbodimentKind::EvaPilot))
+		{
+			ShowToast("The SpaceGod inhabits machines only: the pilot stays aboard (P or Backspace to let go of the craft)");
 			return;
 		}
 		if (Coop::CoopPeer::Active())

@@ -252,22 +252,22 @@ namespace
 	/// eva-repair-game.png and eva-repair-real.png into dir, then quits if asked. Works from the menu or -ExecCmds too.
 	FAutoConsoleCommand GEvaRepairCommand(
 		TEXT("sg.EvaRepair"),
-		TEXT("US-T135: out on a capital ship's hull as an EVA repair worker at a damaged shield generator: sg.EvaRepair [game|real]; "
+		TEXT("US-T135: out on a capital ship's hull as a repair robot at a damaged shield generator: sg.EvaRepair [game|real]; "
 			"sg.EvaRepair shots <dir> [quit] screenshots it at both scales."),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args) { Start(args); }));
 
 	/// US-T158: in the dev menu (US-T126), by its console command.
 	SpaceGod::UI::CheatRegistration GEvaRepairCheat([]
 	{
-		SpaceGod::UI::CheatRegistry::Add("Embodiment", SpaceGod::UI::CheatEntry::Console("EVA repair on a capital's hull",
-			"out on a battleship's plating mid-fight as a repair worker, welding a damaged shield generator", "sg.EvaRepair"));
+		SpaceGod::UI::CheatRegistry::Add("Embodiment", SpaceGod::UI::CheatEntry::Console("Repair robot on a capital's hull",
+			"out on a battleship's plating mid-fight as a repair robot, welding a damaged shield generator", "sg.EvaRepair"));
 	});
 
 	/// US-T147: the showcase tour's stop, set up by this command.
 	SpaceGod::Tour::TourRegistration GEvaRepairTourStop([]
 	{
-		SpaceGod::Tour::TourRegistry::Add(SpaceGod::Tour::TourStop::Console("Embodiment", "eva-repair", "EVA repair worker",
-			"Out on a battleship's hull mid-fight as one of its repair crew, welding a damaged shield generator: keep the weld in the green", "sg.EvaRepair game")
+		SpaceGod::Tour::TourRegistry::Add(SpaceGod::Tour::TourStop::Console("Embodiment", "eva-repair", "Repair robot",
+			"Out on a battleship's hull mid-fight as one of its repair robots, welding a damaged shield generator: keep the weld in the green", "sg.EvaRepair game")
 			.At(20).Until([](SpaceGod::UnitySpaceApp& app, double t) { return HeldWorker(app) != nullptr && t > 4; }, 40).For(9).AtBothScales());
 	});
 }

@@ -446,7 +446,7 @@ namespace
 	FAutoConsoleCommand GAmbienceCommand(
 		TEXT("sg.Ambience"),
 		TEXT("US-T448: sg.Ambience tour [quit] moves the camera through Sol's void, beside the Sun, off Jupiter and Mars, the main belt "
-			"and a port, takes a helm, a station's seat and a repair worker's suit, then flies between the stars into a nebula, logging "
+			"and a port, takes a helm, a station's seat and a repair robot, then flies between the stars into a nebula, logging "
 			"which ambient beds play at what volume at each step."),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args) { Start(args); }));
 }

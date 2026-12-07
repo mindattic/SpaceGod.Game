@@ -4,7 +4,7 @@ The owner: "the effect of SpaceGod inhabiting/possessing a person/ship/station n
 imperceptible energy enters the vehicle and changes what can be seen based on what the pilot sees".
 
 Whenever this machine's player takes a seat of any kind (a ship's helm, a launched craft, a gun, a station, a satellite,
-a mech, an EVA repair worker, an ejected pilot) a faint energy crosses from the god's eye to it and seeps into the hull,
+a mech, a repair robot) a faint energy crosses from the god's eye to it and seeps into the hull,
 and what can be seen becomes what that pilot perceives. Letting go, the energy comes back out and the god's full view
 returns. It is view only: nothing in the simulation, the sensors' pictures or the co-op digest changes, and each co-op
 peer plays its own player's show and sees through its own player's seat.
@@ -24,7 +24,7 @@ co-op frame granting a seat (`CoopSeatTakenHere`), the helm's co-op take, a load
 
 - **The energy crossing** (`Views/PossessionFx`): twenty-two motes, small soft streaks of pale blue-white light (the hull
   rim's own hue), leave the edge of the god's view one after another (golden-angle spaced round it) and curl in to land
-  along the near side of the hull (round the suit, for a person, whose glow is smaller and softer, as the eye is close by). Their path is worked out each frame from the camera to
+  along the near side of the hull (round the figure, for a repair robot or a mech, whose glow is smaller and softer, as the eye is close by). Their path is worked out each frame from the camera to
   the hull as both move, so they keep flowing from the viewer into the vessel all through the fly-in.
 - **The seep**: a rim glow just behind the hull (its silhouette's edge lights, peaking about 1 s in), a sheen sliding
   over the plating bow to stern, and the hull model's own rim term (the selection rim, `_Highlight` in `M_Ship`, now a
@@ -52,7 +52,7 @@ screenshot commands) still plays the show: it reads only the profile's setting (
 | a ship's helm | its sensors | the simulation's own, `Sensors::Player` (unchanged) |
 | a launched craft, a gun, a satellite, a mech | its (or its hull's) sensors | the seat's view-side picture: the craft's hull's `SensorSuite::Of`, or `CraftRangeKm`; a gun the hull's fire control (a station's gun the station's); a satellite `SatelliteRangeKm`; a mech `MechRangeKm` |
 | a station | traffic control's panorama | the seat's view-side picture with `SensorSuite::Station` |
-| an EVA worker, an ejected pilot | eyes alone | the seat's view-side picture by eye only |
+| a repair robot | its optics alone | the seat's view-side picture by eye only |
 
 The seat's view-side picture is a `ContactBook` of the app's own (never the simulation's), swept every half second
 (`SweepPerception`): each ship's place and velocity as drawn (its battle unit's in a fight, else its schedule's state)
@@ -75,7 +75,8 @@ The view's character on screen (`Hud::DrawPossession`, eased in with the view, s
 
 - **Sensors**: thin corner brackets round the view with a tick at each edge's middle, and the caption "THROUGH ITS
   SENSORS · REACH 400,000 km".
-- **Eyes**: a helmet visor's dark rounded rim, and "THROUGH THE VISOR · EYES ONLY".
+- **Optics** (`PerceptionKind::Eyes`): a dark rounded rim round the view, and "THROUGH ITS OPTICS · CAMERAS ONLY" (a person's
+  visor until US-T1152).
 - **Panorama**: soft bands top and bottom, a bearing scale along the lower one (ticks every 5 degrees, labels every 45),
   and "TRAFFIC CONTROL · PANORAMIC · REACH 600,000 km".
 
@@ -156,6 +157,17 @@ speed again (`ApplyLoaded`), since the transition is not carried over.
 
 Per frame it is a handful of arithmetic: no allocation, no search. There is no post-process volume change: the
 standstill's look is the HUD wash.
+
+## Machines only (US-T1152)
+
+The owner, 2026-12-07: "lets not allow people just yet; lets make sure its machines only for now; so humanoid robots are
+acceptable". `Core::IsMachine(EmbodimentKind)` is false for `EvaPilot` and `Marine`, and the one embody gate
+(`Embodiables::MayEmbody`) refuses them first, ahead of the Free possession waiver (`EmbodyRefusal::Living`), so every
+path and every co-op peer (`SeatAuthority::Take` uses the same gate) refuses alike. Shift+Y in a cockpit no longer ejects:
+it says the pilot stays aboard. The hull's damage control teams (`RepairWorker`) are humanoid repair robots: named "<hull>
+repair robot n", their role panel REPAIR ROBOT, drawn in gunmetal with a squared head and a glowing optic band
+(`Views/EvaWorkerView.cpp`), seen through their optics. `EvaPilot` and its view are kept in the code for when people are
+allowed.
 
 ## Free possession (US-T952)
 

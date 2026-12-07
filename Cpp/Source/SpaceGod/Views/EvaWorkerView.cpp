@@ -19,11 +19,13 @@ namespace SpaceGod::Views
 
 	EvaWorkerView::EvaWorkerView(UnitySpaceApp* app_, const cs::Ref<Transform>& parent) : app(app_)
 	{
-		suit.SetColor("_Tint", Color(0.92f, 0.93f, 0.95f));
-		visor.SetColor("_Tint", Color(0.95f, 0.72f, 0.2f));
-		pack.SetColor("_Tint", Color(0.55f, 0.58f, 0.62f));
+		// US-T1152: a humanoid repair robot, not a person in a suit: gunmetal plating, a squared head with one glowing optic
+		// band, a power cell on its back with its hazard stripe.
+		suit.SetColor("_Tint", Color(0.46f, 0.49f, 0.54f));
+		visor.SetColor("_Tint", Color(0.35f, 0.9f, 1.0f));
+		pack.SetColor("_Tint", Color(0.3f, 0.32f, 0.36f));
 		band.SetColor("_Tint", Color(1.0f, 0.45f, 0.1f));
-		auto go = NewGameObject("EVA worker");
+		auto go = NewGameObject("Repair robot");
 		go->transform->SetParent(parent, false);
 		root = go->transform;
 		auto cube = MeshFactory::BuiltinCube();
@@ -35,8 +37,9 @@ namespace SpaceGod::Views
 		Part(capsule, Vector3(0, 0.58f, 0.04f), Vector3(0.4f, 0.24f, 0.3f), Vector3(14, 0, 0), suit, "torso");
 		Part(cube, Vector3(0, 0.62f, -0.16f), Vector3(0.36f, 0.4f, 0.16f), Vector3(14, 0, 0), pack, "backpack");
 		Part(cube, Vector3(0, 0.5f, -0.25f), Vector3(0.37f, 0.05f, 0.05f), Vector3(14, 0, 0), band, "backpack band");
-		Part(sphere, Vector3(0, 0.93f, 0.1f), Vector3(0.17f, 0.17f, 0.17f), Vector3(0, 0, 0), suit, "helmet");
-		Part(cube, Vector3(0, 0.93f, 0.23f), Vector3(0.2f, 0.11f, 0.05f), Vector3(10, 0, 0), visor, "visor");
+		Part(cube, Vector3(0, 0.93f, 0.1f), Vector3(0.19f, 0.16f, 0.2f), Vector3(10, 0, 0), suit, "head");
+		Part(cube, Vector3(0, 0.95f, 0.21f), Vector3(0.17f, 0.035f, 0.02f), Vector3(10, 0, 0), visor, "optic band");
+		Part(cube, Vector3(0, 0.79f, 0.06f), Vector3(0.08f, 0.06f, 0.08f), Vector3(10, 0, 0), pack, "neck");
 		Part(capsule, Vector3(-0.21f, 0.6f, 0.2f), Vector3(0.1f, 0.2f, 0.1f), Vector3(70, 0, 8), suit, "arm L");
 		Part(capsule, Vector3(0.19f, 0.56f, 0.24f), Vector3(0.1f, 0.21f, 0.1f), Vector3(78, 0, -8), suit, "arm R");
 		Part(cube, Vector3(0.17f, 0.45f, 0.44f), Vector3(0.05f, 0.05f, 0.2f), Vector3(30, 0, 0), pack, "torch");

@@ -13,7 +13,7 @@ status: living
 Place in the ecosystem (`docs/ECOSYSTEM.md`): a product, one of the studio's games.
 
 SpaceGod is a co-op space game in Unreal Engine 5.8 (C++ only) where the player is an unseen god over a simulated
-galaxy who can drop into any ship, craft, station, mech or suit and fly it, with one button switching between true
+galaxy who can drop into any ship, craft, station, mech or robot and fly it (machines only for now, US-T1152), with one button switching between true
 scale and a playable game scale. Sol is real (JPL orbital elements for the game date, from 3026-01-01); the galaxy
 beyond is procedural; polities trade, war and grow, and their people hold opinions that move their worlds. The owner's
 north star is **make flying fun** (US-T170). The finished product is that game, packaged as a normal Windows game at
@@ -42,8 +42,8 @@ anything, ride along or take over, hunt pirates or turn pirate) polished in both
   turns dogfights into choreography. Revisit only on the owner's request.
 - **Named civilisation crises** (decline, famine, epidemics, secession, schisms, fiscal and succession crises, dark
   ages; the former U.SPC-T396..T409, T437..T439, T607..T642). The Light Society foundation is in; these are not.
-- **New embodiable roles beyond the existing seats** (helm, launched craft, turret, station, mech, EVA worker,
-  satellite). The role set is complete.
+- **New embodiable roles beyond the existing seats** (helm, launched craft, turret, station, mech, repair robot,
+  satellite). People (an ejected pilot, a marine) are not taken for now: machines only (owner, 2026-12-07, US-T1152). The role set is complete.
 - **LLM-generated stories at run time.** The game is self-contained (BIBLE LAW-5); story comes from canon and Prose
   pulls committed to the repo.
 - **Soak, bughunt and "continuous" audit loops.** Real bugs are filed one by one.
@@ -114,7 +114,7 @@ The simulated universe: real Sol, the procedural galaxy, civilisations and a Cor
   anything (Shift+F2). Evidence: US-T186.
 #### F2.2 Possession — US-T1043 — built
 - **S2.2.1 Take any seat** — US-T1044 — built
-  As the god, I want to take a helm, launched craft, turret, station, EVA worker or satellite and let go again, with
+  As the god, I want to take a helm, launched craft, turret, station, mech, repair robot or satellite (machines only, US-T1152) and let go again, with
   every feature defined per role, so that no two features fight over a key. Evidence: docs/Possession.md,
   docs/ROLES.md, US-T167.
 - **S2.2.2 Possession show** — US-T1045 — built

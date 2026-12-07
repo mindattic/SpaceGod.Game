@@ -195,7 +195,7 @@ namespace SpaceGod::Input
 				{ KeyAction::PowerAllEngines, "powerAllEngines", "Reactor: all to engines", Controls, EdgeKind, { InputBinding(Key::RightArrow, S) }, "Reactor power: all it can spare to engines." },
 
 				{ KeyAction::ActivateGate, "activateGate", "Travel: jump gate / rejoin lane", Controls, EdgeKind, { Key::Y }, "Activate the jump gate in range; back into the lane where you left it." },
-				{ KeyAction::Eject, "eject", "Travel: eject", Controls, EdgeKind, { InputBinding(Key::Y, S) }, "In a launched craft's cockpit: eject in a pressure suit." },
+				{ KeyAction::Eject, "eject", "Travel: eject", Controls, EdgeKind, { InputBinding(Key::Y, S) }, "In a launched craft's cockpit: eject in a pressure suit (off for now: the SpaceGod inhabits machines only, so the pilot stays aboard)." },
 				{ KeyAction::EngageFtl, "engageFtl", "Travel: FTL spool", Controls, EdgeKind, { Key::Enter, Key::NumpadEnter }, "Spool the FTL drive for the star the nose is on, or call a charge off." },
 				{ KeyAction::FtlAutopilot, "ftlAutopilot", "Travel: FTL autopilot", Controls, EdgeKind, { Key::End }, "The FTL autopilot for the plotted course, or the helm back." },
 				{ KeyAction::NextFtlTarget, "nextFtlTarget", "Travel: plot next star", Controls, EdgeKind, { Key::PageDown }, "Plot a course to the next star or beacon out, nearest first." },
@@ -204,7 +204,7 @@ namespace SpaceGod::Input
 				{ KeyAction::RollPatches, "rollPatches", "Combat: roll shield patches", Controls, EdgeKind, { InputBinding(Key::Delete, S) }, "At a capital's helm: the helm assist rolls weak shield patches away from the heaviest fire, or stops." },
 
 				{ KeyAction::Pilot, "pilot", "Seats: embody / let go", Both, EdgeKind, { Key::P, Pad(PadButton::LeftStick) }, "Embody what is selected or under the mouse; at any controls, let go." },
-				{ KeyAction::EmbodyCrew, "embodyCrew", "Seats: EVA repair worker", Both, EdgeKind, { InputBinding(Key::P, S) }, "Out on the hull as its next EVA repair worker." },
+				{ KeyAction::EmbodyCrew, "embodyCrew", "Seats: repair robot", Both, EdgeKind, { InputBinding(Key::P, S) }, "Out on the hull as its next repair robot." },
 		{ KeyAction::RideAlong, "rideAlong", "Seats: ride along", Command, EdgeKind, { InputBinding(Key::P, C) }, "Ride along in the selected ship: its view and its sensors while it keeps flying its own job; P takes its helm, Esc back to the god's view (US-T954, US-T955)." },
 				{ KeyAction::DeployMech, "deployMech", "Seats: mech out of the bay", Both, EdgeKind, { InputBinding(Key::N, S) }, "In a fight: the mech out of the bay of the hull held, flown or selected (a capital ship or station), you at its controls." },
 				{ KeyAction::NextSeat, "nextSeat", "Seats: next seat", Both, EdgeKind, { Key::Quote }, "Take the next seat in the fight in view." },

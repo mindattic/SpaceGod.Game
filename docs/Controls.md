@@ -17,7 +17,7 @@ decides which meaning of a shared key stands: at the controls F, T, Backspace, B
 command, flight keys (flight assist, lock, flip, drift, power, self-destruct, ping, cruise, tractor) do nothing.
 
 **Modifier convention.** Shift makes the "bigger / other" sibling of a key (Shift+F1 dev menu next to F1 help, Shift+V practice
-fighter, Shift+K next sky, Shift+P EVA, Shift+T tractor, Shift+J cruise drive, Shift+F3 go dark, Shift+H comms, Shift+U drawer,
+fighter, Shift+K next sky, Shift+P repair robot, Shift+T tractor, Shift+J cruise drive, Shift+F3 go dark, Shift+H comms, Shift+U drawer,
 Shift+Insert run hot, Shift+Del roll patches, Shift+Backspace self-destruct, Shift+/ launched craft, Shift+Tab backwards).
 Ctrl is "fine / slow" (and docking mode at the controls) when held on its own, and the roll's modifier: Ctrl+A / Ctrl+D roll, and a held binding needing more modifiers takes its key from a plainer one while they are held (Ctrl+A rolls only; A alone strafes; Ctrl held as the roll's modifier is not fine movement). A mine is Ctrl+M (US-T445); Z and X are free for systems, power and quick-use slots. Right Alt is the manoeuvre key (flip, broadside stance) and Left Alt the drift (US-T996); Shift+Alt+K
 reverses the sky cycle. A plain key never changes meaning with Shift unless the table says so.
@@ -128,7 +128,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Interdiction: surge / drop out | Shift / Ctrl | riding a lane | - |
 | Back into the lane | Y | helm | - |
 | Field pulse: throw a lane's riders out into a fight (US-T961) | its Shift+number on the helm bar (shown while lying off the lane you dropped out of, within 100,000 km, with a field projector in the hull or its band; toasts the recharge left) | helm, out of a fight | - |
-| Eject in a pressure suit | Shift+Y | launched craft's cockpit | - |
+| Eject in a pressure suit (off for now: machines only, US-T1152; the key says the pilot stays aboard) | Shift+Y | launched craft's cockpit | - |
 | FTL spool | Enter, numpad Enter | helm, beyond the rim | - |
 | Plot a course / clear | PgDn, PgUp / Del | helm, command | galaxy map |
 | FTL autopilot | End | helm | Settings > FTL |
@@ -183,8 +183,8 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Up to host | Backspace | gun, launched craft | - |
 | Self-destruct | Shift+Backspace (hold 1 s) | any controls | - |
 | Take-charge picker | F9 | anywhere | - |
-| EVA | Shift+P | capital, station | - |
-| Weld | Left mouse | worker | - |
+| Repair robot out on the hull | Shift+P | capital, station | - |
+| Weld | Left mouse | repair robot | - |
 
 ## Screens, menus, system
 

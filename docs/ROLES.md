@@ -23,16 +23,18 @@ not audited.
 | Station | `'` / `;` / `/` onto a settlement defence platform or a gate fort in a fight; in a fight or out of one, Inhabit on a selected station or ring, or F9 (US-T953) | `StationSeat`, `Embodiables::StationsAt` |
 | Turret | `/` onto a gun mount of a hull or station in a fight | `MountedTurret` |
 | Launched craft | Shift+/ from a carrier helm | `FighterSeat` |
-| EVA worker | Shift+P from a capital or station | `RepairWorker`, `CycleWorker` |
+| Repair robot | Shift+P from a capital or station: a humanoid repair robot out on the plating (US-T1152; it was an EVA worker in a suit) | `RepairWorker`, `CycleWorker` |
 | Satellite | take-charge picker (F9) | `SatelliteSeat` |
-| Ejected pilot | not embodiable: a battle's ejected pilots are pod clusters (`Crews`, `StrandedWings`) the player rescues; no seat, no pending ticket | n/a |
+| Ejected pilot, marine | not embodiable: people are never taken while the SpaceGod inhabits machines only (owner, 2026-12-07, US-T1152; `IsMachine`, rule 0 of `Embodiables::MayEmbody`, ahead of any waiver). Shift+Y (eject) only says the pilot stays aboard; `EvaPilot` and its view stay in the code for when people are allowed. A battle's ejected pilots are pod clusters (`Crews`, `StrandedWings`) the player rescues | n/a |
+
+Only machines are taken (US-T1152): ships, launched craft, guns, stations, satellites, mechs and the humanoid repair robots.
 
 "At the controls" is any of the seats above (the helm included). `InputState::Arbitrate` hands each shared key to one owner per
 frame: the craft's at the controls, the command view's otherwise.
 
 ## Matrix
 
-| Feature | Free SpaceGod | Fighter | Heavy | Capital / carrier | Hauler | Station / turret | Launched craft | EVA worker | Satellite |
+| Feature | Free SpaceGod | Fighter | Heavy | Capital / carrier | Hauler | Station / turret | Launched craft | Repair robot | Satellite |
 |---|---|---|---|---|---|---|---|---|---|
 | Camera | free swim (US-T184 swim tuning); F / double-click focus | chase, locked on the hull (`PilotLocked`) | chase | chase, wider | chase | the mount's rig (down the barrel) | chase on the craft | shoulder rig | boresight rig |
 | Mouse | look (right-drag), select | string mouse aim (US-T129/T168): nose follows a slack string, left fires | taut string, short lead | steers the heading target, broadside on hold | helm | aims the barrel | as fighter | torch (left = weld) | points the boresight |

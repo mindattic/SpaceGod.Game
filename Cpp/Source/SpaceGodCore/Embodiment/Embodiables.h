@@ -33,6 +33,8 @@ namespace SpaceGod::Core
 		InBattle,
 		/// <summary>The SpaceGod's Influence is too low for it.</summary>
 		Influence,
+		/// <summary>It is a living person: the SpaceGod inhabits machines only for now (<see cref="IsMachine"/>, US-T1152).</summary>
+		Living,
 	};
 
 	/// <summary>What the one embody gate (<see cref="Embodiables.MayEmbody"/>) says: allowed, or why not, for the player.</summary>
@@ -76,6 +78,7 @@ namespace SpaceGod::Core
 		/// The one gate every attempt to embody anything goes through (US-T135), wherever it comes from (the embody key, the
 		/// picker, cycling, co-op's <see cref="SeatAuthority"/> and helm take), after the kind's own
 		/// <see cref="IEmbodiable.CanEmbody"/>: the SpaceGod's own rules on what it may take (US-T140).
+		/// 0. Machines only (US-T1152): a person (<see cref="IsMachine"/> false) is never taken, waived or not.
 		/// 1. Anything on a hull the SpaceGod already holds is free to it: the hull's guns, its EVA crews, its station, its
 		///    host, the craft it launched and their carrier. It is moving about its own body, not taking a new one.
 		/// 2. No hull marked in a battle under way is taken: start a fight, then hijack the enemy, is out. A squad that has not
