@@ -126,7 +126,10 @@ The owner: "need transition for god-to-ship, and ship-to-ship, and ship-to-god; 
 standstill, drift the view like a ghost to show the consciousness, and slerp lerp back to real time."
 
 Every seat change runs one transition, started where the change is made: `TakeSeat` (god to a seat and seat to seat,
-so Fly this and every key and picker path) and `ReturnToCommand` (a seat back to the god's view). The state is
+so Fly this, P on a ship (`TogglePiloting`, routed through `TakeSeat` since US-T1153; it cut straight in before), and every
+key and picker path), `MoveSeatToHost` (a gun up to its station, hurried as seat to seat), and `ReturnToCommand` (a seat
+back to the god's view). In co-op a take goes into the frames, so the drift starts where the frame grants it to this
+peer's own player (`CoopSeatTakenHere`, the helm-take frame), never before. The state is
 `UnitySpaceApp::seatTransition` (`UnitySpaceApp.Possession.inl/.cpp`); the possession show above plays alongside it.
 
 1. **Time slows to a standstill.** `UpdateSeatTransition`, just before the clock advances, sets the clock's own `Speed`

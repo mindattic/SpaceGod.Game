@@ -146,6 +146,9 @@ namespace SpaceGod
 			if (IsPiloting() && Piloted.Ship == helm->Ship) return;
 			if (IsPiloting()) ExitPiloting();
 			EnterPiloting(Target::OfShip(helm->Ship));
+			// US-T1153: in co-op the take goes into the frames (CoopRoutesHelmTake) and the helm is held only once a frame grants
+			// it: no drift for a take that has not happened here yet.
+			if (!IsPiloting() || Piloted.Ship != helm->Ship) return;
 			if (switching) SpaceCamera->Hurry();
 			BeginSeatTransition(-1); // US-T855: the consciousness drifts into the hull as time stands still
 			return;
@@ -229,7 +232,10 @@ namespace SpaceGod
 			if (!IsSeated()) ReturnToCommand();
 			return;
 		}
-		RideCameraRig(host, host->PoseAt(Clock->Jd), false); // US-T135: the host's own rig (a station's chase)
+		// US-T135: the host's own rig (a station's chase), seat to seat (US-T1153: hurried and with the one transition, as
+		// TakeSeat's own seat-to-seat change is; it was a slow glide with no drift before).
+		RideCameraRig(host, host->PoseAt(Clock->Jd), true);
+		BeginSeatTransition(-1);
 		ShowToast(cs::Cat(host->RolePanel().Verb, " ", host->Name(), ", ", Clock->Warp().Label, SeatKeys(host)));
 	}
 

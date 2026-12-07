@@ -1029,9 +1029,9 @@ namespace SpaceGod
 			ShowToast("Can't take the helm of that ship right now");
 			return;
 		}
-		if (!PassesEmbodyGate(helm)) return; // US-T135: the one embody gate
-		RememberCommand();
-		EnterPiloting(t);
+		// US-T1153: through the one seat-change path, so P on a ship plays the same transition as every other take (the
+		// consciousness drifting in while time stands still); it went straight to EnterPiloting before, a cut with no drift.
+		TakeSeat(helm); // the embody gate, RememberCommand, EnterPiloting and BeginSeatTransition
 	}
 
 	void UnitySpaceApp::PinWherePiloted(const cs::Ref<Ship>& ship) { Core::Fleet::PinAt(ship, pilotFrameBody, pilotOffsetKm(), pilotForward(), Clock->Jd); }
