@@ -49,7 +49,8 @@ A new request that lands here is filed `proposed`, never approved automatically.
 interiors, procedural art where a prebuilt fits, rewind branching, ghost loops, named civilisation crises, new roles,
 LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the product".
 - Co-op work beyond what already works: MS-148.
-- Frontier relic salvage and trade, and keeping more than one replaced fight in a rewind: MS-149.
+- Keeping more than one replaced fight in a rewind (on main, proofs pending): MS-149. Frontier relic salvage and trade
+  has landed (US-T1017).
 - New galaxy systems (polity, economy, Kardashev, lore, Prose, encyclopedia) beyond what `docs/SPEC.md` lists: not
   in the product unless the owner adds them to the spec.
 
@@ -62,6 +63,12 @@ LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the 
 - Deploy: `run.ps1 -Redeploy` packages Shipping to `<Release folder>\SpaceGod.Game` (`/release`); the Shipping
   package is US-T889 (in progress).
 - 884 tickets closed by 2026-11-27.
+- Added by 2026-12-07: relic salvage and rare goods (US-T1017, docs/Frontier.md); machines only (US-T1152) and one seat
+  transition for every seat change, co-op grants included (US-T1153); satellites shared in co-op (US-T1130); replaced
+  fights kept up to four and co-op seats in rewind (US-T1100 to US-T1112), code on main.
+- Not yet proved: the rewind self-test with three fights (US-T1111), the co-op smoke runs (US-T1117, US-T1132 to
+  US-T1134, US-T1139, US-T1140, US-T1146) and the Shipping package smoke (US-T1105, US-T1110). The owner's
+  playthrough (US-T1022, US-T1129) is open.
 
 ## 7. Decision record
 - 2026-11-27 — the owner chose SpaceGod.Unreal as the one SpaceGod; the milestone is a playable slice of one core
@@ -78,3 +85,6 @@ LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the 
   docs tasks (MS-148, MS-149).
 - Triage: SpaceGod.Unreal 4 open (US-T873, US-T874, US-T889 kept; US-T890 is the triage job itself) plus 25 new tickets (4 epics incl. US-T891, 9 features, 12 tasks). Archive copies: Unity.SpaceGod 55 open, SpaceGod.Unity.CSharp 1, SpaceGod.Unreal.CSharp 1, SpaceGod.Unreal.Cpp 0, Unreal.SpaceGod 0; all 57 closed wont-do (civ dynamics out of scope, or archive-repo upkeep), none re-filed because none is core to the loop.
 - 2026-11-30 — MAT-T462 source-to-sea pass: names made outcome/capability-level, buckets dissolved where present, release-sequence `requires` links added (see SPEC §8).
+- 2026-12-07 — the owner: machines only for now, so humanoid robots are acceptable but people (ejected pilots, marines)
+  are not embodied (US-T1152); and a seat change from the god, between seats or back to the god is one seamless
+  transition, co-op grants included (US-T1153).

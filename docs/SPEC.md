@@ -220,6 +220,12 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 - **F9.3 Hunt pirates** — US-T949 — built
 - **F9.4 Pirate life** — US-T950 — built
 - **F9.5 Proof: sg.Inhabit scenario** — US-T951 — built
+- **F9.7 Seamless machine embodiment** — US-T1151 — MS-14 (1000)
+  - **Machines only** — US-T1152 — built: the one embody gate refuses people first (`IsMachine`, `EmbodyRefusal::Living`),
+    Shift+Y no longer ejects, damage control teams are humanoid repair robots. Evidence: docs/Possession.md.
+  - **Seamless seat transfer** — US-T1153 — built: every seat change, solo and co-op grants, runs the one seat
+    transition. Evidence: docs/Possession.md, docs/ROLES.md.
+  - **Seamless machine embodiment works as one** — US-T1156 — MS-14 (membrane, open).
 - **F9.6 Final gate: tests then tour film** — US-T943 — MS-14 (1010)
   - Fixed-step lossless capture — US-T944 — built; Full test suite pass — US-T945 — built; tour stop drift reached —
     US-T990 — built.
@@ -275,18 +281,22 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
   Possession docs describing co-op seats.
 
 ### E13. The finished game — US-T1015 — MS-149 (priority 500)
-#### F13.1 Frontier rewards — US-T1016 — MS-149 (590)
-- **S13.1.1 Relic salvage and rare goods** — US-T1017 — MS-149
+#### F13.1 Frontier rewards — US-T1016 — built
+- **S13.1.1 Relic salvage and rare goods** — US-T1017 — built
   As a pilot on the frontier, I want to salvage a relic into rare goods and trade them, so that a frontier run pays
-  in more than survey data (docs/Frontier.md Limits).
+  in more than survey data. Evidence: closed with its tasks US-T1102, T1109, T1113, T1118, T1121, T1124, T1125 and the
+  co-op relics verb US-T1155; docs/Frontier.md "Relic salvage and rare goods".
 #### F13.2 Rewind keeps more fights — US-T1018 — MS-149 (580)
-- **S13.2.1 Replaced fights kept** — US-T1019 — MS-149
+- **S13.2.1 Replaced fights kept** — US-T1019 — MS-149 (active, not built)
   As a player rewinding a battle, I want a third fight born while a second is kept not to wipe the second, solo and
-  co-op (docs/REWIND.md, Not yet).
+  co-op. Code on main: the kept list, `KeepReplacedMax` 4, per-fight bookings, co-op seats (US-T1100, T1104, T1106,
+  T1107, T1112; docs/REWIND.md). Unbuilt until the proofs run: the solo self-test phases (US-T1111) and the co-op smoke
+  (US-T1117) are pending.
 #### F13.3 Sky-threat spec current — US-T1020 — MS-149 (570)
-- **Manalith debris: continuous tail** — US-T994 — MS-149
-  The shared spec's Debris section matches GridGame's owner direction (GG-T2190).
-- **Somnolith rename in spec** — US-T998 — MS-149
+- **Manalith debris: continuous tail** — US-T994 — built (6aabf8d)
+  The shared spec's Debris section matches GridGame's owner direction (GG-T2190). The view's code still runs the old
+  debris: US-T1159 (open).
+- **Somnolith rename in spec** — US-T998 — built (39516b1)
   The shared spec's prose names the Somnolith (GG-T2194); file and code identifiers unchanged.
 #### F13.4 1.2 polish and release — US-T1021 — MS-149 (560)
 - **S13.4.1 Finished-game sign-off** — US-T1022 — MS-149 (requires US-T1017, US-T1019)
@@ -327,3 +337,4 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, design docs, git log and the ticket history; built work filed as US-T1023..T1083; the US-T933..T940 duplicate chain consolidated into US-T941; MS-148 and MS-149 added | MAT-T389 |
 | 2026-11-30 | MAT-T462 single-source pass: US-T891 and US-T1004 renamed to outcomes/capabilities; 0 buckets; requires added: 1.1 co-op (US-T1006) after every 1.0 epic, 1.2 (US-T1015) after the 1.1 polish (US-T1013), each polish feature after the features it polishes; single-feature epic US-T893 kept (its one capability is the whole outcome) | MAT-T472 |
 | 2026-11-30 | MAT-T477 owner story for AssetForge adoption | MAT-T477 |
+| 2026-12-07 | MS-149 record (US-T1126): relic salvage US-T1017 and its feature US-T1016 built; US-T994 and US-T998 built; replaced fights kept (US-T1019) on main but unbuilt until its proofs run (US-T1111, US-T1117); stories whose proof needs /test or a package stay active (US-T941, US-T1111, US-T1146 and the co-op smoke tickets); US-T1022 waits for the owner. Machines only and the seamless seat transition added as F9.7 (US-T1151) | US-T1126 |
