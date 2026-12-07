@@ -21,6 +21,9 @@ param(
   # -Mode coop-smoke only (US-T1132): which script the two instances play: 'main' (the US-T43 run and its holds) or 'seats'
   # (Coop/CoopSeatsSmoke.cpp: who holds which machine seat, 'seats: PASS <n>' and 'seats: summary k/n' on host and client).
   [ValidateSet('main', 'seats')][string]$CoopScript = 'main',
+  # -Mode coop-smoke -CoopScript seats only (US-T1134): both instances play in this scale ('gameplay' or 'realistic'; each
+  # logs 'seats: scale <it>'); empty: the scale the game starts in.
+  [ValidateSet('gameplay', 'realistic')][string]$CoopScale = '',
   # US-T163: headless capture. -Offscreen runs -Mode solo or dogfight with -RenderOffScreen (the GPU renders, no window
   # opens on anyone's screen, no sound plays) under "-capture $Capture"; MindAttic.Media.Capture records the game's own frames
   # (read back from the GPU into the capture host, README.md "Recording") into the usual session folder. -Seconds stops the
@@ -65,6 +68,7 @@ quits; the log is Cpp/Saved/Logs/<project>.log.
   ./tools/play.ps1 -Mode coop-smoke         # headless: a host and a client on localhost, their digests compared (US-T44)
   ./tools/play.ps1 -Mode coop-smoke -PackageDir Builds/Cpp/Windows # the same from a package, Shipping too (US-T64)
   ./tools/play.ps1 -Mode coop-smoke -CoopScript seats # the seats scenario: one holder per seat (US-T1132)
+  ./tools/play.ps1 -Mode coop-smoke -CoopScript seats -CoopScale realistic # the same in realistic scale (US-T1134)
   ./tools/play.ps1 -Mode audit              # headless: the smoke, then a probe per binding, PASS/FAIL each (US-T48)
   ./tools/play.ps1 -Mode dogfight -Offscreen -Seconds 30          # no window: a 30 s video of the dogfight demo (US-T163)
   ./tools/play.ps1 -Offscreen -ExecCmds "sg.Tour auto quit"       # no window: the showcase tour, recorded
@@ -260,7 +264,7 @@ if ($Mode -eq 'coop-smoke') {
   $hostCommon = $common
   $captureStart = Get-Date
   if ($CaptureHost) { $hostCommon = @($common | Where-Object { $_ -ne '-nullrhi' }) + @('-windowed', '-ResX=960', '-ResY=540', '-capture', 'video') }
-  $script = @(if ($CoopScript -ne 'main') { "-CoopSmokeScript=$CoopScript" })
+  $script = @(if ($CoopScript -ne 'main') { "-CoopSmokeScript=$CoopScript" }) + @(if ($CoopScale) { "-CoopSmokeScale=$CoopScale" })
   $hostArgs = $projectArg + $hostUrl + $hostCommon + $race.host + $script + @("-port=$port", '-SpaceGodCoopSmoke=host', "`"-abslog=$hostLog`"",
     "`"-SpaceGodCoopLog=$hostCoopLog`"")
   # Not -WindowStyle (ShellExecute): CreateProcess, so the instances inherit the PATH with the private .NET SDK on it.
@@ -328,6 +332,7 @@ if ($Mode -eq 'coop-smoke') {
       'seats 1: the other''s take refused (both peers)' = Both 'take refused: .* is held by '
       'seats: every step passed (both peers)'        = Both 'seats: summary (\d+)/\1\b'
       'seats: no step failed'                        = -not (($hostText + $clientText) -match 'seats: FAIL ')
+      'seats: both peers in the asked-for scale'     = -not $CoopScale -or (($hostText -match "seats: scale $CoopScale on the host") -and ($clientText -match "seats: scale $CoopScale on the client"))
     }
   } else { [ordered]@{
     'every digest identical'                    = $frames.Count -ge 10 -and $differ.Count -eq 0

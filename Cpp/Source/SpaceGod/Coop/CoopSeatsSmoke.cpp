@@ -6,6 +6,9 @@
 // of a fight while the client inhabits a mech in a fight (the smoke's "hrfight" off Uranus, its capital ship's bay), then a
 // satellite; the helm stays with the host throughout. 4: the client says bye holding the satellite; once it has gone the
 // host's SeatAuthority hands the seat back (HostLogout) and its AI runs it again.
+// US-T1134: -CoopSmokeScale=gameplay|realistic (play.ps1 -CoopScale) puts each peer in that scale before step 1, the host on
+// its first frame and the client before its first take; the scale is each machine's view (a client may fly the same fight in
+// another scale), so both are given the same switch and both log the scale they run in.
 
 #include "Coop/CoopSeatsSmoke.h"
 
@@ -145,6 +148,31 @@ namespace SpaceGod::Coop::CoopSeatsSmoke
 		}
 
 		bool AtHelm(UnitySpaceApp& app) { return helmShip != nullptr && app.CoopHelmSeat() == 0 && app.Piloted.Ship == helmShip; }
+
+		/// US-T1134: the scale this run asks for (ScaleGoal: 1 gameplay, 0 realistic), or -1 (as the game starts).
+		double ScaleWanted()
+		{
+			static const double goal = []
+			{
+				FString v;
+				if (!FParse::Value(FCommandLine::Get(), TEXT("-CoopSmokeScale="), v)) return -1.0;
+				if (v.Equals(TEXT("realistic"), ESearchCase::IgnoreCase)) return 0.0;
+				return v.Equals(TEXT("gameplay"), ESearchCase::IgnoreCase) ? 1.0 : -1.0;
+			}();
+			return goal;
+		}
+
+		bool scaled = false;
+
+		/// Puts this peer in the asked-for scale, once, and logs it.
+		void Scale(CoopPeer& peer, UnitySpaceApp& app)
+		{
+			if (scaled) return;
+			scaled = true;
+			double goal = ScaleWanted();
+			if (goal >= 0 && app.ScaleGoal != goal) app.ToggleScale();
+			CoopPeer::Log(cs::Cat("seats: scale ", app.ScaleGoal > 0.5 ? "gameplay" : "realistic", " on the ", peer.IsHost() ? "host" : "client", " at frame ", peer.Frame()));
+		}
 
 		/// The embody gate's limits lifted on this peer, every frame before any take (as sg.CoopSeatKeys does; never saved):
 		/// the seats' ownership is under test here, not the SpaceGod's reach.
@@ -310,6 +338,7 @@ namespace SpaceGod::Coop::CoopSeatsSmoke
 		if (!Active() || app == nullptr || summarized) return;
 		hostApp = app;
 		Waive(*app);
+		Scale(peer, *app);
 		if (judged == 0)
 		{
 			if (askedAt >= 0 && peer.Frame() >= askedAt + 30) JudgeOneHolder(peer, *app);
@@ -352,6 +381,8 @@ namespace SpaceGod::Coop::CoopSeatsSmoke
 		auto* script = CoopSmoke::Script();
 		if (finished || script == nullptr) return true;
 		Waive(app);
+		if (replayed >= 60) Scale(peer, app);
+		if (Waits(120, scaled && !app.ScaleAnimating(), "the scale", peer)) return true;
 		if (Waits(240, station != nullptr && !HolderOf(app, station).IsNone(), "the station's holder", peer)) return true;
 		if (Waits(360, station != nullptr && HolderOf(app, station).IsNone(), "the station let go", peer)) return true;
 		if (Waits(420, station != nullptr && HolderOf(app, station) == Other(peer, first), "the other player's take", peer)) return true;
