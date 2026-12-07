@@ -1319,6 +1319,11 @@ namespace SpaceGod
 		return holdRewind != nullptr && holdRewind->Active ? holdRewind->PressT - holdRewind->Tau : 0;
 	}
 
+	bool UnitySpaceApp::HoldRewindCanStart()
+	{
+		return holdRewind != nullptr && HoldRewindRefusal().empty();
+	}
+
 	cs::String UnitySpaceApp::CoopHoldRewindWaiting() const
 	{
 		Coop::CoopPeer* peer = Coop::CoopPeer::Current();

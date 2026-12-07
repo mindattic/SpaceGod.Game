@@ -316,7 +316,7 @@ namespace SpaceGod::Coop::CoopSmoke
 		if (Waits(4330, app.Piloted.IsNone(), "the carrier's helm handed back", peer)) return;
 		if (Waits(4460, cs::Is<FighterSeat>(app.Seat()), "the fighter's cockpit (Fly this)", peer)) return;
 		if (Waits(4520, app.CoopHelmSeat() == 0, "the host at a helm in the fight", peer)) return;
-		if (Waits(4700, app.HoldRewindRecordedS() >= 4.0, "the fight recorded for the seated hold", peer)) return;
+		if (Waits(4700, app.HoldRewindRecordedS() >= 4.0 && app.HoldRewindCanStart(), "the fight recorded for the seated hold and the cooldown out", peer)) return;
 		if (Waits(4710, app.HoldRewindActive(), "the seated hold to start with every player holding", peer)) return;
 		if (Waits(4870, !app.HoldRewindActive(), "the seated hold to end", peer)) return;
 		long long n = ++replayed;

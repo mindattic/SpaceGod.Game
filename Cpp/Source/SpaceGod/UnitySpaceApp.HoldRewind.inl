@@ -139,6 +139,9 @@ public:
 	double HoldRewindRecordedS() const;
 	/// <summary>US-T423: how far back a hold has gone (0 when none plays).</summary>
 	double HoldRewindBackS() const;
+	/// <summary>US-T1116: whether a hold may start now (no refusal: the cooldown is out and there is a past to play back), for the
+	/// co-op smoke, which presses only then (a refused press is not tried again while the key stays down).</summary>
+	bool HoldRewindCanStart();
 	/// <summary>US-T423: in co-op, who holds the rewind key and who it waits for ("REWIND: P1 Host holds Shift+R -
 	/// waiting for P2 Client"), or empty (nobody holds it, or everyone does).</summary>
 	cs::String CoopHoldRewindWaiting() const;
