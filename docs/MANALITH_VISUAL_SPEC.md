@@ -2,6 +2,13 @@
 
 In SpaceGod the Somnolith is a non-canon easter egg (US-T860): see docs/HISTORY.md.
 
+**Names (US-T998).** The shared spec's prose says Somnolith. SpaceGod's file name and code identifiers are unchanged and
+still say Manalith: this file (`docs/MANALITH_VISUAL_SPEC.md`), `ManalithView`, `ManalithSystem`, `sg.Manalith`,
+`tools/import-manalith.ps1`, the `/Game/SpaceGod/Manalith/` assets and `docs/images/manalith-*.png`. Where the SpaceGod
+section below names one of those, it is the Somnolith in code. The other copy of this spec is
+`Convergence.Game/docs/SOMNOLITH_VISUAL_SPEC.md`, where the Unity project is Convergence; this copy still says
+Unity.GridGame (its old name) and Manalith in the Unity paths and the `GaidenBuild.ManalithShot` method it quotes.
+
 One spec for the Somnolith / Midnight Geode satellite, so GridGame (Unity, GG-T679) and SpaceGod (Unreal, US-T458)
 draw the same thing. This file is meant to be identical in both repos (GG-T680). Change a value here and in the
 other repo in the same breath.
@@ -55,9 +62,10 @@ pose(t) = Euler(pitch 15, yaw 0, roll 25)                  // start pose
 **Amended 2026-11-29 (GG-T2190; owner: the falling debris read as literal rock chunks, "significantly smaller... in
 fact none" as discrete chunks, more like a comet's tail):** the steady shards shrank and thickened and the periodic
 chunk bursts are gone outright, so the shed mass reads as one soft, continuous trailing tail, not individual falling
-rocks, while still being the same disintegrating-mass particles. SpaceGod's own Debris constants (the pooled shard
-recipe in `Cpp/Source/SpaceGod/Views/ManalithView.h`, per the SpaceGod mapping section below) are not updated by this
-change; that is follow-up work once SpaceGod's build is available to verify it (US-T994).
+rocks, while still being the same disintegrating-mass particles. The table below is the spec. **SpaceGod does not meet it
+yet:** its pooled shard recipe (`Cpp/Source/SpaceGod/Views/ManalithView.h`) is still the earlier one, 12 shards/s of
+0.006 to 0.025 D with a burst of 5 chunks of 0.03 to 0.05 D every 8 to 12 s (see the Shards line of the SpaceGod
+mapping section). US-T994 changed the spec text only; bringing the view to it is a fix ticket, US-T1159.
 
 | Item | Value |
 |---|---|
@@ -104,10 +112,12 @@ change; that is follow-up work once SpaceGod's build is available to verify it (
 
 ## SpaceGod (Unreal) mapping (US-T458, US-T460)
 
-This section is SpaceGod's own. Everything above is a verbatim copy of Unity.GridGame's file (GG-T680), the source of
-truth. The constants live in `Cpp/Source/SpaceGod/Views/ManalithView.h`.
+This section is SpaceGod's own. Everything above it is the shared spec (GG-T680, from Unity.GridGame's file, the source
+of truth), apart from the opening note on SpaceGod and the Names paragraph. Where the two disagree, the shared spec is
+the target and this section records what SpaceGod does today. The constants live in
+`Cpp/Source/SpaceGod/Views/ManalithView.h`.
 
-- **Where:** the Manalith orbits Wendmere in Nightglass, a system 6.4 ly from Sol that only FTL reaches and that is
+- **Where:** the Somnolith (the Manalith in code) orbits Wendmere in Nightglass, a system 6.4 ly from Sol that only FTL reaches and that is
   for observation only (`SpaceGodCore/Systems/ManalithSystem.*`). Its body is a `Station` 3 km across (D = 3 km), on
   a 21,000 km orbit inclined 28°. `FacesParent` is set, so its prime meridian points at Wendmere, and the view takes
   that as "down".
@@ -128,7 +138,11 @@ truth. The constants live in `Cpp/Source/SpaceGod/Views/ManalithView.h`.
   as all its hull emissives do.
 - **Key light:** the system's star, as a real shadowing directional light (the lit-hull path, US-T172), plus the
   sky light. It is not the fixed view-space key of the reference frame.
-- **Shards:** pooled (100), with the Unity rock recipe and the same rates, sizes, life and fade. They fade through a
+- **Shards:** pooled (100), the Unity rock recipe, with life (6 s), fade (the last 1.5 s), speed, fall, spin, glow share
+  and glow intensity as the Debris table, but **not its rate, size or bursts**: `EmitPerSecond` is 12 (spec 16),
+  `ShardMinD`/`ShardMaxD` 0.006 and 0.025 (spec 0.003 and 0.012), and the chunk bursts are still on
+  (`BurstCount` 5, `ChunkMinD`/`ChunkMaxD` 0.03 and 0.05, every `BurstMinS` to `BurstMaxS` = 8 to 12 s; spec: none). That
+  is the spec before GG-T2190 (US-T994); US-T1159 tracks the change. They fade through a
   screen-door dither (`Fade` 0..1 per shard), because opaque Default Lit has no alpha. They fall toward Wendmere.
   "World" space here means they do not follow the tumble; they do still ride the orbit with the satellite, or at
   orbital speed they would be left behind at once. The random stream is a xorshift seeded 1337, not C#'s
@@ -147,7 +161,9 @@ truth. The constants live in `Cpp/Source/SpaceGod/Views/ManalithView.h`.
   lighting override, no shadows, no ambient occlusion); no tone curve. Without `reference` it is the in-game view as
   before (the game's field of view, sky, Nightglass's warm star and grading). `key= fill= rim= exp= rimlight= ambient=
   glow= bloom= t=` override the reference values for a tuning pass.
-- **Parity result (US-T462):** against `Unity.GridGame/docs/images/manalith-unity-00.png`, the same face, pose and
+- **Parity result (US-T462, measured before US-T994, so against the frame with chunk bursts and larger shards; both
+  reference frames are stale until re-rendered, as the Reference frame note at the top says):** against
+  `Unity.GridGame/docs/images/manalith-unity-00.png`, the same face, pose and
   framing (bounding boxes within 8 px), and close colour: mean of the lit pixels (101, 101, 155) against Unity's
   (103, 99, 140); luminance median 98 against 88, 90th percentile 197 against 187, 99th 248 against 255. To get there
   the spec's numbers are carried from Unity's gamma colour space (k there is k^2.2 in linear light, hue kept: the rim
