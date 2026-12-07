@@ -18,6 +18,9 @@ param(
   # window, not headless: MindAttic.Media.Capture records the game's window), so the smoke's join, resync, trade, hail, party
   # trip and load raise their capture events; the script lists the [capture] event lines the host wrote.
   [switch]$CaptureHost,
+  # -Mode coop-smoke only (US-T1132): which script the two instances play: 'main' (the US-T43 run and its holds) or 'seats'
+  # (Coop/CoopSeatsSmoke.cpp: who holds which machine seat, 'seats: PASS <n>' and 'seats: summary k/n' on host and client).
+  [ValidateSet('main', 'seats')][string]$CoopScript = 'main',
   # US-T163: headless capture. -Offscreen runs -Mode solo or dogfight with -RenderOffScreen (the GPU renders, no window
   # opens on anyone's screen, no sound plays) under "-capture $Capture"; MindAttic.Media.Capture records the game's own frames
   # (read back from the GPU into the capture host, README.md "Recording") into the usual session folder. -Seconds stops the
@@ -61,6 +64,7 @@ quits; the log is Cpp/Saved/Logs/<project>.log.
   ./tools/play.ps1 -Mode dogfight [-Heavy]  # the dogfight demo: a fighter's helm against four pirates (US-T88)
   ./tools/play.ps1 -Mode coop-smoke         # headless: a host and a client on localhost, their digests compared (US-T44)
   ./tools/play.ps1 -Mode coop-smoke -PackageDir Builds/Cpp/Windows # the same from a package, Shipping too (US-T64)
+  ./tools/play.ps1 -Mode coop-smoke -CoopScript seats # the seats scenario: one holder per seat (US-T1132)
   ./tools/play.ps1 -Mode audit              # headless: the smoke, then a probe per binding, PASS/FAIL each (US-T48)
   ./tools/play.ps1 -Mode dogfight -Offscreen -Seconds 30          # no window: a 30 s video of the dogfight demo (US-T163)
   ./tools/play.ps1 -Offscreen -ExecCmds "sg.Tour auto quit"       # no window: the showcase tour, recorded
@@ -256,7 +260,8 @@ if ($Mode -eq 'coop-smoke') {
   $hostCommon = $common
   $captureStart = Get-Date
   if ($CaptureHost) { $hostCommon = @($common | Where-Object { $_ -ne '-nullrhi' }) + @('-windowed', '-ResX=960', '-ResY=540', '-capture', 'video') }
-  $hostArgs = $projectArg + $hostUrl + $hostCommon + $race.host + @("-port=$port", '-SpaceGodCoopSmoke=host', "`"-abslog=$hostLog`"",
+  $script = @(if ($CoopScript -ne 'main') { "-CoopSmokeScript=$CoopScript" })
+  $hostArgs = $projectArg + $hostUrl + $hostCommon + $race.host + $script + @("-port=$port", '-SpaceGodCoopSmoke=host', "`"-abslog=$hostLog`"",
     "`"-SpaceGodCoopLog=$hostCoopLog`"")
   # Not -WindowStyle (ShellExecute): CreateProcess, so the instances inherit the PATH with the private .NET SDK on it.
   $hostP = Start-Process -FilePath $cmd -PassThru -NoNewWindow -ArgumentList $hostArgs -RedirectStandardOutput "$hostLog.out"
@@ -269,7 +274,7 @@ if ($Mode -eq 'coop-smoke') {
     }
     Start-Sleep -Seconds 2
   }
-  $clientArgs = $projectArg + $clientUrl + $common + $race.client + @('-SpaceGodCoopSmoke=client', "`"-abslog=$clientLog`"",
+  $clientArgs = $projectArg + $clientUrl + $common + $race.client + $script + @('-SpaceGodCoopSmoke=client', "`"-abslog=$clientLog`"",
     "`"-SpaceGodCoopLog=$clientCoopLog`"")
   $clientP = Start-Process -FilePath $cmd -PassThru -NoNewWindow -ArgumentList $clientArgs -RedirectStandardOutput "$clientLog.out"
   $deadline = (Get-Date).AddMinutes(11)
@@ -314,7 +319,17 @@ if ($Mode -eq 'coop-smoke') {
   $maxBacklog = 900
   $mostBehind = if ($clockDone.Success) { [int]$clockDone.Groups[2].Value } else { -1 }
   "co-op smoke: clock shared: $(if ($clockDone.Success) { $clockDone.Groups[1].Value } else { '?' }) corrections, at most $mostBehind frames behind the host"
-  $checks = [ordered]@{
+  $checks = if ($CoopScript -eq 'seats') {
+    # US-T1132: the seats script (Coop/CoopSeatsSmoke.cpp): each step's verdict on both peers, the contested take refused on both.
+    [ordered]@{
+      'every digest identical'                       = $frames.Count -ge 3 -and $differ.Count -eq 0
+      'no DESYNC'                                    = -not ($hostText -cmatch 'DESYNC at')
+      'seats 1: one holder (both peers)'             = Both 'seats: PASS 1: '
+      'seats 1: the other''s take refused (both peers)' = Both 'take refused: .* is held by '
+      'seats: every step passed (both peers)'        = Both 'seats: summary (\d+)/\1\b'
+      'seats: no step failed'                        = -not (($hostText + $clientText) -match 'seats: FAIL ')
+    }
+  } else { [ordered]@{
     'every digest identical'                    = $frames.Count -ge 10 -and $differ.Count -eq 0
     'no DESYNC'                                 = -not ($hostText -cmatch 'DESYNC at')
     'syncs only the join, the asked-for one and the load' = $syncs.Count -eq 3 -and $syncs[0] -match 'joined' -and $syncs[1] -match 'deliberate resync' -and $syncs[2] -match 'loaded a save'
@@ -345,7 +360,7 @@ if ($Mode -eq 'coop-smoke') {
     'hold rewind: a fight born in the window taken back (both peers)' = (Both 'hold rewind smoke: born ') -and
       (Both 'hold rewind: played on from [\d.]+ s back[^\r\n]*: before [^\r\n]* began') -and
       ($clientText -match 'smoke: after the birth hold the war holds the born fight: False')
-  }
+  } }
   "co-op smoke: syncs: $($syncs -join '; ')"
   foreach ($k in $checks.Keys) { "co-op smoke: $($k): $($checks[$k])" }
   if ($CaptureHost) {

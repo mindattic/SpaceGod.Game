@@ -7,6 +7,7 @@
 #include "Coop/CoopSmoke.h"
 
 #include "Coop/CoopPeer.h"
+#include "Coop/CoopSeatsSmoke.h"
 #include "Coop/CoopSettings.h"
 #include "Camera/SpaceCamera.h"
 #include "Smoke/ScriptedDevice.h"
@@ -157,6 +158,7 @@ namespace SpaceGod::Coop::CoopSmoke
 
 	void SetHostHoldsRewind(bool down)
 	{
+		if (CoopSeatsSmoke::HostAsked(down)) return; // US-T1132
 		if (down == hostHoldsRewind) return;
 		hostHoldsRewind = down;
 		CoopPeer::Log(cs::Cat("smoke: host ", down ? "holds" : "lets go of", " Shift+R (the client asked)"));
@@ -172,6 +174,7 @@ namespace SpaceGod::Coop::CoopSmoke
 	void HostFrame(CoopPeer& peer, UnitySpaceApp* app, const FrameRecord& rec)
 	{
 		if (Role() != "host" || finished) return;
+		CoopSeatsSmoke::HostFrame(peer, app, rec); // US-T1132
 		// The host's quicksave, early (the client asks for it to be loaded near the end).
 		if (!hostSaved && app != nullptr && peer.DigestMatches >= 2)
 		{
@@ -197,6 +200,7 @@ namespace SpaceGod::Coop::CoopSmoke
 	{
 		lastApp = &app;
 		if (Role() != "client" || finished || !script) return;
+		if (CoopSeatsSmoke::ClientFrame(peer, app)) return; // US-T1132
 		if (peer.Backlog() > mostBehind) mostBehind = peer.Backlog();
 		// The flying (from 730 on: W, X, F) waits until the spawned freighter's helm has come back in a host frame: the C++
 		// client replays the host's backlog more slowly than the C# one, so the helm can still be in flight at 730, and X
