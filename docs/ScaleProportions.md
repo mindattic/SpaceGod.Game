@@ -6,6 +6,12 @@ realistic = km/1000 units; gameplay = 7 units/km. The old gameplay map was 12*km
 Only hardware-vs-planet (R^0.45) and orbital distances (AU^0.55, local p=0.44) are compressed. All views listed below call `ShipLength`:
 StructureViews, HarvesterView, GraveyardView, DebrisFields, GateView, CargoPodsView, PodBeacons, EmbeddedPods, FighterViews, BioMassView, main ship render.
 
+The Length km column below is each design's catalog length, which is what the simulation reads. With the `scale.trueScale`
+setting on (default, US-T715) the nine strike craft, boats and pickets (Gunship, Bomber, Assault shuttle, Gate picket,
+Capture tug, Fighter, Courier, Recon, Interceptor) are drawn at their shorter real lengths, through
+`ScaleModel::DrawnLengthKm`, and so smaller than their rows here; every other row is drawn as listed. The real lengths and
+the drawn sizes are in docs/TrueScale.md (`sg.Scale` prints them).
+
 | Hardware | Length km | Realistic units | Gameplay units | Ratio to carrier |
 |---|---|---|---|---|
 | Carrier | 3.2 | 0.0032 | 22.40 | 1:1.0 |
@@ -46,8 +52,9 @@ Both scales share identical ratios between rows (blend interpolates in log space
 ## The world drawn round the seat held (US-T434)
 
 The gameplay units above are the free view's. Taking a seat draws the world round what is inhabited: each seat declares
-the true size of the thing (`IEmbodiable::InhabitedSizeKm`: a hull's or station's length, a gun its hull's, a person
-1.8 m, a mech its height, a satellite 8 m; the helm is the flown hull's length), which gives a **seat zoom**
+the true size of the thing (`IEmbodiable::InhabitedSizeKm`: a hull's or station's length, a gun its hull's, the humanoid
+repair robot 1.8 m, a mech its height, a satellite 8 m; the helm is the flown hull's length, its drawn length with true-scale
+hulls on), which gives a **seat zoom**
 (`ScaleModel::SeatZoomFor`):
 
     zoom = clamp((size / 4 km) ^ 0.4, 0.04, 1)          (1 with no seat: the free view)
@@ -69,12 +76,12 @@ hull or a battle never grows into a planet). Changing seat eases the zoom in log
 
 | Inhabited | Size km | Seat zoom |
 |---|---|---|
-| Person (EVA worker, ejected pilot) | 0.0018 | 0.046 |
+| Humanoid repair robot (the EVA worker) | 0.0018 | 0.046 |
 | Mech | 0.0072 | 0.080 |
 | Satellite | 0.008 | 0.083 |
 | Launched fighter | 0.016 | 0.110 |
-| Interceptor | 0.07 | 0.198 |
-| Fighter (helm) | 0.1 | 0.229 |
+| Interceptor (0.012 km drawn, zoom 0.098, with true-scale hulls on) | 0.07 | 0.198 |
+| Fighter (helm; 0.016 km drawn, zoom 0.110, with true-scale hulls on) | 0.1 | 0.229 |
 | Frigate | 0.32 | 0.364 |
 | Cruiser | 1.2 | 0.618 |
 | Defence platform | 1.4 | 0.657 |
@@ -88,7 +95,7 @@ simulation never reads the zoom (the static `GameplayLocalDistance` it uses is n
 separation (`Fleet::DrawnSeatZoom`) is view-only like `DrawnBlend`; in co-op each peer draws round its own seat and nothing
 goes into the lockstep frames. Every tuning number is in `ScaleModel.h` (`SeatZoomFullKm`, `SeatZoomExponent`,
 `SeatZoomMin`, `SeatZoomEaseSeconds`); the non-hull sizes in `Embodiment.h` (`InhabitedSizes`).
-`sg.SeatScale [quit]` frames one world from a fighter's helm, a battleship's helm, a defence platform and a repair worker,
+`sg.SeatScale [quit]` frames one world from a fighter's helm, a battleship's helm, a defence platform and the repair robot,
 each at zoom 1 and at its own, into `Saved/Screenshots/seat-scale-*.png`.
 
 ## Stations and their berths (US-T435)

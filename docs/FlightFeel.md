@@ -1,9 +1,9 @@
 # Flight feel: targets per family (US-T734)
 
-What flying and fighting should feel like at the stick, as numbers, for each `FlightFamily`; where each number
-stands today in code; and how `tools/feel-report.py` measures it. US-T736 (mouse flight and assist on), US-T737
-(assist off and drift), US-T738 (boost and power pips) and US-T740 (device curves) build to this page: each has its
-list of concrete changes at the end.
+What flying and fighting should feel like at the stick, as numbers, for each `FlightFamily`; what the code does for
+each; and how `tools/feel-report.py` measures it. US-T736 (mouse flight and assist on), US-T737 (assist off and
+drift), US-T738 (boost and power pips), US-T740 (device curves) and US-T754 (AI dogfight) are built to this page: the
+last section lists what each one added. Every target below is a setting you can change in play.
 
 The rule above all of it is the owner's: fast and reactive. Every change below is per-hull arithmetic in the
 flight model's step (already O(1) a hull) or a setting read; nothing here adds game-thread work that grows with the
@@ -35,14 +35,17 @@ trading.
 
 Our families already map onto these: the light fighter, interceptor and runner are the Star Conflict free aim
 (`PilotControl::FreeAim`, the string aim and whip); the heavy fighter and bomber fly nose-first (`DirectNose`);
-assist off is the Newtonian `PilotFlight::Step`; drift (R held, `Drift`) is the Chorus move. What is missing is the
-Freelancer-style cursor stick, quick speed changes, a boost pool fed by the pips, and per-device curves.
+assist off is the Newtonian `PilotFlight::Step`; drift (hold Left Alt, `Drift`) is the Chorus move. The Freelancer-style
+cursor stick (`controls.mouseFlight` Virtual stick), quick speed changes under assist (`AssistThrottle`), a boost pool
+fed by the pips (`BoostPool`) and per-device curves are built; the targets below say how fast.
 
-## Current values, read from code
+## The hull's own handling, read from code
 
 Representative class per family, from `Combat/ShipCatalog.cpp` (the handling table), `Combat/CombatSpecs.cpp` (mass and
 thrust, `HullDynamics::Of`: MN over kt is m/s²) and `Combat/FlightModels.h`. All flight knobs (`tune.flight.<family>.*`,
-`PilotTuning::Of`) at 1x. Derived columns are arithmetic on those numbers, not measured:
+`PilotTuning::Of`) at 1x. This is the hull flying on its own drive, which is what a crew (an AI pilot) gets; a hull under
+the player's hands with assist on is held to the Targets tables below instead. Derived columns are arithmetic on those
+numbers, not measured:
 
 - **0 to top** = top speed over main-drive acceleration (the bomber's also over its 0.6 `ThrottleAuthority`).
 - **180 deg** = 180 over the turn rate, plus the spin-up floor; for the free-aim families, with the whip
@@ -68,26 +71,27 @@ Other numbers the feel depends on:
 |---|---|---|
 | Light fighter dash (lateral boost) | 0.6 of boosted forward, 0.8 of main push | `LightFighterFeel::Dogfighter` |
 | Heavy fighter boost kick / bleed | 0.12 s time constant / 3.5 s | `HeavyFighterFeel::Default` |
-| Boost recharge | half the drain rate (a 15 s charge refills in 30 s) | `PilotFlight::RechargeFraction` |
-| Engine pips | top speed, every thruster's push and boost recharge, x0.5 .. x1.5 (a quarter a pip over two) | `CraftPower`, `PowerDistribution` |
-| Drift | spin-up 0.1 s, swing 1.6x the turn rate, boost-out 0.6 s, 90% of top speed on the new facing within 0.8 s | `Drift` |
+| Boost recharge (crews, on the design's boost) | half the drain rate (a 15 s charge refills in 30 s) | `PilotFlight::RechargeFraction` |
+| Engine pips (player) | every thruster's push and boost refill x0.5 .. x1.5 (a quarter a pip over two); top speed x0.8 .. x1.2 | `CraftPower`, `PowerDistribution`, `BoostPool::TopSpeedFactor` |
+| Drift | spin-up 0.1 s, swing 1.6x the turn rate, boost-out 0.6 s, 90% of top speed on the new facing within 0.8 s | `Drift` (`flight.drift.*`) |
 | Heavy string aim | 25 deg lead at 1.3x the hull's turn rate | `PilotAim::HeavyMaxLeadDeg`, `HeavyLookRateFactor` |
 | Hauler mouse | 0.6 of the fighter's | `HelmControls::HaulerLookFactor` |
 | Mouse | raw counts, x `camera.lookSensitivity` 0.12 deg a count, smoothing 0 (off) by default | `SpaceCamera` |
 | Pilot chase camera | 20 Hz on fighters, 12 on heavy fighters, bombers and haulers, 6 on capitals (US-T819) | `camera.pilotResponse`, `camera.pilotResponseHeavy`, `camera.pilotResponseHauler`, `camera.pilotResponseCapital` |
 | Pilot chase spring lag | the eye (never the aim) lags against the hull's felt acceleration: 0.015 chase distances a g, at most 0.12, a 2.5 Hz spring at damping 0.7, times the camera feel intensity (0 off); dropped at a gun mount's eye, on a new chase or hull, on letting go and on a teleport (US-T841) | `camera.chaseLagHz`, `camera.chaseLagDamping`, `camera.chaseLagPerG`, `camera.chaseLagMax`; `SpaceCamera::ChaseAcceleration`, `ChaseFeel`, `ResetChaseLag` |
-| Pad | radial dead zone 0.2, Linear / Smooth / Precise curve, 180 deg/s at full deflection | `Input/Gamepad` |
-| Joystick / HOTAS / throttle axis | none | - |
+| Pad | radial dead zone 0.2, Linear / Smooth / Precise / Custom curve, outer dead zone, 180 deg/s at full deflection | `Input/Gamepad` |
+| Joystick / HOTAS | per-axis curves; pitch, yaw, roll, two strafe axes and a throttle axis | `Input/Joystick` |
 
-What the numbers say: turn rates and spin-ups are already arcade-quick (the free-aim 180 is under a second). What
-is slow is speed: every small craft takes 7 to 15 s to reach top speed on its own drive, so a throttle change reads
-as a long ease, not an answer. And boost charges are long (15 to 45 s) with a slow refill, so boost is rarely the
-decision it is in Squadrons.
+What the numbers say: turn rates and spin-ups are arcade-quick (the free-aim 180 is under a second). What is slow is
+speed: every small craft takes 7 to 15 s to reach top speed on its own drive, so a throttle change would read as a long
+ease, not an answer, and the hull's own boost charges are long (15 to 45 s) with a slow refill. That is why the player's
+hull is flown through the assist throttle and the boost pool below, and why crews are untouched.
 
 ## Targets
 
 Speeds stay true scale: the targets are times, which is what the hand feels. Every target is a setting (a
-`tune.flight.*` knob or a handling field), not a constant, so the owner tunes the final values in play.
+`tune.flight.*` knob or a handling field), not a constant, so the owner tunes the final values in play. The defaults are
+the numbers in the tables, and "Built" in a table names the code that meets the target.
 
 ### Assist on
 
@@ -101,40 +105,40 @@ Speeds stay true scale: the targets are times, which is what the hand feels. Eve
 | Hauler (empty / full) | 8 / 14 | 7 / 12 | 2.4 / 2.4 (x1.8 full) | 3.0 | 0.4 | under 1 deg |
 | Capital | telegraph step in 4 (spool, kept) | 6 to Stop | come-about per class (10 cruiser, kept) | slow, per class | fitted | none |
 
-- The light families keep today's turn: the 180 is already where it should be. Roll rises (247.5 to 300 deg/s
-  on the fighter) so a roll-and-pull is one quick move.
-- The throttle is where the change is: the small craft answer a throttle change in a third of the time they do now.
-  This is the flight computer's push (the light fighter's `Grip` already lets assist push across the nose harder than
-  the manoeuvre thrusters): a piloted-only floor on the assist's push along the nose, as `SpinUpS` is a floor on the
-  attitude thrusters', so the crews and the Bench keep their numbers.
+- The light families keep the hull's turn: the 180 is where it should be. Roll rises (247.5 to 300 deg/s on the
+  fighter, `flight.lightFighter.roll`) so a roll-and-pull is one quick move.
+- The throttle is where the change is: the small craft answer a throttle change in a third of the time their own drive
+  takes. `AssistThrottle` (US-T818, `flight.<family>.toTop` and `toStop`) is the flight computer's push: a piloted-only
+  floor on the assist's push along the nose, as `SpinUpS` is a floor on the attitude thrusters', so the crews and the
+  Bench keep their numbers.
 - The heavy fighter is the other way about: its assist eases onto the set point on its own settle (0.9 s piloted), so
   it would reach top in about 1 s. Its `flight.heavyFighter.toTop` / `toStop` (3.5 / 3.0 s) are a piloted-only
   ceiling on that forward ease in `HeavyFighterFlightModel::Fly` (US-T823); the boost kick and bleed still apply.
-- Speed-matching: with a lock held, one key sets the throttle's set point to the target's speed (Freelancer's match
-  speed), so a chase is aiming, not throttle-juggling.
+- Speed-matching: with a lock held, Z (the `matchSpeed` binding, "Flight: match speed", US-T736) sets the throttle's set
+  point to the target's speed (Freelancer's match speed), so a chase is aiming, not throttle-juggling.
 
 ### Assist off (I-War 2) and drift (Chorus)
 
-| What | Target | Now |
+| What | Target | Built |
 |---|---|---|
 | Velocity with assist off and no thrust | kept to 0.1% over 10 s (gravity aside) | kept (Newtonian `PilotFlight::Step`) |
-| Rotation with assist off | still rate-held, the same turn rate and spin-up as assist on | rate-held under a player's hands on `AssistThrottle::SpinUp` (US-T828); crews keep the hull's own torque |
-| Toggling assist back on | no rotation hitch; back on the set point within the assist-on 0-to-top time | thrust-bound (7 s or more) |
-| Drift flip (180 deg, light fighter) | 0.75 s | 165 x 1.3 = 214 deg/s plus 0.12 s: about 0.96 s |
+| Rotation with assist off | still rate-held, the same turn rate and spin-up as assist on | rate-held under a player's hands on `AssistThrottle::SpinUp` (`flight.<family>.assistOffSpinUp`, US-T828); crews keep the hull's own torque |
+| Toggling assist back on | no rotation hitch; back on the set point within the assist-on 0-to-top time | the assist throttle's push applies again at once (US-T818) |
+| Drift flip (180 deg, light fighter) | 0.75 s | 165 x 1.6 = 264 deg/s plus 0.1 s: about 0.78 s (`flight.drift.turn` 1.6, `flight.drift.spinUp` 0.1) |
 | Drift velocity kept | to 0.1% (gravity aside) | yes |
-| Boost-out on release | 90% of top speed on the new facing in 0.8 s | 0.6 s afterburner, then the thrust-bound ease |
-| Velocity vector on the HUD | shown whenever velocity is more than 5 deg off the nose | not shown |
+| Boost-out on release | 90% of top speed on the new facing in 0.8 s | 0.6 s afterburner (`flight.drift.boostOut`), with the flight computer pushing harder than the drive alone to reach 90% (`flight.drift.boostOutReachShare`) in 0.8 s (`flight.drift.boostOutReach`) |
+| Velocity vector on the HUD | shown whenever velocity is more than 5 deg off the nose | prograde and retrograde markers past `interface.velocityMarkerAngle` (5 deg, 0 to 30) with assist off or in drift; in a cockpit `Hud::DrawSeatVelocity` (US-T830) |
 
 ### Boost and power (Squadrons)
 
-| What | Target | Now |
+| What | Target | Built |
 |---|---|---|
-| Boost charge, small craft | 5 s at the even share (runner 10 s) | 12 to 45 s |
-| Boost refill from empty | 6 s at two engine pips, 4 s at four, 8 s at one | 2x the charge (24 to 90 s) |
-| Boost kick | 90% of boost speed in 1.0 s (light), 1.4 s (heavy) | light: a floor on assist's push while the boost fires (`AssistThrottle::BoostKick`, US-T820); heavy 0.12 s constant |
-| Boost let go | the extra speed bleeds off over 2 s (light), 3.5 s (heavy, kept) | light: braked at no more than the extra over `AssistThrottle::BoostBleed` (US-T820) |
-| Engine pips | top speed x0.8 .. x1.2, accel and boost refill x0.5 .. x1.5 | all three x0.5 .. x1.5 |
-| Pip change | takes hold on the next frame, with an audible and visual cue | no dedicated cue |
+| Boost charge, small craft | 5 s at the even share (runner 10 s) | `BoostPool` (US-T738): `dogfight.boost-charge` 5 s, `dogfight.boost-charge-runner` 10 s; crews keep the design's boost |
+| Boost refill from empty | 6 s at two engine pips, 4 s at four, 8 s at one | `dogfight.boost-refill` 6 s over the engines' factor (`BoostPool::RefillSecondsAt`) |
+| Boost kick | 90% of boost speed in 1.0 s (light), 1.4 s (heavy) | light: a floor on assist's push while the boost fires (`AssistThrottle::BoostKick` `flight.light.boostKick` 1 s, `boostKickShare` 0.9, US-T820); heavy `HeavyFighterFeel::BoostKickS` |
+| Boost let go | the extra speed bleeds off over 2 s (light), 3.5 s (heavy, kept) | light: braked at no more than the extra over `AssistThrottle::BoostBleed` (`flight.light.boostBleed` 2 s, US-T820) |
+| Engine pips | top speed x0.8 .. x1.2, accel and boost refill x0.5 .. x1.5 | built: top speed narrowed by `dogfight.engine-pips-speed` (0.4: a swing of 40% of the power's, so x0.8 .. x1.2), push and refill the full x0.5 .. x1.5 |
+| Pip change | takes hold on the next frame, with an audible and visual cue | takes hold on the next frame; the radar panel draws the pips and the boost pool (`Hud.Radar.cpp`); no dedicated flash or click is coded |
 
 Top speed narrows to x0.8 .. x1.2 so four pips to weapons does not leave a fighter crawling at half speed (a 0.21
 km/s fighter is a target, not a choice); acceleration and boost refill keep the full swing, so engines still decide
@@ -142,13 +146,13 @@ who wins a chase.
 
 ### Guns (US-T747)
 
-| What | Target | Now |
+| What | Target | Built |
 |---|---|---|
-| Lead pip | on the locked hull (else the hostile nearest the crosshair), for the selected gun group's rounds: the last `Alt+1-9` mount fired, the main trigger's guns again once it is pulled; tagged `G<n>` while a group is picked | the fastest nose gun's catalog speed, `tune.combat.projectileSpeed` ignored |
-| Convergence | the crosshair's line where it meets a hostile, else the locked hull's range when inside the gun's reach, else the gun's reach | the hit or the gun's reach |
+| Lead pip | on the locked hull (else the hostile nearest the crosshair), for the selected gun group's rounds: the last `Alt+1-9` mount fired, the main trigger's guns again once it is pulled; tagged `G<n>` while a group is picked | built (`Hud.cpp`, US-T747) |
+| Convergence | the crosshair's line where it meets a hostile, else the locked hull's range when inside the gun's reach, else the gun's reach | built (US-T747) |
 | Fighter guns' flight time | about 0.5 s to their 1.6 km reach (3.5 km/s), under 0.3 s at a 1 km dogfight | kept: catalog `MuzzleSpeedKmS`, shared with the crews, scaled by `tune.combat.projectileSpeed` |
-| Overheat, guns held down | 5 s for the light fighter's guns at the even power share | never (46.7 dps x 0.004 = 0.19 a second, under the 0.2 shed) |
-| Fire again after overheating | 2.5 s; cold from full in 3.8 s | 3.25 s; 5 s |
+| Overheat, guns held down | 5 s for the light fighter's guns at the even power share | built: `tune.guns.heatPerDamage` 0.01 |
+| Fire again after overheating | 2.5 s; cold from full in 3.8 s | built: `tune.guns.heatCoolPerS` 0.26 and `tune.guns.heatRecoverBelow` 0.35 (1 - 0.35 over 0.26 is 2.5 s; 1 over 0.26 is 3.8 s) |
 
 Heat is `tune.guns.heatPerDamage` 0.01, `tune.guns.heatCoolPerS` 0.26 and `tune.guns.heatRecoverBelow` 0.35
 (`Gunnery`); only the player's guns build heat (`Battle::FirePlayerGun`), so the crews and the Bench keep their
@@ -157,14 +161,14 @@ damage, as before.
 
 ### Input and latency
 
-| What | Target | Now |
+| What | Target | Built |
 |---|---|---|
 | Input to the hull's command | the same frame (no queued frame) | measured by feel-report (US-T819) |
-| Pilot chase camera | 20 Hz on fighters (50 ms), 12 on heavy and haulers, 6 on capitals | as the target (US-T819) |
+| Pilot chase camera | 20 Hz on fighters (50 ms), 12 on heavy and haulers, 6 on capitals | as the target (`camera.pilotResponse*`, US-T819) |
 | Mouse smoothing | off by default (kept) | off |
 | Hand to screen at 60 fps | 50 ms or under (3 frames) | measured by feel-report (US-T819) |
-| Mouse flight (virtual stick) | dead zone 3% of the half-screen, full rate at 40%, curve exponent 1.5 | none (free aim and nose only) |
-| Pad / stick curves | per-axis dead zone, exponent 1 .. 3, outer dead zone 0 .. 10% | as the target: pad radial dead zone, outer dead zone and exponent (Linear / Smooth / Precise presets of 1 / 2 / 3, or Custom), joystick per axis (US-T825, US-T827) |
+| Mouse flight (virtual stick) | dead zone 3% of the half-screen, full rate at 40%, curve exponent 1.5 | built: `controls.mouseFlight` Virtual stick, `.deadZone` 0.03, `.fullAt` 0.4, `.exponent` 1.5 (`Input/MouseFlight.cpp`) |
+| Pad / stick curves | per-axis dead zone, exponent 1 .. 3, outer dead zone 0 .. 10% | built: pad radial dead zone, `controls.pad.outerDeadZone` and `controls.pad.exponent` (Linear / Smooth / Precise presets of 1 / 2 / 3, or Custom), joystick per axis (US-T825, US-T827) |
 
 ## How feel-report measures it
 
@@ -173,7 +177,7 @@ focuses a fighter, takes its helm, thrusts, turns, rolls, boosts, lets go, takes
 frame: step, dt, camera mode and lock, camera position, forward and up, field of view, what is held, the show, the
 pilot view, both hulls' positions and radii, and focus. `python tools/feel-report.py <csv> [--all]` reads it.
 
-What it measures today:
+What it measures:
 
 | Measure | How | Answers |
 |---|---|---|
@@ -184,10 +188,10 @@ What it measures today:
 
 US-T819 added the flown hull's columns (family, nose and roof, velocity, throttle, strafe, roll, the virtual stick,
 boost, assist, drift, turn and roll rate) and the scripted hand (keys held, mouse counts), with handling steps in the
-run (to top, to stop, a yaw and a roll 360, each with a settle) and the report's handling section. What it does not see
-yet: boost charge and power. Each follow-on task adds the columns and the report section its targets need (below).
-The report then prints, per step, the measured value beside its target from this page, and flags any miss by more
-than 10%:
+run (to top, to stop, a yaw and a roll 360, each with a settle) and the report's handling section. US-T821 added the
+boost pool, the reactor split and the engines' factor, and the report's boost section; the drift section measures the
+flip and the boost-out. The report prints, per step, the measured value beside its target from this page, and flags any
+miss by more than 10%:
 
 | Target | Measured as |
 |---|---|
@@ -199,59 +203,58 @@ than 10%:
 | Hand to command | frames between an input row's change and the hull's rate starting to change (0 is the target) |
 | Hand to screen | the same, to the camera's forward (frames times dt) |
 
-## The changes, task by task
+## What each task built
 
 ### US-T736: mouse flight and assist on
 
-1. A virtual-stick mouse mode (Freelancer, FreeSpace 2): a setting `controls.mouseFlight` (Free aim, the current
-   string aim, default for free-aim hulls; Virtual stick; Nose, the current direct-nose). In Virtual stick the cursor's
-   offset from the screen's centre is the turn rate demand: a dead zone (`controls.mouseFlight.deadZone`, 3% of the
-   half-screen), full rate at `controls.mouseFlight.fullAt` (40%), an exponent (1.5); fed to `PilotInput` as a rate
-   rather than a `DesiredForward`. A centre ring and the cursor drawn on the HUD. The same in a cockpit and at a
-   fighter's or hauler's helm (US-T817, `ShipHelm::Fly`); a capital's helm keeps the mouse as its look-around.
-2. A piloted-only floor on assist's push along the nose and back (a `ThrottleS` beside `SpinUpS` on
-   `LightFighterFeel` and the `HeavyFighterFeel`, a bomber and hauler equivalent), sized to the 0-to-top and
-   top-to-stop targets above; the crews keep the hull's own thrust.
-3. Light fighter roll to 300 deg/s (its catalog row's roll, which no crew reads differently: check the Bench, or
-   gate as a piloted-only factor if the digests move).
-4. Match speed: a binding that sets the set point to the locked target's speed.
-5. Auto-level roll option (`controls.autoLevel`, off by default): with assist on and no roll input, the roof eases
-   toward the system's north (or the locked capital's up) over 1 s.
-6. Pilot chase response by family (`camera.pilotResponse` becomes the fighter's; heavy, hauler and capital get their
-   own knobs at the targets above).
+1. A virtual-stick mouse mode (Freelancer, FreeSpace 2): the setting `controls.mouseFlight` has two choices, Aim (the
+   string aim, the default) and Virtual stick (`Input/MouseFlight.cpp`). In Virtual stick the cursor's offset from the
+   screen's centre is the turn rate demand: a dead zone (`controls.mouseFlight.deadZone`, 3% of the half-screen), full
+   rate at `controls.mouseFlight.fullAt` (40%), an exponent (`controls.mouseFlight.exponent`, 1.5); fed to
+   `PilotInput` as a rate rather than a `DesiredForward`. A centre ring and the cursor are drawn on the HUD. The same
+   in a cockpit and at a fighter's or hauler's helm (US-T817, `ShipHelm::Fly`); a capital's helm keeps the mouse as its
+   look-around.
+2. A piloted-only floor on assist's push along the nose and back (`AssistThrottle`, US-T818), sized to the 0-to-top
+   and top-to-stop targets above; the crews keep the hull's own thrust.
+3. Light fighter roll to 300 deg/s under the player's hands (`flight.lightFighter.roll`; crews roll at the catalog's rate).
+4. Match speed: the `matchSpeed` binding (Z) sets the set point to the locked target's speed.
+5. Auto-level roll option (`controls.autoLevel`, off by default, `controls.autoLevel.seconds` 1 s): with assist on and
+   no roll input, the roof eases back up toward the system's north.
+6. Pilot chase response by family (`camera.pilotResponse` is the fighter's; `camera.pilotResponseHeavy`, `...Hauler`
+   and `...Capital` are the others, at the targets above).
 7. sg.Feel: columns for the hull's forward and up, velocity, throttle, assist, and the raw input; feel-report's
    handling section for 0 to top, top to stop, 180, roll, spin-up, overshoot, hand to command and to screen.
 
 ### US-T737: assist off and drift
 
-1. Assist off keeps rotation rate-held: the family's turn rate and spin-up floor apply (today it falls to the hull's
-   own torque); translation stays fully Newtonian.
-2. A velocity-vector marker on the HUD (prograde and retrograde) when velocity is over 5 deg off the nose, in both
-   assist off and drift. In a cockpit (US-T830, `Hud::DrawSeatVelocity`) past `interface.velocityMarkerAngle` (5 deg);
-   the helm's flight markers show them always.
-3. Toggling assist back on: re-acquire the set point at the assist-on push (US-T736's floor), no rotation step.
-4. Drift: `Drift::TurnFactor` 1.3 to 1.6 and `Drift::SpinUpS` 0.12 to 0.1 as settings, for the 0.75 s flip; the
-   boost-out (`BoostOutS`) reaching 90% of top speed on the new facing in 0.8 s.
-5. feel-report: velocity-kept and drift-flip measures, from the columns US-T736 adds.
+1. Assist off keeps rotation rate-held under the player's hands: the family's spin-up applies (US-T828,
+   `flight.<family>.assistOffSpinUp`); crews fall to the hull's own torque; translation stays fully Newtonian.
+2. A velocity-vector marker on the HUD (prograde and retrograde) when velocity is over `interface.velocityMarkerAngle`
+   (5 deg) off the nose, in both assist off and drift. In a cockpit it is `Hud::DrawSeatVelocity` (US-T830); the
+   helm's flight markers show them always.
+3. Toggling assist back on: the set point is re-acquired at the assist-on push (US-T818's floor), no rotation step.
+4. Drift: `flight.drift.turn` 1.6 and `flight.drift.spinUp` 0.1 s for the flip; the boost-out (`flight.drift.boostOut`)
+   reaching 90% of top speed on the new facing in 0.8 s (`flight.drift.boostOutReach`, `boostOutReachShare`).
+5. feel-report: velocity-kept and drift-flip measures, from the columns US-T736 added.
 
 ### US-T738: boost and power pips
 
-1. Boost as an energy pool per craft: a charge of 5 s (runner 10 s) at the even share, refilling in 6 s at two
-   engine pips (4 s at four, 8 s at one); the catalog's `BoostDurationS` becomes the pool's size, and
-   `PilotFlight::RechargeFraction` the pips' business.
+1. Boost as an energy pool per craft (`BoostPool`): a charge of 5 s (runner 10 s) at the even share, refilling in 6 s at
+   two engine pips (4 s at four, 8 s at one); crews fly on the design's boost as before.
 2. Engine pips: top speed x0.8 .. x1.2, push and refill keep x0.5 .. x1.5 (`CraftPower`, `PowerDistribution`).
-3. A boost kick under the player's hands for the light families like the heavy fighter's (`BoostKickS`), and a
+3. A boost kick under the player's hands for the light families like the heavy fighter's (US-T820), and a
    light-family bleed of 2 s once let go.
-4. A cue on a pip change (a HUD flash of the bars and a click), and the pool on the HUD.
+4. The pool and the pips are on the radar panel (`Hud.Radar.cpp`). The planned cue on a pip change (a flash and a
+   click) is not in the code.
 5. Weapons and shields pips stay as they are (`CraftPower`'s rate of fire and shield regrowth).
-6. feel-report: boost kick, bleed and refill, from columns for boost, the pool and the split.
+6. feel-report: boost kick, bleed and refill, from columns for boost, the pool and the split (US-T821).
 
 ### US-T740: device curves
 
 1. Per-device, per-axis curves in Settings > Controls: inner dead zone, outer dead zone (0 .. 10%), exponent
    (1 .. 3), invert; the mouse's virtual stick (US-T736) included, the pad's `ResponseCurve` kept as presets of it.
-2. Joystick and HOTAS axes through Enhanced Input: pitch, yaw, roll, strafe and a throttle axis that sets the
-   throttle absolutely (today a held key opens it at `FighterSeat::ThrottlePerSecond`, full range in 2 s).
+2. Joystick and HOTAS axes (`Input/Joystick`): pitch, yaw, roll, two strafe axes and a throttle axis (`JoyAxis`). The
+   keyboard throttle still opens at `FighterSeat::ThrottlePerSecond` (0.5 a second, full range in 2 s).
 3. A curve preview in the Controls options: the axis's raw input against the output, live.
    Done in US-T827: the pad gains `controls.pad.outerDeadZone` (0 .. 10%) and `controls.pad.exponent` (1 .. 3,
    flown with the new Custom `ResponseCurve`; Linear, Smooth and Precise keep their list positions as the exponent
@@ -262,8 +265,8 @@ than 10%:
 
 ### US-T754: AI dogfight behaviours
 
-The crews' dogfight (`DogfightManeuvers`) is flown by a person, not a turret, and this one does change the Bench
-digests: rebaseline them deliberately.
+The crews' dogfight (`DogfightManeuvers`) is flown by an AI pilot, not a turret, and this one does change the Bench
+digests: they were rebaselined deliberately.
 
 1. Two more manoeuvres: **Break** (a hard full-rate turn across an attacker's line, toward its side) and **Extend**
    (fast and the attacker not gaining: out of its reach under boost, then round again). On the tail, a sharp pilot

@@ -10,7 +10,7 @@ off the game thread, the first time sound plays.
 | Pure mixing: the beds, the `Place` read, `MixFor`, the crossfade, **every tunable** (`Ambient::Tune`) | `Cpp/Source/SpaceGod/Audio/AmbientMix.h` (header-only, no engine) |
 | The beds' synthesis, reading the place from the app, playing the loops | `Cpp/Source/SpaceGod/Audio/AmbientSounds.h/.cpp` |
 | Polled once a frame, after `CombatSounds` | `UnitySpaceAppActor.cpp` |
-| Unit checks (71) | `Cpp/Source/SpaceGodCore/Tests/Ambience/AmbientMixTests.cpp`, built and run by `tools/build-core.ps1` |
+| Unit checks | `Cpp/Source/SpaceGodCore/Tests/Ambience/AmbientMixTests.cpp`, built by `tools/build-core.ps1` |
 | Tour and log | `sg.Ambience tour [quit]` (`AmbienceCommand.cpp`) |
 
 ## The beds
@@ -29,7 +29,7 @@ the loop's ends are cross-faded.
 | Between | Out between the stars and under way: on the FTL drive, or during the god's own flight across. | A wide, low chord breathing slowly, with a wind of noise opening and closing over it. |
 | Deep | Between the stars, far from any simulated system (none within 1 ly, all of it from 4 ly), or stopped out there at a void stop. A starless system (a void station's well) gets 60%. | Eerie and sparse: a low tone barely there, a glassy voice rising once a loop, a lone ping and its echo. |
 | Hull | Inside: a helm, a gun mount (100%), a station's seat (85%), a craft's cockpit, a satellite or a mech (70%). | The reactor's hum and its harmonics throbbing, the air handlers, a creak of the frame. The pitch falls with the hull's mass, from 1.2 for a fighter to 0.6 at the floor. |
-| Suit | A person out on EVA: a repair worker, an ejected pilot or a marine. | Slow breathing (in brighter, out longer and darker), the suit's fan, the radio's faint hiss. |
+| Suit | Out on EVA in the humanoid repair robot, which is the only suited seat that can be taken (US-T1152: embodiment is machines only; ejected pilots and marines are not takeable). The mix treats any seat that is not a ship, turret, station, fighter, satellite or mech as a suit. | Slow breathing (in brighter, out longer and darker), the suit's fan, the radio's faint hiss, as synthesized (`SuitBed`); it has not been changed for a machine. |
 
 ## How the place is picked
 
@@ -88,7 +88,7 @@ The tour visits these places in order:
 6. Beside Earth's orbital habitat, 150 km off.
 7. A frigate's helm by that habitat.
 8. A defence platform's seat.
-9. A repair worker out on a hull in the fight that comes to the platform.
+9. A repair robot out on a hull in the fight that comes to the platform.
 10. The god view again.
 11. Then it flies to Luhman 16 and sets down inside its nebula. It logs every 0.6 s on the way.
 12. Last, a starless system, if one is simulated.
@@ -108,6 +108,6 @@ From the US-T448 run (`-GameAudio`, a real device; volume@pitch):
 | Beside Earth Orbital Habitat (145 km) | Port 0.393, Planet 0.276 (Earth 1.9 R), Void 0.120 |
 | Frigate's helm | Hull 0.320@0.70, Port 0.171, Planet 0.120, Void 0.052 (space muffled to 40%) |
 | Defence platform's seat | Hull 0.272@0.75 (station), Void 0.110 |
-| Repair worker | Suit 0.420, Void 0.190 (space at 70%) |
+| Repair worker (now the repair robot) | Suit 0.420, Void 0.190 (space at 70%) |
 | Interstellar leg, through the gates | Between rising 0.064 → 0.216 while the void fades |
 | Inside Luhman 16's nebula | Nebula 0.394, Void 0.129 |

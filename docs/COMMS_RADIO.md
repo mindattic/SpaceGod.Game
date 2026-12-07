@@ -71,13 +71,13 @@ An entry whose message the log has since retired or evicted is simply skipped on
 
 | Row | Group | Values | Effect |
 |---|---|---|---|
-| Chatter density | Interface | Off, Low, **Normal**, High | How busy the ambient talk is (traffic control, patrols, traders, raiders). |
-| Radio subtitles | Interface | **On** / Off | The radio log written bottom left. |
-| Max voices | Interface | **1** to 3 | How many radio lines may be spoken over one another at once. |
-| Minimum radio priority | Interface | **0** to 3 | Lines below it are only counted into the channel summaries: 0 hears all chatter, 3 only distress. |
-| Spoken comms | Sound | **On** / Off | Off, lines are silent and their text still shows. |
-| Voice engine | Sound | **Auto**, Piper, Windows | Auto uses Piper when installed, else the Windows voice; the others use only that one. |
-| Radio effect | Sound | **On** / Off | Narrow band, a little static and a squelch click before and after spoken lines. |
+| Chatter density (`radio.chatterDensity`) | Interface | Off, Low, **Normal**, High | How busy the ambient talk is (traffic control, patrols, traders, raiders). |
+| Radio subtitles (`radio.subtitles`) | Interface | **On** / Off | The radio log written bottom left. |
+| Max voices (`comms.maxVoices`) | Interface | **1** to 3 | How many radio lines may be spoken over one another at once. |
+| Minimum radio priority (`radio.minPriority`) | Interface | **0** to 3 | Lines below it are only counted into the channel summaries: 0 hears all chatter, 3 only distress. |
+| Spoken comms (`comms.spoken`) | Audio | **On** / Off | Off, lines are silent and their text still shows. |
+| Voice engine (`comms.voiceEngine`) | Audio | **Auto**, Piper, Windows | Auto uses Piper when installed, else the Windows voice; the others use only that one. |
+| Radio effect (`radio.effect`) | Audio | **On** / Off | Narrow band, a little static and a squelch click before and after spoken lines. |
 
 Defaults in bold.
 

@@ -173,7 +173,7 @@ One entry per hull design, keyed by a stable **layout id**, the game's own hull-
 | --- | --- | --- | --- |
 | `class` | string or null | no | The `ShipClass` (null for stations and satellites). |
 | `design` | string | no | The design's name (`CombatSpec::DesignName`). |
-| `lengthMeters` | number | no | The design's hull length in metres (`LengthKm * 1000`). |
+| `lengthMeters` | number | no | The design's catalog hull length in metres (`LengthKm * 1000`), the length the simulation reads. With `scale.trueScale` on (default) the strike craft are drawn at shorter real lengths; docs/TrueScale.md has them. Positions are in hull lengths, so they follow whichever length is drawn. |
 | `vehicles` | string[] | no | The vehicle ids this layout is drawn on (the inverse of `vehicles[].layouts`). |
 | `hardpoints` | array | partly | Every hardpoint, in layout order. |
 

@@ -90,10 +90,10 @@ with `Alt+Shift+1-9`), fitted to what that craft actually carries:
   answers this: there is nothing to pick among, and the main trigger already fires it.
 
 `Alt` and `Alt+Shift` were picked deliberately, not arbitrarily: Ctrl is already bound to `Slow` (held:
-fine control / docking mode) and `DropMine` (an edge that spends a mine), so `Ctrl+digit` would dock or
-spend a mine on every press. `Alt` (`Manoeuvre`, held) and `Shift` (`Boost`, held) spend nothing, so
-sharing them for the one frame of a tap is harmless — the same reasoning the existing `Shift+digit`
-ability-slot system (`UnitySpaceApp.Embodiment.cpp`) already relies on.
+fine control / docking mode) and is the roll's modifier, so `Ctrl+digit` would dock or roll on every press. Alt
+(the `Drift` hold on Left Alt, the `Manoeuvre` flip on Right Alt, US-T996) and Shift (`Boost`, held) spend nothing
+on the one frame of a tap, so sharing them is harmless — the same reasoning the existing `Shift+digit`
+ability-slot system (`UnitySpaceApp.Embodiment.cpp`) already relies on. The mine is `Ctrl+M` (`DropMine`, US-T445).
 
 ## Tickets
 
