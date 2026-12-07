@@ -57,6 +57,10 @@ private:
 	void ClickSellSurvey(const cs::Ref<Core::Settlement>& market);
 	void ClickSellPlunder(const cs::Ref<Core::Settlement>& market); // US-T962
 
+	/// <summary>US-T1121: hands every relic artefact aboard the piloted hull over at the port: <paramref name="how"/> 0 sells
+	/// them to its collector, 1 fences them, 2 trades them for standing (see <see cref="Core::Relics"/>).</summary>
+	void ClickRelics(const cs::Ref<Core::Settlement>& market, int how);
+
 	// ---------------------------------------------------------------- outfitting (U.SPC-T65)
 
 	/// <summary>

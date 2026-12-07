@@ -57,6 +57,7 @@
 #include "Systems/Exploration.h" // US-T260: survey data sold to cartographers
 #include "Systems/Galaxy.h"
 #include "Systems/InterstellarTraffic.h"
+#include "Systems/Relics.h" // US-T1121: relic artefacts sold, fenced or traded
 #include "UI/Icons.h" // US-T263: the market board's sparklines
 #include "Input/KeyBindings.h" // US-T390
 #include "Input/InputDevice.h" // US-T393
@@ -571,13 +572,17 @@ namespace SpaceGod::UI
 		// US-T962: plunder taken in the pilot's fights, sold to a haven's fences or a lawless station's black market.
 		double plunderHeld = canTrade && surveyHull != nullptr ? surveyHull->PlunderTonnes() : 0;
 		float plunderRow = plunderHeld > 0 ? 20.0f : 0.0f;
+		// US-T1121: relic artefacts aboard, sold to a collector, fenced at a haven or traded for standing.
+		auto relics = canTrade && app->Galaxy != nullptr ? Relics::Find(*app->Galaxy) : nullptr;
+		auto artefacts = relics != nullptr ? relics->HeldBy(surveyHull) : cs::List<cs::Ref<Artefact>>();
+		float relicRow = artefacts.Count() > 0 ? 20.0f : 0.0f;
 
 		constexpr float rowH = 17;
 		// US-T263: the board's price history (a 90-day sparkline and the 30- and 90-day low-high / average) for a port.
 		float histW = market != nullptr ? 360.0f : 0.0f;
 		float w = (canTrade ? 600.0f : 430.0f) + histW;
 		// US-T208: 78 = the 50 above the column header, its row, and 11 of padding under the last good (it was 62: Munitions sat on the border).
-		float h = marketOpen ? 78 + GoodInfo::Count * rowH + (canTrade ? 20 : 0) + extra + lawRow + surveyRow + plunderRow : 34;
+		float h = marketOpen ? 78 + GoodInfo::Count * rowH + (canTrade ? 20 : 0) + extra + lawRow + surveyRow + plunderRow + relicRow : 34;
 		auto r = Place(w, h); // US-T440: the market's drawer, at the top of the right edge (in the opportunities' place)
 		cs::String heading = market != nullptr ? cs::Cat("MARKET  ·  ", market->Name) : cs::String("MARKET  ·  system average");
 		if (GUI::Button(Rect(r.x + 8, r.y + 6, w - 16, 22), UiStyle::Fold(marketOpen, heading), title)) marketOpen = !marketOpen;
@@ -642,6 +647,20 @@ namespace SpaceGod::UI
 			if (fence && GUI::Button(Rect(r.xMax() - 222, y - 2, 210, 20), cs::Cat("Sell plunder  ", Credits(BlackMarket::PlunderOffer(market, surveyHull))), button))
 				ClickSellPlunder(market);
 			y += plunderRow;
+		}
+		if (relicRow > 0)
+		{
+			double offer = 0;
+			for (const auto& a : artefacts) offer += relics->OfferAt(market, a);
+			bool collector = Relics::IsCollector(market), fence = BlackMarket::Takes(market);
+			bool trade = market->Owner != nullptr && !market->Owner->IsPirate && !market->Fallen;
+			GUI::contentColor = Color(0.85f, 0.75f, 1.0f);
+			GUI::Label(Rect(r.x + 12, y, w - 360, 18), cs::Cat("Artefacts aboard: ", artefacts.Count(), ", worth ", Credits(relics->ValueHeldBy(surveyHull)),
+				collector ? cs::Cat("   (collector offers ", Credits(offer), ")") : cs::String("   (no collector here)")), small);
+			if (collector && GUI::Button(Rect(r.xMax() - 340, y - 2, 90, 20), "Sell", button)) ClickRelics(market, 0);
+			if (fence && GUI::Button(Rect(r.xMax() - 246, y - 2, 90, 20), "Fence", button)) ClickRelics(market, 1);
+			if (trade && GUI::Button(Rect(r.xMax() - 152, y - 2, 140, 20), "Trade for standing", button)) ClickRelics(market, 2);
+			y += relicRow;
 		}
 		GUI::contentColor = Dim;
 		GUI::Label(Rect(r.x + 12, y, 150, rowH), "Good", small);
@@ -814,6 +833,30 @@ namespace SpaceGod::UI
 		app->ShowToast(tonnes > 0
 			? cs::Cat("Sold ", Tonnes(tonnes), " of plunder to ", market->Name, "'s fences for ", Credits(paid))
 			: cs::String("No one here buys stolen goods"));
+	}
+
+	void Hud::ClickRelics(const cs::Ref<Settlement>& market, int how)
+	{
+		if (CoopSends("relics", K(market), how)) return; // an entry in co-op, as every trade at the board is
+		auto ship = app->World()->PilotedShip;
+		auto relics = app->Galaxy != nullptr ? Relics::Find(*app->Galaxy) : nullptr;
+		if (ship == nullptr || relics == nullptr || market == nullptr || !app->CanTradeNow(market)) return;
+		int count = 0;
+		double paid = 0;
+		for (const auto& a : relics->HeldBy(ship))
+		{
+			double got = how == 0 ? relics->SellAt(app->World(), market, a, app->Clock->Jd)
+				: how == 1 ? relics->FenceAt(app->World(), market, a, app->Clock->Jd)
+				: relics->TradeAt(app->World(), market, a, app->Clock->Jd);
+			if (got <= 0) continue;
+			count++;
+			paid += got;
+		}
+		cs::String what = cs::Cat(count, " artefact", count == 1 ? "" : "s");
+		app->ShowToast(count == 0 ? cs::String(how == 0 ? "No collector here buys artefacts" : how == 1 ? "No fences here" : "No one here takes artefacts in trade")
+			: how == 0 ? cs::Cat("Sold ", what, " to ", market->Name, "'s collectors for ", Credits(paid))
+			: how == 1 ? cs::Cat("Fenced ", what, " at ", market->Name, " for ", Credits(paid), ", no questions asked")
+			: cs::Cat("Traded ", what, " to ", market->Name, ": standing with ", market->Owner->Name, " +", cs::Fmt(paid, "0")));
 	}
 
 	// ---------------------------------------------------------------- outfitting (U.SPC-T65)
