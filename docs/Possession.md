@@ -92,8 +92,9 @@ and the camera's glide play as for any take; time warp drops to 1x and comes bac
   on its way home to land, not a boarding shuttle.
 - Else a squadron launched from that side's nearest carrier with craft aboard (fighters first, then interceptors, heavy
   fighters, bombers, recon), through `HelmAbilities::Use` as its helm would, out through its flight decks and launch
-  tubes; the player takes its lead, so in a tube the cockpit looks down it from the breech (US-T786). Single player only:
-  co-op has no command to carry a launch ordered from the god view.
+  tubes; the player takes its lead, so in a tube the cockpit looks down it from the breech (US-T786). In co-op the
+  launch goes into the frames as a `flylaunch` entry (`LaunchForPlayer`, US-T1135) and the asker is seated in what it
+  finds there when its frame comes.
 - Else any side's free fighter. Out of a fight, the ship's own helm.
 
 ## Riding along (US-T954)
@@ -157,6 +158,40 @@ speed again (`ApplyLoaded`), since the transition is not carried over.
 
 Per frame it is a handful of arithmetic: no allocation, no search. There is no post-process volume change: the
 standstill's look is the HUD wash.
+
+## In co-op (US-T1096)
+
+Every peer plays its own player's seat; the rules of who may hold what are in docs/ROLES.md ("Co-op seats").
+
+- **A take is asked, then granted.** `TakeSeat` in a session sends the take to the host and toasts "Asking for <seat>...";
+  the view does not move yet (`CoopTakeSeat`). The seat is held, and the show and the seat transition start, only when the
+  host's frame grants it to this peer's own player: `CoopSeatTakenHere` sets the aim, drops warp to 1x, rides the seat's
+  camera rig, begins the transition and toasts the verb, the seat's name and its keys. A helm take is the same through
+  the `h` frame (`CoopRoutesHelmTake`, `CoopHelmEntry`); only the peer that takes it drifts its view.
+- **Fly this** picks the seat as it does alone, with one difference: a fighter or carrier launch is a `flylaunch` frame
+  entry rather than a direct order, and a seat already held by any player (not just this machine) is skipped
+  (`FreeFighterIn`). Time then follows the host (below).
+- **Ride along stays local.** Ctrl+P touches no frame, so a ride is on this peer alone. The helm take and release go into
+  the frames as they always have, and no ride is gone back to: the helm does not remember a ride (`helmFromRide` is not
+  set in a session).
+- **A seat refused because a peer holds it.** The asker gets the toast "Can't: <seat> is held by <player>" (the gate's
+  other reasons the same way); the others see only a CoopPeer log line "<name>'s s refused: ...". A seat the co-op
+  cannot name (no seat key) toasts "Can't share <seat> in co-op". A second peer asking for the helm while the first
+  holds it is told "<name> has the helm: the party flies one hull".
+- **What a peer sees when another takes or leaves a seat.** Nothing of the show: the energy, the rim and the drift are
+  drawn for the peer's own player only. The others get a CoopPeer log line on each side ("<name> (player n) takes seat
+  <id> (<seat>) at frame f", "lets go of seat <id>", "takes the helm of <ship>", "hands the helm back"), and the seat is
+  no longer free to them (their Fly this skips it, their take is refused). When the holder lets go, the unit's own AI
+  has it back (`HandBack`).
+- **A seat lost.** A seat that can no longer be embodied is handed back with its reason, and the holder's peer returns to
+  the god's view with that reason shown (`ReturnToCommand`); the others log it.
+- **The clock.** The seat transition never slows the shared clock: `BeginSeatTransition` brings the warp straight back in
+  a session and `UpdateSeatTransition` does not touch `Speed` (the view still drifts). A take drops warp to 1x on the
+  taker's machine, and the change reaches the host as a clock request, which is then everyone's. The time dial is the
+  host's (docs/ROLES.md).
+- **Syncs.** A seat held through a world sync is taken back from its seat key (`CoopRetake`, the keys in
+  `CoopSyncState`), so each player's seat survives it; a key the loaded world no longer has puts that player back in
+  command (logged).
 
 ## Machines only (US-T1152)
 
