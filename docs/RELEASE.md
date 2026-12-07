@@ -58,7 +58,7 @@ LLM stories, soak and bughunt loops) are on `docs/SPEC.md` §2.2, "Never in the 
   flight decks, launch tubes and the tube launch view (US-T779, US-T786, US-T843), dogfight AI, hit and kill feedback
   (US-T751, US-T866, US-T867, US-T880), combat radar (US-T853), pilot career and missions with briefings and
   debriefings (US-T812), tactical write-back (US-T809), joystick and pad curves (US-T826, US-T827), USC, SSC and Star
-  Sparrow imports (docs/ThirdPartyArt.md), the scale toggle (G / backtick, docs/Controls.md).
+  Sparrow imports (docs/ThirdPartyArt.md), the scale toggle (G, docs/Controls.md).
 - Deploy: `run.ps1 -Redeploy` packages Shipping to `<Release folder>\SpaceGod.Game` (`/release`); the Shipping
   package is US-T889 (in progress).
 - 884 tickets closed by 2026-11-27.

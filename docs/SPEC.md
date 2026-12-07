@@ -173,7 +173,7 @@ The simulated universe: real Sol, the procedural galaxy, civilisations and a Cor
   As a pilot, I want radio lines to travel at light speed from their sender and be spoken aloud. Evidence:
   docs/COMMS_RADIO.md.
 - **S4.2.4 Two scales** — US-T1069 — built
-  As a player, I want G or backtick to toggle true and game scale with every feature reading correctly in both.
+  As a player, I want G to toggle true and game scale with every feature reading correctly in both.
   Evidence: docs/TrueScale.md, docs/ScaleProportions.md.
 
 ### E5. Session and sharing — US-T1070 — built

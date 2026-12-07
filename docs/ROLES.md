@@ -39,11 +39,11 @@ frame: the craft's at the controls, the command view's otherwise.
 | Camera | free swim (US-T184 swim tuning); F / double-click focus | chase, locked on the hull (`PilotLocked`) | chase | chase, wider | chase | the mount's rig (down the barrel) | chase on the craft | shoulder rig | boresight rig |
 | Mouse | look (right-drag), select | string mouse aim (US-T129/T168): nose follows a slack string, left fires | taut string, short lead | steers the heading target, broadside on hold | helm | aims the barrel | as fighter | torch (left = weld) | points the boresight |
 | W A S D Q E | swim the camera | thrust, strafe, rise (Shift: lateral boost on light hulls) | same, no boost | W S the engine telegraph, A D Q E turn | telegraph | no | as fighter | walk the hull | station-keeping |
-| Roll (Z / X) | no | roll | roll | roll; Shift+Del rolls weak patches round; the helm rolls to turn damaged facings away | roll | no | roll | no | no |
+| Roll (Ctrl+A / Ctrl+D) | no | roll | roll | roll; Shift+Del rolls weak patches round; the helm rolls to turn damaged facings away | roll | no | roll | no | no |
 | Flight model | n/a | Newtonian dogfight (US-T188): facing apart from velocity, catalog turn, roll, thrust and braking; named manoeuvres | heavier, same model | `CapitalFlightModel`: limited turn rate, come-about when the engaged broadside is depleted (US-T187) | `HaulerFlight`: slow, deliberate | no motion | as fighter | no | station-keeping |
 | Flight assist (F) | no: F focuses | toggles assist | toggles | toggles | toggles | no | toggles | no | no |
-| Flip (Alt hold) | no | turn and burn | turn and burn | broadside stance | no | no | turn and burn | no | no |
-| Drift (R hold) | no (R taps auto-reorient) | yes | yes | no | no | no | yes | no | no |
+| Flip (Right Alt hold) | no | turn and burn | turn and burn | broadside stance | no | no | turn and burn | no | no |
+| Drift (Left Alt hold) | no (R taps auto-reorient) | yes | yes | no | no | no | yes | no | no |
 | Reactor power (arrows) | no | yes | yes | yes | yes | n/a | no | no | no |
 | Cruise drive (Shift+J), tactical cruise (J) | no | yes, out of a fight | yes | yes | yes (long haul) | no | no | no | no |
 | Drive regime (`DriveRegime`: Normal, CruiseSpool, Cruise, Lane, Ftl) | n/a | all five | all five | all five | all five | n/a | Normal | n/a | n/a |

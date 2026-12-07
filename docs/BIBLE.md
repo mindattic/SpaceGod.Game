@@ -17,7 +17,7 @@ no people (US-T1152).
 ## 2. The product promise {#US-§2}
 - **Make flying fun** (owner's north star, US-T170): taking over any vehicle and cruising or fighting in it is a joy,
   from a twitchy light fighter to a lumbering freighter to a capital ship that rolls damaged facings away.
-- **Real scale and game scale** (`ScaleModel`, G or backtick): every feature works and reads correctly in both.
+- **Real scale and game scale** (`ScaleModel`, G): every feature works and reads correctly in both.
 - **Sol is real**: planets, moons and asteroids sit where JPL orbital elements put them for the game's date
   (the game starts 3026-01-01, docs/HISTORY.md). Systems outside Sol are procedural.
 - **Possession**: from the god view the player takes a seat (helm, launched craft, turret, station, EVA repair robot,
