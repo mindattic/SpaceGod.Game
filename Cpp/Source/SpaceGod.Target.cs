@@ -8,7 +8,8 @@ public class SpaceGodTarget : TargetRules
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
 		ExtraModuleNames.Add("SpaceGod");
-		// US-T1170: Shipping compiles UE_LOG out; this keeps it (and -log) so a packaged Shipping build can be measured.
-		bUseLoggingInShipping = true;
+		// US-T1172: no bUseLoggingInShipping here. The installed engine shares its build environment with UnrealGame, so
+		// UBT refuses the changed property and the Shipping build fails; sg.LaunchTest writes its lines to
+		// Saved/Profiling/LaunchTest.txt instead, in every configuration.
 	}
 }

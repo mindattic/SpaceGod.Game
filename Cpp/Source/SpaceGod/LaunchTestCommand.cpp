@@ -38,8 +38,8 @@ using namespace SpaceGod::Core;
 
 namespace
 {
-	/// <summary>US-T1170: one line of the run: to the log (compiled out of Shipping unless SpaceGod.Target.cs sets
-	/// bUseLoggingInShipping) and appended to Saved/Profiling/LaunchTest.txt, which every configuration writes.</summary>
+	/// <summary>US-T1170: one line of the run: to the log (compiled out of Shipping: the installed engine does not allow
+	/// bUseLoggingInShipping, US-T1172) and appended to Saved/Profiling/LaunchTest.txt, which every configuration writes.</summary>
 	void Say(ELogVerbosity::Type verbosity, const FString& line)
 	{
 		if (verbosity == ELogVerbosity::Warning) { UE_LOG(LogSpaceGod, Warning, TEXT("%s"), *line); }
