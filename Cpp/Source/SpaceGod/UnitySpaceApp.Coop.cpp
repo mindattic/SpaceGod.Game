@@ -1357,18 +1357,17 @@ namespace SpaceGod
 		}
 		else if (verb == "flyfight" && Coop::CoopSmoke::Active())
 		{
-			// US-T1139: the co-op smoke's Fly-this fight, started on every peer at this frame and watched: no carrier on either
-			// side, so no fighter is aloft in it until one is launched for a player.
-			auto at = (*Catalog())[!a.empty() ? JoinFrom(a, 0) : cs::String("Pluto")];
-			int body = at != nullptr ? at->Index : 0;
-			auto fight = SceneTour::TriggerSkirmish(*this, body, World()->Sol, World()->Reach,
-				cs::List<ShipClass>{ ShipClass::Cruiser, ShipClass::Destroyer, ShipClass::Frigate });
-			if (fight != nullptr)
+			// US-T1139, US-T1173: the co-op smoke's Fly-this fight named on every peer at this frame, from what the frames hold
+			// alone: the newest unfinished fight a player flies in (the client's cockpit after the seated hold).
+			cs::Ref<Battle> fight;
+			for (const auto& b : World()->War->Battles)
 			{
-				WatchBattle(fight);
-				Coop::CoopSmoke::FlyFightBorn(fight->Id);
+				if (b == nullptr || b->Over || (fight != nullptr && b->Id < fight->Id)) continue;
+				for (const auto& u : b->Units)
+					if (u->PlayerFlown) { fight = b; break; }
 			}
-			CoopPeer::Log(cs::Cat("fly this smoke: born ", fight != nullptr ? cs::Cat(fight->Name, " #", fight->Id) : cs::String("no fight"), " at frame ", peer.Frame()));
+			if (fight != nullptr) Coop::CoopSmoke::FlyFightBorn(fight->Id);
+			CoopPeer::Log(cs::Cat("fly this smoke: the fight is ", fight != nullptr ? cs::Cat(fight->Name, " #", fight->Id) : cs::String("none flown"), " at frame ", peer.Frame()));
 		}
 		else if (verb == "flyend" && Coop::CoopSmoke::Active())
 		{
