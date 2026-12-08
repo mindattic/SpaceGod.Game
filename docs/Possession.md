@@ -173,7 +173,10 @@ Every peer plays its own player's seat; the rules of who may hold what are in do
   `RideCameraRig`'s switching). A satellite is a shared seat like the rest (`SAT <constellation> <slot>`, US-T1130).
 - **Fly this** picks the seat as it does alone, with one difference: a fighter or carrier launch is a `flylaunch` frame
   entry rather than a direct order, and a seat already held by any player (not just this machine) is skipped
-  (`FreeFighterIn`). Time then follows the host (below).
+  (`FreeFighterIn`). So two players who Fly this into one fight each sit in their own fighter, and each may fly it in
+  their own scale: the co-op smoke has the host and the client in two fighters of one carrier, the client in real scale,
+  and both read the same result, career line and debriefing when the fight ends (US-T1140). Time then follows the host
+  (below).
 - **Ride along stays local.** Ctrl+P touches no frame, so a ride is on this peer alone. The helm take and release go into
   the frames as they always have, and no ride is gone back to: the helm does not remember a ride (`helmFromRide` is not
   set in a session).

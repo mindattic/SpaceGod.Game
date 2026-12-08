@@ -141,8 +141,8 @@ entries a C# save carries.
     recorded here (US-T1110).
   - The redeploy with `run.ps1 -Redeploy` to the one flat Release copy (US-T1115, US-T1127). The old `C:\Apps\SpaceGod`
     install is superseded by it.
-  - The co-op smoke runs added since (seats script, Fly this together, rewind with several kept fights: US-T1117, US-T1132
-    to US-T1134, US-T1139, US-T1140) and the owner's playthrough (US-T1098, US-T1129).
+  - The co-op smoke runs added since (seats script, rewind with several kept fights: US-T1117, US-T1132 to US-T1134) and
+    the owner's playthrough (US-T1098, US-T1129). Fly this together has run in the editor (US-T1140, the table below).
 
   Writing C# delegate names from C++ would add nothing a load uses.
 
@@ -168,7 +168,7 @@ session folder's `.game.log`, because a Shipping game writes no log.
 |---|---|
 | Bench | 5 of 5 digests identical |
 | Audit | 80 PASS, 0 FAIL, 5 INFO |
-| Co-op smoke | 15/15, 54 of 54 digests identical |
+| Co-op smoke | 29/29, 98 of 98 digests identical, no DESYNC (2026-12-08, US-T1140: the run with the Fly-this phase, both peers in their own fighter in Second Battle of Uranus, the client in realistic scale and the host in gameplay scale, the fight won for side 0 and the same career line and debriefing on both logs) |
 | `-demo -capture video screen 10` | Exited by itself after 297 s. Its session holds the `.mkv` and `.mp4`, 47 PNGs (every tour stop, the 10 s shots, two `arrival` rule shots), a sidecar for each, and `session.json` with 6 events and 6 markers. `.game.log` has the `[capture] event` lines (`time-warp`, `system-arrival`). |
 | `coop-smoke -CaptureHost` | The host raised `coop-joined`, `coop-resync` x3, `time-warp` x2, `game-saved`, `trade`, `battle-started`, `system-arrival`, `game-loaded` and `coop-left`. |
 
