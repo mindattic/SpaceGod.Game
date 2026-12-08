@@ -841,9 +841,23 @@ until then).
   bookings are tagged by fight. A fight leaving the kept list books what it held and gets the world's hooks back.
 - **A hold back past several starts (US-T1106).** The resume takes each born fight back, newest first, and watches the
   newest kept fight begun before the moment reached, with its own entry restored.
-- **Proof pending.** The solo self-test's birth phases 114-121 (US-T1111: a mark, a second and a third fight born in
-  turn, a hold back past the third's start only, then past the second's) are written but have not been run. No result
-  is claimed here until a run is.
+- **The window prune (US-T1106).** Each frame, before anything else, a kept fight that is over or off the war is
+  dropped, and so is one whose replacement began before `max(now - WindowS, FloorT)`: no resume point can reach before
+  that start, so no hold would watch it again. Oldest first, since the starts only grow.
+- **Every kept fight's bookings held (US-T1104).** While fights are kept, the hooks are each kept fight's own
+  (`HookHoldRewindBookings` over the list), so what each one would book waits out the window; the newborn watched books
+  as it comes. A resume drops every booking from after its point, whichever fight held it.
+- **Proved solo (US-T1111)** by `sg.HoldRewind selftest birth quit`, phases 114-118, on top of phases 110-113:
+  - The first fight (off Neptune) is watched again after the US-T443 check, a moment is marked, a second fight is born
+    off Saturn in its place, and a third off Jupiter in the second's.
+  - Born in the second's place, the third keeps both others, oldest first (2 kept), and neither newborn's start is a
+    barrier.
+  - One hold back to the mark, before both starts, plays on from there: both newborns are taken back (gone from the
+    war), and the first fight is watched again with none kept, its clock put back (16.74 s, was 22.07 s at the press,
+    17.03 s at the mark).
+  - 30 checks, 0 failed (`Offscreen-20261207-172323`; the 2026-12-07 run before it, also 30/30, put the clock back to
+    16.63 s from 22.05 s).
+- **Proved in co-op (US-T1117):** see "Co-op too" below.
 
 ### Co-op seats (US-T1107, US-T1112)
 
@@ -855,7 +869,10 @@ until then).
   player's recorded seat through the session's `SeatAuthority` (`TakeSeatCommand` or `ReleaseSeatCommand`), in seat
   order, the fight restored first and again over it. The shared helm keeps its own path. The `played on` log line names
   each player's seat (`; seats P1 <id>, P2 <id>`).
-- **Proof pending.** The co-op smoke run for this (US-T1117) has not been run; no digests are quoted here.
+- **Proved** by the co-op smoke's seated hold (US-T1116, US-T1145): the client in a bomber's cockpit off a Sol carrier,
+  the host at a Sol ship's helm, both hold and let go. In the US-T1117 run both peers logged `played on from 5.14 s back
+  (no further: a player took or let go of a seat or the helm) at frame 5685; fight digest 0B39253E50B1878C; seats P1 0,
+  P2 1`, the client still in its cockpit, every digest after it identical.
 
 ### Co-op too (US-T428)
 
@@ -864,10 +881,22 @@ same fight entered at the same frame (the host's frame names it, the war is the 
 when it is left, and takes it back at the same frame of the shared resume. Resume points are now kept every `AnchorS`
 with no fight or helm too (empty ones), so a hold can play on from before a fight began when only watching. Each
 peer's resume line says so ("played on from 4.33 s back: before Battle of Neptune began at frame 5142").
-**Proved** by the co-op smoke. After its first hold, the client takes that fight off the war in the frames (`hrdrop`,
-smoke only), and a fight is born off Neptune in the frames (`hrborn`, its clock at 0). Once the cooldown is out, both
+**Proved** by the co-op smoke as first written (US-T424; US-T1117 below changed it). After its first hold, the client
+took that fight off the war in the frames (`hrdrop`, smoke only), and a fight was born off Neptune in the frames (`hrborn`, its clock at 0). Once the cooldown is out, both
 players hold for 200 frames back past its start and let go. Both peers played on from the same moment before it began
 at the same frame, the war holds it no more, and all 79 digests were identical.
+
+**Several kept fights, in co-op (US-T1117).** The kept list is decided from shared state only: the fight watched is the
+one the host's frame names, "going on" is the war's list, and the times are the frame clock's, so every peer keeps the
+same fights in the same order and prunes them at the same frame. The smoke's birth hold now keeps the first hold's fight
+going (no `hrdrop` before it): a fight is born off Neptune in its place (the first kept), then a second off Saturn while
+it is kept (`hrborn Saturn`, the body named). Once the cooldown is out both players hold for 200 frames back past both
+starts. In the US-T1117 run Neptune #7 was born at frame 4607 and Saturn #8 at 4673; the hold played from frame 4757, and
+both peers logged `played on from 9.42 s back: before Battle of Saturn began (Battle of Neptune watched again): before
+Battle of Neptune began (Battle of Uranus watched again) at frame 4963; fight digest 396376CF08A78DB9`. The war held
+neither newborn and still held the first fight. The client then takes the first fight off (`hrdrop`) so the seated
+hold's fight is the only one off Uranus. 90 frames with both digests, 90 identical, no DESYNC, every smoke check
+passing.
 
 ## Parked: checkpoint loops with ghost replays (US-T169)
 
