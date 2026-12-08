@@ -252,6 +252,13 @@ the decks are built, and nothing else is changed, so the Bench is untouched. Onc
 times; at the end (`seconds`, 40 by default) a summary: frames, mean ms and fps, worst ms, frames over 16.7 ms and over 33.3
 ms. `quit` exits after the summary.
 
+Shipping (US-T1170): a Shipping package has no console, no `stat unit`, and `-ExecCmds` is compiled out
+(`UnrealEngine.cpp` keeps it under `!UE_BUILD_SHIPPING`), so the command line carries the run instead:
+`SpaceGod.exe -LaunchTest="game seconds=30 quit"` (the same words as the console command) starts it once the engine is up, in
+any configuration. `SpaceGod.Target.cs` sets `bUseLoggingInShipping`, so the lines are also in `Saved/Logs`, and every
+configuration appends them to `Saved/Profiling/LaunchTest.txt` (beside the package's `SpaceGod/` folder). The mean, worst
+and over-16.7/33.3 ms figures stand in for `stat unit`.
+
 How to measure, one heavy process on the machine at a time, a Development build, the window at the resolution played:
 
 1. `stat unit` and `stat unitgraph`: Game, Draw, GPU and Frame through the launch. Game is the simulation and the views;

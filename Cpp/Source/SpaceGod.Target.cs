@@ -8,5 +8,7 @@ public class SpaceGodTarget : TargetRules
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
 		ExtraModuleNames.Add("SpaceGod");
+		// US-T1170: Shipping compiles UE_LOG out; this keeps it (and -log) so a packaged Shipping build can be measured.
+		bUseLoggingInShipping = true;
 	}
 }

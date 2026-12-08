@@ -26,6 +26,11 @@
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformTime.h"
+#include "Misc/CommandLine.h"
+#include "Misc/CoreDelegates.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Misc/Parse.h"
 
 #include <memory>
 
@@ -33,6 +38,16 @@ using namespace SpaceGod::Core;
 
 namespace
 {
+	/// <summary>US-T1170: one line of the run: to the log (compiled out of Shipping unless SpaceGod.Target.cs sets
+	/// bUseLoggingInShipping) and appended to Saved/Profiling/LaunchTest.txt, which every configuration writes.</summary>
+	void Say(ELogVerbosity::Type verbosity, const FString& line)
+	{
+		if (verbosity == ELogVerbosity::Warning) { UE_LOG(LogSpaceGod, Warning, TEXT("%s"), *line); }
+		else { UE_LOG(LogSpaceGod, Display, TEXT("%s"), *line); }
+		static const FString File = FPaths::ProjectSavedDir() / TEXT("Profiling/LaunchTest.txt");
+		FFileHelper::SaveStringToFile(line + LINE_TERMINATOR, *File, FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM, &IFileManager::Get(), FILEWRITE_Append);
+	}
+
 	SpaceGod::UnitySpaceApp* RunningApp()
 	{
 		if (!GEngine) return nullptr;
@@ -101,8 +116,8 @@ namespace
 				int craft = 0;
 				for (const auto& u : Fight->Units)
 					if (u->Kind == UnitKind::Fighter) craft++;
-				UE_LOG(LogSpaceGod, Display, TEXT("sg.LaunchTest: %s, %d units, %d craft launching, %d tubes a carrier"),
-					UTF8_TO_TCHAR(Fight->Name.c_str()), Fight->Units.Count(), craft, Tubes);
+				Say(ELogVerbosity::Display, FString::Printf(TEXT("sg.LaunchTest: %s, %d units, %d craft launching, %d tubes a carrier"),
+					UTF8_TO_TCHAR(Fight->Name.c_str()), Fight->Units.Count(), craft, Tubes));
 				return true;
 			}
 			double ms = (now - LastTick) * 1000.0;
@@ -177,44 +192,64 @@ namespace
 				else if (v->Stage == DeckStage::Launching) (Fight->Seconds < v->Release ? waiting : launching)++;
 				else flying++;
 			}
-			UE_LOG(LogSpaceGod, Display, TEXT("sg.LaunchTest: t=%.0f battle %.1f s: %d at the breech, %d in the tubes, %d out, %d on deck; frames %d, %.2f ms mean, %.2f ms worst"),
-				t, Fight->Seconds, waiting, launching, flying, onDeck, SecondFrames, SecondFrames > 0 ? SecondSumMs / SecondFrames : 0.0, SecondWorstMs);
+			Say(ELogVerbosity::Display, FString::Printf(TEXT("sg.LaunchTest: t=%.0f battle %.1f s: %d at the breech, %d in the tubes, %d out, %d on deck; frames %d, %.2f ms mean, %.2f ms worst"),
+				t, Fight->Seconds, waiting, launching, flying, onDeck, SecondFrames, SecondFrames > 0 ? SecondSumMs / SecondFrames : 0.0, SecondWorstMs));
 		}
 
 		bool Finish(const TCHAR* failure)
 		{
-			if (failure) { UE_LOG(LogSpaceGod, Warning, TEXT("sg.LaunchTest: %s"), failure); }
+			if (failure) { Say(ELogVerbosity::Warning, FString::Printf(TEXT("sg.LaunchTest: %s"), failure)); }
 			else
 			{
-				UE_LOG(LogSpaceGod, Display, TEXT("sg.LaunchTest: done: %d frames, %.2f ms mean (%.1f fps), %.2f ms worst, %d over 16.7 ms, %d over 33.3 ms"),
-					Frames, Frames > 0 ? SumMs / Frames : 0.0, SumMs > 0 ? Frames * 1000.0 / SumMs : 0.0, WorstMs, Over16, Over33);
+				Say(ELogVerbosity::Display, FString::Printf(TEXT("sg.LaunchTest: done: %d frames, %.2f ms mean (%.1f fps), %.2f ms worst, %d over 16.7 ms, %d over 33.3 ms"),
+					Frames, Frames > 0 ? SumMs / Frames : 0.0, SumMs > 0 ? Frames * 1000.0 / SumMs : 0.0, WorstMs, Over16, Over33));
 			}
 			if (Quit) FPlatformMisc::RequestExit(false);
 			return false;
 		}
 	};
 
+	void StartLaunchRun(const TArray<FString>& args)
+	{
+		auto run = std::make_shared<LaunchRun>();
+		for (const FString& a : args)
+		{
+			if (a.Equals(TEXT("game"), ESearchCase::IgnoreCase) || a.Equals(TEXT("real"), ESearchCase::IgnoreCase)) run->Scale = a.ToLower();
+			else if (a.Equals(TEXT("here"), ESearchCase::IgnoreCase)) run->KeepScale = true;
+			else if (a.StartsWith(TEXT("carriers="), ESearchCase::IgnoreCase)) run->Carriers = FMath::Max(1, FCString::Atoi(*a.Mid(9)));
+			else if (a.StartsWith(TEXT("tubes="), ESearchCase::IgnoreCase)) run->Tubes = FMath::Max(0, FCString::Atoi(*a.Mid(6)));
+			else if (a.StartsWith(TEXT("seconds="), ESearchCase::IgnoreCase)) run->WatchSeconds = FMath::Max(1.0, FCString::Atod(*a.Mid(8)));
+			else if (a.Equals(TEXT("quit"), ESearchCase::IgnoreCase)) run->Quit = true;
+		}
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([run](float)
+		{
+			try { return run->Tick(); }
+			catch (const std::exception& e) { return run->Finish(*FString(UTF8_TO_TCHAR(e.what()))); }
+		}));
+	}
+
 	/// US-T783: <c>sg.LaunchTest [game|real|here] [carriers=N] [tubes=N] [seconds=N] [quit]</c>: N carriers a side (5: ten
 	/// capitals, 200 craft) off Uranus launch every squadron out of N launch tubes each (20) and are watched for N seconds (40).
 	FAutoConsoleCommand GLaunchTestCommand(
 		TEXT("sg.LaunchTest"),
 		TEXT("US-T783: mass launch perf scene: sg.LaunchTest [game|real|here] [carriers=N] [tubes=N] [seconds=N] [quit]."),
-		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args)
+		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args) { StartLaunchRun(args); }));
+
+	/// US-T1170: <c>-LaunchTest="game seconds=30 quit"</c> on the command line runs the same scene once the engine is up, in
+	/// every configuration. Shipping drops -ExecCmds (UnrealEngine.cpp keeps it under !UE_BUILD_SHIPPING) and has no console,
+	/// so this is how a packaged Shipping build is measured; the lines go to Saved/Profiling/LaunchTest.txt as well as the log.
+	struct LaunchTestSwitch
+	{
+		LaunchTestSwitch()
 		{
-			auto run = std::make_shared<LaunchRun>();
-			for (const FString& a : args)
+			FCoreDelegates::GetOnPostEngineInit().AddLambda([]()
 			{
-				if (a.Equals(TEXT("game"), ESearchCase::IgnoreCase) || a.Equals(TEXT("real"), ESearchCase::IgnoreCase)) run->Scale = a.ToLower();
-				else if (a.Equals(TEXT("here"), ESearchCase::IgnoreCase)) run->KeepScale = true;
-				else if (a.StartsWith(TEXT("carriers="), ESearchCase::IgnoreCase)) run->Carriers = FMath::Max(1, FCString::Atoi(*a.Mid(9)));
-				else if (a.StartsWith(TEXT("tubes="), ESearchCase::IgnoreCase)) run->Tubes = FMath::Max(0, FCString::Atoi(*a.Mid(6)));
-				else if (a.StartsWith(TEXT("seconds="), ESearchCase::IgnoreCase)) run->WatchSeconds = FMath::Max(1.0, FCString::Atod(*a.Mid(8)));
-				else if (a.Equals(TEXT("quit"), ESearchCase::IgnoreCase)) run->Quit = true;
-			}
-			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([run](float)
-			{
-				try { return run->Tick(); }
-				catch (const std::exception& e) { return run->Finish(*FString(UTF8_TO_TCHAR(e.what()))); }
-			}));
-		}));
+				FString value;
+				if (!FParse::Value(FCommandLine::Get(), TEXT("-LaunchTest="), value, false)) return;
+				TArray<FString> args;
+				value.ParseIntoArrayWS(args);
+				StartLaunchRun(args);
+			});
+		}
+	} GLaunchTestSwitch;
 }
