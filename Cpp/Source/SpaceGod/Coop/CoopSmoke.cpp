@@ -79,8 +79,8 @@ namespace SpaceGod::Coop::CoopSmoke
 		// US-T423: the hold rewind: the host's own key (held at the client's ask), and the frames the client held alone.
 		bool hostHoldsRewind = false;
 		int aloneFrames = 0, aloneActive = 0;
-		// US-T424: the fight born for the birth hold.
-		cs::Ref<Battle> bornFight;
+		// US-T424: the fight born for the birth hold. US-T1117: the fight going on before it, and the second born.
+		cs::Ref<Battle> bornFight, firstFight, secondBorn;
 		// US-T1116: the seated hold: the client in a fighter's cockpit (Fly this off a Sol carrier sent into a fresh fight), the
 		// host at a helm in that fight. The host counts the client's let-go asks: after the two holds before it, a client in a
 		// cockpit is its cue to take a helm.
@@ -568,24 +568,35 @@ namespace SpaceGod::Coop::CoopSmoke
 			case 3330:
 				CoopPeer::Log(cs::Cat("smoke: the hold is over at frame ", peer.Frame(), ": playing on"));
 				break;
-			// US-T424: a fight born in the window, taken back in co-op. The first fight is taken off (the rewind then watches
-			// none), a fresh one is born off Neptune, and once the cooldown is out every player holds back past its start: every
-			// peer takes it back at the same frame and plays on from before it (the digests after must still match).
-			case 3700:
-				CoopPeer::Log(cs::Cat("smoke: client takes the first fight off for the birth hold at frame ", peer.Frame()));
-				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " hrdrop"));
-				break;
+			// US-T424: a fight born in the window, taken back in co-op. US-T1117: three fights. The first hold's fight goes on
+			// (watched), a fresh one is born off Neptune in its place (the first kept), and a second off Saturn while the first
+			// is kept; once the cooldown is out every player holds back past both starts: every peer takes both back, newest
+			// first, at the same frame, watches the first again and plays on from before them (the digests after must match).
 			case 3800:
-				CoopPeer::Log(cs::Cat("smoke: client starts a fight off Neptune (born now) at frame ", peer.Frame()));
+				firstFight = nullptr;
+				for (const auto& b : app.World()->War->Battles)
+					if (b != nullptr && !b->Over && (firstFight == nullptr || b->Id > firstFight->Id)) firstFight = b;
+				CoopPeer::Log(cs::Cat("smoke: client starts a fight off Neptune (born now, ", firstFight != nullptr ? firstFight->Name : cs::String("no fight"),
+					" going on) at frame ", peer.Frame()));
 				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " hrborn"));
 				bornFight = nullptr;
 				break;
-			case 3950:
-			{
+			case 3860:
 				// The newest fight the war holds: the one born at 3800.
 				for (const auto& b : app.World()->War->Battles)
 					if (b != nullptr && (bornFight == nullptr || b->Id > bornFight->Id)) bornFight = b;
-				CoopPeer::Log(cs::Cat("smoke: the born fight is ", bornFight != nullptr ? bornFight->Name : cs::String("missing"), "; client and host hold Shift+R at frame ", peer.Frame()));
+				CoopPeer::Log(cs::Cat("smoke: client starts a second fight off Saturn (born now, ", bornFight != nullptr ? bornFight->Name : cs::String("no fight"),
+					" watched, ", firstFight != nullptr ? firstFight->Name : cs::String("no fight"), " kept) at frame ", peer.Frame()));
+				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " hrborn Saturn"));
+				secondBorn = nullptr;
+				break;
+			case 3950:
+			{
+				// The newest fight the war holds: the one born at 3860.
+				for (const auto& b : app.World()->War->Battles)
+					if (b != nullptr && b != bornFight && (secondBorn == nullptr || b->Id > secondBorn->Id)) secondBorn = b;
+				CoopPeer::Log(cs::Cat("smoke: the born fights are ", bornFight != nullptr ? bornFight->Name : cs::String("missing"), " and ",
+					secondBorn != nullptr ? secondBorn->Name : cs::String("missing"), "; client and host hold Shift+R at frame ", peer.Frame()));
 				script->Hold(Input::Key::LeftShift);
 				script->Hold(Input::Key::R);
 				peer.SmokeHostHold(true);
@@ -598,8 +609,18 @@ namespace SpaceGod::Coop::CoopSmoke
 				peer.SmokeHostHold(false);
 				break;
 			case 4170:
-				CoopPeer::Log(cs::Cat("smoke: after the birth hold the war holds the born fight: ",
-					bornFight != nullptr && app.World()->War->Battles.Contains(bornFight) ? "True" : "False", " at frame ", peer.Frame()));
+			{
+				const auto& battles = app.World()->War->Battles;
+				CoopPeer::Log(cs::Cat("smoke: after the birth hold the war holds the born fights: ",
+					(bornFight != nullptr && battles.Contains(bornFight)) || (secondBorn != nullptr && battles.Contains(secondBorn)) ? "True" : "False",
+					" (", bornFight != nullptr ? bornFight->Name : cs::String("missing"), ", ", secondBorn != nullptr ? secondBorn->Name : cs::String("missing"),
+					"), the first fight: ", firstFight != nullptr && battles.Contains(firstFight) ? "True" : "False", " at frame ", peer.Frame()));
+				break;
+			}
+			case 4180:
+				// The first fight off the war (as before the birth hold), so the seated hold's fight is the only one off Uranus.
+				CoopPeer::Log(cs::Cat("smoke: client takes the first fight off for the seated hold at frame ", peer.Frame()));
+				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " hrdrop"));
 				break;
 			// US-T1116: a hold rewind while seated in a shared fight. A fresh fight off Uranus (in the frames, watched on every
 			// peer), a Sol carrier sent into it beside a Sol ship there, its helm handed to its crew, then "Fly this" on it (the

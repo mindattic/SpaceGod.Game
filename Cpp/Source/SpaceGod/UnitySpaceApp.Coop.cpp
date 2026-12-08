@@ -1347,9 +1347,9 @@ namespace SpaceGod
 		else if (verb == "hrborn" && Coop::CoopSmoke::Active())
 		{
 			// US-T424: a fight born now on every peer (off Neptune, not run on: its clock at 0) and watched, for a hold back past
-			// its start.
-			auto neptune = (*Catalog())["Neptune"];
-			int body = neptune != nullptr ? neptune->Index : 0;
+			// its start. US-T1117: off the body named, if one is (a second born while the first is kept).
+			auto at = (*Catalog())[!a.empty() ? JoinFrom(a, 0) : cs::String("Neptune")];
+			int body = at != nullptr ? at->Index : 0;
 			auto fight = SceneTour::TriggerSkirmish(*this, body, World()->Sol, World()->Reach,
 				cs::List<ShipClass>{ ShipClass::Cruiser, ShipClass::Destroyer, ShipClass::Frigate });
 			if (fight != nullptr) WatchBattle(fight);

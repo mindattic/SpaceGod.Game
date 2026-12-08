@@ -364,7 +364,12 @@ if ($Mode -eq 'coop-smoke') {
     # peer takes it back and plays on from before it, at the same frame (the check above compares every resume line).
     'hold rewind: a fight born in the window taken back (both peers)' = (Both 'hold rewind smoke: born ') -and
       (Both 'hold rewind: played on from [\d.]+ s back[^\r\n]*: before [^\r\n]* began') -and
-      ($clientText -match 'smoke: after the birth hold the war holds the born fight: False')
+      ($clientText -match 'smoke: after the birth hold the war holds the born fights: False')
+    # US-T1117: three fights: the second born while the first hold's fight is kept, one hold back past both starts takes
+    # both back, newest first, on every peer, and watches the first again (still in the war).
+    'hold rewind: three fights, both newborns taken back, the first watched again (both peers)' =
+      (Both 'hold rewind: played on from [\d.]+ s back[^\r\n]*: before [^:\r\n]+ began \([^)]+ watched again\): before [^:\r\n]+ began \([^)]+ watched again\)') -and
+      ($clientText -match 'smoke: after the birth hold the war holds the born fights: False \([^)]*\), the first fight: True')
     # US-T1145: the seated hold (US-T1116, the third hold): both peers play on at the same frame with the same fight digest and
     # the same seats, the client is back in a cockpit after it, and no desync follows it.
     'seated hold: played on at the same frame, fight digest and seats (both peers)' = (& {
