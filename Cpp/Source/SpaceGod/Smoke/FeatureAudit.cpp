@@ -37,6 +37,7 @@
 #include "Combat/CombatState.h"
 #include "Combat/ModularHull.h"
 #include "Combat/War.h"
+#include "Embodiment/HelmAbilities.h"
 #include "Systems/FtlNavigation.h"
 #include "Systems/Galaxy.h"
 #include "Systems/GateNetwork.h"
@@ -1289,6 +1290,48 @@ namespace SpaceGod::Smoke::FeatureAudit
 			ToCommand();
 		}
 
+		/// A launched craft (US-T106): Shift+/ jumps from a carrier's helm in a fight into the newest craft it launched, so
+		/// it is pressed at the staged carrier's helm once Shift+<slot> has put its first ready wing up (in command the key
+		/// is idle, and the helm, once let go mid-fight, is not taken back).
+		void LaunchedCraftRole(int earth, const cs::Ref<Ship>& carrier)
+		{
+			cs::String id = cs::Cat("roles.", roleScale, ".launched-craft");
+			if (carrier == nullptr || PilotedShip() != carrier || carrier->Battle == nullptr || carrier->Battle->Over)
+			{
+				Result(cs::Cat(id, ".seat"), false, cs::Cat("not at the staged carrier's helm in a fight: piloting ", B(app->IsPiloting())));
+				ToCommand();
+				return;
+			}
+			auto bar = HelmAbilities::Of(carrier, app->World());
+			int slot = -1;
+			FighterRole role{};
+			for (int i = 0; i < bar.Count() && i < 9 && slot < 0; i++)
+				if (bar[i].Ready && HelmAbilities::LaunchRole(bar[i].Ability, role)) slot = i + 1;
+			if (slot < 0)
+			{
+				Result(cs::Cat(id, ".seat"), false, cs::Cat("no wing ready to launch on the ", carrier->Name, "'s helm bar (", bar.Count(), " orders)"));
+				ToCommand();
+				return;
+			}
+			Tap(static_cast<Key>(static_cast<int>(Key::Digit0) + slot), { Key::LeftShift });
+			auto battle = carrier->Battle;
+			auto unit = battle->UnitOf(carrier);
+			int waited = 0;
+			for (; waited < 600 && HelmAbilities::Aloft(battle, unit, {}).Count() == 0; waited++) frames(1);
+			cs::String launched = Toast();
+			Tap(Key::Slash, { Key::LeftShift });
+			frames(5);
+			bool seated = app->IsSeated();
+			Result(cs::Cat(id, ".seat"), seated, cs::Cat("Shift+", slot, " ('", launched, "'), ", waited, " frames to the first craft up, Shift+/: ",
+				seated ? cs::Cat("from the ", carrier->Name, "'s helm into ", app->Seat()->Name()) : cs::Cat("no seat taken ('", Toast(), "')")));
+			if (seated)
+			{
+				cs::String detail;
+				Result(cs::Cat(id, ".focus-never-grabs"), CameraHeldAtControls(earth, detail), detail);
+			}
+			ToCommand();
+		}
+
 		/// The free SpaceGod: the command keys are the camera's (F focuses what is selected), and the flight keys (cruise,
 		/// tractor, drift) do nothing.
 		void FreeRole(int earth)
@@ -1346,10 +1389,9 @@ namespace SpaceGod::Smoke::FeatureAudit
 				app->World()->War->TryStartPlayerBattle(carrier, body, at, fwd, app->Clock->Jd);
 				frames(3);
 			}
-			ToCommand();
+			LaunchedCraftRole(earth, carrier);
 			SeatRole("turret", Key::Slash, {}, earth, carrier);
 			SeatRole("worker", Key::P, { Key::LeftShift }, earth, carrier);
-			SeatRole("launched-craft", Key::Slash, { Key::LeftShift }, earth, carrier);
 			FreeRole(earth);
 		}
 
