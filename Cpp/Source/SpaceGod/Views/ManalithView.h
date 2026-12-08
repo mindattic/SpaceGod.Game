@@ -50,13 +50,11 @@ namespace SpaceGod::Views
 		static constexpr float StartPitch = 15, StartYaw = 0, StartRoll = 25;
 		static constexpr float RateX = 3.0f, RateY = 7.0f, RateZ = 1.7f;
 		static constexpr float WobbleDeg = 4.0f, WobblePeriodS = 40.0f;
-		static constexpr float EmitPerSecond = 12, EmitRadiusD = 0.45f;
-		static constexpr float ShardMinD = 0.006f, ShardMaxD = 0.025f;
+		static constexpr float EmitPerSecond = 16, EmitRadiusD = 0.45f;
+		static constexpr float ShardMinD = 0.003f, ShardMaxD = 0.012f;
 		static constexpr float SpeedD = 0.02f, SpeedSpread = 0.5f, FallD = 0.05f;
 		static constexpr float SpinMin = 30, SpinMax = 180, LifeS = 6, FadeS = 1.5f;
 		static constexpr float GlowShare = 0.2f, GlowIntensity = 2.0f;
-		static constexpr float BurstMinS = 8, BurstMaxS = 12, ChunkMinD = 0.03f, ChunkMaxD = 0.05f;
-		static constexpr int BurstCount = 5;
 		static constexpr uint32_t Seed = 1337;
 
 	private:
@@ -74,14 +72,14 @@ namespace SpaceGod::Views
 		cs::Ref<Material> lit, dark, glow;
 		MaterialPropertyBlock block;
 		uint32_t rng = Seed;
-		float started = -1, last = -1, emitDebt = 0, nextBurst = 0;
+		float started = -1, last = -1, emitDebt = 0;
 		float referenceT = -1;
 		bool referenceRun = false;
 
 		float Next();
 		float Range(float a, float b) { return a + (b - a) * Next(); }
 		Vector3 OnSphere();
-		void Spawn(float sizeMin, float sizeMax);
+		void Spawn();
 		void Reset();
 		void Step(float dt, Vector3 down);
 	};

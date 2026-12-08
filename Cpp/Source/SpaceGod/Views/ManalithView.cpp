@@ -21,7 +21,7 @@ namespace SpaceGod::Views
 		const Color ManaBlue(0.178f, 0.279f, 0.578f);
 		const Color DarkRock(0.034f, 0.027f, 0.055f);
 
-		/// The pool: 12 a second for 6 s, plus the bursts, with room to spare.
+		/// The pool: 16 a second for 6 s, with room to spare.
 		constexpr int PoolSize = 100;
 		constexpr int RockVariants = 4;
 
@@ -175,7 +175,6 @@ namespace SpaceGod::Views
 			shards[i].T = t;
 			shards[i].R = r;
 		}
-		nextBurst = Range(BurstMinS, BurstMaxS);
 		Live() = this;
 		return true;
 	}
@@ -189,7 +188,6 @@ namespace SpaceGod::Views
 		}
 		rng = Seed;
 		emitDebt = 0;
-		nextBurst = Range(BurstMinS, BurstMaxS);
 	}
 
 	void ManalithView::BeginReference(float t)
@@ -215,7 +213,7 @@ namespace SpaceGod::Views
 		if (glow) glow->SetFloat("GlowIntensity", glowIntensity);
 	}
 
-	void ManalithView::Spawn(float sizeMin, float sizeMax)
+	void ManalithView::Spawn()
 	{
 		Shard* s = nullptr;
 		for (auto& c : shards)
@@ -231,13 +229,12 @@ namespace SpaceGod::Views
 		// D is 2 under the root.
 		s->Pos = out * (EmitRadiusD * 2);
 		s->Vel = out * (SpeedD * 2 * Range(1 - SpeedSpread, 1 + SpeedSpread));
-		s->Size = Range(sizeMin, sizeMax) * 2;
+		s->Size = Range(ShardMinD, ShardMaxD) * 2;
 		s->Axis = OnSphere();
 		s->Spin = Range(SpinMin, SpinMax);
 		s->Angle = Range(0, 360);
 		s->Age = 0;
-		// The bigger chunks of a burst are always dark rock (the shared spec); 20% of the steady shards glow.
-		s->Glow = sizeMin < ChunkMinD && Next() < GlowShare;
+		s->Glow = Next() < GlowShare;
 		s->Live = true;
 		s->R->SetSharedMaterial(s->Glow ? glow : dark);
 		s->R->enabled = true;
@@ -277,14 +274,8 @@ namespace SpaceGod::Views
 		emitDebt += EmitPerSecond * dt;
 		while (emitDebt >= 1)
 		{
-			Spawn(ShardMinD, ShardMaxD);
+			Spawn();
 			emitDebt -= 1;
-		}
-		nextBurst -= dt;
-		if (nextBurst <= 0)
-		{
-			for (int i = 0; i < BurstCount; i++) Spawn(ChunkMinD, ChunkMaxD);
-			nextBurst = Range(BurstMinS, BurstMaxS);
 		}
 		for (auto& s : shards)
 		{

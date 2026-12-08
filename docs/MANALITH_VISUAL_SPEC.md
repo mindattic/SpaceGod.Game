@@ -62,10 +62,8 @@ pose(t) = Euler(pitch 15, yaw 0, roll 25)                  // start pose
 **Amended 2026-11-29 (GG-T2190; owner: the falling debris read as literal rock chunks, "significantly smaller... in
 fact none" as discrete chunks, more like a comet's tail):** the steady shards shrank and thickened and the periodic
 chunk bursts are gone outright, so the shed mass reads as one soft, continuous trailing tail, not individual falling
-rocks, while still being the same disintegrating-mass particles. The table below is the spec. **SpaceGod does not meet it
-yet:** its pooled shard recipe (`Cpp/Source/SpaceGod/Views/ManalithView.h`) is still the earlier one, 12 shards/s of
-0.006 to 0.025 D with a burst of 5 chunks of 0.03 to 0.05 D every 8 to 12 s (see the Shards line of the SpaceGod
-mapping section). US-T994 changed the spec text only; bringing the view to it is a fix ticket, US-T1159.
+rocks, while still being the same disintegrating-mass particles. The table below is the spec. SpaceGod's pooled shard
+recipe (`Cpp/Source/SpaceGod/Views/ManalithView.h`) follows it since US-T1159 (US-T994 changed the spec text only).
 
 | Item | Value |
 |---|---|
@@ -138,15 +136,13 @@ the target and this section records what SpaceGod does today. The constants live
   as all its hull emissives do.
 - **Key light:** the system's star, as a real shadowing directional light (the lit-hull path, US-T172), plus the
   sky light. It is not the fixed view-space key of the reference frame.
-- **Shards:** pooled (100), the Unity rock recipe, with life (6 s), fade (the last 1.5 s), speed, fall, spin, glow share
-  and glow intensity as the Debris table, but **not its rate, size or bursts**: `EmitPerSecond` is 12 (spec 16),
-  `ShardMinD`/`ShardMaxD` 0.006 and 0.025 (spec 0.003 and 0.012), and the chunk bursts are still on
-  (`BurstCount` 5, `ChunkMinD`/`ChunkMaxD` 0.03 and 0.05, every `BurstMinS` to `BurstMaxS` = 8 to 12 s; spec: none). That
-  is the spec before GG-T2190 (US-T994); US-T1159 tracks the change. They fade through a
+- **Shards:** pooled (100), the Unity rock recipe, with rate (16/s), size (0.003 to 0.012 D), life (6 s), fade (the
+  last 1.5 s), speed, fall, spin, glow share and glow intensity as the Debris table, and no chunk bursts (US-T1159,
+  bringing the view to GG-T2190). They fade through a
   screen-door dither (`Fade` 0..1 per shard), because opaque Default Lit has no alpha. They fall toward Wendmere.
   "World" space here means they do not follow the tumble; they do still ride the orbit with the satellite, or at
   orbital speed they would be left behind at once. The random stream is a xorshift seeded 1337, not C#'s
-  `System.Random`, so counts and look match, not positions or burst times.
+  `System.Random`, so counts and look match, not positions.
 - **Bloom:** the game's own grade, not the reference rig's threshold 1 / intensity 1.
 - **Model frame (US-T462):** Blender's default FBX export imports into Unity as Blender (−x, z, −y) and here, through
   Unreal's importer and UnrealSpace, as (x, z, y): the same shape half a turn apart about Y. The model is turned 180°
