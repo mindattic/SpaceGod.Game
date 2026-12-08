@@ -384,6 +384,30 @@ if ($Mode -eq 'coop-smoke') {
       $after = @($frames | Where-Object { $_ -gt $at })
       $after.Count -ge 1 -and @($after | Where-Object { $digests.host[$_] -ne $digests.client[$_] }).Count -eq 0 -and
         -not ($hostText.Substring($last[$last.Count - 1].Index) -cmatch 'DESYNC at') })
+    # US-T1139: the shared Fly-this fight: host and client each in a fighter of their own (the same seats line on both), in
+    # different scales, the fight ended in the frames and settled alike (the same fight, career and debriefing lines on
+    # both), the board opened on the debriefing on both, and the client back at command once it closed it.
+    'fly this: two distinct fighter seats (both peers)' = (& {
+      $h = [regex]::Match($hostText, 'smoke: fly this seats: host [^\r\n]*; different fighters: True')
+      $c = [regex]::Match($clientText, 'smoke: fly this seats: host [^\r\n]*; different fighters: True')
+      $h.Success -and $c.Success -and $h.Value -eq $c.Value })
+    'fly this: the peers fly it in different scales' = (& {
+      $h = [regex]::Match($hostText, 'smoke: fly this \(host\): flies in (\w+) scale')
+      $c = [regex]::Match($clientText, 'smoke: fly this \(client\): flies in (\w+) scale')
+      $h.Success -and $c.Success -and $h.Groups[1].Value -ne $c.Groups[1].Value })
+    'fly this: fight resolved (both peers)' = (& {
+      $h = [regex]::Match($hostText, 'smoke: fly this fight: [^\r\n]* over: True, winner side \d+')
+      $c = [regex]::Match($clientText, 'smoke: fly this fight: [^\r\n]* over: True, winner side \d+')
+      $h.Success -and $c.Success -and $h.Value -eq $c.Value })
+    'fly this: career line identical on both logs' = (& {
+      $h = [regex]::Match($hostText, 'smoke: fly this career: [^\r\n]*, sorties [^\r\n]*')
+      $c = [regex]::Match($clientText, 'smoke: fly this career: [^\r\n]*, sorties [^\r\n]*')
+      $h.Success -and $c.Success -and $h.Value -eq $c.Value })
+    'fly this: debrief shown, the same debriefing (both peers)' = (& {
+      $h = [regex]::Match($hostText, 'smoke: fly this debriefing: [0-9A-F]{16} [^\r\n]*')
+      $c = [regex]::Match($clientText, 'smoke: fly this debriefing: [0-9A-F]{16} [^\r\n]*')
+      $h.Success -and $c.Success -and $h.Value -eq $c.Value -and (Both 'smoke: fly this \((host|client)\): [^\r\n]*debrief shown: True') })
+    'fly this: client back at command' = $clientText -match 'smoke: fly this: client closed its debrief and is back at command: True'
   } }
   "co-op smoke: syncs: $($syncs -join '; ')"
   foreach ($k in $checks.Keys) { "co-op smoke: $($k): $($checks[$k])" }

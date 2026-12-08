@@ -24,11 +24,14 @@ namespace SpaceGod::Coop
 
 	namespace CoopSmoke
 	{
-		constexpr int ClientFrames = 5000; // US-T43's longer run; US-T423: and the hold rewind at the end; US-T424: and the birth hold; US-T1116: and the seated hold
+		constexpr int ClientFrames = 5560; // US-T43's longer run; US-T423: and the hold rewind at the end; US-T424: and the birth hold; US-T1116: and the seated hold; US-T1139: and the Fly-this fight
 
 		/// US-T423: the host holds its own hold-rewind key (the client's "smokehold" asks it to: the host has no keyboard).
 		bool HostHoldsRewind();
 		void SetHostHoldsRewind(bool down);
+
+		/// US-T1139: "flyfight" started the Fly-this fight (the war's battle of this id) on this peer.
+		void FlyFightBorn(int battleId);
 
 		/// "host", "client", or empty (no smoke).
 		const cs::String& Role();

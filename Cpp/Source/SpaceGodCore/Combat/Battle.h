@@ -848,10 +848,12 @@ namespace SpaceGod::Core
 		/// <summary>How long an AI captor takes to answer a hail when no player-flown hull is there to choose.</summary>
 		static constexpr double SurrenderAiDecisionSeconds = 4;
 
+		/// <summary>How long a fight runs at most: past it the next step settles it, whatever still holds it open.</summary>
+		static constexpr double MaxSeconds = 4 * 3600;
+
 	private:
 		cs::List<double> sideStrength = cs::NewArray<double>(2);
 		static constexpr int MaxStepsPerAdvance = 500;
-		static constexpr double MaxSeconds = 4 * 3600;
 
 		cs::Random rng;
 		int nextUnitId = 0;

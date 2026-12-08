@@ -15,6 +15,7 @@
 #include "UI/Hud.h"
 
 #include "Combat/Battle.h"
+#include "Combat/PilotCareer.h"
 #include "Combat/War.h"
 #include "Economy/Economy.h"
 #include "Economy/Goods.h"
@@ -88,6 +89,14 @@ namespace SpaceGod::Coop::CoopSmoke
 		long long seatedHoldOverAt = -1;
 		cs::Ref<Ship> seatedCarrier, hostHelm;
 		cs::Ref<FighterSeat> seatedFighter;
+		// US-T1139: the Fly-this fight: a skirmish with no carrier in it ("flyfight"), a Sol carrier the client holds the helm
+		// of (so its crew launches nothing: no free fighter on its side), the host's Fly this (a launch), then the client's.
+		// The host's steps go by what the frames show: the fight born, the client at the carrier's helm, the cockpits, the end.
+		int flyFightId = -1, hostFly = 0;
+		long long flyOverAt = -1;
+		double flyScaleBefore = 0;
+		cs::Ref<Battle> flyFight;
+		cs::Ref<Ship> flyCarrier;
 
 		// US-T64: a step that needs an earlier ask carried out waits for it to come back in a host frame. A client's ask
 		// reaches the host while the host is as far ahead as the client's backlog, so it comes back only once the client
@@ -148,6 +157,104 @@ namespace SpaceGod::Coop::CoopSmoke
 			return nullptr;
 		}
 
+		/// US-T1139: the Fly-this fight once "flyfight" has started it on this peer; null before.
+		cs::Ref<Battle> FlyFight(UnitySpaceApp& app)
+		{
+			if (flyFight == nullptr && flyFightId >= 0)
+				for (const auto& b : app.World()->War->Battles)
+					if (b != nullptr && b->Id == flyFightId) flyFight = b;
+			return flyFight;
+		}
+
+		/// US-T1139: the fighter's cockpit the host (or the client) holds, as every peer's seats have it; null if none.
+		cs::Ref<FighterSeat> CockpitOf(UnitySpaceApp& app, bool host)
+		{
+			for (const auto& u : app.EmbodiedNow())
+				if ((u.Player.Seat == 0) == host && !u.Helm)
+					if (auto f = cs::As<FighterSeat>(u.Seat)) return f;
+			return nullptr;
+		}
+
+		int FightersAloft(const cs::Ref<Battle>& fight)
+		{
+			int n = 0;
+			if (fight != nullptr)
+				for (const auto& u : fight->Units)
+					if (u->Kind == UnitKind::Fighter && u->Present()) n++;
+			return n;
+		}
+
+		const char* ScaleText(UnitySpaceApp& app) { return app.ScaleGoal > 0.5 ? "gameplay" : "realistic"; }
+
+		/// US-T1139: both cockpits of the Fly-this fight, the same line on every peer.
+		void FlySeats(UnitySpaceApp& app)
+		{
+			auto h = CockpitOf(app, true), c = CockpitOf(app, false);
+			CoopPeer::Log(cs::Cat("smoke: fly this seats: host ", h != nullptr ? app.CoopSeatKey(h) : cs::String("none"), " client ",
+				c != nullptr ? app.CoopSeatKey(c) : cs::String("none"), "; different fighters: ", h != nullptr && c != nullptr && h->Unit != c->Unit ? "True" : "False"));
+		}
+
+		/// US-T1139: the Fly-this fight's end as this peer has it: the winner, the career's tally and the newest debriefing (the
+		/// same three lines on every peer), then this peer's own scale and whether its mission board opened on the debriefing.
+		void FlyResult(UnitySpaceApp& app, const cs::Ref<Battle>& fight)
+		{
+			auto career = PilotCareer::Find(app.World());
+			cs::String newest = career != nullptr && career->History.Count() > 0 ? career->History[career->History.Count() - 1]->Debriefing : cs::String();
+			auto firstLine = newest.find('\n');
+			CoopPeer::Log(cs::Cat("smoke: fly this fight: ", fight != nullptr ? cs::Cat(fight->Name, " #", fight->Id, " over: ", fight->Over ? "True" : "False", ", winner side ", fight->Winner) : cs::String("missing")));
+			if (career == nullptr) CoopPeer::Log("smoke: fly this career: none");
+			else CoopPeer::Log(cs::Cat("smoke: fly this career: ", PilotCareer::RankName(career->Rank), " \"", career->Callsign, "\", merit ", cs::Fmt(career->Merit, "0.###"),
+				", sorties ", career->Sorties, " (", career->Victories, " won, ", career->Defeats, " lost), kills ", career->Kills, " + ", career->CraftKills,
+				" craft, capitals ", career->CapitalsCrippled, ", missions ", career->MissionsWon, "/", career->MissionsWon + career->MissionsFailed,
+				", history ", career->History.Count()));
+			CoopPeer::Log(cs::Cat("smoke: fly this debriefing: ", Wire::Hex(Wire::Fnv1a64(newest)), " (", static_cast<int>(newest.size()), " chars) '",
+				firstLine == cs::String::npos ? newest : newest.substr(0, firstLine), "'"));
+			CoopPeer::Log(cs::Cat("smoke: fly this (", Role(), "): flies in ", ScaleText(app), " scale; debrief shown: ", app.ShowMissions ? "True" : "False",
+				" (unread: ", career != nullptr && career->DebriefPending ? "True" : "False", "); holds ", HeldText(app)));
+		}
+
+		/// US-T1139: the host's part of the Fly-this fight, each step taken when the frames show what it follows.
+		void HostFliesThis(CoopPeer& peer, UnitySpaceApp& app, const FrameRecord& rec)
+		{
+			auto fight = FlyFight(app);
+			if (fight == nullptr) return;
+			if (hostFly == 0)
+			{
+				CoopPeer::Log(cs::Cat("smoke: fly this: ", fight->Name, " is born; the host lets go of ", HeldText(app), " at frame ", peer.Frame()));
+				app.PickCommand();
+				hostFly = 1;
+			}
+			else if (hostFly == 1 && app.Seat() == nullptr && app.CoopHelmSeat() > 0 && app.Piloted.Ship != nullptr && app.Piloted.Ship->Battle == fight)
+			{
+				CoopPeer::Log(cs::Cat("smoke: fly this: the client holds the helm of ", app.Piloted.Ship->Name, " in ", fight->Name, ", ", FightersAloft(fight),
+					" fighters aloft there; the host Flies this on it at frame ", peer.Frame()));
+				app.FlyThis(Target::OfShip(app.Piloted.Ship));
+				hostFly = 2;
+			}
+			else if (hostFly == 2 && CockpitOf(app, true) != nullptr)
+			{
+				auto mine = CockpitOf(app, true);
+				CoopPeer::Log(cs::Cat("smoke: fly this: the host is in the cockpit of ", mine->Name(), " (key ", app.CoopSeatKey(mine), ") in ",
+					mine->Battle != nullptr ? mine->Battle->Name : cs::String("no fight"), ", ", ScaleText(app), " scale, at frame ", peer.Frame()));
+				hostFly = 3;
+			}
+			else if (hostFly == 3 && CockpitOf(app, true) != nullptr && CockpitOf(app, false) != nullptr)
+			{
+				FlySeats(app);
+				hostFly = 4;
+			}
+			else if (hostFly < 5 && fight->Over)
+			{
+				flyOverAt = rec.Frame + 60; // the board opens on the debriefing with the HUD's next passes
+				hostFly = 5;
+			}
+			else if (hostFly == 5 && rec.Frame >= flyOverAt)
+			{
+				FlyResult(app, fight);
+				hostFly = 6;
+			}
+		}
+
 		/// US-T1116: on the host, once the client sits in a fighter's cockpit after the two holds: the helm of a ship on the
 		/// cockpit's side of that fight.
 		void HostTakesHelm(CoopPeer& peer, UnitySpaceApp& app)
@@ -203,6 +310,8 @@ namespace SpaceGod::Coop::CoopSmoke
 
 	bool Active() { return !Role().empty(); }
 
+	void FlyFightBorn(int battleId) { flyFightId = battleId; }
+
 	bool HostHoldsRewind() { return hostHoldsRewind; }
 
 	void SetHostHoldsRewind(bool down)
@@ -237,6 +346,7 @@ namespace SpaceGod::Coop::CoopSmoke
 		if (app != nullptr && hostHelm != nullptr && holdsLetGo >= 3 && seatedHoldOverAt < 0) seatedHoldOverAt = rec.Frame + 30;
 		if (app != nullptr && rec.Frame == seatedHoldOverAt)
 			CoopPeer::Log(cs::Cat("smoke: seated hold: the host plays on with ", HeldText(*app), " at frame ", peer.Frame()));
+		if (app != nullptr) HostFliesThis(peer, *app, rec); // US-T1139
 		if (peer.AnyBye() && byeAt < 0) { byeAt = rec.Frame; byeSeconds = Since(); }
 		// US-T47: and 5 s, so the client (30 of its own ticks, slower than the host's frames when catching up) quits first:
 		// a client whose host has gone goes back to the start map, which is no end for the smoke.
@@ -319,6 +429,18 @@ namespace SpaceGod::Coop::CoopSmoke
 		if (Waits(4700, app.HoldRewindRecordedS() >= 4.0 && app.HoldRewindCanStart(), "the fight recorded for the seated hold and the cooldown out", peer)) return;
 		if (Waits(4710, app.HoldRewindActive(), "the seated hold to start with every player holding", peer)) return;
 		if (Waits(4870, !app.HoldRewindActive(), "the seated hold to end", peer)) return;
+		// US-T1139: the Fly-this fight waits for the cockpit handed back, the fight born, the carrier's helm in it, the host's
+		// cockpit (a launch), the helm handed back, the client's own cockpit, the fight's end and the way back to command.
+		auto flying = FlyFight(app);
+		if (Waits(4950, app.Seat() == nullptr && app.Piloted.IsNone(), "the cockpit handed back before the Fly-this fight", peer)) return;
+		if (Waits(4980, flying != nullptr, "the Fly-this fight", peer)) return;
+		if (Waits(5040, app.Piloted.Ship != nullptr && app.Piloted.Ship->Battle != nullptr && app.Piloted.Ship->Battle == flying,
+			"the Sol carrier's helm in the Fly-this fight", peer)) return;
+		if (Waits(5100, CockpitOf(app, true) != nullptr, "the host in a fighter's cockpit (Fly this)", peer)) return;
+		if (Waits(5130, app.Piloted.IsNone(), "the carrier's helm handed back", peer)) return;
+		if (Waits(5190, cs::Is<FighterSeat>(app.Seat()), "the client's cockpit (Fly this)", peer)) return;
+		if (Waits(5330, flying == nullptr || flying->Over, "the Fly-this fight's end", peer)) return;
+		if (Waits(5460, app.Seat() == nullptr && app.Piloted.IsNone(), "the client back at command after its debrief", peer)) return;
 		long long n = ++replayed;
 		if (n > 3100 && n <= 3190)
 		{
@@ -693,6 +815,108 @@ namespace SpaceGod::Coop::CoopSmoke
 				break;
 			case 4900:
 				CoopPeer::Log(cs::Cat("smoke: seated hold: the client plays on with ", HeldText(app), " at frame ", peer.Frame()));
+				break;
+			// US-T1139: the shared Fly-this fight. A skirmish with no carrier in it, started in the frames; a Sol carrier sent into
+			// it with the client at its helm (its crew launches nothing meanwhile: its side has no free fighter); the host Flies
+			// this on it (a launch, "flylaunch"), the client hands the helm back and Flies this too (another fighter); the client
+			// switches scale (G) mid-fight; the fight is ended in the frames ("flyend"); both say who won, the career's tally and
+			// the newest debriefing; the client closes its debrief and is back at command.
+			case 4920:
+				CoopPeer::Log(cs::Cat("smoke: fly this: client lets go of ", HeldText(app), " at frame ", peer.Frame()));
+				script->Tap(Input::Key::P);
+				break;
+			case 4950:
+				CoopPeer::Log(cs::Cat("smoke: fly this: client starts a fight off Pluto with no carrier in it at frame ", peer.Frame()));
+				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " flyfight"));
+				break;
+			case 4980:
+			{
+				cs::Ref<Battle> fight;
+				auto sol = SeatedSolUnit(app, fight);
+				CoopPeer::Log(cs::Cat("smoke: fly this: the fight is ", flying != nullptr ? flying->Name : cs::String("missing"), "; client looks at ",
+					sol != nullptr && fight == flying ? sol->Ship->Name : cs::String("nothing"), " at frame ", peer.Frame()));
+				if (sol != nullptr && fight == flying) app.Select(Target::OfShip(sol->Ship));
+				break;
+			}
+			case 4990:
+				app.FocusSelected();
+				break;
+			case 5010:
+			{
+				cs::Ref<Battle> fight;
+				auto sol = SeatedSolUnit(app, fight);
+				if (sol == nullptr || fight != flying)
+				{
+					CoopPeer::Warn(cs::Cat("smoke: fly this: no Sol ship in the fight to send the carrier to at frame ", peer.Frame()));
+					break;
+				}
+				auto at = fight->Anchor + sol->Pos + DVec3(0, 0, 20);
+				CoopPeer::Log(cs::Cat("smoke: fly this: client spawns a Sol carrier beside ", sol->Ship->Name, " in ", fight->Name, " at frame ", peer.Frame()));
+				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " spawn ", static_cast<int>(ShipClass::Carrier), " 0 ", Wire::I(fight->Body), " ",
+					Wire::D(at.X), " ", Wire::D(at.Y), " ", Wire::D(at.Z), " ", Wire::D(sol->Forward.X), " ", Wire::D(sol->Forward.Y), " ", Wire::D(sol->Forward.Z)));
+				break;
+			}
+			case 5040:
+				flyCarrier = app.Piloted.Ship;
+				CoopPeer::Log(cs::Cat("smoke: fly this: client holds the helm of ", flyCarrier != nullptr ? flyCarrier->Name : cs::String("nothing"), " (",
+					flyCarrier != nullptr && flyCarrier->Battle != nullptr ? cs::Cat("in ", flyCarrier->Battle->Name) : cs::String("in no fight"), "), ",
+					FightersAloft(flying), " fighters aloft there, at frame ", peer.Frame()));
+				break;
+			case 5100:
+			{
+				auto theirs = CockpitOf(app, true);
+				CoopPeer::Log(cs::Cat("smoke: fly this: the host is in ", theirs != nullptr ? theirs->Name() : cs::String("no cockpit"),
+					"; client hands the carrier's helm to its crew at frame ", peer.Frame()));
+				script->Tap(Input::Key::P);
+				break;
+			}
+			case 5130:
+				CoopPeer::Log(cs::Cat("smoke: fly this: client Flies this on ", flyCarrier != nullptr ? flyCarrier->Name : cs::String("nothing"), " (",
+					flyCarrier != nullptr && flyCarrier->Battle != nullptr ? cs::Cat("in ", flyCarrier->Battle->Name) : cs::String("in no fight"), ") at frame ", peer.Frame()));
+				if (flyCarrier != nullptr) app.FlyThis(Target::OfShip(flyCarrier));
+				break;
+			case 5190:
+			{
+				auto mine = cs::As<FighterSeat>(app.Seat());
+				CoopPeer::Log(cs::Cat("smoke: fly this: client is in ", mine != nullptr ? cs::Cat("the cockpit of ", mine->Name(), " (key ", app.CoopSeatKey(mine), ")") : cs::String("no cockpit"),
+					", ", ScaleText(app), " scale, at frame ", peer.Frame()));
+				FlySeats(app);
+				break;
+			}
+			case 5200:
+				flyScaleBefore = app.ScaleGoal;
+				script->Tap(Input::Key::G);
+				break;
+			case 5230:
+			{
+				bool byKey = app.ScaleGoal != flyScaleBefore;
+				if (!byKey) app.ToggleScale(); // the key did nothing in the seat: the same switch, called
+				CoopPeer::Log(cs::Cat("smoke: fly this: client switches scale mid-fight (G", byKey ? "" : ", not taken in the seat: ToggleScale called", ") to ",
+					ScaleText(app), " at frame ", peer.Frame()));
+				break;
+			}
+			case 5300:
+				CoopPeer::Log(cs::Cat("smoke: fly this: client ends the fight (an action in the frames) at frame ", peer.Frame(), "; holds ", HeldText(app)));
+				peer.Submit(cs::Cat("x ", Wire::I(peer.LocalSeat()), " flyend"));
+				break;
+			case 5390:
+				FlyResult(app, flying);
+				break;
+			case 5400:
+				if (app.ShowMissions)
+				{
+					CoopPeer::Log(cs::Cat("smoke: fly this: client closes its debrief (Back to command) at frame ", peer.Frame()));
+					app.ShowMissions = false;
+				}
+				else
+				{
+					CoopPeer::Log(cs::Cat("smoke: fly this: client has no debrief open to close at frame ", peer.Frame(), "; presses P"));
+					script->Tap(Input::Key::P);
+				}
+				break;
+			case 5460:
+				CoopPeer::Log(cs::Cat("smoke: fly this: client closed its debrief and is back at command: ", app.Seat() == nullptr && app.Piloted.IsNone() ? "True" : "False",
+					" (holds ", HeldText(app), ") at frame ", peer.Frame()));
 				break;
 			case ClientFrames:
 				peer.SayBye();

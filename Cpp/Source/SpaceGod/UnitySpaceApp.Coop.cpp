@@ -1355,6 +1355,44 @@ namespace SpaceGod
 			if (fight != nullptr) WatchBattle(fight);
 			CoopPeer::Log(cs::Cat("hold rewind smoke: born ", fight != nullptr ? cs::Cat(fight->Name, " #", fight->Id) : cs::String("no fight"), " at frame ", peer.Frame()));
 		}
+		else if (verb == "flyfight" && Coop::CoopSmoke::Active())
+		{
+			// US-T1139: the co-op smoke's Fly-this fight, started on every peer at this frame and watched: no carrier on either
+			// side, so no fighter is aloft in it until one is launched for a player.
+			auto at = (*Catalog())[!a.empty() ? JoinFrom(a, 0) : cs::String("Pluto")];
+			int body = at != nullptr ? at->Index : 0;
+			auto fight = SceneTour::TriggerSkirmish(*this, body, World()->Sol, World()->Reach,
+				cs::List<ShipClass>{ ShipClass::Cruiser, ShipClass::Destroyer, ShipClass::Frigate });
+			if (fight != nullptr)
+			{
+				WatchBattle(fight);
+				Coop::CoopSmoke::FlyFightBorn(fight->Id);
+			}
+			CoopPeer::Log(cs::Cat("fly this smoke: born ", fight != nullptr ? cs::Cat(fight->Name, " #", fight->Id) : cs::String("no fight"), " at frame ", peer.Frame()));
+		}
+		else if (verb == "flyend" && Coop::CoopSmoke::Active())
+		{
+			// US-T1139: the newest fight a player flies in ended on every peer at this frame, from what the frames hold alone: the
+			// hulls of the other side strike their colours and the fight's clock is run out, so its next step settles it (past
+			// Battle::MaxSeconds neither the surrender terms nor a hold rewind keeps it open) for the players' side.
+			cs::Ref<Battle> fight;
+			int side = -1;
+			for (const auto& b : World()->War->Battles)
+			{
+				if (b == nullptr || b->Over || (fight != nullptr && b->Id < fight->Id)) continue;
+				for (const auto& u : b->Units)
+					if (u->PlayerFlown) { fight = b; side = u->FoughtOn(); break; }
+			}
+			int struck = 0;
+			if (fight != nullptr)
+			{
+				for (const auto& u : fight->Units)
+					if (u->Present() && u->Kind != UnitKind::Fighter && u->Side != side) { u->Surrendering = true; struck++; }
+				fight->Seconds = Battle::MaxSeconds;
+			}
+			CoopPeer::Log(cs::Cat("fly this smoke: ", fight != nullptr ? cs::Cat(fight->Name, " #", fight->Id, " ended for side ", side, ", ", struck, " hulls struck") : cs::String("no fight flown to end"),
+				" at frame ", peer.Frame()));
+		}
 		else if (verb == "ftlclear") ClearFtlCourse();
 		else if (verb == "ftlauto") EngageFtlAutopilot();
 		else if (verb == "reset")

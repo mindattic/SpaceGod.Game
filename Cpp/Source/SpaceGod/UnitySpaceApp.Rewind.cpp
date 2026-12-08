@@ -595,7 +595,7 @@ namespace SpaceGod
 	bool UnitySpaceApp::RewindOrderReplays(const cs::String& verb)
 	{
 		// US-T492: the reset and the co-op smoke's verbs are not replayed (US-T493 replays spawn, practice and mech).
-		return verb != "reset" && verb != "hrfight" && verb != "hrdrop" && verb != "hrborn";
+		return verb != "reset" && verb != "hrfight" && verb != "hrdrop" && verb != "hrborn" && verb != "flyfight" && verb != "flyend";
 	}
 
 	void UnitySpaceApp::RewindReplayOrders(long long serial)
