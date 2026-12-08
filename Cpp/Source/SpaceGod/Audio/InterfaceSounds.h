@@ -16,6 +16,7 @@ namespace SpaceGod::Audio
 	/// - SaveDone is called where a save finishes (UnitySpaceApp::SaveTo and a toasted autosave).
 	/// - US-T751: HitConfirm is called by the HUD's hit feedback (UI/Hud.Hits.cpp) when the held unit's own fire lands or
 	///   a hull it hit falls: a cue per kind, heard over the battle's own impacts.
+	/// - US-T1157: PipChange is called by the HUD when the held seat's pips move.
 	namespace InterfaceSounds
 	{
 		/// US-T751: what the held unit's fire did: struck a shield, the hull, an exposed weak point, or downed the hull
@@ -25,5 +26,8 @@ namespace SpaceGod::Audio
 		void Poll(UnitySpaceApp* app);
 		void SaveDone();
 		void HitConfirm(HitCue cue);
+		/// US-T1157: the held seat's reactor split moved (a pip to weapons, shields or engines, a preset): a short click,
+		/// called by the HUD (UI/Hud.Radar.cpp TrackPips).
+		void PipChange();
 	}
 }

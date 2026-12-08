@@ -275,6 +275,21 @@ namespace SpaceGod::Audio::InterfaceSounds
 			return clip;
 		}
 
+		// ---------------------------------------------------------------- the reactor's pips (US-T1157)
+
+		const SoundClip& PipClick()
+		{
+			static const SoundClip clip = []
+			{
+				// A relay closing: a tight tick and a short hum rising under it.
+				auto b = Buffer(0.06f);
+				Tone(b, 0, 0.012f, 2600, 2400, 0.5f, Wave::Square, 0.0003f);
+				Tone(b, 0.008f, 0.045f, 620, 760, 0.35f, Wave::Triangle, 0.001f);
+				return Finish(b, "PipClick", 0.4f);
+			}();
+			return clip;
+		}
+
 		void Play(const SoundClip& clip, float volume = 1.0f) { GameAudio::Play2D(clip, AudioBus::Interface, volume); }
 
 		/// An alert: played, and captioned when Captions takes sounds (US-T636).
@@ -372,6 +387,12 @@ namespace SpaceGod::Audio::InterfaceSounds
 		case HitCue::Kill: Alert(HitKill(), 0.8f, "[Kill confirmed]"); break;
 		case HitCue::Disabled: Alert(HitDisabled(), 0.7f, "[Target disabled]"); break;
 		}
+	}
+
+	void PipChange()
+	{
+		if (!GameAudio::Enabled()) return;
+		Play(PipClick(), 0.6f);
 	}
 
 	void Poll(UnitySpaceApp* app)

@@ -138,7 +138,7 @@ the numbers in the tables, and "Built" in a table names the code that meets the 
 | Boost kick | 90% of boost speed in 1.0 s (light), 1.4 s (heavy) | light: a floor on assist's push while the boost fires (`AssistThrottle::BoostKick` `flight.light.boostKick` 1 s, `boostKickShare` 0.9, US-T820); heavy `HeavyFighterFeel::BoostKickS` |
 | Boost let go | the extra speed bleeds off over 2 s (light), 3.5 s (heavy, kept) | light: braked at no more than the extra over `AssistThrottle::BoostBleed` (`flight.light.boostBleed` 2 s, US-T820) |
 | Engine pips | top speed x0.8 .. x1.2, accel and boost refill x0.5 .. x1.5 | built: top speed narrowed by `dogfight.engine-pips-speed` (0.4: a swing of 40% of the power's, so x0.8 .. x1.2), push and refill the full x0.5 .. x1.5 |
-| Pip change | takes hold on the next frame, with an audible and visual cue | takes hold on the next frame; the radar panel draws the pips and the boost pool (`Hud.Radar.cpp`); no dedicated flash or click is coded |
+| Pip change | takes hold on the next frame, with an audible and visual cue | built (US-T1157): takes hold on the next frame; the row that moved flashes on the radar panel and the reactor drawer's bars, and the move clicks on the Interface bus (`Hud::TrackPips` in `Hud.Radar.cpp`, `InterfaceSounds::PipChange`), HUD only, nothing in the simulation |
 
 Top speed narrows to x0.8 .. x1.2 so four pips to weapons does not leave a fighter crawling at half speed (a 0.21
 km/s fighter is a target, not a choice); acceleration and boost refill keep the full swing, so engines still decide
@@ -244,8 +244,9 @@ miss by more than 10%:
 2. Engine pips: top speed x0.8 .. x1.2, push and refill keep x0.5 .. x1.5 (`CraftPower`, `PowerDistribution`).
 3. A boost kick under the player's hands for the light families like the heavy fighter's (US-T820), and a
    light-family bleed of 2 s once let go.
-4. The pool and the pips are on the radar panel (`Hud.Radar.cpp`). The planned cue on a pip change (a flash and a
-   click) is not in the code.
+4. The pool and the pips are on the radar panel (`Hud.Radar.cpp`). The cue on a pip change is built (US-T1157): the
+   row that moved flashes for 0.45 s on the radar and the reactor drawer, and a click plays on the Interface bus
+   (`Hud::TrackPips`, `InterfaceSounds::PipChange`); it reads the split and writes nothing back.
 5. Weapons and shields pips stay as they are (`CraftPower`'s rate of fire and shield regrowth).
 6. feel-report: boost kick, bleed and refill, from columns for boost, the pool and the split (US-T821).
 

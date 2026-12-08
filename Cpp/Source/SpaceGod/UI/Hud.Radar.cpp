@@ -3,6 +3,7 @@
 // right), each on a stalk to its height above or below, in the stance colours, the lock ringed; the nearest guided round
 // homing on you and the seeker's and the hostiles' lock state; your own shields as four arcs round the disc (FORE, AFT,
 // PORT, STBD by where each emitter sits, a core emitter counted in all four); and the reactor's pips and the boost pool.
+// US-T1157: a row whose pips moved flashes and the move clicks (TrackPips, also read by the reactor drawer's bars).
 // Declared in Hud.Drawer.inl.
 //
 // Read only: one ReadLock and one CraftPower::Read a frame, nothing written back, so the Bench is unchanged. The disc is
@@ -12,6 +13,7 @@
 #include "UI/Hud.h"
 
 #include "UnitySpaceApp.h"
+#include "Audio/InterfaceSounds.h"
 #include "UI/Icons.h"
 
 #include "Camera/StarTravel.h"
@@ -35,6 +37,8 @@ namespace SpaceGod::UI
 		constexpr float RadarDiscH = 2 * (RadarInner * (RadarTilt + RadarStalk)) + 12;
 		constexpr float RadarPipRowH = 14;
 		constexpr Color RadarShieldTint{0.45f, 0.7f, 1.0f, 1.0f};
+		/// US-T1157: how long a changed pip row flashes, s.
+		constexpr float PipFlashS = 0.45f;
 
 		void RadarDot(Vector2 p, float size, Color c)
 		{
@@ -66,6 +70,33 @@ namespace SpaceGod::UI
 		}
 
 		Color RadarFaded(Color c, float alpha) { return Color(c.r, c.g, c.b, alpha); }
+	}
+
+	void Hud::TrackPips()
+	{
+		auto seat = app->HeldSeat();
+		auto power = CraftPower::Read(seat);
+		if (!power.Shares) seat = nullptr;
+		// A seat is made afresh on every read: the same one is the one that controls the same thing (its Equals).
+		const bool same = seat != nullptr && pipSeat != nullptr && EmbodiableEquals(seat, pipSeat);
+		const int pips[] = { power.Weapons, power.Shields, power.Engines };
+		bool moved = false;
+		for (int k = 0; k < 3; k++)
+		{
+			if (same && pips[k] != pipsSeen[k])
+			{
+				pipFlashAt[k] = Time::unscaledTime;
+				moved = true;
+			}
+			pipsSeen[k] = pips[k];
+		}
+		pipSeat = seat;
+		if (moved) Audio::InterfaceSounds::PipChange();
+	}
+
+	float Hud::PipFlash(int system) const
+	{
+		return Mathf::Clamp01(1.0f - (Time::unscaledTime - pipFlashAt[system]) / PipFlashS);
 	}
 
 	void Hud::DrawRadar()
@@ -202,10 +233,17 @@ namespace SpaceGod::UI
 		auto old = GUI::color;
 		for (int k = 0; k < 3; k++)
 		{
-			DrawLabel(names[k], Vector2(x, y - 2), colors[k], true);
+			const float glow = PipFlash(k);
+			if (glow > 0)
+			{
+				GUI::color = RadarFaded(colors[k], 0.35f * glow);
+				GUI::DrawTexture(Rect(x - 2, y, w + 4, RadarPipRowH), Icons::White());
+			}
+			const Color lit = Color::Lerp(colors[k], Color(1, 1, 1), 0.7f * glow);
+			DrawLabel(names[k], Vector2(x, y - 2), lit, true);
 			for (int i = 0; i < PowerDistribution::MaxPips; i++)
 			{
-				GUI::color = i < pips[k] ? colors[k] : Color(0, 0, 0, 0.45f);
+				GUI::color = i < pips[k] ? lit : Color(0, 0, 0, 0.45f);
 				GUI::DrawTexture(Rect(x + capW + i * (segW + gap), y + 3, segW, RadarPipRowH - 6), Icons::White());
 			}
 			y += RadarPipRowH;

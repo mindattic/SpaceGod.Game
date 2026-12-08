@@ -144,6 +144,7 @@ namespace SpaceGod::UI
 	void Hud::Draw()
 	{
 		EnsureStyles();
+		if (Event::current().type == EventType::Repaint) TrackPips(); // US-T1157: the pip cue, heard with the HUD off too
 		if (Event::current().type == EventType::Layout)
 		{
 			app->UiRects.Clear();
@@ -1438,10 +1439,11 @@ namespace SpaceGod::UI
 		{
 			auto s = static_cast<PowerSystem>(k);
 			float x = r.x + 12 + k * step;
+			const Color lit = Color::Lerp(colors[k], Color(1, 1, 1), 0.7f * PipFlash(k)); // US-T1157: the column that moved flashes
 			// One bar per pip, filled from the bottom: four is all the reactor can give one system.
 			for (int i = 0; i < PowerDistribution::MaxPips; i++)
 			{
-				GUI::color = i < p[s] ? (offline ? Color(colors[k].r, colors[k].g, colors[k].b, 0.25f) : colors[k]) : Color(0, 0, 0, 0.45f);
+				GUI::color = i < p[s] ? (offline ? Color(colors[k].r, colors[k].g, colors[k].b, 0.25f) : lit) : Color(0, 0, 0, 0.45f);
 				GUI::DrawTexture(Rect(x, base - (i + 1) * (segH + gap), segW, segH), Icons::White());
 			}
 			GUI::color = old;

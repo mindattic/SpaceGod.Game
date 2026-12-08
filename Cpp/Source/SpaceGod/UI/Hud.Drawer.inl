@@ -173,6 +173,15 @@ private:
 	int drawerShipCount = 0;
 	/// US-T345: the Notices tab's filter: 0 every kind, else 1 + UnitySpaceApp::NoticeKind's value (NoticeFilterCount in all).
 	int noticeFilter = 0;
+
+	/// US-T1157 (UI/Hud.Radar.cpp): the cue on a pip change. TrackPips reads the held seat's split once a repaint and, when
+	/// a row's pips moved on the same seat, clicks (Audio/InterfaceSounds PipChange) and starts that row's flash; PipFlash
+	/// is how much of it is left, 1 .. 0, for the radar's and the reactor's pips. Read only, nothing enters the simulation.
+	void TrackPips();
+	float PipFlash(int system) const;
+	cs::Ref<Core::IEmbodiable> pipSeat;
+	int pipsSeen[3] = { 0, 0, 0 };
+	float pipFlashAt[3] = { -99.0f, -99.0f, -99.0f };
 	static constexpr int NoticeFilterCount = 5;
 
 	static constexpr float DrawerRowH = 19;
