@@ -185,7 +185,8 @@ Notes on the demo run:
   recording 2:16 in, as designed, and the later tour shots were skipped. `hq` avoids that.
 - The smoke's `hail` comes from the client, so only the client raises it (section 3: the peer whose player hailed).
 - `run.ps1 -Force` (the C:\Apps republish) was stopped by the machine's low-memory guard on 2026-11-04;
-  C:\Apps\SpaceGod still holds `f2daceb`. The next Deploy & Run publishes this.
+  C:\Apps\SpaceGod still held `f2daceb`. Superseded on 2026-12-08: `run.ps1 -Redeploy` published Shipping at `41905d2`
+  to `R:\Apps\SpaceGod.Game`, the one flat Release copy, and it boots (US-T1115).
 - 2026-11-08: since the promotion (US-T76) this copy's `{RepoName}` is `SpaceGod`, but the game still named its host's
   app `SpaceGod.Unreal.Cpp`, so its sessions landed in the archived repo's folder. The host now gets `--app SpaceGod`
   (`R:\MindAttic\Capture\SpaceGod\`, as section 2 says), and `tools/play.ps1` looks there. US-T697: the root is now `R:\MindAttic\Media\Capture\`; play.ps1 looks there first and in the old root for one release. docs/CAPTURE.md is
