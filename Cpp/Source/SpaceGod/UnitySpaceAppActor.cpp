@@ -260,7 +260,8 @@ void AUnitySpaceAppActor::ApplyCamera()
 	static const FQuat LookAlongUnityForward(FVector::UpVector, FMath::DegreesToRadians(-90.0));
 	MainCamera->SetWorldLocationAndRotation(UnrealSpace::ToUnreal(Cam->transform->position()),
 		UnrealSpace::ToUnreal(Cam->transform->rotation()) * LookAlongUnityForward);
-	MainCamera->SetFieldOfView(UnrealSpace::HorizontalFov(Cam->fieldOfView, Cam->aspect()));
+	// US-T1176: the horizontal span the Unity camera projects with, capped at 21:9's, so a 32:9 screen is not fish-eyed.
+	MainCamera->SetFieldOfView(static_cast<float>(2.0 * FMath::Atan(Cam->tanHalfHorizontal()) * 180.0 / UE_DOUBLE_PI));
 	// Unreal draws with an infinite reverse-Z far plane: Unity's farClipPlane has nothing to set. The near plane is
 	// global (GNearClippingPlane, cm).
 	GNearClippingPlane = FMath::Max(UnrealSpace::ClipToUnreal(Cam->nearClipPlane), 0.01f);

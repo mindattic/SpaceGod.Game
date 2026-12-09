@@ -196,24 +196,31 @@ namespace SpaceGod::UnityCompat
 		return go && !go->destroyed && go->activeInHierarchy();
 	}
 
+	float Camera::tanHalfVertical() const
+	{
+		float a = aspect();
+		float tanHalf = Mathf::Tan(fieldOfView * 0.5f * Mathf::Deg2Rad);
+		return a > MaxFovAspect ? tanHalf * MaxFovAspect / a : tanHalf;
+	}
+
+	float Camera::tanHalfHorizontal() const { return tanHalfVertical() * aspect(); }
+
 	Vector3 Camera::ScreenPointToRayDirection(Vector2 screen) const
 	{
 		// Unity's perspective ray: through the near plane at the pixel, origin bottom-left.
 		float h = static_cast<float>(Screen::height), w = static_cast<float>(Screen::width);
 		float ny = h > 0 ? (screen.y / h) * 2.0f - 1.0f : 0.0f;
 		float nx = w > 0 ? (screen.x / w) * 2.0f - 1.0f : 0.0f;
-		float tanHalf = Mathf::Tan(fieldOfView * 0.5f * Mathf::Deg2Rad);
-		Vector3 local(nx * tanHalf * aspect(), ny * tanHalf, 1.0f);
+		Vector3 local(nx * tanHalfHorizontal(), ny * tanHalfVertical(), 1.0f);
 		return (transform->rotation() * local).normalized();
 	}
 
 	Vector3 Camera::WorldToScreenPoint(Vector3 world) const
 	{
 		Vector3 local = Quaternion::Inverse(transform->rotation()) * (world - transform->position());
-		float tanHalf = Mathf::Tan(fieldOfView * 0.5f * Mathf::Deg2Rad);
 		if (Mathf::Abs(local.z) < 1E-12f) return Vector3(0, 0, local.z);
-		float nx = local.x / (local.z * tanHalf * aspect());
-		float ny = local.y / (local.z * tanHalf);
+		float nx = local.x / (local.z * tanHalfHorizontal());
+		float ny = local.y / (local.z * tanHalfVertical());
 		return Vector3((nx + 1.0f) * 0.5f * Screen::width, (ny + 1.0f) * 0.5f * Screen::height, local.z);
 	}
 }

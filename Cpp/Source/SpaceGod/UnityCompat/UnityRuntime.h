@@ -155,6 +155,12 @@ namespace SpaceGod::UnityCompat
 		/// enabled, and (an added camera) its GameObject alive and active in the hierarchy: Unity's isActiveAndEnabled.
 		bool isActiveAndEnabled() const;
 		float aspect() const { return Screen::height > 0 ? static_cast<float>(Screen::width) / Screen::height : 1.0f; }
+		/// US-T1176: the widest aspect the field of view widens for (21:9). fieldOfView is vertical up to it; a wider
+		/// screen (32:9) keeps 21:9's horizontal span and shows less height, instead of a fish-eye 128 degrees across.
+		static constexpr float MaxFovAspect = 64.0f / 27.0f;
+		/// tan of half the vertical view actually drawn, and of half the horizontal one (projection, picking, Unreal's fov).
+		float tanHalfVertical() const;
+		float tanHalfHorizontal() const;
 		/// A ray direction (Unity axes) through a screen point (pixels, origin bottom-left as Unity's).
 		Vector3 ScreenPointToRayDirection(Vector2 screen) const;
 		/// Screen point (pixels, origin bottom-left) and depth of a camera-relative scene point; z below 0 behind.
