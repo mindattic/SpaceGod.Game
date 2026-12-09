@@ -135,12 +135,20 @@ entries a C# save carries.
 - **Audit:** 85 rows; clean runs are 80 / 0 / 5 INFO (above).
 - **Bench:** sol-idle and high-warp re-checked identical. These changes leave the Core untouched, and the 5 digests
   were identical at `ad93e37`.
+- **Shipping package** at `41905d2` (2026-12-08, US-T1105): packaged by `run.ps1 -Redeploy`, 1,947.4 MB staged, and
+  published to the one flat Release copy, `R:\Apps\SpaceGod.Game`. The old `C:\Apps\SpaceGod` install is superseded by it.
+- **Co-op smoke on that package** (2026-12-08, US-T1110), `tools/play.ps1 -Mode coop-smoke -PackageDir Builds/Cpp/Windows`,
+  two Shipping instances, exit code 0 in 105 s:
+
+  | Check | Result |
+  |---|---|
+  | Checks | 29/29 True |
+  | Digests | 97 of 97 identical (frames 222..5820), no DESYNC |
+  | Clock | shared: 0 corrections, at most 178 frames behind the host; the client's warp 1 hour/s took the host's 6 hours/s at frame 522 |
+  | Syncs | 3, only the deliberate ones: the join at 222, the client's asked-for resync at 704, the host's load at 2752 |
+  | Fly this | all six checks True: two distinct fighter seats, different scales, the fight resolved, the same career line and debriefing, the client back at command |
+
 - **Still to do** (each is an open ticket, nothing here is claimed as passed):
-  - The Shipping package, `tools/package.ps1 -Configuration Shipping -Verify` (US-T1105).
-  - The co-op smoke on that package, `tools/play.ps1 -Mode coop-smoke -PackageDir Builds/Cpp/Windows`, its result to be
-    recorded here (US-T1110).
-  - The redeploy with `run.ps1 -Redeploy` to the one flat Release copy (US-T1115, US-T1127). The old `C:\Apps\SpaceGod`
-    install is superseded by it.
   - The co-op smoke runs added since (seats script, rewind with several kept fights: US-T1117, US-T1132 to US-T1134) and
     the owner's playthrough (US-T1098, US-T1129). Fly this together has run in the editor (US-T1140, the table below).
 
