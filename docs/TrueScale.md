@@ -298,6 +298,24 @@ Numbers (to be filled in by the owner; this machine, Development, 2560x1440, Epi
 | Draw calls (`stat scenerendering`) | | | |
 | Worst frame's top cost (Insights) | | | |
 
+Shipping numbers (US-T1171): the package built at 41905d2 (R:\Apps\SpaceGod.Game), 1280x720 windowed,
+`SpaceGod.exe -windowed -ResX=1280 -ResY=720 -LaunchTest="<scale> seconds=40 quit"`, 5 carriers a side (210 units, 200 craft),
+both runs exit 0. Not a fully quiet machine (other agents working other repos): no cl.exe, UnrealEditor or UnrealBuildTool
+running, six dotnet.exe, about 8.9 GB RAM free at the start.
+
+| Scale | Frames | Mean ms (fps) | Worst ms | Over 16.7 ms | Over 33.3 ms |
+|---|---|---|---|---|---|
+| game | 799 | 50.11 (20.0) | 1605.99 | 799 | 744 |
+| real | 1168 | 34.25 (29.2) | 1936.63 | 1152 | 422 |
+
+The worst figures are single-frame hitches, not the steady state: game's is the last logged frame (t=39, one frame after
+the wings were out, ahead of the quit); real's is one frame at t=26 (a 992.79 ms second mean over one frame). Steadily, game
+ran 35 to 58 ms a frame with per-second worsts of 42 to 83 ms, apart from 235.63 ms in the first second (the wing coming out)
+and 321.54 ms at t=30; real had one more 236.73 ms frame at t=29. Game scale is the slower of the two here (about 15 ms a
+frame more than real). The 30 s game-scale run on 2026-12-08 (734 frames, 40.90 ms mean, 423.82 ms worst) is in the same
+range. Per-second lines are in each run's `LaunchTest.txt`. The top three costs from a Development build (stat unit, stat
+SpaceGodRadio, Insights) are not recorded yet: they need a Development build and an editor-class run.
+
 ## Settings this plan introduces
 
 | Setting | Default | Where |
