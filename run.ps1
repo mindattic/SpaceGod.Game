@@ -28,6 +28,7 @@ param(
     [switch]$Redeploy,
     [switch]$RunDebug,
     [switch]$RunRelease,
+    [switch]$RunTour,
     [switch]$DryRun,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
 )
@@ -40,6 +41,7 @@ $Override = @{
     # US-T991: no capture arguments; capture is armed per exe from the taskbar's Capture item.
     DebugArgs   = @()
     ReleaseArgs = @()
+    Tour        = @('-tour')                  # US-T1177: the showcase tour on launch, in every build (US-T450)
     PostBuild   = {
         param($Config, $Out)
         if ($Config -ne 'Release') { return }
@@ -72,5 +74,5 @@ function Find-DeployLib {
 
 . (Find-DeployLib)
 
-Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override
