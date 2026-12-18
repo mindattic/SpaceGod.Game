@@ -290,6 +290,21 @@ namespace SpaceGod::Audio::InterfaceSounds
 			return clip;
 		}
 
+		// ---------------------------------------------------------------- the camera's focus (US-T1178)
+
+		const SoundClip& FocusSweep()
+		{
+			static const SoundClip clip = []
+			{
+				// Air drawn in and a low note lifting with it: the camera on its way, quieter than a panel.
+				auto b = Buffer(0.34f);
+				Noise(b, 0, 0.3f, 0.12f, 0.25f, 0.12f, 13);
+				Tone(b, 0.02f, 0.3f, 330, 495, 0.35f, Wave::Sine, 0.09f);
+				return Finish(b, "FocusSweep", 0.35f);
+			}();
+			return clip;
+		}
+
 		void Play(const SoundClip& clip, float volume = 1.0f) { GameAudio::Play2D(clip, AudioBus::Interface, volume); }
 
 		/// An alert: played, and captioned when Captions takes sounds (US-T636).
@@ -393,6 +408,12 @@ namespace SpaceGod::Audio::InterfaceSounds
 	{
 		if (!GameAudio::Enabled()) return;
 		Play(PipClick(), 0.6f);
+	}
+
+	void Focus()
+	{
+		if (!GameAudio::Enabled()) return;
+		Play(FocusSweep(), 0.5f);
 	}
 
 	void Poll(UnitySpaceApp* app)

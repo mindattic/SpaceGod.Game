@@ -240,7 +240,12 @@ namespace SpaceGod::UnityCompat
 			}
 			else if (dir >= 0)
 			{
-				if (const Stop* next = Toward(*f, dir)) f = next;
+				if (const Stop* next = Toward(*f, dir))
+				{
+					f = next;
+					// US-T1178: the focus moving ticks as the pointer coming onto a control does.
+					if (GUI::controlSound) GUI::controlSound(GUI::ControlSound::Hover);
+				}
 				else if (dir == 1 || dir == 3)
 				{
 					// Nothing further that way: scroll what the focus is in (a long list carries on into view).

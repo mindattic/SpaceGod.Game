@@ -4,6 +4,7 @@
 #include "UI/Hud.h"
 
 #include "InterfaceOptions.h"
+#include "Tour/ShowcaseTour.h"
 
 namespace SpaceGod::UI
 {
@@ -15,7 +16,7 @@ namespace SpaceGod::UI
 
 	void Hud::DrawFps()
 	{
-		if (!InterfaceOptions::ShowsFps())
+		if (!InterfaceOptions::ShowsFps() || Tour::ShowcaseTour::Filming()) // US-T1178: nothing but the film's caption
 		{
 			fpsFrames = 0;
 			fpsText = cs::String();

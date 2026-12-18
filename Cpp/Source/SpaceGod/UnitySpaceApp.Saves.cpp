@@ -28,6 +28,7 @@
 
 #include "ActiveProfile.h"
 #include "Bootstrap.h"
+#include "Tour/ShowcaseTour.h" // US-T1178
 #include "GameLaunch.h"
 #include "PlayerOptions.h" // US-T252
 #include "Camera/SpaceCamera.h"
@@ -42,7 +43,8 @@ namespace SpaceGod
 	void UnitySpaceApp::InitSaves()
 	{
 		Saves = cs::New<SaveSlots>(ActiveProfile::Current()->SavesFolder());
-		autosaveEnabled = !Bootstrap::HasCommandLineFlag("-demo") && !Bootstrap::HasCommandLineFlag("-capture");
+		// US-T1178: nor a showcase run launched with -tour (the gate's autosave before a jump, the one on quit).
+		autosaveEnabled = !Bootstrap::HasCommandLineFlag("-demo") && !Bootstrap::HasCommandLineFlag("-capture") && !Tour::ShowcaseTour::LaunchFlag();
 		// Started from the main menu: the save it picked (or, for a new game, none).
 		cs::String picked = GameLaunch::TakeLoadSlot();
 		if (!picked.empty())

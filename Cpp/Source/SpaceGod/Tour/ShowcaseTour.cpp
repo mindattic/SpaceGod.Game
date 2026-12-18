@@ -14,15 +14,19 @@
 #include "UI/HudLayout.h"
 #include "UnitySpaceApp.h"
 #include "UnitySpaceAppActor.h"
+#include "Smoke/ScriptedDevice.h"
 
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
+#include "GameFramework/PlayerController.h"
 #include "HAL/FileManager.h"
 #include "HAL/IConsoleManager.h"
 #include "HAL/PlatformMisc.h"
 #include "HAL/PlatformTime.h"
 #include "IImageWrapper.h"
 #include "IImageWrapperModule.h"
+#include "InputCoreTypes.h"
+#include "Misc/CommandLine.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Modules/ModuleManager.h"
@@ -228,6 +232,7 @@ namespace SpaceGod::Tour
 			cs::String waiting;     // what the strip says the tour is waiting for
 			cs::Ref<Core::StarSystem> home;
 			bool autoShots = false, quit = false;
+			bool film = false; // US-T1178: the launch's film (StartFilm)
 			FString shotsDir, pendingShot;
 			std::vector<Result> results;
 			double startedAt = 0;
@@ -365,6 +370,12 @@ namespace SpaceGod::Tour
 			auto& s = S();
 			if (s.index + 1 >= static_cast<int>(s.stops.size()))
 			{
+				// US-T1178: the film plays on from its first stop until Esc.
+				if (s.film)
+				{
+					GoTo(0);
+					return;
+				}
 				Finish(&app);
 				return;
 			}
@@ -477,6 +488,90 @@ namespace SpaceGod::Tour
 
 	bool ShowcaseTour::Running() { return S().running; }
 
+	// ---------------------------------------------------------------- the film (US-T1178)
+
+	namespace
+	{
+		Smoke::ScriptedDevice& FilmKeys()
+		{
+			static Smoke::ScriptedDevice keys;
+			return keys;
+		}
+
+		/// The film's keys as the player's keyboard, before each frame (the app actor's Feed is off meanwhile, as for the
+		/// other scripted runs), and the real Esc read from the player controller to quit. Once the film is over the real
+		/// keyboard is fed again.
+		void RunFilmKeys()
+		{
+			static bool ticking = false;
+			if (ticking) return;
+			ticking = true;
+			InputDevice::current().Clear();
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([](float)
+			{
+				UWorld* world = GameWorld();
+				auto* actor = world != nullptr ? AUnitySpaceAppActor::Find(world) : nullptr;
+				if (!S().running || !S().film)
+				{
+					FilmKeys() = Smoke::ScriptedDevice();
+					InputDevice::current().Clear();
+					if (actor != nullptr) actor->bScriptedInput = false;
+					ticking = false;
+					return false;
+				}
+				APlayerController* pc = world != nullptr ? world->GetFirstPlayerController() : nullptr;
+				if (pc != nullptr && pc->IsInputKeyDown(EKeys::Escape))
+				{
+					UE_LOG(LogSpaceGod, Display, TEXT("sg.Tour: Esc, quitting the film"));
+					FPlatformMisc::RequestExit(false);
+					ticking = false;
+					return false;
+				}
+				if (actor != nullptr) actor->bScriptedInput = true;
+				FilmKeys().Write();
+				FilmKeys().EndFrame();
+				return true;
+			}));
+		}
+	}
+
+	void FilmTap(Key key) { FilmKeys().Tap(key); }
+
+	void FilmHold(Key key, bool held)
+	{
+		if (held) FilmKeys().Hold(key);
+		else FilmKeys().Release(key);
+	}
+
+	void ShowcaseTour::StartFilm(UnitySpaceApp& app)
+	{
+		auto& s = S();
+		s = State();
+		for (const TourStop* stop : FilmReel()) s.stops.emplace_back(0, stop);
+		if (s.stops.empty()) return;
+		s.running = true;
+		s.film = true;
+		s.home = app.ActiveSystem;
+		s.startedAt = FPlatformTime::Seconds();
+		GoTo(0);
+		RunFilmKeys();
+		UE_LOG(LogSpaceGod, Display, TEXT("sg.Tour: the film, %d stops on a loop (Esc quits)"), static_cast<int>(s.stops.size()));
+	}
+
+	bool ShowcaseTour::Filming() { return S().running && S().film; }
+
+	bool ShowcaseTour::LaunchFlag()
+	{
+		TArray<FString> tokens;
+		FString(FCommandLine::Get()).ParseIntoArrayWS(tokens);
+		for (FString token : tokens)
+		{
+			while (token.StartsWith(TEXT("-"))) token = token.RightChop(1);
+			if (token.Equals(TEXT("tour"), ESearchCase::IgnoreCase) || token.StartsWith(TEXT("tour="), ESearchCase::IgnoreCase)) return true;
+		}
+		return false;
+	}
+
 	bool ShowcaseTour::Update(UnitySpaceApp& app, bool keysFree)
 	{
 		auto& s = S();
@@ -487,7 +582,7 @@ namespace SpaceGod::Tour
 			Finish(&app);
 			return false;
 		}
-		if (keysFree && !s.autoShots)
+		if (keysFree && !s.autoShots && !s.film)
 		{
 			int before = s.index;
 			Phase phaseBefore = s.phase;
@@ -583,7 +678,7 @@ namespace SpaceGod::Tour
 						break;
 					}
 					if (!s.paused) s.showT += dt;
-					if (s.showT >= 4) Advance(app);
+					if (s.film || s.showT >= 4) Advance(app);
 					break;
 				}
 				if (stop->Camera)
@@ -650,7 +745,8 @@ namespace SpaceGod::Tour
 			catch (const std::exception& e) { UE_LOG(LogSpaceGod, Warning, TEXT("sg.Tour: %s helm: %s"), *F(stop->Id), UTF8_TO_TCHAR(e.what())); }
 			return false;
 		}
-		return s.running;
+		// US-T1178: the film's keys are the player's own (FilmKeys), so the frame's input is left to the game.
+		return s.running && !s.film;
 	}
 
 	// ---------------------------------------------------------------- the strip
@@ -718,6 +814,20 @@ namespace SpaceGod::Tour
 		if (stop == nullptr) return;
 		EnsureStyles();
 		auto& st = St();
+		// US-T1178: the film shows only the stop's title and caption (nothing where a stop could not be set up here).
+		if (s.film)
+		{
+			if (!s.skipped.empty() || !stop->Pending.empty()) return;
+			float fw = std::min(760.0f, static_cast<float>(Screen::width) - 80);
+			float fx = (Screen::width - fw) * 0.5f;
+			float fcapH = Mathf::Max(22.0f, st.caption->CalcHeight(GUIContent(stop->Caption), fw - 32));
+			float fh = 34 + fcapH + 10;
+			float fy = Screen::height - fh - 40;
+			GUI::Box(Rect(fx, fy, fw, fh), GUIContent::none(), st.panel);
+			GUI::Label(Rect(fx + 16, fy + 9, fw - 32, 22), stop->Title, st.title);
+			GUI::Label(Rect(fx + 16, fy + 34, fw - 32, fcapH), stop->Caption, st.caption);
+			return;
+		}
 		const auto& chapters = TourRegistry::Chapters();
 		int chapter = s.stops[s.index].first;
 
@@ -883,11 +993,11 @@ namespace SpaceGod::Tour
 
 	namespace
 	{
-		/// sg.Tour [chapter|stop number] | sg.Tour auto [shots <dir>] [quit] | sg.Tour stop. From the main menu (or -ExecCmds) it
+		/// sg.Tour [chapter|stop number] | sg.Tour auto [shots <dir>] [quit] | sg.Tour film | sg.Tour stop. From the main menu (or -ExecCmds) it
 		/// starts a new game first and waits for it, as the feature commands do.
 		void StartCommand(const TArray<FString>& args)
 		{
-			bool autoShots = false, quit = false, stop = false;
+			bool autoShots = false, quit = false, stop = false, film = false;
 			FString shots, from;
 			for (int i = 0; i < args.Num(); i++)
 			{
@@ -895,6 +1005,7 @@ namespace SpaceGod::Tour
 				if (a.Equals(TEXT("auto"), ESearchCase::IgnoreCase)) autoShots = true;
 				else if (a.Equals(TEXT("shots"), ESearchCase::IgnoreCase) && i + 1 < args.Num()) { shots = args[++i]; autoShots = true; }
 				else if (a.Equals(TEXT("quit"), ESearchCase::IgnoreCase)) quit = true;
+				else if (a.Equals(TEXT("film"), ESearchCase::IgnoreCase)) film = true;
 				else if (a.Equals(TEXT("stop"), ESearchCase::IgnoreCase) || a.Equals(TEXT("end"), ESearchCase::IgnoreCase)) stop = true;
 				else from = from.IsEmpty() ? a : from + TEXT(" ") + a;
 			}
@@ -905,7 +1016,7 @@ namespace SpaceGod::Tour
 			}
 			struct Wait { double started = FPlatformTime::Seconds(); double appAt = -1; bool askedNewGame = false; };
 			auto w = std::make_shared<Wait>();
-			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([w, autoShots, quit, shots, from](float)
+			FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([w, autoShots, quit, film, shots, from](float)
 			{
 				double now = FPlatformTime::Seconds();
 				auto* app = RunningApp();
@@ -927,7 +1038,12 @@ namespace SpaceGod::Tour
 				}
 				// A few seconds for a scene only just up to lay itself out.
 				if (w->appAt < 0) w->appAt = now;
-				if (now - w->appAt < (w->askedNewGame || autoShots ? 6.0 : 0.0)) return true;
+				if (now - w->appAt < (w->askedNewGame || autoShots || film ? 6.0 : 0.0)) return true;
+				if (film)
+				{
+					ShowcaseTour::StartFilm(*app);
+					return false;
+				}
 				int first = 0;
 				if (!from.IsEmpty())
 				{
@@ -946,7 +1062,8 @@ namespace SpaceGod::Tour
 		FAutoConsoleCommand GTourCommand(
 			TEXT("sg.Tour"),
 			TEXT("US-T147: the showcase tour through every feature: sg.Tour [chapter|stop number]; sg.Tour stop; "
-				"sg.Tour auto [shots <dir>] [quit] plays every stop unattended, screenshots each and writes a contact sheet."),
+				"sg.Tour auto [shots <dir>] [quit] plays every stop unattended, screenshots each and writes a contact sheet; "
+				"US-T1178: sg.Tour film plays the launch's short film on a loop (Esc quits the game)."),
 			FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args) { StartCommand(args); }));
 
 		void RegisterTourCheats()

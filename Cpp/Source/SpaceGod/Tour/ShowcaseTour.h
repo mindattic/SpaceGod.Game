@@ -12,6 +12,7 @@
 // saves a screenshot of each (at both scales where the stop asks), then writes a contact sheet.
 
 #include "Cs/Cs.h"
+#include "Input/BindingCore.h" // US-T1178: the film's keys
 
 #include <functional>
 #include <vector>
@@ -171,5 +172,27 @@ namespace SpaceGod::Tour
 		static void Draw(UnitySpaceApp& app);
 
 		static void DestroyOwnedTextures();
+
+		/// <summary>US-T1178: the launch's film, for recording: <see cref="FilmReel"/> played on a loop with only each stop's
+		/// title and caption on screen, its keys pressed through the player's own input (the real keyboard and mouse are not
+		/// read meanwhile), no saves, and Esc quitting the game.</summary>
+		static void StartFilm(UnitySpaceApp& app);
+
+		/// <summary>The film is playing (no overlays but its caption).</summary>
+		static bool Filming();
+
+		/// <summary>-tour or --tour (or -tour=&lt;where&gt;) on the command line, each token with its dashes stripped and
+		/// compared ignoring case: FParse::Param refuses the double-dash form.</summary>
+		static bool LaunchFlag();
 	};
+
+	/// <summary>US-T1178: the film's stops in order (TourStops.cpp): a planet picked and focused (6, F), the system map
+	/// (Shift+[), a few of the tour's own stops, and a fighter flown through a jump gate (W, Y). About two and a half to three
+	/// and a half minutes a loop with the trips between them.</summary>
+	std::vector<const TourStop*> FilmReel();
+
+	/// <summary>US-T1178: the film's keys: tapped or held here by its stops, written as the player's keyboard before each
+	/// frame while the film plays.</summary>
+	void FilmTap(Input::Key key);
+	void FilmHold(Input::Key key, bool held);
 }

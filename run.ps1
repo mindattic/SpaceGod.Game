@@ -41,7 +41,8 @@ $Override = @{
     # US-T991: no capture arguments; capture is armed per exe from the taskbar's Capture item.
     DebugArgs   = @()
     ReleaseArgs = @()
-    Tour        = @('-tour')                  # US-T1177: the showcase tour on launch, in every build (US-T450)
+    # US-T1177: the showcase tour on launch, in every build (US-T450); US-T1178: -tour plays its looping film.
+    Tour        = @('-tour')
     PostBuild   = {
         param($Config, $Out)
         if ($Config -ne 'Release') { return }

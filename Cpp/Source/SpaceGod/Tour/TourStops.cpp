@@ -28,6 +28,8 @@
 #include "Systems/DeepSpace.h"
 #include "Systems/FtlNavigation.h"
 #include "Systems/Galaxy.h"
+#include "Systems/GateNetwork.h" // US-T1178: the film's gate
+#include "Systems/JumpGate.h"
 #include "Systems/Graveyards.h"
 #include "Systems/HelmFtl.h"
 #include "Systems/SystemSources.h"
@@ -584,5 +586,109 @@ namespace SpaceGod::Tour
 		}
 
 		TourRegistration GTourStops(&RegisterStops);
+
+		// ---------------------------------------------------------------- the launch's film (US-T1178)
+
+		/// The film's own stops, each played on the player's keys (FilmTap): not in the registry, so the tour is as it was.
+		std::vector<TourStop> FilmStops()
+		{
+			std::vector<TourStop> stops;
+			stops.push_back(TourStop::Make("Film", "film-focus", "Focus",
+				"A number key picks a planet, F flies the camera out to frame it: any world, any ship, one key")
+				.WithSetup([](UnitySpaceApp&) { FilmTap(Input::Key::Digit6); return cs::String(); })
+				.WithCamera([](UnitySpaceApp&, double t)
+				{
+					static bool pressed = false;
+					if (t == 0) pressed = false;
+					if (pressed || t < 1.5) return;
+					pressed = true;
+					FilmTap(Input::Key::F);
+				})
+				.For(12));
+			stops.push_back(TourStop::Make("Film", "film-system-map", "The system map",
+				"Shift+[ lays the whole system out: every world on its orbit, the ships under way, the gates out")
+				.WithSetup([](UnitySpaceApp&) { FilmTap(Input::Key::LeftShift); FilmTap(Input::Key::LeftBracket); return cs::String(); })
+				.Until([](UnitySpaceApp& app, double) { return app.ShowSystemMap; }, 5)
+				.WithCamera([](UnitySpaceApp& app, double t)
+				{
+					// Shift+[ again to close it before the next stop; the map's own CLOSE if the keys were its own just then.
+					static bool closing = false;
+					if (t == 0) closing = false;
+					if (t < 9 || !app.ShowSystemMap) return;
+					if (!closing)
+					{
+						closing = true;
+						FilmTap(Input::Key::LeftShift);
+						FilmTap(Input::Key::LeftBracket);
+					}
+					else if (t > 9.5) app.ShowSystemMap = false;
+				})
+				.For(10));
+			// A fighter put inside a gate's reach, taken with P, a short burn on W and Y: through to the system on the far side.
+			auto run = std::make_shared<std::pair<cs::Ref<Ship>, cs::Ref<StarSystem>>>();
+			stops.push_back(TourStop::Make("Film", "film-jump-gate", "Through a jump gate",
+				"At a fighter's helm in a gate's reach: Y opens it, and the hull comes out beside its partner gate in another star system")
+				.WithSetup([run](UnitySpaceApp& app) -> cs::String
+				{
+					*run = {};
+					double jd = app.Clock->Jd;
+					cs::Ref<JumpGate> gate;
+					for (const auto& g : app.ActiveSystem->Gates())
+						if (g->Destination() && g->Link && g->Link->Open(app.ActiveSystem, app.World()->Sol, jd)) { gate = g; break; }
+					if (!gate) return cs::Cat("no gate open in ", app.ActiveSystem->Name);
+					int root = app.Catalog()->Root()->Index;
+					DVec3 across = DVec3::Cross(DVec3::UnitX, DVec3::UnitZ).Normalized();
+					DVec3 start = gate->PositionKm - app.Ephemeris()->Helio(root) + across * (JumpGate::ActivationRangeKm * 0.5);
+					auto ship = app.Fleet()->SpawnAt("Tour Gate Runner", ShipClass::Fighter, app.World()->Sol, root, start, -across, jd);
+					ship->Ports = app.World()->FreeShipPorts();
+					ship->SetPropellant(ship->PropellantCapacity());
+					app.Select(Target::OfShip(ship));
+					FilmTap(Input::Key::P);
+					*run = { ship, app.ActiveSystem };
+					return cs::String();
+				})
+				.Until([run](UnitySpaceApp& app, double t)
+				{
+					// P again every two seconds until the helm is taken (a press on a frame something else had the keys).
+					static double nextP = 2;
+					if (t < 0.05) nextP = 2;
+					if (app.IsPiloting() && app.Piloted.Ship == run->first) return t > 1.5;
+					if (t >= nextP)
+					{
+						nextP = t + 2;
+						FilmTap(Input::Key::P);
+					}
+					return false;
+				}, 12)
+				.WithCamera([run](UnitySpaceApp& app, double t)
+				{
+					// A short burn toward the gate, then Y (again every second and a half until through).
+					static double nextY = 3.5;
+					if (t == 0) nextY = 3.5;
+					FilmHold(Input::Key::W, t < 3);
+					if (t < nextY || app.ActiveSystem != run->second) return;
+					nextY = t + 1.5;
+					FilmTap(Input::Key::Y);
+				})
+				.For(16));
+			return stops;
+		}
+	}
+
+	std::vector<const TourStop*> FilmReel()
+	{
+		static const std::vector<TourStop> own = FilmStops();
+		auto flat = TourRegistry::Flat();
+		auto stop = [&](const char* id) -> const TourStop*
+		{
+			for (const auto& e : flat)
+				if (e.second->Id == id) return e.second;
+			return nullptr;
+		};
+		// The film's stops around the tour's own fights and fleet: about two and a half minutes shown, with the trips.
+		std::vector<const TourStop*> reel;
+		for (const TourStop* s : { &own[0], &own[1], stop("dogfight-cockpit"), stop("capital-broadside"), stop("embody-seats"), stop("fleet-lineup"), &own[2] })
+			if (s != nullptr) reel.push_back(s);
+		return reel;
 	}
 }

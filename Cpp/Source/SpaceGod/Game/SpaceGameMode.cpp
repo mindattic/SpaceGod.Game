@@ -14,6 +14,7 @@
 #include "SpaceGodLog.h"
 #include "Smoke/SpaceGodRace.h"
 #include "Smoke/SpaceGodSmoke.h"
+#include "Tour/ShowcaseTour.h"
 
 #include "BodyCatalog.h"
 #include "Fleet.h"
@@ -80,17 +81,19 @@ void ASpaceGameMode::StartPlay()
 	// US-T450: -tour starts the showcase tour on launch in every build (a Shipping game has no console, and may ignore
 	// -ExecCmds): a new game straight into its first stop, as the main menu's Extras > Showcase Tour. -tour=<chapter or
 	// stop number> starts there instead (-tour="Flight" or -tour=12). Once, from the first standalone start.
+	// US-T1178: a bare -tour (or --tour, which FParse::Param refuses) plays the short film for recording instead, on a loop
+	// until Esc quits the game; the whole tour stays on the main menu, the dev menu and sg.Tour.
 	static bool bTourLaunched = false;
 	if (!bTourLaunched && GetNetMode() == NM_Standalone && GEngine)
 	{
 		bTourLaunched = true;
 		FString From;
 		const bool bFrom = FParse::Value(FCommandLine::Get(), TEXT("-tour="), From) && !From.IsEmpty();
-		if (bFrom || FParse::Param(FCommandLine::Get(), TEXT("tour")))
+		if (bFrom || SpaceGod::Tour::ShowcaseTour::LaunchFlag())
 		{
 			From.ReplaceInline(TEXT("\""), TEXT(""));
 			UE_LOG(LogSpaceGod, Display, TEXT("-tour: starting the showcase tour%s%s"), bFrom ? TEXT(" at ") : TEXT(""), *From);
-			GEngine->Exec(GetWorld(), *(bFrom ? FString::Printf(TEXT("sg.Tour %s"), *From) : FString(TEXT("sg.Tour"))));
+			GEngine->Exec(GetWorld(), *(bFrom ? FString::Printf(TEXT("sg.Tour %s"), *From) : FString(TEXT("sg.Tour film"))));
 		}
 	}
 

@@ -17,6 +17,7 @@ namespace SpaceGod::Audio
 	/// - US-T751: HitConfirm is called by the HUD's hit feedback (UI/Hud.Hits.cpp) when the held unit's own fire lands or
 	///   a hull it hit falls: a cue per kind, heard over the battle's own impacts.
 	/// - US-T1157: PipChange is called by the HUD when the held seat's pips move.
+	/// - US-T1178: Focus is called where the god's camera sets off to frame a target (F, the HUD's Focus).
 	namespace InterfaceSounds
 	{
 		/// US-T751: what the held unit's fire did: struck a shield, the hull, an exposed weak point, or downed the hull
@@ -29,5 +30,7 @@ namespace SpaceGod::Audio
 		/// US-T1157: the held seat's reactor split moved (a pip to weapons, shields or engines, a preset): a short click,
 		/// called by the HUD (UI/Hud.Radar.cpp TrackPips).
 		void PipChange();
+		/// US-T1178: the camera sets off to frame the selection: a soft rising sweep under the camera's flight.
+		void Focus();
 	}
 }

@@ -4,6 +4,7 @@
 #include "UnitySpaceApp.h"
 #include "SpaceGodLog.h" // US-T940: AUDIT STEP marks
 #include "CaptureEvents.h" // US-T72
+#include "Audio/InterfaceSounds.h" // US-T1178: the focus sweep
 #include "Misc/App.h" // US-T555: FApp::HasFocus
 
 #include "Camera/SpaceCamera.h"
@@ -508,8 +509,10 @@ namespace SpaceGod
 		if (RewindFrameStart(dt)) Input.Handover(); // US-T99: the frame for the rewind log; while a seek replays, the logged frame has it
 		// The galaxy map turns with its own drag: the camera behind it does not look about meanwhile.
 		if ((ShowGalaxyMap || ShowSystemMap /* US-T258 */ || ShowHelp || ShowLogs || ShowDiscoveries || ShowEncyclopedia || ShowSociety /* US-T293 */) && !ScreenCleared) Input.ReleaseLook(); // US-T261: the logs screen too; US-T259: the discoveries; US-T271: the Encyclopedia
-		// US-T555: Pause when the window loses focus, single-player only (a co-op session runs on for the others).
-		if (!pauseMenu->IsOpen && PlayerOptions::PausesOnFocusLoss() && Coop::CoopPeer::Current() == nullptr && !FApp::HasFocus())
+		// US-T555: Pause when the window loses focus, single-player only (a co-op session runs on for the others). US-T1178:
+		// never while the film plays: its keys are scripted, so nothing could close the menu again but Esc, which quits.
+		if (!pauseMenu->IsOpen && PlayerOptions::PausesOnFocusLoss() && Coop::CoopPeer::Current() == nullptr && !FApp::HasFocus()
+			&& !Tour::ShowcaseTour::Filming())
 			pauseMenu->Open();
 		// The pause menu has the frame: nothing else moves, and the stick and trigger do nothing, until it closes.
 		if (pauseMenu->IsOpen)
@@ -1003,6 +1006,7 @@ namespace SpaceGod
 		}
 		bool refocus = SpaceCamera->Mode == Cameras::SpaceCamera::CameraMode::Focus && SpaceCamera->FocusTarget == Selected;
 		SpaceCamera->FocusOn(Selected, refocus ? Cameras::SpaceCamera::DefaultFraming(Selected) : cs::Double::NaN);
+		Audio::InterfaceSounds::Focus(); // US-T1178
 	}
 
 	// ---------------------------------------------------------------- piloting
