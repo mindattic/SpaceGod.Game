@@ -2,7 +2,7 @@
 # SpaceGod.Unreal
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/spacegod-game/)**
+[![SpaceGod.Game tour](https://mindattic.com/projects/spacegod-game/shots/spacegod-game-shot-00.jpg)](https://mindattic.com/projects/spacegod-game/)
 <!-- /mindattic:showcase -->
 
 SpaceGod: the real Sol system in Unreal Engine 5, C++, played co-op
