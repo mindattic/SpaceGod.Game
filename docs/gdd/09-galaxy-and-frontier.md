@@ -178,6 +178,13 @@ For the player: find an old structure, cut pieces from it, sell them (US-T1017, 
 - Plate 40000 cr, shard 70000, archive core 150000, drive fragment 220000.
 - Sell at a settlement of 20000 or more people; a fence pays 50% at a haven and 80% at a black-market station. Selling
   adds 2 trade standing.
+- Relic chains (US-T1242, `Lore/RelicChains.cpp`). The first piece cut from each new relic is also a reading. Three
+  readings make a chain, and there are three chains, read in order: The Long Road, The Listening Rings, The Closed Gate.
+  Each reading names the nearest uncut relic within 60 ly and puts it on the charts. The text is kept in the Encyclopedia
+  under Lore.
+- The last reading of a chain fits a part to the hull: a relic drive (4 ly a day, 15 ly a jump, on any hull), a relic ear
+  (sensors reach 50% farther), a relic lance coil (the hull's weapons do 25% more). A part is lost with its hull. Any
+  shipyard copies the known parts onto the next hull the player flies there.
 
 Status: built.
 
@@ -267,4 +274,3 @@ Status: built.
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | Far systems can never be settled | Let powers found colonies in discovered systems without a gate, by FTL colony ship, so the frontier fills over time | `Systems/GalaxyStreaming`, `Economy/Colonisation.h` | L |
-| Relics end at a sale | A set of relic chains: pieces from several sites combine into a story and a reward (drive, sensor or weapon part) | `Systems/Relics.h`, `DiscoveryLog` | M |

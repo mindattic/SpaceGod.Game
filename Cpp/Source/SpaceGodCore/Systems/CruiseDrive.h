@@ -189,6 +189,10 @@ namespace SpaceGod::Core
 		/// is no capital drive: its stops in the void are long).</summary>
 		static const cs::Ref<CruiseDriveSpec>& JumpRing();
 
+		/// <summary>The relic drive (US-T1242, <see cref="Relics"/>): four light-years a day, fifteen a jump, charging in an hour,
+		/// for whatever hull carries the part.</summary>
+		static const cs::Ref<CruiseDriveSpec>& Relic();
+
 		/// <summary>The heaviest hull a jump ring takes, tonnes (a fighter, a courier, a gunship; not a frigate).</summary>
 		static constexpr double JumpRingMaxTonnes = 3000;
 

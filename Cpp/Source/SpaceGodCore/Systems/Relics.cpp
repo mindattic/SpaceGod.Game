@@ -8,16 +8,20 @@
 #include "Fleet.h"
 #include "Ships.h"
 #include "World.h"
+#include "Combat/Outfitting.h"
 #include "Comms/Pilots.h"
 #include "Economy/BlackMarket.h"
+#include "Economy/Economy.h"
 #include "Economy/Settlement.h"
 #include "Law/Law.h"
+#include "Lore/RelicChains.h"
 #include "Persistence/ObjectGraph.h"
 #include "Systems/Exploration.h"
 #include "Systems/Frontier.h"
 #include "Systems/Galaxy.h"
 #include "Systems/ProceduralSystems.h" // SeededRandom
 #include "Systems/StarDiscovery.h"
+#include "Systems/SystemSources.h"
 #include "Systems/Territory.h"
 
 namespace SpaceGod::Core
@@ -200,7 +204,60 @@ namespace SpaceGod::Core
 			world->Log(jd, news, WorldEventKind::Info, body);
 			if (pilot != nullptr) chars->Act(pilot, LifeEventKind::Discovered, jd, 0.2, { "place", system->Name, "ship", hull->Name });
 		}
-		return strippedNow ? cs::Cat(subject, ": the relic is stripped bare") : subject;
+		cs::String told = strippedNow ? cs::Cat(subject, ": the relic is stripped bare") : subject;
+		cs::String reading = ledger->Read(galaxy, world, system, hull, body, jd);
+		return reading.empty() ? told : cs::Cat(told, ". ", reading);
+	}
+
+	int Relics::PartsKnown() const
+	{
+		int parts = 0;
+		const auto& chains = RelicChain::All();
+		for (int i = 0; i < chains.Count() && (i + 1) * RelicChain::Steps <= Sites.Count(); i++) parts |= static_cast<int>(chains[i].Part);
+		return parts;
+	}
+
+	bool Relics::Carries(const cs::Ref<Ship>& hull, int part) { return hull != nullptr && (hull->RelicParts & part) != 0; }
+
+	cs::String Relics::FindLead(Galaxy& galaxy, const cs::Ref<StarSystem>& from) const
+	{
+		cs::Ref<StarEntry> best;
+		double bestLy = LeadLy;
+		for (const auto& e : SystemSources::StarsNear(from->PositionLy, LeadLy, galaxy.Seed))
+		{
+			if (e->Source != ProceduralSystems::SourceName || Taken.ContainsKey(e->Name)) continue;
+			double ly = (e->PositionLy - from->PositionLy).Length();
+			if (ly < 0.01 || ly >= bestLy || Frontier::Classify(e->Seed, e->PositionLy) != FrontierKind::Relic) continue;
+			best = e;
+			bestLy = ly;
+		}
+		if (best == nullptr) return cs::String();
+		if (galaxy.SimulatedAs(best) == nullptr && !galaxy.NearbyStars.Exists([&](const NearbyStar& n) { return cs::Strings::EqualsOrdinalIgnoreCase(n.Name, best->Name); }))
+		{
+			galaxy.NearbyStars.Add(best->ToNearbyStar());
+			galaxy.ChartVersion++;
+		}
+		return best->Name;
+	}
+
+	cs::String Relics::Read(Galaxy& galaxy, const cs::Ref<World>& world, const cs::Ref<StarSystem>& system, const cs::Ref<Ship>& hull, int body, double jd)
+	{
+		const auto& chains = RelicChain::All();
+		int at = Sites.Count();
+		if (Sites.Contains(system->Name) || at >= chains.Count() * RelicChain::Steps) return cs::String();
+		Sites.Add(system->Name);
+		const auto& chain = chains[at / RelicChain::Steps];
+		int step = at % RelicChain::Steps + 1;
+		cs::String told = cs::Cat(chain.Title, ", reading ", step, " of ", RelicChain::Steps);
+		if (step == RelicChain::Steps)
+		{
+			hull->RelicParts |= static_cast<int>(chain.Part);
+			told = cs::Cat(told, ": the ", hull->Name, " takes on a ", chain.PartName, ". ", chain.Effect);
+		}
+		Lead = Sites.Count() < chains.Count() * RelicChain::Steps ? FindLead(galaxy, system) : cs::String();
+		if (!Lead.empty()) told = cs::Cat(told, step == RelicChain::Steps ? " Another relic is marked at " : ". It points to another relic at ", Lead, ".");
+		world->Log(jd, cs::Cat(told, " The reading is in the Encyclopedia, under Lore."), WorldEventKind::Info, body);
+		return told;
 	}
 
 	bool Relics::IsCollector(const cs::Ref<Settlement>& port)
@@ -266,10 +323,27 @@ namespace SpaceGod::Core
 
 	void Relics::Update(Galaxy& galaxy, double jd)
 	{
-		(void)galaxy;
-		(void)jd;
 		// An artefact dies with the hull that carried it, same as survey data (Exploration::Update).
 		Held.RemoveAll([](const cs::Ref<Artefact>& h) { return h == nullptr || h->Hull == nullptr || h->Hull->Destroyed; });
+
+		// A part goes down with its hull, but what was read stays known (US-T1242): any yard copies it onto the next hull flown there.
+		int known = PartsKnown();
+		if (known == 0) return;
+		cs::Ref<World> world;
+		cs::Ref<StarSystem> system;
+		auto hull = Exploration::EmbodiedHull(galaxy, world, system);
+		if (hull == nullptr || system == nullptr || (hull->RelicParts & known) == known || world->Economy == nullptr || world->Fleet == nullptr
+			|| world->Ephemeris == nullptr) return;
+		DVec3 at;
+		if (!world->Fleet->HeldPoseOf(hull, jd, at)) return;
+		for (const auto& port : world->Economy->Settlements)
+		{
+			if (!Outfitting::IsYard(port) || !world->Economy->CanTrade(hull, port)) continue;
+			if ((world->Ephemeris->HelioAt(port->Body, jd) - at).Length() > (*world->Catalog())[port->Body]->RadiusKm + YardKm) continue;
+			hull->RelicParts |= known;
+			world->Log(jd, cs::Cat("The yard at ", port->Name, " copies the relic parts onto the ", hull->Name), WorldEventKind::Info, port->Body);
+			return;
+		}
 	}
 
 	void Relics::Run(Galaxy& galaxy, double jd)
@@ -293,5 +367,6 @@ namespace SpaceGod::Core
 		SG_F(Kind), SG_F(RelicKey), SG_F(Place), SG_F(BeyondLy), SG_F(Value), SG_F(Jd), SG_F(Hull), SG_F(Pilot))
 
 	SG_SERIALIZE(Relics, "SpaceGod.Core.Relics",
-		SG_F(Taken), SG_F(Held), SG_F(Sold), SG_F(Traded), SG_F(Earned))
+		SG_F(Taken), SG_F(Held), SG_F(Sold), SG_F(Traded), SG_F(Earned),
+		SG_OPT(Sites), SG_OPT(Lead)) // US-T1242, absent from older saves
 }

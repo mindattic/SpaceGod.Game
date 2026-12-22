@@ -99,6 +99,10 @@ away or lost with it (`Systems/Relics.h`, the galaxy's ledger `Relics`, kept on 
     80% at a station, no questions asked (`Relics::FenceAt`).
   - **Trade for standing**: any lawful port that has not fallen takes them instead for `Relics::TradeStanding` (+2) standing with
     its faction each (`Relics::TradeAt`, through `Law::Credit`).
+- **Relic chains (US-T1242).** The first cut from each new relic is the next reading of the chains
+  (`Relics::Read`, `Lore/RelicChains.cpp`); `Relics::Sites` holds the relics read and `Relics::Lead` the one pointed to.
+  A chain's third reading sets a bit of `Ship::RelicParts` (drive, sensor, weapon). `Relics::Update` copies known parts onto
+  the piloted hull at a yard.
 - Artefacts aboard a hull that is destroyed are lost with it (`Relics::Update`). The Bench flies no hull, so it never
   makes a ledger and its digests are unchanged.
 

@@ -636,6 +636,9 @@ namespace SpaceGod::Core
 		/// stars like a capital hull (<see cref="CruiseDrives.JumpRing"/>). Fitted only by the player at a yard.</summary>
 		bool JumpRing = false;
 
+		/// <summary>The working relic parts aboard (US-T1242), <see cref="RelicPart"/> bits: only ever on a hull the player flew.</summary>
+		int RelicParts = 0;
+
 		/// <summary>Its crew's dread of the void (US-T178, see <see cref="VoidWatcher"/>), 0..1: the attention its FTL jumps and
 		/// its days in the void have drawn from something that was old when the universe was young. It grows out there and
 		/// fades in a system's light; <see cref="DreadJd"/> is when it was last brought up to date (NaN: never).</summary>

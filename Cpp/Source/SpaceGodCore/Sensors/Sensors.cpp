@@ -22,6 +22,8 @@
 #include "World.h"
 #include "Settings/GameSetting.h"
 #include "Settings/Tuning.h"
+#include "Lore/RelicChains.h"
+#include "Systems/Relics.h"
 #include "Systems/SpaceFeatures.h"
 
 namespace SpaceGod::Core
@@ -170,7 +172,8 @@ namespace SpaceGod::Core
 		auto b = s->Spec == nullptr ? Civil : BaseOf(s->Spec->Class, s->Spec->IsMilitary);
 		double n = (s->Loadout ? s->Loadout->Count(ModuleKind::Scanner) : 0) + ArrayScanners()->Value * FleetCoordination::Count(s, FacilityKinds::SensorArray)
 		           + ElectronicWarfare::SensorScanners * ElectronicWarfare::ReconAboard(s);
-		return SensorSuite(b.RangeKm * (1 + ScannerRangeShare()->Value * n),b.Resolution + ScannerResolution * n);
+		double relic = Relics::Carries(s, static_cast<int>(RelicPart::Sensor)) ? 1 + Relics::SensorShare : 1; // US-T1242
+		return SensorSuite(b.RangeKm * (1 + ScannerRangeShare()->Value * n) * relic, b.Resolution + ScannerResolution * n);
 	}
 
 	// ---------------------------------------------------------------- ContactSighting / Contact

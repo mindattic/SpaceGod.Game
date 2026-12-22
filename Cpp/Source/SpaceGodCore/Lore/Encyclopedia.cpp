@@ -21,10 +21,12 @@
 #include "Lore/LoreBooks.h"
 #include "Lore/LoreKeys.h"
 #include "Lore/LoreLibrary.h"
+#include "Lore/RelicChains.h"
 #include "Persistence/ObjectGraph.h"
 #include "Systems/DiscoveryLog.h"
 #include "Systems/Galaxy.h"
 #include "Systems/Polities.h"
+#include "Systems/Relics.h"
 #include "Systems/Society.h" // US-T288
 #include "Systems/Civilization/Civilization.h"
 #include "Systems/Civilization/Culture.h"
@@ -618,6 +620,32 @@ namespace SpaceGod::Core
 					if (o.Era == c.Era && o.Kind != CanonKind::Era) known = cs::Cat(known, known.empty() ? "" : "\n", o.Title, " (", o.Line, ")");
 				a->AddSection("In this era", known);
 			}
+			Add(a);
+		}
+	}
+
+	void Encyclopedia::AddRelics(const Galaxy& galaxy)
+	{
+		auto ledger = Relics::Find(galaxy);
+		if (ledger == nullptr) return;
+		const auto& chains = RelicChain::All();
+		for (int c = 0; c < chains.Count() && c * RelicChain::Steps < ledger->Sites.Count(); c++)
+		{
+			const auto& chain = chains[c];
+			int read = cs::Math::Min(RelicChain::Steps, ledger->Sites.Count() - c * RelicChain::Steps);
+			auto a = cs::New<EncyclopediaArticle>();
+			a->Id = MakeId(EncyclopediaCategory::Lore, cs::Cat("relic-", c + 1));
+			a->Category = EncyclopediaCategory::Lore;
+			a->Title = chain.Title;
+			a->Subtitle = cs::Cat("Relic readings, ", read, " of ", RelicChain::Steps);
+			a->AlwaysKnown = true; // the ledger holds only what was read
+			a->AddKeywords("relic relics artefact reading ring lore");
+			for (int i = 0; i < read; i++) a->AddSection(ledger->Sites[c * RelicChain::Steps + i], chain.Readings[i]);
+			if (read == RelicChain::Steps)
+				a->AddSection(cs::Cat("The ", chain.PartName), cs::Cat(chain.Effect, " It goes down with the hull that carries it; any shipyard copies it onto the next hull you fly there."));
+			else
+				a->AddSection("What is left", ledger->Lead.empty() ? cs::String("The next reading is on a relic not cut before, out on the frontier.")
+					: cs::Cat("The last reading points to ", ledger->Lead, ". Any relic not cut before gives the next one."));
 			Add(a);
 		}
 	}

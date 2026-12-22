@@ -16,6 +16,7 @@
 namespace SpaceGod::Core
 {
 	class Galaxy;
+	struct RelicChain;
 	class Settlement;
 	class Ship;
 	class StarSystem;
@@ -80,6 +81,29 @@ namespace SpaceGod::Core
 		/// <summary>Artefacts sold, traded away, and what the sales paid, credits.</summary>
 		int Sold = 0, Traded = 0;
 		double Earned = 0;
+
+		/// <summary>The relics read so far, in the order they were first cut (US-T1242): each is the next reading of the relic
+		/// chains (<see cref="RelicChain"/>), <c>RelicChain::Steps</c> to a chain.</summary>
+		cs::List<cs::String> Sites;
+
+		/// <summary>The uncut relic the last reading points to, a system's name (empty: none found near).</summary>
+		cs::String Lead;
+
+		/// <summary>How far from a relic its reading can point to the next, light-years.</summary>
+		static constexpr double LeadLy = 60;
+
+		/// <summary>What the parts add: the share of sensor reach, and of the hull's own weapon damage.</summary>
+		static constexpr double SensorShare = 0.5;
+		static constexpr double WeaponShare = 0.25;
+
+		/// <summary>How near a yard's surface a hull must be for the parts to be copied onto it, km.</summary>
+		static constexpr double YardKm = 20000;
+
+		/// <summary>The parts the finished chains have given, <see cref="RelicPart"/> bits.</summary>
+		int PartsKnown() const;
+
+		/// <summary>Whether <paramref name="hull"/> carries <paramref name="part"/> (a <see cref="RelicPart"/> bit).</summary>
+		static bool Carries(const cs::Ref<Ship>& hull, int part);
 
 		/// <summary>The galaxy's ledger, made the first time it is asked for (older saves have none).</summary>
 		static cs::Ref<Relics> Of(Galaxy& galaxy);
@@ -152,6 +176,13 @@ namespace SpaceGod::Core
 		/// <summary>Runs <see cref="Update"/> on the galaxy's ledger, making it only once a hull is embodied somewhere (so a
 		/// galaxy nobody flies in, the Bench's, never gains one).</summary>
 		static void Run(Galaxy& galaxy, double jd);
+
+		/// <summary>The next reading of the chains (US-T1242), from a relic never read before: into the news, with where it
+		/// points next; the last of a chain fits its part to <paramref name="hull"/>. What to tell the player, empty once every chain is read.</summary>
+		cs::String Read(Galaxy& galaxy, const cs::Ref<World>& world, const cs::Ref<StarSystem>& system, const cs::Ref<Ship>& hull, int body, double jd);
+
+		/// <summary>The nearest relic nobody has cut within <see cref="LeadLy"/> of <paramref name="from"/>, put on the charts; empty for none.</summary>
+		cs::String FindLead(Galaxy& galaxy, const cs::Ref<StarSystem>& from) const;
 
 		/// <summary>A collector's port: lawful, a colony or station, and at least this many people (mirrors
 		/// <see cref="Exploration::CartographerPopulation"/>).</summary>

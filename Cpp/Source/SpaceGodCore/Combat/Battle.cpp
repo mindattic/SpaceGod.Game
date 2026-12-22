@@ -60,11 +60,13 @@
 #include "Embodiment/MechWalker.h" // US-T270: the mechs out, stepped and shot at with the fight
 #include "Economy/Settlement.h"
 #include "Sensors/SensorPosture.h"
+#include "Lore/RelicChains.h" // US-T1242
 #include "Settings/DevFlags.h" // US-T527
 #include "Settings/GameSetting.h"
 #include "Ships.h"
 #include "Systems/JumpGate.h"
 #include "Systems/LaneUpkeep.h"
+#include "Systems/Relics.h"
 
 namespace SpaceGod::Core
 {
@@ -2651,6 +2653,7 @@ namespace SpaceGod::Core
 		bool lethal = FxBy != nullptr && FxBy->PlayerControlled() && DevFlags::OneHitKills()->Value;
 		// US-T253: the difficulty scales what reaches a hull a player holds (Normal: as it was).
 		damage = Difficulty::Incoming(target->PlayerControlled(), damage) * CombatTuning::WeaponDamage()->Value;
+		if (FxBy != nullptr && Relics::Carries(FxBy->Ship, static_cast<int>(RelicPart::Weapon))) damage *= 1 + Relics::WeaponShare;
 		auto c = target->Combat;
 		// What the shot is (US-T189): how hard it hits the field, the hull and the plate.
 		bool profiled = family != WeaponFamily::None && !WeaponSystems::ProfileOf(family).Neutral();

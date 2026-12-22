@@ -63,7 +63,7 @@ Unexplained things met in play, which HISTORY does not cover:
 - The Watcher: told in stages, never shown (`Systems/VoidWatcher.cpp`).
 - Unison: a silent 3 km cube at the heart of the Wolf 359 Muster, "a vessel of the Unison, the many-in-one"
   (`Systems/Graveyards.cpp`, US-T85).
-- Frontier relics that "nobody living built" (chapter 09).
+- Frontier relics that "nobody living built" (chapter 09), read in three chains (US-T1242, HISTORY.md "The relics").
 - The Somnolith at Nightglass is an easter egg outside canon.
 
 ## 8.3 Notable people, ships and places

@@ -442,6 +442,19 @@ Where they lie: **Lantern's Rest** at Alpha Centauri (Lantern, Threadbearer), **
 **Testament Field** at Epsilon Eridani (Iron Testament, Sabine, Good Measure) and **Sparrows' Roost** at Tau Ceti (Thousand
 Sparrows).
 
+## The relics
+
+Broken rings and hulks far out on the frontier, older than any human work. Nobody living built them. Survey hulls began to
+report them in the Long Frontier. Who built them is not known and is never told; do not name them, picture them or give
+them a voice. Only what the metal shows is told, as three chains of readings (US-T1242, `Lore/RelicChains.cpp`):
+
+- **The Long Road.** The rings stood along a route and hulls went from one to the next in days. The road was not
+  destroyed. It was not used again.
+- **The Listening Rings.** Great ears that recorded silence for eleven thousand years, then one direction, and were shut
+  down from the inside.
+- **The Closed Gate.** Rings cut apart by their own people, with their own beam. The way was closed on purpose, from this
+  side. What was on the other side is never told.
+
 ## The Biomass, for writers
 
 - It is a minor threat, and it looks manageable: ten globules at most in any system, burned on sight by everyone,

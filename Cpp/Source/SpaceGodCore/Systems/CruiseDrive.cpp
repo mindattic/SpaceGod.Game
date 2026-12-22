@@ -10,7 +10,9 @@
 #include "BodyDefinition.h"
 #include "Combat/Facilities.h"
 #include "Combat/Outfitting.h"
+#include "Lore/RelicChains.h"
 #include "Settings/GameSetting.h"
+#include "Systems/Relics.h"
 
 namespace SpaceGod::Core
 {
@@ -197,6 +199,13 @@ namespace SpaceGod::Core
 		return d;
 	}
 
+	const cs::Ref<CruiseDriveSpec>& CruiseDrives::Relic()
+	{
+		static const cs::Ref<CruiseDriveSpec> d = cs::New<CruiseDriveSpec>("Relic drive", 4 * (Astro::DaysPerCentury / 100), 0.04, 0.05,
+			0.1, 0.005, 0.0005, 15);
+		return d;
+	}
+
 	cs::String CruiseDrives::JumpRingRefusal(const cs::Ref<Ship>& ship)
 	{
 		if (ship == nullptr || ship->Spec == nullptr) return "No ship";
@@ -241,6 +250,7 @@ namespace SpaceGod::Core
 	cs::Ref<CruiseDriveSpec> CruiseDrives::Of(const cs::Ref<Ship>& ship)
 	{
 		if (ship == nullptr || ship->Spec == nullptr) return nullptr;
+		if (Relics::Carries(ship, static_cast<int>(RelicPart::Drive))) return Relic();
 		// A small craft docked to a jump ring (US-T86): only ever the player's (a yard fits one), so every crew's hull is as before.
 		if (ship->JumpRing && JumpRingRefusal(ship).empty()) return JumpRing();
 		auto drive = Of(ship->Spec->Class);

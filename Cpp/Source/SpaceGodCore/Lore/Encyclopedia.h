@@ -221,6 +221,9 @@ namespace SpaceGod::Core
 		void AddGuides();
 		/// <summary>US-T1245, US-T1246: the eras, events, people and ships of history (Canon::Articles).</summary>
 		void AddHistory(const LoreLibrary& lore);
+
+		/// <summary>The relic chains begun (US-T1242, <see cref="RelicChain"/>), each with the readings made so far.</summary>
+		void AddRelics(const Galaxy& galaxy);
 		/// <summary>The Prose books recovered and the texts about the universe as a whole.</summary>
 		void AddLore(const LoreLibrary& lore, const cs::List<cs::String>& recoveredBooks);
 		/// <summary>Every good and industry, and the markets of the settlements found.</summary>
