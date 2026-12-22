@@ -160,6 +160,7 @@ namespace SpaceGod::Rendering
 		/// frustums) on that side of <see cref="SplitZ"/> are kept, so the two halves meet exactly.
 		/// </summary>
 		class Builder;
+		static void SolarWing(Builder& b, Vector3 at, float side, float from, float to, float depth, int panels, Color cells);
 
 		static cs::Ref<Mesh> Cached(const cs::String& key, cs::Ref<Core::Faction> faction, const cs::Action<Builder&>& build);
 

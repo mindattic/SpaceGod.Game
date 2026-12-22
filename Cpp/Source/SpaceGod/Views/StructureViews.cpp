@@ -161,7 +161,10 @@ namespace SpaceGod::Views
 			// A depot's tank farm and a gateway's crew ring borrow the factory and habitat frames.
 			case StructureKind::Depot: return ShipMeshFactory::GetFactory(s->Owner(), IndustryKind::Farm);
 			case StructureKind::Gateway: return ShipMeshFactory::GetHabitat(s->Owner());
-			default: return ShipMeshFactory::GetSpacecraft(s->Name);
+			// US-T1250: a relay never looks like a probe, nor a telescope without a famous name.
+			case StructureKind::Relay: return ShipMeshFactory::GetSpacecraft("Relay");
+			case StructureKind::Telescope: return ShipMeshFactory::GetSpacecraft(s->Name == "JWST" ? "JWST" : "Hubble");
+			default: return ShipMeshFactory::GetSpacecraft("Probe");
 		}
 	}
 

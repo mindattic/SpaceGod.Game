@@ -137,6 +137,25 @@ namespace SpaceGod::Rendering
 			}
 		}
 
+		/// <summary>US-T1250: a hollow dish opening along +Z from its throat at <paramref name="throat"/>, seen from both sides.</summary>
+		void Bowl(Vector3 throat, float radius, Color face, Color behind)
+		{
+			Keep(throat.z);
+			constexpr int Rings = 5, Sides = 24;
+			auto at = [&](int ring, int side, float back)
+			{
+				float share = static_cast<float>(ring) / Rings, turn = Mathf::Pi * 2 * side / Sides;
+				return throat + Vector3(Mathf::Cos(turn) * radius * share, Mathf::Sin(turn) * radius * share, radius * (0.42f * share * share - back));
+			};
+			for (int ring = 0; ring < Rings; ring++)
+				for (int side = 0; side < Sides; side++)
+				{
+					// The outer edge comes first: at the throat two corners meet.
+					Quad(at(ring + 1, side, 0), at(ring + 1, side + 1, 0), at(ring, side + 1, 0), at(ring, side, 0), face);
+					Quad(at(ring + 1, side + 1, 0.03f), at(ring + 1, side, 0.03f), at(ring, side, 0.03f), at(ring, side + 1, 0.03f), behind);
+				}
+		}
+
 		/// <summary>A faceted sphere about <paramref name="center"/>, poles along Z.</summary>
 		void Sphere(Vector3 center, float radius, Color color, int bands = 6, int segments = 10)
 		{
@@ -860,6 +879,21 @@ namespace SpaceGod::Rendering
 		});
 	}
 
+	/// <summary>US-T1250: a solar wing out along X from <paramref name="at"/>: a yoke, then framed panels with gaps between them.</summary>
+	void ShipMeshFactory::SolarWing(Builder& b, Vector3 at, float side, float from, float to, float depth, int panels, Color cells)
+	{
+		auto strut = Color(0.5f, 0.51f, 0.54f, 1.0f);
+		float each = (to - from) / panels;
+		b.Box(at + Vector3(side * (from - 0.03f), 0, 0), Vector3(0.08f, 0.012f, 0.02f), strut);
+		b.Box(at + Vector3(side * (from + to) * 0.5f, 0, 0), Vector3(to - from, 0.012f, 0.012f), strut);
+		for (int k = 0; k < panels; k++)
+		{
+			auto c = at + Vector3(side * (from + each * (k + 0.5f)), 0, 0);
+			b.Box(c, Vector3(each * 0.92f, 0.006f, depth), strut);
+			for (int row = 0; row < 3; row++) b.Box(c + Vector3(0, 0, (row - 1) * depth * 0.32f), Vector3(each * 0.84f, 0.01f, depth * 0.29f), cells);
+		}
+	}
+
 	/// <summary>The ISS or Tiangong: a truss with modules and solar arrays (one unit across).</summary>
 	cs::Ref<Mesh> ShipMeshFactory::GetCrewedStation(bool tiangong)
 	{
@@ -868,52 +902,153 @@ namespace SpaceGod::Rendering
 			auto white = Color(0.86f, 0.86f, 0.84f, 1.0f);
 			if (tiangong)
 			{
-				b.Cylinder(Vector3::zero(), 0.07f, 0.55f, white);
-				b.Box(Vector3(0, 0, 0.2f), Vector3(0.5f, 0.11f, 0.11f), white);
+				// The core module down the middle with its node, and a laboratory out each side of it.
+				auto blue = Color(0.1f, 0.15f, 0.36f, 1.0f), band = Color(0.45f, 0.46f, 0.5f, 1.0f);
+				b.Cylinder(Vector3(0, 0, -0.14f), 0.055f, 0.3f, white, false, 18);
+				b.Cylinder(Vector3(0, 0, 0.08f), 0.042f, 0.16f, white, false, 18);
+				b.Sphere(Vector3(0, 0, 0.2f), 0.055f, white, 8, 16);
+				for (float z : { -0.28f, -0.14f, 0.0f, 0.13f }) b.Cylinder(Vector3(0, 0, z), 0.058f, 0.01f, band, false, 18);
 				for (float s : { -1.0f, 1.0f })
-					b.Box(Vector3(s * 0.55f, 0, 0.2f), Vector3(0.45f, 0.01f, 0.13f), Color(0.15f, 0.2f, 0.42f, 1.0f));
+				{
+					b.Box(Vector3(s * 0.17f, 0, 0.2f), Vector3(0.24f, 0.085f, 0.085f), white);
+					for (float x : { 0.08f, 0.17f, 0.27f }) b.Box(Vector3(s * x, 0, 0.2f), Vector3(0.012f, 0.092f, 0.092f), band);
+					SolarWing(b, Vector3(0, 0, 0.2f), s, 0.33f, 0.5f, 0.3f, 2, blue);
+					// The core's own arrays, smaller, astern.
+					SolarWing(b, Vector3(0, 0, -0.22f), s, 0.12f, 0.3f, 0.1f, 2, blue);
+				}
+				b.Cylinder(Vector3(0, 0, -0.4f), 0.045f, 0.2f, Color(0.7f, 0.7f, 0.68f, 1.0f), false, 14);
+				b.Cylinder(Vector3(0, 0, 0.3f), 0.032f, 0.14f, Color(0.6f, 0.6f, 0.58f, 1.0f), false, 14);
+				b.Box(Vector3(0.06f, 0.075f, 0.12f), Vector3(0.015f, 0.015f, 0.2f), band);
 				return;
 			}
 			auto panel = Color(0.55f, 0.42f, 0.18f, 1.0f);
-			b.Box(Vector3::zero(), Vector3(1.0f, 0.04f, 0.04f), Color(0.6f, 0.6f, 0.6f, 1.0f));
-			b.Cylinder(Vector3(0, 0, 0.05f), 0.05f, 0.45f, white);
-			b.Box(Vector3(0, 0, -0.05f), Vector3(0.18f, 0.08f, 0.08f), white);
-			for (float x : { -0.46f, -0.32f, 0.32f, 0.46f })
+			auto strut = Color(0.55f, 0.56f, 0.58f, 1.0f), band = Color(0.42f, 0.43f, 0.46f, 1.0f);
+			// The truss: four chords and its frames.
+			for (float y : { -0.016f, 0.016f })
+				for (float z : { -0.016f, 0.016f }) b.Box(Vector3(0, y, z), Vector3(1.0f, 0.006f, 0.006f), strut);
+			for (int k = -12; k <= 12; k++) b.Box(Vector3(k * 0.04f, 0, 0), Vector3(0.006f, 0.036f, 0.036f), strut);
+			// The modules fore and aft under the truss, the laboratories athwart the forward end, and two visiting ships.
+			b.Cylinder(Vector3(0, -0.05f, 0.0f), 0.028f, 0.52f, white, false, 16);
+			for (int k = -4; k <= 4; k++) b.Cylinder(Vector3(0, -0.05f, k * 0.06f), 0.031f, 0.008f, band, false, 16);
+			b.Box(Vector3(0.0f, -0.05f, 0.2f), Vector3(0.24f, 0.05f, 0.05f), white);
+			for (float x : { -0.1f, 0.1f }) b.Box(Vector3(x, -0.05f, 0.2f), Vector3(0.01f, 0.056f, 0.056f), band);
+			b.Cylinder(Vector3(0, -0.11f, 0.08f), 0.02f, 0.09f, white, false, 14);
+			b.Cylinder(Vector3(0, -0.12f, -0.16f), 0.022f, 0.11f, Color(0.35f, 0.4f, 0.33f, 1.0f), false, 14);
+			for (float s : { -1.0f, 1.0f }) b.Box(Vector3(s * 0.065f, -0.12f, -0.16f), Vector3(0.08f, 0.004f, 0.03f), Color(0.1f, 0.15f, 0.36f, 1.0f));
+			// Eight solar wings in four pairs, each two blankets on a mast.
+			for (float x : { -0.47f, -0.34f, 0.34f, 0.47f })
 				for (float s : { -1.0f, 1.0f })
-					b.Box(Vector3(x, 0, s * 0.2f), Vector3(0.1f, 0.006f, 0.34f), panel);
-			b.Box(Vector3(0.1f, 0.12f, 0), Vector3(0.12f, 0.2f, 0.005f), white);
+				{
+					b.Box(Vector3(x, 0, s * 0.19f), Vector3(0.006f, 0.008f, 0.34f), strut);
+					for (float side : { -1.0f, 1.0f })
+						for (int k = 0; k < 6; k++) b.Box(Vector3(x + side * 0.026f, 0, s * (0.06f + k * 0.053f)), Vector3(0.042f, 0.004f, 0.049f), panel);
+				}
+			// The white radiators.
+			for (float x : { -0.16f, 0.16f })
+				for (int k = 0; k < 3; k++) b.Box(Vector3(x, 0, -0.06f - k * 0.055f), Vector3(0.1f, 0.004f, 0.05f), white);
 		});
 	}
 
 	/// <summary>A telescope (Hubble's tube, or JWST's gold mirror over its sunshield) or a robotic probe.</summary>
 	cs::Ref<Mesh> ShipMeshFactory::GetSpacecraft(cs::String name)
 	{
-		return Cached("Craft" + (name == "JWST" || name == "Hubble" ? name : cs::String("Probe")), nullptr, [name](Builder& b)
+		return Cached("Craft" + (name == "JWST" || name == "Hubble" || name == "Relay" ? name : cs::String("Probe")), nullptr, [name](Builder& b)
 		{
+			auto foil = Color(0.72f, 0.55f, 0.24f, 1.0f), white = Color(0.82f, 0.83f, 0.85f, 1.0f), dark = Color(0.2f, 0.21f, 0.24f, 1.0f);
+			auto cells = Color(0.1f, 0.15f, 0.36f, 1.0f), strut = Color(0.5f, 0.51f, 0.54f, 1.0f);
+			// A dish opening along +Z from its throat, stepped like a bowl, its feed held out in front on a mast.
+			auto dish = [&](float x, float y, float z, float radius)
+			{
+				b.Bowl(Vector3(x, y, z), radius, white, strut);
+				b.Cylinder(Vector3(x, y, z + radius * 0.75f), radius * 0.03f, radius * 0.7f, strut, false, 6);
+				b.Cylinder(Vector3(x, y, z + radius * 1.1f), radius * 0.1f, radius * 0.12f, dark, false, 10);
+			};
+			auto wing = [&](float side, float from, float to, float depth, int panels) { SolarWing(b, Vector3::zero(), side, from, to, depth, panels, cells); };
+			if (name == "Relay")
+			{
+				// US-T1250: a relay is all antennas: a long truss with a big dish at each end and two small ones amidships.
+				for (float x : { -0.02f, 0.02f })
+					for (float y : { -0.02f, 0.02f })
+						b.Box(Vector3(x, y, 0), Vector3(0.007f, 0.007f, 0.6f), strut);
+				for (int k = -4; k <= 4; k++) b.Box(Vector3(0, 0, k * 0.07f), Vector3(0.048f, 0.048f, 0.006f), strut);
+				b.Box(Vector3::zero(), Vector3(0.13f, 0.13f, 0.16f), dark);
+				b.Box(Vector3(0, 0.07f, 0), Vector3(0.09f, 0.02f, 0.12f), foil);
+				dish(0, 0, 0.3f, 0.24f);
+				for (float s : { -1.0f, 1.0f })
+				{
+					b.Box(Vector3(0, s * 0.13f, 0.02f), Vector3(0.012f, 0.16f, 0.012f), strut);
+					dish(0, s * 0.24f, 0.0f, 0.11f);
+					wing(s, 0.14f, 0.5f, 0.12f, 3);
+				}
+				for (int k = 0; k < 5; k++) b.Cylinder(Vector3(0, 0, -0.33f - k * 0.035f), 0.05f - k * 0.007f, 0.008f, foil, false, 12);
+				b.Cylinder(Vector3(0, 0, -0.4f), 0.006f, 0.2f, strut, false, 6);
+				b.Box(Vector3(0, 0, -0.51f), Vector3(0.016f, 0.016f, 0.016f), b.Glow(Color(1.0f, 0.3f, 0.2f)));
+				return;
+			}
 			if (name == "JWST")
 			{
-				auto gold = Color(1.0f, 0.78f, 0.3f, 1.0f);
-				for (int k = 0; k < 6; k++)
+				// Eighteen gold hexagons, the secondary on its three legs, the bus, and five kite-shaped sunshield layers.
+				auto gold = Color(1.0f, 0.72f, 0.22f, 1.0f);
+				constexpr float Cell = 0.062f;
+				for (int q = -2; q <= 2; q++)
+					for (int r = -2; r <= 2; r++)
+					{
+						int s = -q - r;
+						if (s < -2 || s > 2 || (q == 0 && r == 0)) continue;
+						b.Cylinder(Vector3(Cell * 1.5f * q, 0.1f + Cell * 1.732f * (r + q * 0.5f), 0.04f), Cell * 0.94f, 0.012f, gold, false, 6);
+					}
+				b.Box(Vector3(0, 0.1f, 0.015f), Vector3(0.34f, 0.34f, 0.02f), dark);
+				b.Cylinder(Vector3(0, 0.1f, 0.4f), 0.035f, 0.012f, gold, false, 12);
+				for (int leg = 0; leg < 3; leg++)
+					for (int k = 0; k < 28; k++)
+					{
+						float turn = Mathf::Pi * (0.5f + 2.0f * leg / 3.0f), out = 0.26f * (1.0f - k / 28.0f);
+						b.Box(Vector3(Mathf::Cos(turn) * out, 0.1f + Mathf::Sin(turn) * out, 0.06f + k * 0.0125f), Vector3(0.012f, 0.012f, 0.02f), dark);
+					}
+				for (int layer = 0; layer < 5; layer++)
 				{
-					float a = Mathf::Pi * 2 * k / 6;
-					b.BoxRotated(Vector3(Mathf::Cos(a) * 0.14f, Mathf::Sin(a) * 0.14f, 0.15f), Vector3(0.16f, 0.14f, 0.01f), a * Mathf::Rad2Deg, gold);
+					// Long and pointed at both ends, each layer a little smaller than the one below.
+					float share = 1.0f - layer * 0.05f, y = -0.2f + layer * 0.016f;
+					auto film = layer == 4 ? Color(0.5f, 0.45f, 0.62f, 1.0f) : Color(0.72f, 0.6f, 0.68f, 1.0f);
+					b.Frustum(-0.5f * share, 0, Vector2(0.09f, 0.004f), Vector2(0.6f * share, 0.004f), y, film);
+					b.Frustum(0, 0.5f * share, Vector2(0.6f * share, 0.004f), Vector2(0.09f, 0.004f), y, film);
 				}
-				b.Box(Vector3(0, 0, 0.15f), Vector3(0.12f, 0.12f, 0.01f), gold);
-				b.Box(Vector3(0, -0.22f, 0), Vector3(0.9f, 0.01f, 0.5f), Color(0.75f, 0.6f, 0.75f, 1.0f));
-				b.Box(Vector3(0, -0.27f, 0), Vector3(0.12f, 0.08f, 0.12f), Color(0.3f, 0.3f, 0.32f, 1.0f));
+				b.Box(Vector3(0, -0.25f, 0), Vector3(0.13f, 0.07f, 0.13f), foil);
+				b.Box(Vector3(0, -0.26f, -0.22f), Vector3(0.12f, 0.006f, 0.28f), cells);
+				b.Box(Vector3(0, -0.12f, 0), Vector3(0.04f, 0.14f, 0.04f), strut);
 				return;
 			}
 			if (name == "Hubble")
 			{
-				b.Cylinder(Vector3::zero(), 0.16f, 1.0f, Color(0.8f, 0.8f, 0.82f, 1.0f), false, 12);
+				// The light shield, the wider instrument bay behind it, bands, the open door, and two arrays and antennas.
+				b.Cylinder(Vector3(0, 0, 0.17f), 0.125f, 0.6f, white, false, 24);
+				b.Cylinder(Vector3(0, 0, -0.3f), 0.165f, 0.36f, white, false, 24);
+				b.Cylinder(Vector3(0, 0, 0.471f), 0.11f, 0.004f, Color(0.02f, 0.02f, 0.03f, 1.0f), false, 24);
+				for (float z : { -0.47f, -0.36f, -0.24f, -0.13f }) b.Cylinder(Vector3(0, 0, z), 0.17f, 0.012f, strut, false, 24);
+				for (float z : { 0.02f, 0.2f, 0.38f }) b.Cylinder(Vector3(0, 0, z), 0.13f, 0.01f, foil, false, 24);
+				b.Box(Vector3(0, 0.23f, 0.47f), Vector3(0.22f, 0.22f, 0.008f), white);
 				for (float s : { -1.0f, 1.0f })
-					b.Box(Vector3(s * 0.38f, 0, -0.1f), Vector3(0.45f, 0.01f, 0.18f), Color(0.15f, 0.2f, 0.42f, 1.0f));
+				{
+					wing(s, 0.2f, 0.52f, 0.34f, 2);
+					b.Box(Vector3(0, s * 0.19f, -0.02f), Vector3(0.01f, 0.12f, 0.01f), strut);
+					b.Cylinder(Vector3(0, s * 0.27f, -0.02f), 0.05f, 0.012f, white, false, 14);
+				}
 				return;
 			}
-			b.Box(Vector3::zero(), Vector3(0.25f, 0.25f, 0.3f), Color(0.75f, 0.65f, 0.35f, 1.0f));
-			b.Cylinder(Vector3(0, 0, 0.22f), 0.2f, 0.03f, Color(0.85f, 0.85f, 0.85f, 1.0f), false, 12);
+			// A probe: a foil-wrapped bus with one high-gain dish, two wings, an instrument boom and a kick motor.
+			b.Box(Vector3::zero(), Vector3(0.17f, 0.17f, 0.2f), foil);
 			for (float s : { -1.0f, 1.0f })
-				b.Box(Vector3(s * 0.45f, 0, 0), Vector3(0.6f, 0.01f, 0.22f), Color(0.15f, 0.2f, 0.42f, 1.0f));
+			{
+				b.Box(Vector3(0, s * 0.088f, 0), Vector3(0.12f, 0.008f, 0.14f), dark);
+				b.Box(Vector3(s * 0.088f, 0, 0.0f), Vector3(0.008f, 0.12f, 0.14f), dark);
+				wing(s, 0.16f, 0.5f, 0.16f, 3);
+			}
+			dish(0, 0, 0.1f, 0.17f);
+			b.Box(Vector3(0, 0.26f, -0.05f), Vector3(0.01f, 0.36f, 0.01f), strut);
+			b.Box(Vector3(0, 0.45f, -0.05f), Vector3(0.05f, 0.04f, 0.05f), dark);
+			b.Box(Vector3(0, -0.14f, 0.04f), Vector3(0.05f, 0.1f, 0.05f), dark);
+			b.Cylinder(Vector3(0, -0.14f, 0.075f), 0.018f, 0.03f, b.Glow(Color(0.3f, 0.6f, 1.0f)), false, 10);
+			b.Nozzle(Vector3(0, 0, -0.14f), 0.05f, 0.08f);
 		});
 	}
 

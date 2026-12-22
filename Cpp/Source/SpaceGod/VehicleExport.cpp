@@ -744,7 +744,8 @@ namespace
 			"one unit across");
 		structure("structure/Hubble", "Hubble", "structure", { "Telescope (Hubble)" }, [] { return ShipMeshFactory::GetSpacecraft("Hubble"); }, "");
 		structure("structure/JWST", "JWST", "structure", { "Telescope (JWST)" }, [] { return ShipMeshFactory::GetSpacecraft("JWST"); }, "");
-		structure("structure/Probe", "Probe", "structure", { "Probe", "Relay" }, [] { return ShipMeshFactory::GetSpacecraft("Probe"); }, "");
+		structure("structure/Probe", "Probe", "structure", { "Probe" }, [] { return ShipMeshFactory::GetSpacecraft("Probe"); }, "");
+		structure("structure/Relay", "Relay", "structure", { "Relay" }, [] { return ShipMeshFactory::GetSpacecraft("Relay"); }, "");
 		structure("structure/DockingRing", "Docking ring", "structure", { "Docking ring" }, [grey] { return ShipMeshFactory::GetDockingRing(grey); },
 			"one unit across, axis +Z");
 		for (const char* name : StationBodies)
