@@ -358,6 +358,16 @@ namespace SpaceGod::Core
 		/// <summary>Navies build only the classes their Kardashev index has opened (US-T1231).</summary>
 		static const cs::Ref<ToggleSetting>& NavyTiers();
 
+		/// <summary>The powers nobody commands pick their own research, build plan and production (US-T1232, <see cref="Review"/>).</summary>
+		static const cs::Ref<ToggleSetting>& AiPlans();
+
+		/// <summary>How often a power looks at its plans again, days.</summary>
+		static constexpr double ReviewDays = 90;
+
+		/// <summary>A treasury under this is poor and one over that is rich, credits, when a power picks its plans.</summary>
+		static constexpr double PoorAt = 1.5e8;
+		static constexpr double RichAt = 1.5e9;
+
 		/// <summary>The hull <paramref name="f"/>'s yards lay down for <paramref name="want"/> under <paramref name="plan"/>: that class
 		/// once the power's index opens it, else the heaviest of the plan's that is open, else a frigate.</summary>
 		ShipClass NavyClass(const cs::Ref<Faction>& f, const cs::Ref<BuildPlan>& plan, ShipClass want) const;
@@ -480,6 +490,13 @@ namespace SpaceGod::Core
 		bool AnyEnemy(const cs::Ref<Faction>& f, const cs::Ref<World>& w, int body) const;
 
 		void Research(const cs::Ref<PolityDirectives>& d, double jd);
+
+		/// <summary>US-T1232: a state's own strategy review: shipyards research and the heaviest fleet it can pay for at war,
+		/// industry and cheap screens when poor, marines and a balanced fleet else; it moves on from a track it has finished.</summary>
+		void Review(const cs::Ref<Faction>& f, double jd);
+
+		/// <summary>When the next review is due (NaN: at once).</summary>
+		double nextReviewJd = cs::Double::NaN;
 
 		/// <summary>Sends a group whose objective lies in another system there: as a campaign if it is to take a system it is at
 		/// war over, else through the open gates (or under its own drive).</summary>

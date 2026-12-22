@@ -280,6 +280,45 @@ namespace SpaceGod::Core
 		return s;
 	}
 
+	const cs::Ref<ToggleSetting>& StrategicCommand::AiPlans()
+	{
+		static const cs::Ref<ToggleSetting> s = cs::New<ToggleSetting>("strategy.aiPlans", SettingGroups::Civilizations,
+			"Powers make plans", true,
+			"Every season the states nobody commands pick what to research, what to build and what to make, by their wars and their treasury.",
+			"ai state strategy research build plan production");
+		return s;
+	}
+
+	void StrategicCommand::Review(const cs::Ref<Faction>& f, double jd)
+	{
+		auto home = polities->CapitalSystemOf(f);
+		if (!home) home = polities->HomeOf(f);
+		if (!home) return;
+		bool war = polities->AtWar(f), poor = f->Treasury < PoorAt, rich = f->Treasury > RichAt;
+
+		auto plan = poor ? BuildPlan::Screens() : !war ? BuildPlan::Balanced() : rich ? BuildPlan::Mobilise() : BuildPlan::Strike();
+		if (war && !poor && Kardashev::Of(*polities, f).Index >= Kardashev::NavyIndex(ShipClass::Battleship)) plan = rich ? BuildPlan::Mobilise() : BuildPlan::BattleLine();
+		auto focus = war ? ProductionFocus::War() : poor ? ProductionFocus::Extraction() : ProductionFocus::Balanced();
+
+		auto d = Of(f);
+		// A level well begun is finished first: points toward another track's next level are lost.
+		auto track = d->Research;
+		if (track == nullptr || d->Level(track) >= track->MaxLevel || d->ResearchPoints < 0.2 * track->CostOf(d->Level(track)))
+		{
+			auto first = war ? ResearchTrack::Shipyards() : poor ? ResearchTrack::Industry() : ResearchTrack::Marines();
+			track = d->Level(first) < first->MaxLevel ? first : nullptr;
+			for (const auto& t : ResearchTrack::All())
+				if (track == nullptr && d->Level(t) < t->MaxLevel) track = t;
+		}
+		bool changed = d->Build != plan || d->Research != track;
+		SetProduction(f, focus);
+		SetBuild(f, plan);
+		SetResearch(f, track);
+		if (changed)
+			home->Log(jd, cs::Cat("The ", f->Name, " reviews its plans: its yards turn to ", cs::Strings::ToLowerInvariant(plan->Name),
+				track != nullptr ? cs::Cat(", its laboratories to ", cs::Strings::ToLowerInvariant(track->Name)) : cs::String()), WorldEventKind::Info);
+	}
+
 	ShipClass StrategicCommand::NavyClass(const cs::Ref<Faction>& f, const cs::Ref<BuildPlan>& plan, ShipClass want) const
 	{
 		if (!Acts(NavyTiers())) return want;
@@ -575,6 +614,12 @@ namespace SpaceGod::Core
 
 	void StrategicCommand::Daily(double jd)
 	{
+		if (Acts(AiPlans()) && !(jd < nextReviewJd))
+		{
+			nextReviewJd = jd + ReviewDays;
+			for (const auto& f : cs::List<cs::Ref<Faction>>(polities->Factions()))
+				if (f != Player && !f->IsPirate && f->IsMilitary && f->Kind == PolityKind::State) Review(f, jd);
+		}
 		for (const auto& d : directives.Values()) Research(d, jd);
 		cs::Ref<cs::List<cs::Ref<Ship>>> gone = nullptr;
 		// C# enumerates the dictionary itself (its body only edits the objective values); a snapshot of the pairs walks

@@ -278,8 +278,22 @@ Rules (`Systems/StrategicCommand.h` and `.cpp`):
 | Industry | 2500 | 5 | +0.005 (`IndustryPerLevel`) |
 
 Level n costs base x (n + 1). Points per day are `strategy.researchPace` (default 1, 0 to 10) x 10 x
-sqrt(people / 1e6). Changing track drops the points banked. Only the player chooses a track: no AI code calls
-`SetResearch`. An intelligence agency can steal research and gains a third of a level's cost (`Civilization/Strife.cpp`).
+sqrt(people / 1e6). Changing track drops the points banked. An intelligence agency can steal research and gains a third of a level's cost (`Civilization/Strife.cpp`).
+
+The powers nobody commands choose for themselves (US-T1232, `StrategicCommand::Review`, setting `strategy.aiPlans`, on).
+Every 90 days (`ReviewDays`) each military state looks at its wars and its treasury. Poor is under 150 million credits
+(`PoorAt`), rich over 1.5 billion (`RichAt`).
+
+| State | Research | Build plan | Production |
+|---|---|---|---|
+| At war, rich | Shipyards | Mobilise | War |
+| At war | Shipyards | Battle line if its index opens battleships, else Strike flotillas | War |
+| At war, poor | Shipyards | Screens | War |
+| At peace, poor | Industry | Screens | Extraction |
+| At peace | Marine training | Balanced fleet | Balanced |
+
+It finishes a level that is a fifth done before it changes track, and moves on when a track is full. A change of plan is
+news in its home system.
 
 There is no technology tree.
 
@@ -494,7 +508,6 @@ Status: built.
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| AI powers never research or set a build plan | Each strategy review, an AI state with no track picks one (Shipyards at war, Industry when poor, else Marine training) and a build plan to match | `Systems/StrategicCommand.cpp` | S |
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
 | Only one war can start on its own at a time | Allow a second AI war between powers not already fighting, with a cap setting, so distant fronts are possible | `Systems/InterstellarWars.cpp` (`wars.Count() > 0` return) | S |
 | WarHawk opinion has no cause and no effect | Push it from war news, occupations and losses; let it raise or lower the AI declare-war chance and recruiting | `Systems/Civilization/Populace.Perceive.cpp`, `Populace.Feedback.cpp` | S |
