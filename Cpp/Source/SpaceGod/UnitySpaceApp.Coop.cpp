@@ -1107,6 +1107,7 @@ namespace SpaceGod
 		if (peer == nullptr)
 		{
 			UpdatePiloting(dt);
+			UpdateDocking(); // US-T266: flying off the port (or leaving the helm) casts off
 			return;
 		}
 		if (peer->IsClient() && peer->ClientRecord == nullptr) return;
@@ -1149,7 +1150,11 @@ namespace SpaceGod
 		};
 		{
 			Count shared(coopShared), everywhere(coopEverywhere), mute(coopMuteToasts, !mine);
-			try { UpdatePiloting(dt); }
+			try
+			{
+				UpdatePiloting(dt);
+				UpdateDocking();
+			}
 			catch (...)
 			{
 				restore();
@@ -1298,6 +1303,7 @@ namespace SpaceGod
 		else if (verb == "laneclear") ClearLaneRoute(); // US-T258
 		else if (verb == "trip") TripFromWire(args); // US-T1215
 		else if (verb == "tripend") CancelTrip();
+		else if (verb == "dock") DockOrder(); // US-T1260
 		else if (verb == "autopilot") EngageCourseAutopilot();
 		else if (verb == "crew")
 		{

@@ -78,6 +78,7 @@ namespace SpaceGod::Coop
 				SG_FIELD(TogglePicker), SG_FIELD(ToggleReorient), SG_FIELD(ToggleRollPatches), SG_FIELD(ToggleRunHot),
 				SG_FIELD(ToggleSatellites), SG_FIELD(ToggleSaves), SG_FIELD(ToggleScale), SG_FIELD(ToggleSilent), SG_FIELD(ToggleSpawn),
 				SG_FIELD(ToggleSystemCruise), // US-T127: Shift+J at the helm, the cruise drive, an edge
+				SG_FIELD(ToggleTractor), // US-T1260: Shift+T, the beam and the tow, an edge
 				SG_FIELD(ToggleTrade), SG_FIELD(TunePhasers), SG_FIELD(WatchBattle),
 			};
 			return fields;

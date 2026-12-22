@@ -217,6 +217,7 @@ namespace SpaceGod
 			Galaxy->Update(Clock->Jd);
 			SyncShipViews(); // a ship the world spawned gets its slots before the helm reads them
 			UpdatePiloting(dt);
+			UpdateDocking();
 			UpdateSeat(dt);
 			CoopUpdateAdventures(!Travel->Active && !InFtlCruise());
 			DropLostTargets();
@@ -691,6 +692,7 @@ namespace SpaceGod
 		else if (verb == "laneclear") ClearLaneRoute();
 		else if (verb == "trip") TripFromWire(args);
 		else if (verb == "tripend") CancelTrip();
+		else if (verb == "dock") DockOrder(); // US-T1260
 		else if (verb == "autopilot") EngageCourseAutopilot();
 		else if (verb == "crew")
 		{

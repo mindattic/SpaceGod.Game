@@ -53,12 +53,12 @@ namespace SpaceGod
 	bool UnitySpaceApp::StepLanding(const cs::Ref<Ship>& ship, float dt)
 	{
 		// A helm left and taken again starts afresh, not where the ground has turned to.
-		if (landingFrame != Time::frameCount - 1)
+		if (landingFrame != helmSteps - 1)
 		{
 			DropLanding();
 			landingPickIn = 0;
 		}
-		landingFrame = Time::frameCount;
+		landingFrame = helmSteps;
 		BerthLine = cs::String();
 		BerthGates.Clear();
 		double reach = LandingPorts::GuideKm()->Value;

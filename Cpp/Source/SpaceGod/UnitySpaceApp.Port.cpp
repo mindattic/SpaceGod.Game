@@ -1,6 +1,6 @@
 // US-T266: docking at a port and the port screen's tabs (declared in UnitySpaceApp.Main.inl). The screen itself is the
-// HUD's (UI/Hud.Port.cpp). Docking is the player's own view of being alongside: nothing in the simulation reads it, so it
-// goes through no co-op frame; what is bought docked goes through the panels' own co-op entries. A save keeps it (US-T1213).
+// HUD's (UI/Hud.Port.cpp). Docking moves the hull and takes a berth, so in co-op the key is a session order and the rest runs
+// in the helm's shared step (US-T1260); what is bought docked goes through the panels' own entries. A save keeps it (US-T1213).
 // US-T435: docking takes one of the port's station's berths (Infrastructure::RequestBerth), the same capacity the traffic
 // calling there fills; with every berth taken the hull holds alongside in line and is cleared in as one frees.
 // US-T1212: a hull docks close to the station and slow past it (CloseAndSlow); from further off the same key has the port
@@ -12,6 +12,7 @@
 #include "World.h"
 #include "BodyCatalog.h"
 #include "BodyDefinition.h"
+#include "Camera/StarTravel.h"
 #include "Combat/CombatState.h"
 #include "Combat/SystemCruise.h"
 #include "Embodiment/HelmFlight.h"
@@ -58,6 +59,18 @@ namespace SpaceGod
 			if (ShowPort) OpenPortTab(PortTabOpen);
 			return;
 		}
+		if (!IsPiloting())
+		{
+			ShowToast("Take a helm (P) and bring the hull alongside a port to dock");
+			return;
+		}
+		if (CoopSends("dock")) return;
+		DockOrder();
+	}
+
+	void UnitySpaceApp::DockOrder()
+	{
+		if (DockedAt != nullptr || !IsPiloting()) return;
 		if (auto down = LandedAt()) // US-T1230: on the ground there is no berth to be flown to
 		{
 			Dock(down, /*berth:*/ false);
@@ -72,11 +85,6 @@ namespace SpaceGod
 		{
 			ShowToast(cs::Cat("Holding for a berth at ", PendingDockStation->Name, ": ", PendingDockStation->HoldingPlace(World()->PilotedShip) + 1,
 				" in line for its ", PendingDockStation->BerthCount(), " berths"));
-			return;
-		}
-		if (!IsPiloting())
-		{
-			ShowToast("Take a helm (P) and bring the hull alongside a port to dock");
 			return;
 		}
 		auto port = PortAlongside();
@@ -136,8 +144,11 @@ namespace SpaceGod
 		dockApproachPort = nullptr;
 		dockApproachShip = nullptr;
 		DockedAt = port;
-		ShowPort = true;
-		OpenPortTab(PortTabOpen);
+		if (CoopHelmMine()) // US-T1260: the port screen comes up for whoever flew it in; the party opens it on the key
+		{
+			ShowPort = true;
+			OpenPortTab(PortTabOpen);
+		}
 		MoorAtBerth(true);
 		ShowToast(cs::Cat("DOCKED at ", port->Name, berthNote, ": cleared by ", port->Owner->Name, standing, "   (Shift+M closes the port screen)"));
 		// US-T261: cleared in, the port's records are open to read (when Prose wrote them).
@@ -217,6 +228,7 @@ namespace SpaceGod
 
 	void UnitySpaceApp::UpdateDocking()
 	{
+		if (Travel->Active || InFtlCruise()) return;
 		if (PendingDock != nullptr)
 		{
 			// US-T435: holding in line for a berth: cleared in as one frees, or out of the line on flying off.

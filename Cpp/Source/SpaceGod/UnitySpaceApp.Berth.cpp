@@ -76,8 +76,8 @@ namespace SpaceGod
 
 	bool UnitySpaceApp::StepBerthGuide(const cs::Ref<Ship>& ship, float dt)
 	{
-		if (berthFrame != Time::frameCount - 1) DropBerthGuide();
-		berthFrame = Time::frameCount;
+		if (berthFrame != helmSteps - 1) DropBerthGuide();
+		berthFrame = helmSteps;
 		if (DockedAt != nullptr || DockApproachActive()) // US-T1212: the port flies it in
 		{
 			DropBerthGuide();

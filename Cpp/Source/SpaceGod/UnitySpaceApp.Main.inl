@@ -463,6 +463,9 @@ public:
 	/// whether it trades with the hull at all); docked, opens the port screen, or closes it when it is open.</summary>
 	void DockKey();
 
+	/// <summary>US-T1260: what the key asks of the port, on every co-op peer: docks, starts the approach or calls it off.</summary>
+	void DockOrder();
+
 	/// <summary>Asks <paramref name="port"/> for clearance and docks there; says why not on a toast. It does not look how far
 	/// off the hull is (<see cref="CloseAndSlow"/>): what has just brought it in calls this. <paramref name="berth"/> false docks
 	/// it where it stands, with no berth at the station in orbit.</summary>
@@ -478,7 +481,7 @@ public:
 	/// the trade desk, the news) in place of the one the last tab opened. The Repair and Crew tabs are the screen's own.</summary>
 	void OpenPortTab(PortTab tab);
 
-	/// <summary>Every frame: undocks once the hull has left the port (or the helm), or the port no longer lets it in.</summary>
+	/// <summary>Every frame, after the helm's step and on its input (every co-op peer's alike, US-T1260): undocks once the hull has left the port (or the helm), or the port no longer lets it in.</summary>
 	void UpdateDocking();
 
 	/// <summary>US-T335: the port screen's number keys while it is open: 1-9 and 0 open its tabs as the strip shows them, from

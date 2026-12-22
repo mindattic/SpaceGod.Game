@@ -31,7 +31,10 @@ private:
 	/// <summary>On the way in, between the piers: the station's core does not stop it.</summary>
 	bool berthInLane = false;
 	double berthPickIn = 0;
-	/// <summary>The last frame it was stepped: a helm left and taken again starts afresh, not where the station has gone.</summary>
+	/// <summary>US-T1260: the helm's steps so far. Not the engine's frames: a co-op peer waiting for the host's frame draws some
+	/// with no step in them, and would let go of a hull the others still hold.</summary>
+	int helmSteps = 0;
+	/// <summary>The last step it took: a helm left and taken again starts afresh, not where the station has gone.</summary>
 	int berthFrame = 0;
 
 	/// <summary>Before the helm flies the hull this frame; true while the hull is held with the station (no gravity then).</summary>

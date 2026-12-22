@@ -304,6 +304,7 @@ namespace SpaceGod
 			GameObject::Destroy(systemRoot->gameObject());
 		}
 		ActiveSystem = system;
+		landingFrame = berthFrame = -2; // US-T1260: the pad and the berth held to were the old system's
 		// The view to go back to on leaving the helm (RememberCommand) was the old system's: its body and ship indices mean
 		// nothing here (US-T113: released after a gate jump or an FTL drop-out it focused out of range). Only a hull that
 		// came along, now in this system's fleet, is still there to look at.
@@ -870,7 +871,6 @@ namespace SpaceGod
 		UpdateDiscoveries(); // US-T259: what has been found, into the log
 		UpdateKnowledge(); // US-T271: what the player has come to know, into the Encyclopedia's unlocks
 		if (i.ToggleHud) ShowHud = !ShowHud;
-		UpdateDocking(); // US-T266: flying off the port (or leaving the helm) casts off
 		if (i.DockPort) DockKey(); // US-T266: Shift+M, docking clearance and the port screen
 		if (i.ToggleMarket) ShowMarket = !ShowMarket;
 		if (i.ToggleCargo) ShowCargo = !ShowCargo;
@@ -1394,6 +1394,7 @@ namespace SpaceGod
 
 	void UnitySpaceApp::UpdatePiloting(float dt)
 	{
+		helmSteps++;
 		// Set again below once the hull has flown this frame; a lane ride or a lost helm leaves the chase on the hull.
 		SpaceCamera->PilotView = std::nullopt;
 		UpdateVoidRaiderNews(); // US-T124: what is learned of the Void Raiders comes as news
