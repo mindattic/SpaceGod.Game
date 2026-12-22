@@ -10,6 +10,7 @@
 #include "BodyDefinition.h"
 #include "Combat/Facilities.h"
 #include "Combat/Outfitting.h"
+#include "Economy/Colonisation.h"
 #include "Lore/RelicChains.h"
 #include "Settings/GameSetting.h"
 #include "Systems/Relics.h"
@@ -251,6 +252,7 @@ namespace SpaceGod::Core
 	{
 		if (ship == nullptr || ship->Spec == nullptr) return nullptr;
 		if (Relics::Carries(ship, static_cast<int>(RelicPart::Drive))) return Relic();
+		if (ship->Colony != nullptr && ship->Colony->ByDrive) return Capital(); // US-T1241: fitted for a voyage no gate serves
 		// A small craft docked to a jump ring (US-T86): only ever the player's (a yard fits one), so every crew's hull is as before.
 		if (ship->JumpRing && JumpRingRefusal(ship).empty()) return JumpRing();
 		auto drive = Of(ship->Spec->Class);

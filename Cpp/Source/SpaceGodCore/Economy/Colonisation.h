@@ -118,6 +118,9 @@ namespace SpaceGod::Core
 
 		bool Abroad() const { return Into != nullptr; }
 
+		/// <summary>US-T1241: bound where no gate leads: its hull is fitted with a cruise drive for the voyage and flies it through open space.</summary>
+		bool ByDrive = false;
+
 		/// <summary>
 		/// The colony ship's own hull (U.SPC-T524): a freighter fitted out for the voyage (<see cref="ShipRole.Colonist"/>), a real
 		/// ship in its system's fleet that flies from the port to the site, through the gates for a site abroad, and can be
@@ -171,6 +174,9 @@ namespace SpaceGod::Core
 
 		/// <summary>Days from the port to the site: out to the gate, through the gates, and in to the site.</summary>
 		double Days = 0;
+
+		/// <summary>US-T1241: no gate leads there: the ship goes under a drive of its own, which is fitted for <see cref="Colonisation.DriveCost"/> more.</summary>
+		bool ByDrive = false;
 	};
 
 	/// <summary>
@@ -275,6 +281,9 @@ namespace SpaceGod::Core
 
 		/// <summary>What a voyage taking more people to a young settlement costs, credits (the charter alone; assumed).</summary>
 		static constexpr double ReinforceCost = 4e7;
+
+		/// <summary>What fitting a colony ship with a cruise drive adds to a founding voyage, credits (US-T1241; assumed).</summary>
+		static constexpr double DriveCost = 1e8;
 
 		/// <summary>Days of food, water and air the colonists' starter goods hold, and of medicine and the habitat's spares.</summary>
 		static constexpr double StarterDays = 180;

@@ -270,6 +270,7 @@ namespace SpaceGod::Core
 		if (auto civilization = Civilization::Find(*this)) civilization->Update(*this, jd); // US-T274
 		// The polities' standing directives: research accrues, and groups given objectives elsewhere are sent (U.SPC-T423).
 		Polities->Command->Update(jd);
+		if (Colonisation) Colonisation->Update(jd); // US-T1241: stars to settle beyond the gates
 		// The diplomacy game: opinions, pacts kept, allies called to arms, and the AI's proposals (U.SPC-T427).
 		Polities->Statecraft->Update(jd);
 	}

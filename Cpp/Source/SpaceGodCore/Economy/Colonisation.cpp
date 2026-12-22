@@ -293,7 +293,7 @@ namespace SpaceGod::Core
 					}
 				}
 			if (site == nullptr) return nullptr;
-			cost = FoundingCost;
+			cost = FoundingCost + (abroad != nullptr && abroad->ByDrive ? DriveCost : 0);
 		}
 		if (f->Treasury < cost) return nullptr;
 
@@ -306,6 +306,7 @@ namespace SpaceGod::Core
 		ship->Reinforcing = reinforce;
 		ship->DepartJd = jd;
 		ship->ArriveJd = jd + bestDays;
+		ship->ByDrive = abroad != nullptr && abroad->ByDrive;
 		ship->Into = abroad ? abroad->Into : nullptr;
 		ship->IntoEconomy = abroad ? abroad->Economy : nullptr;
 		ship->Where = abroad ? abroad->Where : cs::String();

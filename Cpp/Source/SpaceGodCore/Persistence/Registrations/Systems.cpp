@@ -276,7 +276,7 @@ namespace SpaceGod::Core
 		SG_IMPLEMENTS(IDeepSpaceEncounter))
 
 	SG_SERIALIZE(InterstellarColonisation, "Unity.SpaceGod.Core.InterstellarColonisation",
-		SG_F(galaxy))
+		SG_F(galaxy), SG_OPT(nextScoutJd), SG_OPT(passedOver)) // US-T1241, absent from older saves
 
 	SG_SERIALIZE(InterstellarTraffic, "Unity.SpaceGod.Core.InterstellarTraffic",
 		SG_P(Clans), SG_P(Crossings), SG_P(News), SG_P(TollsPaid), SG_F(Arrivals), SG_F(ambushRng), SG_F(atGates),

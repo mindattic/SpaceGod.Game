@@ -14,6 +14,7 @@
 #include "Fleet.h"
 #include "Ships.h"
 #include "World.h"
+#include "Economy/Colonisation.h"
 
 namespace SpaceGod::Core
 {
@@ -165,9 +166,29 @@ namespace SpaceGod::Core
 		return system;
 	}
 
+	cs::Ref<StarSystem> Galaxy::RealizeToSettle(const NearbyStar& star, double jd)
+	{
+		const NearbyStar shown = star; // (Realize takes it out of the list it may sit in)
+		const bool wasCharted = charted.Contains(shown.Name);
+		auto system = Realize(shown.Name, jd);
+		if (system == nullptr) return nullptr;
+		if (system->World->Colonisation != nullptr)
+			for (const auto& site : system->World->Colonisation->Sites)
+				if (site->Score() > 0) return system;
+		if (streamed.Contains(system->Name) && CanRelease(system))
+		{
+			Release(system, jd);
+			if (!ChartedStar(shown.Name)) NearbyStars.Add(shown);
+			if (wasCharted) charted.Add(shown.Name);
+			ChartVersion++;
+		}
+		return nullptr;
+	}
+
 	bool Galaxy::CanRelease(const cs::Ref<StarSystem>& s) const
 	{
 		if (s == Focus || s->Gates().Count() > 0 || s->Settled() || s->World->Fleet->Ships().Count() > 0) return false;
+		if (s->World->Colonisation != nullptr && s->World->Colonisation->Awaited()) return false; // US-T1241: a colony ship is on its way
 		for (const auto& c : DeepSpace->Cruises())
 			if (c->To == s) return false;
 		if (Construction != nullptr)

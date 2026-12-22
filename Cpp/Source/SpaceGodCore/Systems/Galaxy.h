@@ -456,6 +456,9 @@ namespace SpaceGod::Core
 		/// </summary>
 		cs::Ref<StarSystem> Realize(const cs::String& name, double jd);
 
+		/// <summary>US-T1241: builds <paramref name="star"/> if anybody could live there; otherwise puts it back on the chart and gives null.</summary>
+		cs::Ref<StarSystem> RealizeToSettle(const NearbyStar& star, double jd);
+
 		/// <summary>
 		/// <paramref name="e"/> built into a running system from <paramref name="jd"/> by the source that charted it, joined to
 		/// the galaxy (<see cref="AddSystem"/>) in place of the plain star it was shown as; the system it already is, if it is one.

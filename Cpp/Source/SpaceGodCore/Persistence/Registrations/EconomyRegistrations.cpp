@@ -197,7 +197,7 @@ namespace SpaceGod::Core
 	SG_SERIALIZE(ColonyShip, "Unity.SpaceGod.Core.ColonyShip",
 		SG_F(ArriveJd), SG_ARRAY(Cargo), SG_F(Colonists), SG_F(DepartJd), SG_F(From), SG_F(Hull), SG_F(Into),
 		SG_F(IntoEconomy), SG_F(Name), SG_F(Of), SG_F(Owner), SG_F(Reinforcing), SG_F(Returning), SG_F(Site),
-		SG_F(Where))
+		SG_F(Where), SG_OPT(ByDrive)) // US-T1241, absent from older saves
 
 	SG_SERIALIZE(ColonySite, "Unity.SpaceGod.Core.ColonySite",
 		SG_F(Body), SG_F(Capacity), SG_F(Flux), SG_F(Habitat), SG_F(Name), SG_ARRAY(Resources), SG_F(Zone))
@@ -239,7 +239,7 @@ namespace SpaceGod::Core
 		SG_F(Utilisation))
 
 	SG_SERIALIZE(ForeignSite, "Unity.SpaceGod.Core.ForeignSite",
-		SG_F(Days), SG_F(Economy), SG_F(Into), SG_F(Site), SG_F(Where))
+		SG_F(Days), SG_F(Economy), SG_F(Into), SG_F(Site), SG_F(Where), SG_OPT(ByDrive))
 
 	SG_SERIALIZE(Holdings, "Unity.SpaceGod.Core.Holdings",
 		SG_P(BookBalance), SG_P(LastRefusal), SG_F(House), SG_F(Ledger), SG_F(PilotFrameBody), SG_F(Properties),

@@ -12,6 +12,8 @@ namespace SpaceGod::Core
 	class ForeignSite;
 	class Faction;
 	class Settlement;
+	class RangeSetting;
+	class ToggleSetting;
 
 	/// <summary>
 	/// Colony ships through the gates (U.SPC-T293). A system a new gate opens (<see cref="Galaxy.SystemOpened"/>,
@@ -24,6 +26,11 @@ namespace SpaceGod::Core
 	/// colonists found their outpost in that system's markets, where it lives as any other settlement: the system is
 	/// settled, its founder holds it, and it runs (at the detail the player's whereabouts give it, U.SPC-T104) with
 	/// the gate traffic that now trades with it. One colony ship at a time goes to a system still waiting for its first.
+	///
+	/// US-T1241: where no gate leads, a colony ship is fitted with a cruise drive and goes anyway, to any discovered star in
+	/// <see cref="DriveReach"/>. Only running systems have sites to show, so every <see cref="ScoutDays"/> the nearest charted
+	/// star to a crowded port is built (<see cref="Scout"/>) and let go again if nobody could live there. A game with the
+	/// powers acting has these (<see cref="StrategicCommand.PowersAct"/>), up to <see cref="MostBeyond"/>; the Bench does not.
 	/// </summary>
 	class SPACEGODCORE_API InterstellarColonisation final
 	{
@@ -31,6 +38,16 @@ namespace SpaceGod::Core
 
 	public:
 		explicit InterstellarColonisation(const cs::Ref<Galaxy>& galaxy);
+
+		/// <summary>US-T1241: whether powers settle stars no gate leads to; how far off, light-years; and how many such colonies there may be at once.</summary>
+		static const cs::Ref<ToggleSetting>& BeyondGates();
+		static const cs::Ref<RangeSetting>& DriveReach();
+		static const cs::Ref<RangeSetting>& MostBeyond();
+
+		static constexpr double ScoutDays = 90;
+
+		/// <summary>US-T1241: looks for a star to settle beyond the gates, when a port is crowded enough to send a ship.</summary>
+		void Update(double jd);
 
 	private:
 		void Wire(const cs::Ref<StarSystem>& home);
@@ -50,6 +67,16 @@ namespace SpaceGod::Core
 		/// </summary>
 		cs::List<cs::Ref<ForeignSite>> SitesFrom(const cs::Ref<StarSystem>& home, const cs::Ref<Faction>& f, const cs::Ref<Settlement>& from, double jd);
 	private:
+		double nextScoutJd = cs::Double::NaN;
+
+		/// <summary>Stars scouted and found to have nowhere to live, not built again.</summary>
+		cs::HashSet<cs::String> passedOver;
+
+		/// <summary>Whether another colony beyond the gates may be founded now.</summary>
+		bool RoomBeyond() const;
+
+		void Scout(double jd);
+
 		InterstellarColonisation() = default; // ObjectGraph loads (docs/PERSISTENCE.md): no side effects
 		SG_SERIALIZABLE(InterstellarColonisation); // ObjectGraph registration (Persistence/Registrations)
 	};

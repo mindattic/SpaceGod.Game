@@ -269,8 +269,27 @@ For the player: see what is known, not what is true. News arrives late.
 
 Status: built.
 
+## 9.12 Colonies beyond the gates
+
+For the player: the frontier fills. Powers with people to spare settle discovered stars that no gate leads to, and their
+colony ships can be met, robbed and lost out there (US-T1241, `Systems/InterstellarColonisation.h`).
+
+- Every 90 days the nearest charted star to a crowded port is looked over. A star with nowhere to live is passed over for
+  good. An undiscovered star is never picked.
+- The colony ship is a freighter fitted with a capital drive for 100 million cr on top of the founding cost. It flies out,
+  crosses open space and lands as any other colony ship does. If the site is taken, it flies home the same way.
+- A settled system runs for good, so there is a limit. A gate can be built to it later as to any system.
+
+| Setting | Default | Range |
+|---|---|---|
+| `strategy.driveColonies` | on | |
+| `strategy.driveColonyReach` | 20 ly | 5 to 100 |
+| `strategy.driveColoniesMost` | 8 systems | 0 to 60 |
+
+The Bench has none (`StrategicCommand::PowersAct`).
+
+Status: built.
+
 ## Gaps
 
-| gap | what it should do (concrete enough to code from) | where in the code it would go | size |
-|---|---|---|---|
-| Far systems can never be settled | Let powers found colonies in discovered systems without a gate, by FTL colony ship, so the frontier fills over time | `Systems/GalaxyStreaming`, `Economy/Colonisation.h` | L |
+None from the build list. US-T1241 closed the last.
