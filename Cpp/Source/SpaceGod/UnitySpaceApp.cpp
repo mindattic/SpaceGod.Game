@@ -10,6 +10,7 @@
 #include "Camera/SpaceCamera.h"
 #include "Camera/StarTravel.h"
 #include "Input/InputState.h"
+#include "Input/ControllerWatch.h" // US-T1199
 #include "Input/InputDevice.h"
 #include "Input/MouseFlight.h" // US-T736
 #include "EngineSettings.h"
@@ -517,6 +518,7 @@ namespace SpaceGod
 		if (!pauseMenu->IsOpen && PlayerOptions::PausesOnFocusLoss() && Coop::CoopPeer::Current() == nullptr && !FApp::HasFocus()
 			&& !Tour::ShowcaseTour::Filming() && !DevScene::DevScene::Active())
 			pauseMenu->Open();
+		UpdateControllerLoss(); // US-T1199
 		// The pause menu has the frame: nothing else moves, and the stick and trigger do nothing, until it closes.
 		if (pauseMenu->IsOpen)
 		{
@@ -780,6 +782,38 @@ namespace SpaceGod
 			// (F11) brings the UI back instead of taking keys unseen.
 			(ShowSystemMap ? 1 << 14 : 0) | (ShowLogs ? 1 << 15 : 0) | (ShowDiscoveries ? 1 << 16 : 0) | (ShowEncyclopedia ? 1 << 22 : 0) |
 			(ShowSociety ? 1 << 23 : 0) | (ShowMissions ? 1 << 24 : 0); // US-T1189
+	}
+
+	void UnitySpaceApp::UpdateControllerLoss()
+	{
+		using Input::ControllerWatch;
+		ControllerWatch::Update(Time::unscaledDeltaTime);
+		const char* lost = ControllerWatch::Lost();
+		if (pauseMenu->IsOpen && pauseMenu->LostController != nullptr)
+		{
+			if (lost == nullptr) // back in: play goes on
+			{
+				ShowToast(cs::Cat("The ", pauseMenu->LostController, " is back"));
+				pauseMenu->Close();
+			}
+			controllerLossShown = true;
+			return;
+		}
+		if (controllerLossShown) // the player resumed without it
+		{
+			controllerLossShown = false;
+			ControllerWatch::Forgive();
+			return;
+		}
+		if (lost == nullptr || Tour::ShowcaseTour::Filming() || DevScene::DevScene::Active()) return;
+		if (!pauseMenu->IsOpen && Coop::CoopPeer::Current() == nullptr && PlayerOptions::PausesOnControllerLoss())
+		{
+			pauseMenu->Open();
+			pauseMenu->LostController = lost;
+			return;
+		}
+		ShowToast(cs::Cat("The ", lost, " is unplugged"));
+		ControllerWatch::Forgive();
 	}
 
 	bool UnitySpaceApp::ScreenHasKeys() const

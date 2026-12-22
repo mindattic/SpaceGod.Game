@@ -165,6 +165,14 @@ namespace SpaceGod
 		return value;
 	}
 
+	const cs::Ref<ToggleSetting>& PlayerOptions::PauseOnControllerLoss()
+	{
+		static const cs::Ref<ToggleSetting> value = cs::New<ToggleSetting>("gameplay.pauseOnControllerLoss", Gameplay, "Pause when a controller is unplugged", true,
+			"The gamepad or joystick you are using going away opens the pause menu, and its coming back closes it (single player only: a co-op session runs on and only says so).",
+			"pause controller gamepad joystick hotas disconnect unplugged battery lost");
+		return value;
+	}
+
 	const cs::Ref<ChoiceSetting>& PlayerOptions::Clock()
 	{
 		static const cs::Ref<ChoiceSetting> value = cs::New<ChoiceSetting>("gameplay.clockFormat", Gameplay, "Clock",
@@ -229,7 +237,7 @@ namespace SpaceGod
 
 	void PlayerOptions::Declare()
 	{
-		AutosaveInterval(); AutosaveSlots(); AutosaveOnDock(); AutosaveBeforeJump(); DistanceUnits(); Notices(); ConfirmQuit(); LayoutWithSituation(); CameraShake(); CameraFeel(); CinematicLaunch(); SeatTransition(); FreePossession(); PauseOnFocusLoss(); Clock(); Dates();
+		AutosaveInterval(); AutosaveSlots(); AutosaveOnDock(); AutosaveBeforeJump(); DistanceUnits(); Notices(); ConfirmQuit(); LayoutWithSituation(); CameraShake(); CameraFeel(); CinematicLaunch(); SeatTransition(); FreePossession(); PauseOnFocusLoss(); PauseOnControllerLoss(); Clock(); Dates();
 		UiScale(); TextSize(); HudOpacity(); StancePalette(); ReduceFlashes();
 	}
 
@@ -307,6 +315,8 @@ namespace SpaceGod
 	bool PlayerOptions::PossessesFreely() { return !ScriptedRun() && FreePossession()->Value; }
 
 	bool PlayerOptions::PausesOnFocusLoss() { return !ScriptedRun() && PauseOnFocusLoss()->Value; }
+
+	bool PlayerOptions::PausesOnControllerLoss() { return !ScriptedRun() && PauseOnControllerLoss()->Value; }
 
 	ClockFormat PlayerOptions::ClockMode() { return !ScriptedRun() && Clock()->Index == 1 ? ClockFormat::TwelveHour : ClockFormat::TwentyFourHour; }
 

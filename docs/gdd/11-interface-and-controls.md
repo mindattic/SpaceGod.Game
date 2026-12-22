@@ -91,6 +91,12 @@ invert, inner and outer dead zones and exponent. **Joystick buttons cannot be bo
 Settings > Controls > Key bindings. Three slots per action; keys, mouse buttons and pad inputs; trigger modes Press,
 Hold, Double-tap, Long press. Status: built.
 
+### A controller unplugged
+
+The pad or joystick in use going away opens the pause menu, which says which one is gone. Plugging it back in closes the
+menu and play goes on; Resume goes on without it. In co-op a line says so and the session runs on. A spare that has not
+been used never stops the game. `gameplay.pauseOnControllerLoss`, on by default (`Input/ControllerWatch.*`, US-T1199).
+
 ## 11.5 Key table
 
 From `Input/KeyBindings.cpp`. The number row is shared: a captain's order, hail reply or lane choice; Shift for an
@@ -273,7 +279,7 @@ light, guns, law, missiles, flight).
 
 | Page | Main settings |
 |---|---|
-| Gameplay (`gameplay.`) | autosaveInterval (Off / 2 / 5 / 10 / 15 / 30 min), autosaveSlots (1 / 3 / 5 / 10), autosaveOnDock, autosaveBeforeJump, difficulty, freePossession, pauseOnFocusLoss, confirmQuit, clockFormat, dateOrder, distanceUnits, notices, cinematicLaunch |
+| Gameplay (`gameplay.`) | autosaveInterval (Off / 2 / 5 / 10 / 15 / 30 min), autosaveSlots (1 / 3 / 5 / 10), autosaveOnDock, autosaveBeforeJump, difficulty, freePossession, pauseOnFocusLoss, pauseOnControllerLoss, confirmQuit, clockFormat, dateOrder, distanceUnits, notices, cinematicLaunch |
 | Graphics (`graphics.`) | quality preset, anti-aliasing, resolution scale 50 to 100%, upscaler Spatial / TSR, FOV (flight 60, cockpit 70, free 60, person 70, turret 55), bloom, depth of field, motion blur, lens flares, AO, anisotropy, chromatic aberration, grain, sharpening, vignette, space dust, hardware ray tracing, frame-rate cap, `scale.trueScale`, sky brightness, default sky, nebula resolution |
 | Display (`display.`) | background and menu frame caps, brightness, HDR and peak nits, low latency |
 | Interface | `comms.maxVoices` 1 to 3; `interface.`: crosshair colour and style, hit markers, off-screen indicators, safe zone, show FPS, target labels, velocity marker angle, wing comms menu time; `radio.`: chatterDensity, minPriority, subtitles |
@@ -283,8 +289,7 @@ light, guns, law, missiles, flight).
 
 ## 11.8 Not present
 
-No photo mode. No localisation: all text is English literals in code. No in-game handling of a gamepad or joystick
-being unplugged. No loading screen.
+No photo mode. No localisation: all text is English literals in code. No loading screen.
 
 ## Gaps
 
@@ -292,6 +297,5 @@ being unplugged. No loading screen.
 |---|---|---|---|
 | Joystick buttons and hats | Read buttons and hats; let them be bound in any slot with trigger modes | `Input/Joystick.h`, `JoystickDevice`, `Input/KeyBindings.cpp` | M |
 | Loading screen and title screen | A screen over start-up, New Game, load and shader warm-up, so no hitch or black frame shows (US-T993) | `Game/`, `Config/DefaultEngine.ini` | M |
-| Controller disconnect | Detect a lost pad or stick, pause and say so, resume on reconnect | `Input/Gamepad.h`, `Input/Joystick.h` | S |
 | Localisation | Move UI and help strings to string tables; a language setting | `UI/`, `SpaceGodCore/GameManual.cpp` | L |
 | Photo mode | Free camera with the HUD off, time frozen, FOV, roll, depth of field, a screenshot key that needs no `-capture` | new `UI/PhotoMode`, `Camera/` | M |

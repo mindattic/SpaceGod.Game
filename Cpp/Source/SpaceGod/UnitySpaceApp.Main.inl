@@ -296,6 +296,10 @@ public:
 	/// missions on offer with their briefings, and the newest debriefing.</summary>
 	bool ShowMissions = false;
 
+	/// <summary>US-T1199: the pad or joystick in use unplugged opens the pause menu, and back in closes it.</summary>
+	void UpdateControllerLoss();
+	bool controllerLossShown = false;
+
 	/// <summary>The player's fleet and property (F10): buy hulls and property, hire captains, give standing orders, read the books.</summary>
 	bool ShowFleet = false;
 

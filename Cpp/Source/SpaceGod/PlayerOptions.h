@@ -62,6 +62,8 @@ namespace SpaceGod
 		static const cs::Ref<Core::ToggleSetting>& FreePossession();
 		/// US-T555: the pause menu opens when the window loses focus, outside co-op. Off by default.
 		static const cs::Ref<Core::ToggleSetting>& PauseOnFocusLoss();
+		/// US-T1199: the pause menu opens when the pad or joystick in use is unplugged, outside co-op. On by default.
+		static const cs::Ref<Core::ToggleSetting>& PauseOnControllerLoss();
 		/// US-T617: times of day in 24-hour (as always) or 12-hour form.
 		static const cs::Ref<Core::ChoiceSetting>& Clock();
 		/// US-T617: dates as year-month-day (as always), day/month/year or month/day/year.
@@ -130,6 +132,8 @@ namespace SpaceGod
 		static bool PossessesFreely();
 		/// Pause when the window loses focus is on (never in a scripted run).
 		static bool PausesOnFocusLoss();
+		/// US-T1199: Pause when a controller is unplugged is on (never in a scripted run).
+		static bool PausesOnControllerLoss();
 
 		/// US-T617: Clock and Date order (24-hour, year-month-day in a scripted run).
 		static Core::ClockFormat ClockMode();

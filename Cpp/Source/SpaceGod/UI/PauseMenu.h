@@ -126,6 +126,10 @@ namespace SpaceGod::UI
 		/// C#: public bool IsOpen { get; private set; }
 		bool IsOpen = false;
 
+		/// US-T1199: the controller whose loss opened the menu ("gamepad", "joystick"; null: the player did): the first page
+		/// says so, and the app closes the menu when it is back.
+		const char* LostController = nullptr;
+
 	private:
 		/// Opened on Settings by itself (from the main menu): backing out of Settings closes it.
 		bool settingsOnly = false;

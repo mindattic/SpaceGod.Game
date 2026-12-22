@@ -58,6 +58,7 @@ namespace SpaceGod::UI
 		captureSwallow = false; // US-T437
 		UnityCompat::GuiPadNav::Hold = false;
 		IsOpen = false;
+		LostController = nullptr; // US-T1199
 		Time::timeScale = timeScaleBefore;
 	}
 
@@ -231,6 +232,16 @@ namespace SpaceGod::UI
 		GUI::Box(r, GUIContent::none(), panel);
 		GUI::Label(Rect(r.x + 20, r.y + 14, w - 40, 22), "PAUSED", title);
 		GUI::Label(Rect(r.x + 20, r.y + 38, w - 40, 18), "Every system stands still  ·  Esc to resume", small);
+		if (LostController != nullptr) // US-T1199
+		{
+			auto lost = Rect(r.x, r.y - 58, w, 50);
+			GUI::Box(lost, GUIContent::none(), panel);
+			auto old = GUI::contentColor;
+			GUI::contentColor = UiStyle::Warning;
+			GUI::Label(Rect(lost.x + 20, lost.y + 6, w - 40, 18), cs::Cat("The ", LostController, " is unplugged"), text);
+			GUI::contentColor = old;
+			GUI::Label(Rect(lost.x + 20, lost.y + 27, w - 40, 18), "Plug it in to go on, or Resume without it", small);
+		}
 		const float y = r.y + 70;
 		for (int i = 0; i < MainCount; i++)
 		{
