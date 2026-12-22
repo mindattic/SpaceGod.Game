@@ -56,6 +56,7 @@
 #include "Session/ISession.h"
 #include "Session/LocalSession.h"
 #include "Session/SessionEvents.h"
+#include "Settings/GameSetting.h"
 #include "Ships.h"
 #include "SimClock.h"
 #include "Systems/Galaxy.h"
@@ -651,6 +652,7 @@ namespace SpaceGod
 		float keepT = scaleT;
 		double keepBlend = Scale()->Blend();
 		coopHelmSeat = helm;
+		coopHelmView = Coop::HelmView(); // US-T1263: alike on every peer until the helm's next frame
 		coopEverywhere++;
 		coopShared++;
 		try
@@ -1087,6 +1089,7 @@ namespace SpaceGod
 		p.Selected = CoopTargetKey(Selected);
 		p.Hovered = CoopTargetKey(Hovered);
 		p.UpFrame = SpaceCamera->UpFrame;
+		p.View = { Scale()->Blend(), Scale()->SeatZoom(), ScaleModel::TrueScale()->Value };
 		return p;
 	}
 
@@ -1099,6 +1102,29 @@ namespace SpaceGod
 		rec.Entries.push_back(cs::Cat("pi ", Wire::I(coopHelmSeat), " ", text));
 		coopPilotFrame = Coop::PilotFrame::Read(text); // the same numbers the clients read
 		CoopPilotFrames++;
+	}
+
+	UnitySpaceApp::HelmScale::HelmScale(UnitySpaceApp& on)
+		: app(on), blend(on.Scale()->Blend()), zoom(on.Scale()->SeatZoom()), shared(CoopPeer::Current() != nullptr)
+	{
+		if (!shared) return;
+		app.helmScaled++;
+		Put(app.coopHelmView.Blend, app.coopHelmView.Zoom);
+	}
+
+	UnitySpaceApp::HelmScale::~HelmScale()
+	{
+		if (!shared) return;
+		app.helmScaled--;
+		Put(blend, zoom);
+	}
+
+	void UnitySpaceApp::HelmScale::Put(double toBlend, double toZoom)
+	{
+		app.Scale()->SetSeatZoom(toZoom);
+		if (app.Scale()->Blend() == toBlend) return; // the worlds are laid out by the blend alone
+		app.Scale()->SetBlend(toBlend);
+		app.Scale()->Layout(app.Ephemeris(), app.bodyScene);
 	}
 
 	void UnitySpaceApp::CoopUpdatePiloting(float dt)
@@ -1122,6 +1148,7 @@ namespace SpaceGod
 		auto eye = SpaceCamera->PilotEye;
 		frame.ApplyTo(Input, [](float y) { return Cameras::SpaceCamera::LookY(y); });
 		coopPanelOverride = frame.PanelOpen;
+		coopHelmView = frame.View;
 		CoopLookSensitivity = coopHelmSeat >= 0 ? frame.Sensitivity : std::numeric_limits<float>::quiet_NaN();
 		CoopUpFrame = frame.UpFrame;
 		Target flownSelected = Selected = CoopResolveTarget(frame.Selected);

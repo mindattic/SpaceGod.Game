@@ -29,6 +29,7 @@
 #include "UI/Hud.h"
 #include "UI/Icons.h"
 #include "UnityCompat/UnityRuntime.h"
+#include "Views/StructureViews.h"
 #include "World.h"
 
 #include <cmath>
@@ -638,6 +639,7 @@ namespace SpaceGod
 
 	void UnitySpaceApp::RebaseCruiseFrame()
 	{
+		HelmScale atHelm(*this); // US-T1263: which world the hull is measured from, the same on every peer
 		auto helio = Ephemeris()->Helio(pilotFrameBody) + pilotOffsetKm();
 		int frame = pilotFrameBody;
 		while (frame >= 0 && (*Catalog())[frame]->ParentIndex >= 0 && !CruiseHolds(frame, helio)) frame = (*Catalog())[frame]->ParentIndex;
@@ -661,6 +663,14 @@ namespace SpaceGod
 
 	DVec3 UnitySpaceApp::PilotedScene()
 	{
+		// US-T1263: docked, it is drawn in its berth at this player's own scale, whichever scale the helm docked it at.
+		if (DockedStation != nullptr && DockedShip != nullptr && DockedShip == World()->PilotedShip && Structures != nullptr
+			&& !DockedStation->AtLagrange() && DockedStation->Body == pilotFrameBody)
+		{
+			DVec3 berth;
+			Quaternion moored;
+			if (Structures->BerthPose(DockedStation, DockedBerth, DockLength(DockedShip), berth, moored)) return berth;
+		}
 		auto def = (*Catalog())[pilotFrameBody];
 		auto off = pilotOffsetKm();
 		if (off.Length() <= ScaleModel::NeighbourhoodKm(def)) return bodyScene[pilotFrameBody] + Scale()->LocalOffset(def, off);

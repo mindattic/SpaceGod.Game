@@ -149,6 +149,9 @@ namespace SpaceGod::Core
 		/// catalog length. Pass it to <see cref="ShipLength"/> and <see cref="GameplayShipLength"/> for a hull's drawing.</summary>
 		static double DrawnLengthKm(const cs::Ref<Ship>& ship);
 
+		/// <summary>US-T1263: the same with true-scale hulls on or off as given, whatever this machine's own setting.</summary>
+		static double DrawnLengthKm(const cs::Ref<Ship>& ship, bool trueScale);
+
 		/// <summary>US-T715: <see cref="DrawnLengthKm"/> for a battle unit: a ship unit's hull at its drawn length; platforms,
 		/// forts and launched craft (already at their real size) at their own.</summary>
 		static double DrawnLengthKm(const cs::Ref<BattleUnit>& unit);

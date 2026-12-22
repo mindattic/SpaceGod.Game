@@ -25,6 +25,7 @@
 #include "Infrastructure/Infrastructure.h"
 #include "OrbitalElements.h"
 #include "ScaleModel.h"
+#include "ShipLod.h"
 #include "SimClock.h"
 #include "Views/StructureViews.h"
 #include "Economy/Economy.h"
@@ -275,7 +276,8 @@ namespace SpaceGod
 		if (station->AtLagrange() || station->Orbit == nullptr || station->Body != pilotFrameBody) return;
 		Core::DVec3 scene;
 		Quaternion rotation;
-		if (!Structures->BerthPose(station, DockedBerth, ShipDisplayLength(ship), scene, rotation)) return;
+		HelmScale atHelm(*this); // US-T1263
+		if (!Structures->BerthPose(station, DockedBerth, DockLength(ship), scene, rotation)) return;
 		double jd = Clock->Jd;
 		Core::DVec3 km;
 		if (!SceneToFrameKm(station->Body, scene, station->Orbit->OffsetAt(jd), km)) return;
@@ -299,6 +301,12 @@ namespace SpaceGod
 		// Its orbital velocity, from its orbit a minute either side.
 		const double dt = 60.0 / 86400.0;
 		return (station->Orbit->OffsetAt(jd + dt) - station->Orbit->OffsetAt(jd - dt)) / (2 * 60.0);
+	}
+
+	double UnitySpaceApp::DockLength(const cs::Ref<Ship>& ship)
+	{
+		bool real = helmScaled > 0 ? coopHelmView.TrueHulls : ScaleModel::TrueScale()->Value;
+		return Scale()->ShipLength(ScaleModel::DrawnLengthKm(ship, real)) * ShipLod::ExtentFactor(ship);
 	}
 
 	double UnitySpaceApp::DrawnKm(int body, Core::DVec3 a, Core::DVec3 b)
@@ -346,6 +354,7 @@ namespace SpaceGod
 		why = cs::String();
 		if (port != nullptr && port == LandedAt()) return true; // US-T1230: down on its pad, whatever it has in orbit
 		if (port == nullptr || !NearPort(port)) { why = "out of range"; return false; }
+		HelmScale atHelm(*this); // US-T1263
 		auto infra = World()->Infrastructure;
 		Core::DVec3 km, velocity;
 		double off = 0;
@@ -431,6 +440,7 @@ namespace SpaceGod
 		if (PilotStunSeconds() > 0) { StopDockApproach("the drives are knocked out"); return; }
 		if (Input.Move.sqrMagnitude() > 0.0025f || Input.Boost) { StopDockApproach("you have the helm"); return; }
 		if (dt <= 0) return;
+		HelmScale atHelm(*this); // US-T1263
 
 		// Where it is bound this frame, and which way it is to lie there: off the end of the berth first, then into it.
 		int body = port->Body;
@@ -443,7 +453,7 @@ namespace SpaceGod
 		if (orbiting && Structures != nullptr)
 		{
 			int berth = -1;
-			double length = ShipDisplayLength(ship);
+			double length = DockLength(ship);
 			Core::DVec3 scene;
 			Quaternion rotation;
 			auto infra = World()->Infrastructure;

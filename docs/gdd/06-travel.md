@@ -190,6 +190,7 @@ Capital ships that break off a battle spool an escape jump; damage to the drive 
   burns reaction mass and needs a working drive. A port with nothing in orbit takes a hull near its world at orbital speed.
 - `docking.approachPace` (2.5 s) and `docking.berthingSpeed` (0.4 km/s) set how fast the approach goes.
 - In co-op the whole party docks: the port screen opens for the player at the helm, and for the others on Shift+M (US-T1260).
+  The hull is docked at the scale the helm's player sees, and each player sees it in its berth at their own (US-T1263).
 - A docked hull burns nothing. A save keeps it docked, in the same berth (US-T1213). A save made on the way in, or in line,
   takes the approach up again.
 - A station has four piers with a berth every 0.75 km. Lengths: habitat 9 km, gateway 10, shipyard 8, depot 6,

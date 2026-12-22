@@ -25,9 +25,17 @@ namespace SpaceGod::Coop
 		bool operator==(const PilotValue& o) const { return B == o.B && I == o.I && F[0] == o.F[0] && F[1] == o.F[1] && F[2] == o.F[2]; }
 	};
 
+	/// US-T1263: the scale the helm's holder sees the world at: the blend (0 realistic, 1 gameplay), its seat's zoom and whether
+	/// hulls are drawn at their true length. A berth is where the station is drawn, so every peer docks the hull at this one.
+	struct HelmView
+	{
+		double Blend = 1, Zoom = 1;
+		bool TrueHulls = true;
+	};
+
 	/// One frame of the helm holder's hands, as the pilot loop reads them: every carried field of InputState, plus what of
 	/// the holder's own machine the loop reads besides the keys: its look sensitivity, whether a click panel had the
-	/// mouse, what it had selected and hovered, and its camera's up frame.
+	/// mouse, what it had selected and hovered, its camera's up frame, and its scale.
 	class PilotFrame
 	{
 	public:
@@ -36,6 +44,7 @@ namespace SpaceGod::Coop
 		bool PanelOpen = false;
 		cs::String Selected = "n", Hovered = "n";
 		Quaternion UpFrame = Quaternion::identity();
+		HelmView View;
 
 		/// A frame of nothing pressed (what the helm flies on until its holder's first message).
 		static PilotFrame Idle();

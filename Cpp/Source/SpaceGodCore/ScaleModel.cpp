@@ -69,9 +69,11 @@ namespace SpaceGod::Core
 		return m > 0 ? m : CombatSpec::Of(cls)->LengthKm * 1000.0;
 	}
 
-	double ScaleModel::DrawnLengthKm(const cs::Ref<Ship>& ship)
+	double ScaleModel::DrawnLengthKm(const cs::Ref<Ship>& ship) { return DrawnLengthKm(ship, TrueScale()->Value); }
+
+	double ScaleModel::DrawnLengthKm(const cs::Ref<Ship>& ship, bool trueScale)
 	{
-		double m = TrueScale()->Value && ship->Spec != nullptr ? RealLengthM(ship->Spec->Class) : 0;
+		double m = trueScale && ship->Spec != nullptr ? RealLengthM(ship->Spec->Class) : 0;
 		return m > 0 ? m / 1000.0 : ship->LengthKm();
 	}
 

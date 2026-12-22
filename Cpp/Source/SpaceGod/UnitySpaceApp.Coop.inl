@@ -142,6 +142,26 @@ private:
 	int coopMuteToasts = 0;
 	/// This frame's hands at the helm (the holder's), from the frame's "pi" entry.
 	std::optional<Coop::PilotFrame> coopPilotFrame;
+	/// US-T1263: the scale of the last helm frame flown (its holder's), on every peer.
+	Coop::HelmView coopHelmView;
+	int helmScaled = 0;
+	/// US-T1263: while it stands, the scale model is the helm holder's, so what is worked out from where things are drawn (a
+	/// berth, the way into it) is the same true km on every peer. Nothing in single-player.
+	class HelmScale
+	{
+	public:
+		explicit HelmScale(UnitySpaceApp& on);
+		~HelmScale();
+		HelmScale(const HelmScale&) = delete;
+		HelmScale& operator=(const HelmScale&) = delete;
+	private:
+		void Put(double toBlend, double toZoom);
+		UnitySpaceApp& app;
+		double blend, zoom;
+		bool shared;
+	};
+	/// The length a hull is drawn at from nose to tail with what it tows, in the scale model as it stands (scene).
+	double DockLength(const cs::Ref<Core::Ship>& ship);
 	std::optional<bool> coopPanelOverride;
 	long long coopKeyTick = -1;
 	static inline float CoopLookSensitivity = std::numeric_limits<float>::quiet_NaN();

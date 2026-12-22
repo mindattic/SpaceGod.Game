@@ -126,6 +126,7 @@ namespace SpaceGod::Coop
 			to.Selected = from.Selected;
 			to.Hovered = from.Hovered;
 			to.UpFrame = from.UpFrame;
+			to.View = from.View;
 		}
 	}
 
@@ -231,7 +232,8 @@ namespace SpaceGod::Coop
 		cs::String s;
 		s.reserve(512);
 		s += cs::Cat(Wire::F(Sensitivity), " ", PanelOpen ? "1" : "0", " ", Esc(Selected), " ", Esc(Hovered), " ",
-			Wire::F(UpFrame.x), ",", Wire::F(UpFrame.y), ",", Wire::F(UpFrame.z), ",", Wire::F(UpFrame.w));
+			Wire::F(UpFrame.x), ",", Wire::F(UpFrame.y), ",", Wire::F(UpFrame.z), ",", Wire::F(UpFrame.w), " ",
+			Wire::D(View.Blend), ",", Wire::D(View.Zoom), ",", View.TrueHulls ? "1" : "0");
 		const auto& fields = Fields();
 		for (size_t i = 0; i < fields.size(); i++)
 		{
@@ -253,8 +255,8 @@ namespace SpaceGod::Coop
 	{
 		const auto& fields = Fields();
 		auto f = Wire::Split(text, ' ');
-		if (f.size() != 5 + fields.size())
-			throw std::runtime_error(cs::Cat("pilot frame has ", static_cast<int>(f.size()), " fields, ", static_cast<int>(5 + fields.size()), " expected"));
+		if (f.size() != 6 + fields.size())
+			throw std::runtime_error(cs::Cat("pilot frame has ", static_cast<int>(f.size()), " fields, ", static_cast<int>(6 + fields.size()), " expected"));
 		PilotFrame p;
 		p.Sensitivity = Wire::ParseF(f[0]);
 		p.PanelOpen = f[1] == "1";
@@ -262,9 +264,13 @@ namespace SpaceGod::Coop
 		p.Hovered = Unesc(f[3]);
 		auto q = Wire::Split(f[4], ',');
 		p.UpFrame = Quaternion(Wire::ParseF(q.at(0)), Wire::ParseF(q.at(1)), Wire::ParseF(q.at(2)), Wire::ParseF(q.at(3)));
+		auto view = Wire::Split(f[5], ',');
+		p.View.Blend = Wire::ParseD(view.at(0));
+		p.View.Zoom = Wire::ParseD(view.at(1));
+		p.View.TrueHulls = view.at(2) == "1";
 		for (size_t i = 0; i < fields.size(); i++)
 		{
-			const cs::String& s = f[5 + i];
+			const cs::String& s = f[6 + i];
 			PilotValue v;
 			switch (fields[i].Type)
 			{

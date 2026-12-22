@@ -65,7 +65,7 @@ namespace SpaceGod
 			if (i < berthStation->Berthed.Count() && berthStation->Berthed[i] != nullptr && berthStation->Berthed[i] != ship) continue;
 			DVec3 scene;
 			Quaternion turn;
-			if (!Structures->BerthPose(berthStation, i, ShipDisplayLength(ship), scene, turn)) continue;
+			if (!Structures->BerthPose(berthStation, i, DockLength(ship), scene, turn)) continue;
 			double d = (scene - here).Length();
 			// The one it is lined up on keeps it unless another is plainly nearer.
 			if (i == berthSlot) d *= 0.7;
@@ -91,6 +91,7 @@ namespace SpaceGod
 			DropBerthGuide();
 			return false;
 		}
+		HelmScale atHelm(*this); // US-T1263
 		double jd = Clock->Jd;
 		if (berthStation != nullptr && (berthStation->Body != pilotFrameBody || berthStation->Fighting || berthStation->BerthCount() <= 0
 			|| (berthStation->OffsetAt(jd) - pilotOffsetKm()).Length() > reach * BerthGuide::LetGo + 200)) DropBerthGuide();
@@ -126,7 +127,7 @@ namespace SpaceGod
 		BerthGates.Clear();
 		DVec3 slot;
 		Quaternion turn;
-		if (berthSlot < 0 || !Structures->BerthPose(berthStation, berthSlot, ShipDisplayLength(ship), slot, turn))
+		if (berthSlot < 0 || !Structures->BerthPose(berthStation, berthSlot, DockLength(ship), slot, turn))
 		{
 			BerthLine = cs::Cat(berthStation->Name, "   every berth is taken: hold here");
 			return true;
