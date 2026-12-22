@@ -72,13 +72,17 @@ Status: built.
 
 For the player: the real neighbourhood out to 100 ly, charted or waiting to be discovered.
 
-- About 100 catalogue stars are compiled in (`Systems/CatalogueStars.cpp`, `ChartedToLy` 100, U.SPC-T454). Each claims 20
-  ly (`RadiusLy`), with 3 ly clear. Each is built as a star and a habitat. Their known planets are not modelled.
+- About 100 catalogue stars are compiled in (`Systems/CatalogueStars.cpp`, `ChartedToLy` 100, U.SPC-T454). The sphere
+  within 20 ly (`RadiusLy`) and 3 ly round each star are kept clear of invented ones. Each is built as a star, its confirmed
+  planets and a habitat.
+- 77 confirmed planets round 33 of those stars (US-T1240, `Systems/CataloguePlanets.cpp`), with the NASA Exoplanet Archive's
+  orbits, masses and radii as read on 22 December 2026. Planets the archive calls controversial are left out, and so are
+  those of Gliese 667 C, whose star is not modelled. Their moons are made up (9.5): none has been seen.
 - Stars within 21 ly are known from the start (`StarDiscovery::KnownToLy`). Farther ones are discovered when a lookout
   comes within `simulation.discoveryRangeLy` (7 ly, 1 to 20). The first find by the player's hull is survey data.
 - Void stations join real stars by legs of at most 7 ly with 1 ly clear (`VoidStations`).
 
-Status: partly built.
+Status: built.
 
 ## 9.5 Procedural systems
 
@@ -262,6 +266,5 @@ Status: built.
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| Catalogue stars lack their known planets | A compiled table of confirmed exoplanets per catalogue star, built instead of a bare star and habitat | `Systems/CatalogueStars.cpp` | M |
 | Far systems can never be settled | Let powers found colonies in discovered systems without a gate, by FTL colony ship, so the frontier fills over time | `Systems/GalaxyStreaming`, `Economy/Colonisation.h` | L |
 | Relics end at a sale | A set of relic chains: pieces from several sites combine into a story and a reward (drive, sensor or weapon part) | `Systems/Relics.h`, `DiscoveryLog` | M |

@@ -173,7 +173,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1237 | A technology tree | [7](gdd/07-expansion-and-civilisation.md) | L | Named technologies with prerequisites, each changing a real number |
 | US-T1238 | Terraforming | [7](gdd/07-expansion-and-civilisation.md) | L | A long project that makes a world more livable, and shows it |
 | US-T1239 | Moons beyond Sol (built) | [9](gdd/09-galaxy-and-frontier.md) | M | Planets of other systems have moons with real orbits |
-| US-T1240 | Known planets round real stars | [9](gdd/09-galaxy-and-frontier.md) | M | Catalogue stars carry their confirmed planets |
+| US-T1240 | Known planets round real stars (built) | [9](gdd/09-galaxy-and-frontier.md) | M | Catalogue stars carry their confirmed planets |
 | US-T1241 | Colonies beyond the gates | [9](gdd/09-galaxy-and-frontier.md) | L | Powers settle discovered systems by colony ship, so the frontier fills |
 | US-T1242 | Relic chains | [9](gdd/09-galaxy-and-frontier.md) | M | Pieces from several sites make a story and a reward |
 | US-T1243 | Radio lines can come from the lore library (built) | [8](gdd/08-lore.md) | S | Chatter reads a bark pool by situation and faction, falling back to the built-in lines |

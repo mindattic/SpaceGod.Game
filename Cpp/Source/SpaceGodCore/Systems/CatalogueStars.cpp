@@ -1,9 +1,11 @@
 // Port of Assets/UnitySpace/Core/Systems/CatalogueStars.cs (US-T17).
 
 #include "Systems/CatalogueStars.h"
+#include "Systems/CataloguePlanets.h"
 #include "Systems/Galaxy.h"
 #include "Systems/StarSystemSpec.h"
 #include "Systems/FrontierSystems.h"
+#include "Systems/ProceduralSystems.h"
 
 namespace SpaceGod::Core
 {
@@ -195,7 +197,6 @@ namespace SpaceGod::Core
 
 	cs::Ref<SystemSpec> CatalogueStars::Define(const cs::Ref<StarEntry>& star, int seed)
 	{
-		(void)seed;
 		cs::Ref<StarEntry> row = nullptr;
 		for (const auto& s : Stars())
 			if (cs::Strings::EqualsOrdinalIgnoreCase(s->Name, star->Name)) row = s;
@@ -210,10 +211,23 @@ namespace SpaceGod::Core
 		spec->RotationDays = row->TeffK > 7000 ? 1 : 30;
 		spec->Summary = cs::Cat(row->Name, (!aka.empty() ? " (" + aka + ")" : cs::String()), ", a real star ", Ly(row), " light-years from the Sun (", row->Spectral, ").") +
 			(estimated ? " Mass, radius and luminosity estimated from its temperature as a main-sequence star." : "") +
-			" Rotation assumed; any known planets are not modelled yet.";
-		return SystemSources::LoneStar(row, spec, row->Tag == "landmark"
+			" Rotation assumed.";
+		const auto planets = CataloguePlanets::Of(spec);
+		const cs::String known = planets.Count() == 0 ? cs::String() : cs::Cat(" ", planets.Count(), planets.Count() == 1 ? " planet is known." : " planets are known.");
+		auto system = SystemSources::LoneStar(row, spec, cs::Cat(row->Tag == "landmark"
 			? cs::Cat(row->Name, ", one of the bright stars of Earth's sky, ", Ly(row), " light-years out.")
-			: cs::Cat("A real star ", Ly(row), " light-years from the Sun, empty until a gate or a ship reaches it."));
+			: cs::Cat("A real star ", Ly(row), " light-years from the Sun, empty until a gate or a ship reaches it."), known));
+		for (const auto& p : planets)
+		{
+			system->Planets.Add(p);
+			// One plane for the system: a planet whose tilt is not measured lies with those whose is.
+			if (!cs::Double::IsNaN(p->IDeg)) system->ReferenceIDeg = p->IDeg;
+		}
+		// US-T1239: no moon of any of them has been seen, but giants without moons would be the stranger guess.
+		uint64_t nameSeed = 0xCBF29CE484222325ull;
+		for (unsigned char c : row->Name) nameSeed = (nameSeed ^ c) * 0x100000001B3ull;
+		ProceduralSystems::AddMoons(*system, SeededRandom::Mix(seed, nameSeed, 1239));
+		return system;
 	}
 
 	cs::String CatalogueStars::Ly(const cs::Ref<StarEntry>& e) { return cs::Fmt(e->PositionLy.Length(), "0.0"); }

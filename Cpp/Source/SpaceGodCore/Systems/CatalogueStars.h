@@ -22,8 +22,8 @@ namespace SpaceGod::Core
 	/// The list is far from every star out there (some 14,000 systems lie within 100 ly, most of them faint red dwarfs):
 	/// it is the notable ones, and more can be added here as rows. Positions are the chart's, for 1 January 2027 (Gaia DR3
 	/// and Hipparcos), listed with the rest of each star's values in Systems/SOURCES.md. A star without a mass in its row
-	/// has one estimated from its temperature as if it were on the main sequence, and says so. Known planets of these stars
-	/// are not modelled yet: each is built as its star, with the habitat orbit settlers would use.
+	/// has one estimated from its temperature as if it were on the main sequence, and says so. Each is built as
+	/// its star, its confirmed planets (US-T1240, <see cref="CataloguePlanets"/>) and the habitat orbit settlers would use.
 	/// </summary>
 	// The rows are compiled in (Beyond), as in the C#: nothing is read from docs/nearest_stars_2027.csv at run time.
 	class SPACEGODCORE_API CatalogueStars final : public SystemSource
