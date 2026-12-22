@@ -79,7 +79,7 @@ Every effect is drawing only; the simulation never reads it.
 | Engine flame and clouds | hot drive-blue at birth cooling to pale vapour; fighter 0.9 s, capital 3.0 s; curving trails | `HullThrusters`, `WorldFx`, `M_Smoke` (US-T447) |
 | RCS and retros | small cold white puffs | `HullThrusters`, `WorldFx` |
 | Boost, cruise engage | kick ring and flash; stern shock ring | `WorldFx` |
-| Venting and breaches | gas and fire from holes; wrecks smoke | `ShipView`, `WorldFx` |
+| Venting and breaches | gas and fire from holes, each following the bow or stern it is in when a hull splits (US-T1201); wrecks smoke | `ShipView`, `WorldFx` |
 | Laser | faction-tinted beam sweeping on in the first 30% of its 0.22 s (0.35 s heavy), scorch on hit | `BattleFx` |
 | Railgun | thin near-white streak, 0.16 s | `BattleFx` |
 | Tachyon lance | whole violet-white line at once, 0.6 s | `BattleFx::DrawLance` |
@@ -138,4 +138,3 @@ single-frame hitches over 1 s. **The target is not met.**
 | Fight frame rate | Hold 30 fps at minimum (16.7 ms preferred) in the five-carrier fight at both scales; remove the second-long hitches; record the top costs (US-T896) | `Views/FighterViews`, `BattleFx`, `WorldFx`, sim profile | L |
 | Effects missing on other hulls | Show cruise engage and drive flashes for AI hulls, not only the helm's | `UnitySpaceApp.Effects.*`, `WorldFx` | S |
 | Hardpoints still procedural | Fit hangar bay doors and spinal guns from kit parts when the pack is there | `Rendering/UscKit.cpp` | S |
-| Vents on split wrecks | Move breach vents with the drifting bow and stern | `Views/ShipView` (`Vents`) | S |

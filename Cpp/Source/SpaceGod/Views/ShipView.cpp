@@ -764,7 +764,13 @@ namespace SpaceGod::Views
 	{
 		if (!visible) return;
 		for (const auto& g : breaches)
-			if (g->R && g->R->enabled && g->T) out.Add(g->T->localPosition);
+			if (g->R && g->R->enabled && g->T)
+			{
+				// US-T1201: each breach rides the bow or the stern it is in, which a wreck's halves carry off and tumble.
+				auto section = SectionFor(g->T->localPosition.z);
+				if (!section->gameObject()->activeSelf) continue;
+				out.Add(section->localPosition + section->localRotation * g->T->localPosition);
+			}
 	}
 
 	int ShipView::MainThrusters() const { return thrusters ? thrusters->MainCount() : 0; }
