@@ -841,7 +841,7 @@ namespace SpaceGod
 			if (ShowSystemMap) ShowGalaxyMap = false;
 		}
 		if (i.HailPolity) HailPolity();
-		// At the helm X rolls the hull (Z/X): the news feed would free the cursor and take the stick and guns.
+		// Not at the helm: the news feed would free the cursor and take the stick and guns.
 		if (i.ToggleNews && !AtControls()) ShowNews = !ShowNews;
 		if (i.ToggleSpawn) ShowSpawn = !ShowSpawn;
 		// Shift+V: the practice fighter at the camera, the player at its helm (U.SPC-T601).

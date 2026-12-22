@@ -293,4 +293,3 @@ being unplugged. No loading screen.
 | Controller disconnect | Detect a lost pad or stick, pause and say so, resume on reconnect | `Input/Gamepad.h`, `Input/Joystick.h` | S |
 | Localisation | Move UI and help strings to string tables; a language setting | `UI/`, `SpaceGodCore/GameManual.cpp` | L |
 | Photo mode | Free camera with the HUD off, time frozen, FOV, roll, depth of field, a screenshot key that needs no `-capture` | new `UI/PhotoMode`, `Camera/` | M |
-| Stale HUD-mode description | Say Z is match speed, not roll left | `Input/KeyBindings.cpp:240` | S |

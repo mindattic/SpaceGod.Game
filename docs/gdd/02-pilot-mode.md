@@ -11,6 +11,7 @@ a satellite. How the god takes a seat is chapter 01, 1.5. Weapons and damage are
 
 ## 2.1 Seats
 
+The helm's and cockpit's panels name roll, match speed, drift and flip as they are bound now (`KeyNames.h`, US-T1188).
 Every seat is an `IEmbodiable` (`SpaceGodCore/Embodiment/Embodiment.h`). Each shows its own keys in a role panel
 (`EmbodimentRoles.cpp`).
 
@@ -307,5 +308,3 @@ Self-destruct fuses: small craft 5 s, light hull 8 s, capital 15 s, station 20 s
 | Saved docked state | Berth survives save and load; undock places the ship at the berth | `Infrastructure::RequestBerth`, persistence registrations | M |
 | Planetary landing and takeoff | Approach a surface port, land, trade, lift off; view from outside only | `Combat/PilotFlight.*`, `ShipPhase::Landed`, port screen | L |
 | Satellite actions | Give the seat a job: sensor sweep that reveals contacts, relay, or jam | `Embodiment/SatelliteSeat.cpp`, `Sensors/` | M |
-| Stale role panel keys | Helm and cockpit panels must say roll is `Ctrl+A/D`, not `Z/X` | `Embodiment/EmbodimentRoles.cpp:69,107` | S |
-| Stale drift help | Say `Left Alt`, not `R` | `SpaceGod/Input/DriftKey.cpp:14` | S |

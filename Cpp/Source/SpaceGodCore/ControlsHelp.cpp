@@ -25,7 +25,7 @@ namespace SpaceGod::Core
 				L(",  .  or  -  =  or  numpad -  +", "time warp slower / faster; below real time, slow motion (1/2, 1/4, 1/10, 1/30)"), // US-T166
 				L("T", "time back to the game's start"),
 				L("G  or  `", "toggle GAMEPLAY / REALISTIC scale"),
-				L("R", "auto-reorient on / off (keep this system's plane level); at a fighter's controls, held, R is drift"),
+				L("R", "auto-reorient on / off (keep this system's plane level); at the controls R is the target key: a tap locks, held it picks a subsystem"),
 				L("O", "orbits"),
 				L("L", "labels"),
 				L("Shift+L", "recovered logs: the ship logs and station records you have found, to read (Up / Down a log, Left / Right a page)"), // US-T261
@@ -47,16 +47,17 @@ namespace SpaceGod::Core
 				L("Mouse", "steer"),
 				L("W / S", "thrust"),
 				L("A / D  Q / E", "strafe"),
-				L("Z / X", "roll"),
+				L("Ctrl+A / Ctrl+D", "roll"),
+				L("Z", "match speed: the throttle set to the locked target's speed"),
 				L("F", "flight assist: on, the thrusters cancel drift and it flies where it points; off, true Newtonian: it keeps its momentum, the hull turns free of its track, W/S are raw thrust (S the retros, braking without a flip) and the HUD shows what stopping costs"),
-				L("Alt (hold)", "flip: swing the nose onto the retrograde, then W burns the speed off (a turn and burn); let go and the stick has the nose again"),
+				L("Right Alt (hold)", "flip: swing the nose onto the retrograde, then W burns the speed off (a turn and burn); let go and the stick has the nose again"),
 				More("every fighter (and a launched craft's seat) is pulled by a string: the camera looks where the mouse puts it and the hull chases it; two reticles, the crosshair where you aim and the nose's boresight swinging over to meet it; the guns converge on the crosshair as far as they gimbal"),
 				More("light fighters, interceptors: the string is slack, the view swings anywhere at once (a full 180, to look behind) and the hull whips round after it, the harder the further it has to go"),
 				L("Shift + A/D Q/E", "light fighters, interceptors: a lateral boost, a hard sideways dash on the afterburner"),				More("heavy fighters, bombers, freighters: the string is taut, the view leads the nose a little and turns barely faster than the hull, so the gap stays small"),
-				L("R (hold)", "fighters, heavy fighters, bombers (and a launched craft): drift -- the dogfight lets go, the hull barrels on along its way while the mouse swings it freely on its RCS thrusters (face backwards at a pursuer, rake a capital ship's length); let go and it snaps back to assisted flight in the new facing, boosting out. Settings > Controls > Drift key: Toggle makes R start the drift and R again end it"), // US-T165
+				L("Left Alt (hold)", "fighters, heavy fighters, bombers (and a launched craft): drift -- the dogfight lets go, the hull barrels on along its way while the mouse swings it freely on its RCS thrusters (face backwards at a pursuer, rake a capital ship's length); let go and it snaps back to assisted flight in the new facing, boosting out. Settings > Controls > Drift key: Toggle makes Left Alt start the drift and Left Alt again end it"), // US-T165
 				More("heavy fighters: weightier, more momentum; Shift is a hard boost that carries"),
 				More("capital ships: A/D Q/E turn the hull, the mouse looks around"),
-				L("Alt (hold), capital", "broadside stance: A/D Q/E slide the hull sideways and up/down instead of turning it, and the helm lays it beam-on to the locked hull (T) so the nearer flank's batteries bear"),
+				L("Right Alt (hold), capital", "broadside stance: A/D Q/E slide the hull sideways and up/down instead of turning it, and the helm lays it beam-on to the locked hull (T) so the nearer flank's batteries bear"),
 				L("Arrows", "reactor power, at any controls (a helm, a fighter, a gun, a station): Left / Up / Right a pip to weapons / shields / engines, Down an even share; with Shift, all it can spare to that one (the REACTOR panel shows the split; a gun draws on its hull's)"),
 				More("weapons: reload, rate of fire, guns cool; shields: recharge and how much field they hold; engines: top speed, thrust, boost recharge"),
 				L("Ctrl", "freighters, miners, in a port's approach: docking mode (docking speed, a gentle turn)"),
@@ -96,7 +97,7 @@ namespace SpaceGod::Core
 				L("Alt+1-9", "picks which of your guided weapons (missiles, torpedoes, rockets, hive) the right mouse fires, instead of cycling"), // US-T284
 				More("a hull with more than one direct-fire mount (a gunship's spinal railgun and turrets): Alt+1-9 instead fires that mount on its own, apart from left mouse"), // US-T289
 				L("Middle mouse", "EMP (knocks out a small craft's drives and shields)"),
-				L("Ctrl", "drop a mine astern; an auto turret fires on its own"),
+				L("Ctrl+M", "drop a mine astern (flares and chaff in a fighter); an auto turret fires on its own"),
 				L("Insert", "retune the phaser arrays: a narrow lance for hulls or a wide sweep for fighters and missiles"),
 				More("a plasma cannon hits hardest close in"),
 				L("Hold left mouse", "capital ships: look at a side and hold to build a broadside, let go to fire it"),
@@ -170,7 +171,7 @@ namespace SpaceGod::Core
 				More("as a worker: W/S A/D crawl the plating where you look, Shift the suit's jets; reach the bracketed damaged hardpoint (a shield generator, an engine, a turret) and the torch lights"),
 				L("Left mouse (worker)", "weld: tap as the marker crosses the green zone; good welds raise the weld's quality and the repair runs up to 2.75x the team's own rate (1.25x just for your hands), a miss sputters the torch"),
 				L("Backspace (worker)", "back inside, to the hull's helm or the station"),
-				More("in a fighter: mouse aims, W/S throttle (assist off: raw thrust), Alt flip, left mouse guns, right mouse torpedoes"),
+				More("in a fighter: mouse aims, W/S throttle (assist off: raw thrust), Right Alt flip, left mouse guns, right mouse torpedoes"),
 				More("at any seat the craft has the keys and mouse, the camera only follows it (the wheel zooms the chase); keys held through a switch wait to be let go"),
 				More("at every seat a role panel down the left lists that role's keys, greyed when they cannot be used now"),
 				More("co-op or PvP: a hull another player embodies shines in their seat colour (P1 amber, P2 cyan, P3 rose, P4 lime): a rim glow, a glint sweeping its plating, now and then a star flare, a twinkling glint when it is far; one running dark shines only inside visual range. The other side of a fight is fair game, players or not"),

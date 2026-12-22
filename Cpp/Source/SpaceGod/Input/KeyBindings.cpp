@@ -2,10 +2,12 @@
 
 #include "Input/KeyBindings.h"
 #include "Input/Gamepad.h"
+#include "KeyNames.h"
 #include "Settings/SettingsRegistry.h"
 #include "UnityCompat/UnityRuntime.h"
 
 #include <climits>
+#include <cstring>
 #include <vector>
 
 using namespace SpaceGod::Core;
@@ -237,7 +239,7 @@ namespace SpaceGod::Input
 				{ KeyAction::SkyPrev, "skyPrev", "View: previous skybox", Both, EdgeKind, { InputBinding(Key::K, S | A), Key::NumpadDivide }, "The system in view back to the sky before." },
 				{ KeyAction::ToggleHud, "hud", "View: HUD", Both, EdgeKind, { Key::U }, "The HUD's panels and readouts off or on." },
 				{ KeyAction::ClearScreen, "clearScreen", "View: clear screen", Both, EdgeKind, { Key::F11 }, "Every piece of UI but the reticle off, and back." },
-				{ KeyAction::HudMode, "hudMode", "View: HUD mode", Both, EdgeKind, { Key::CapsLock }, "The cursor and the HUD's pull-out drawers on every edge, or back to the quiet screen. (Z, the owner's pick, is roll left at the controls: rebind it here if you like.)" }, // US-T437
+				{ KeyAction::HudMode, "hudMode", "View: HUD mode", Both, EdgeKind, { Key::CapsLock }, "The cursor and the HUD's pull-out drawers on every edge, or back to the quiet screen. (Z, the owner's pick, matches speed at the controls: rebind it here if you like.)" }, // US-T437
 				{ KeyAction::Layout1, "layout1", "View: HUD layout 1", Both, EdgeKind, {}, "The HUD layout in slot 1 (Default unless changed in the Layouts drawer). Unbound to begin with." }, // US-T441
 				{ KeyAction::Layout2, "layout2", "View: HUD layout 2", Both, EdgeKind, {}, "The HUD layout in slot 2 (Combat unless changed in the Layouts drawer). Unbound to begin with." },
 				{ KeyAction::Layout3, "layout3", "View: HUD layout 3", Both, EdgeKind, {}, "The HUD layout in slot 3 (Commerce unless changed in the Layouts drawer). Unbound to begin with." },
@@ -484,6 +486,12 @@ namespace SpaceGod::Input
 	{
 		static_assert(static_cast<int>(KeyAction::Count) > 0, "no key actions");
 		for (int i = 0; i < static_cast<int>(KeyAction::Count); i++) Binding(static_cast<KeyAction>(i));
+		KeyNames::SetReader([](const char* action) // US-T1188: Core's role panels name the keys as they are bound now
+		{
+			for (const ActionInfo& a : Actions())
+				if (std::strcmp(a.key, action) == 0) return Keys(a.action);
+			return cs::String();
+		});
 	}
 
 	const cs::Ref<KeyBindingSetting>& KeyBindings::Binding(KeyAction action)

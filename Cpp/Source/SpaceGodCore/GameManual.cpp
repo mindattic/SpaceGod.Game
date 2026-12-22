@@ -129,11 +129,12 @@ namespace SpaceGod::Core
 				  "practice fighter lost, taken or still in a fight is left to it and a new one takes its place."),
 				T("Newtonian flight",
 				  "Every hull has mass, a main drive, weaker retro thrusters and manoeuvre thrusters, so it carries its "
-				  "momentum. The mouse steers, W and S thrust, A D Q E strafe, Z and X roll, Shift is the afterburner. Flight "
+				  "momentum. The mouse steers, W and S thrust, A D Q E strafe, Ctrl+A and Ctrl+D roll, Z matches the locked "
+				  "target's speed, Shift is the afterburner. Flight "
 				  "assist (on by default) is the compensated mode: the thrusters cancel drift and hold the velocity you ask "
 				  "for, so the hull flies where it points, like a dogfighter in air. F turns it off for true Newtonian flight, "
 				  "in a helm or a fighter seat alike: the hull keeps its momentum and turns free of its track, so you can "
-				  "spin to fire behind you while sliding on, and W and S are raw thrust. To stop, turn and burn: hold Alt "
+				  "spin to fire behind you while sliding on, and W and S are raw thrust. To stop, turn and burn: hold Right Alt "
 				  "and the nose swings onto the retrograde, then W burns the speed off; or brake on S, the retro thrusters, "
 				  "slower but without turning. With assist off the HUD shows what each would cost, in seconds and km, the "
 				  "same at either scale. Near a world its gravity pulls on the hull."),
@@ -147,7 +148,7 @@ namespace SpaceGod::Core
 				  "light fighter's, settle on the throttle and strafe through an ease you can feel, and boost hard: the surge "
 				  "kicks in at once and carries through the target, bleeding off over a few seconds once let go. Capital ships ring an engine telegraph a step at a "
 				  "time (Full Astern, Stop, Slow, Half, Full, Flank), turn best at Half and trace a turning circle; pitch, yaw "
-				  "and roll are all free, slow and heavy. They fight with their broadsides, Age-of-Sail style: hold Alt for the "
+				  "and roll are all free, slow and heavy. They fight with their broadsides, Age-of-Sail style: hold Right Alt for the "
 				  "broadside stance and the turn keys slide the hull slowly sideways and up or down instead of turning it, "
 				  "while the helm lays it beam-on to the hull you have locked, so the nearer flank's batteries bear as you "
 				  "work along or across the enemy's line. Freighters, miners and the other work hulls fly heavy on what they "
@@ -160,11 +161,11 @@ namespace SpaceGod::Core
 				  "fighter's string is slack: the view swings anywhere at once, a full 180 to look behind you, and the hull "
 				  "whips round after it, harder the further it has to go. A heavy fighter's, bomber's or picket's is taut: the "
 				  "view leads the nose only a little and turns barely faster than the hull can, so the gap stays small. "
-				  "Hold R in any of them to drift, as in Chorus: the dogfight lets go, the hull barrels on along the way it was "
+				  "Hold Left Alt in any of them to drift, as in Chorus: the dogfight lets go, the hull barrels on along the way it was "
 				  "going while the mouse swings it freely on its RCS thrusters (you see them fire), so you can face backwards and "
 				  "shoot what is chasing you, or rake a capital ship's length as you pass it; let go and it snaps back to assisted "
-				  "flight in the new facing with a boost-out. Set the drift key to Toggle under Controls and R starts the drift, "
-				  "R again ends it. A courier "
+				  "flight in the new facing with a boost-out. Set the drift key to Toggle under Controls and Left Alt starts the drift, "
+				  "Left Alt again ends it. A courier "
 				  "flies a fighter's stick on the longest boost, to run rather than fight; an escort taken from a formation is cut "
 				  "loose from it and flies as its class does; freighters and miners have a slower mouse, fly heavy on their load "
 				  "and dock on Ctrl; capital ships ring the engine telegraph and turn on the keys while the mouse looks round. "
@@ -283,7 +284,7 @@ namespace SpaceGod::Core
 				  "Left mouse guns, right mouse the second trigger's weapon group -- homing missiles, hive missiles, dumb-fire "
 				  "rockets or torpedoes (1 cycles them; the readout names the group and its rounds) -- T locks the hostile "
 				  "nearest the crosshair (Shift+B locks whoever is engaging you, nearest first, again for the next of them; with "
-				  "nobody on you, the nearest hostile), Ctrl throws flares and chaff, 7 / 8 / 9 move reactor power to weapons, shields or "
+				  "nobody on you, the nearest hostile), Ctrl+M throws flares and chaff, 7 / 8 / 9 move reactor power to weapons, shields or "
 				  "engines and 0 evens it (the arrows too, as at any controls), 2-5 order your wingmen, and 6 picks a capital's next weak point "
 				  "or the locked ship's broadcast array."), // US-T96
 				T("Wing radio",

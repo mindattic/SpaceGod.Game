@@ -16,7 +16,7 @@
 // forward. Held actions are never pre-empted this way (Shift+J held is still J held). A pad binding has no modifiers.
 //
 // Contexts. A key may mean one thing in command and another at the controls (F focus / flight assist, T reset time /
-// lock, Tab cycle ships / ping, R reorient / drift, B watch / boarding, Backspace home / up to the helm, X news / roll,
+// lock, Tab cycle ships / ping, R reorient / target, B watch / boarding, Backspace home / up to the helm,
 // pad Y focus / lock): each action says where it is live, InputState::Arbitrate keeps only the owner's meanings, and the
 // bindings page warns of an input given to two actions live in the same place that one touch would fire both (unless both
 // have it by default, as the pairs above do; a double-tap or long press on an input is told apart from its press).

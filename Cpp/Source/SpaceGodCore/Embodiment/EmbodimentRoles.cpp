@@ -12,6 +12,7 @@
 #include "Combat/Battle.h"
 #include "Combat/CombatState.h"
 #include "Combat/CombatSpecs.h"
+#include "KeyNames.h"
 #include "ScaleModel.h"
 #include "Ships.h"
 
@@ -39,7 +40,13 @@ namespace SpaceGod::Core
 
 	namespace
 	{
-		void Add(EmbodimentRolePanel& p, const char* key, cs::String label, bool ready = true) { p.Abilities.Add(EmbodimentAbility(key, std::move(label), ready)); }
+		void Add(EmbodimentRolePanel& p, cs::String key, cs::String label, bool ready = true) { p.Abilities.Add(EmbodimentAbility(std::move(key), std::move(label), ready)); }
+
+		/// US-T1188: roll and drift on lines of their own, as they are bound now.
+		void Roll(EmbodimentRolePanel& p)
+		{
+			Add(p, cs::Cat(KeyNames::Of("rollLeft", "Ctrl+A"), "  ", KeyNames::Of("rollRight", "Ctrl+D")), "roll left / right");
+		}
 
 		/// The keys every role shares: the switching layer's own.
 		void Switching(EmbodimentRolePanel& p, bool hasGuns, bool hasCrew)
@@ -66,7 +73,9 @@ namespace SpaceGod::Core
 		p.Verb = "Flying";
 		p.Status = Ship != nullptr ? Ship->Name : cs::String();
 		Add(p, "Mouse", "steer");
-		Add(p, "W/S  A/D Q/E  Z/X", "thrust, strafe, roll");
+		Add(p, "W/S  A/D Q/E", "thrust, strafe");
+		Roll(p);
+		Add(p, KeyNames::Of("matchSpeed", "Z"), "match the locked target's speed");
 		Add(p, "Left / right mouse", "guns / missiles");
 		if (Ship != nullptr)
 		{
@@ -104,11 +113,16 @@ namespace SpaceGod::Core
 		p.Verb = "Flying";
 		p.Status = Readout();
 		Add(p, "Mouse", "aim (the craft turns after it)");
-		Add(p, "W/S  A/D Q/E  Z/X", "throttle, strafe, roll");
+		Add(p, "W/S  A/D Q/E", "throttle, strafe");
+		Roll(p);
+		Add(p, KeyNames::Of("drift", "Left Alt"), "drift: slide on while the nose swings free");
+		Add(p, KeyNames::Of("matchSpeed", "Z"), "match the locked target's speed");
 		Add(p, "Shift", "boost (with A/D Q/E a lateral boost)");
-		Add(p, "F / Alt", "flight assist / flip for a turn and burn");
+		Add(p, KeyNames::Of("flightAssist", "F"), "flight assist");
+		Add(p, KeyNames::Of("manoeuvre", "Right Alt"), "flip for a turn and burn");
 		Add(p, "Left / right mouse", "guns / weapon group");
-		Add(p, "1 / T / 6 / Ctrl", "next group / lock / weak point / flares");
+		Add(p, "1 / T / 6", "next group / lock / weak point");
+		Add(p, KeyNames::Of("dropMine", "Ctrl+M"), "flares and chaff");
 		Add(p, "2 3 4 5", "wing: attack my target, cover me, form up, at will");
 		Add(p, "7 8 9 0", "power to weapons, shields, engines, even");
 		Add(p, "Shift+/", "next craft of the wing");

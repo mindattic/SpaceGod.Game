@@ -1,7 +1,7 @@
 #pragma once
 
-// US-T165: the drift key's two ways of working, as the player sets them under Controls. Hold: the craft drifts while R is
-// held, and boosts out when it is let go. Toggle: R starts the drift and R again ends it (the same boost-out). Either way
+// US-T165: the drift key's two ways of working, as the player sets them under Controls. Hold: the craft drifts while Left Alt is
+// held, and boosts out when it is let go. Toggle: a press starts the drift and the next ends it (the same boost-out). Either way
 // what comes out is InputState::Drift, R as if held; the physics downstream (Core::DriftControl) sees no difference, and
 // a co-op guest's frames carry its own player's drift already resolved by its own setting.
 
@@ -26,7 +26,7 @@ namespace SpaceGod::Input
 		/// <summary>The mode set now.</summary>
 		static Mode Current();
 
-		/// <summary>This frame's drift from the R key (<paramref name="down"/> held, <paramref name="pressed"/> pressed this
+		/// <summary>This frame's drift from the drift key (<paramref name="down"/> held, <paramref name="pressed"/> pressed this
 		/// frame): held in hold mode; in toggle mode a latch each press flips.</summary>
 		static bool Read(bool down, bool pressed);
 

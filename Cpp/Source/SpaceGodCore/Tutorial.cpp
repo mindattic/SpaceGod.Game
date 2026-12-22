@@ -25,7 +25,7 @@ namespace SpaceGod::Core
 			{ TutorialStep::Embody, "embody", "Embody a fighter", "P  \xC2\xB7  Shift+V",
 				"Select a fighter and press P to take its helm -- or press Shift+V (or the button below) for a practice fighter at the camera, with you aboard.", H::None },
 			{ TutorialStep::FlyFire, "fly", "Fly and fire", "mouse  \xC2\xB7  W / S  \xC2\xB7  left mouse",
-				"The mouse steers, W and S throttle, A, D, Q and E slide, Z and X roll. Hold the left mouse button to fire the forward guns.", H::Reticle },
+				"The mouse steers, W and S throttle, A, D, Q and E slide, Ctrl+A and Ctrl+D roll. Hold the left mouse button to fire the forward guns.", H::Reticle },
 			{ TutorialStep::LockMissile, "lock", "Lock and missiles", "T  \xC2\xB7  right mouse",
 				"Hold the crosshair on a hull and press T to lock it. The right mouse fires homing missiles at the lock (rockets straight down the nose without one).", H::Reticle },
 			{ TutorialStep::Hail, "hail", "Hail", "Shift+H",

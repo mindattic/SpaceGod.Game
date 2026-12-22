@@ -111,7 +111,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 
 | Ticket | What | Chapter | Size | When it is done |
 |---|---|---|---|---|
-| US-T1188 | Key names in the help match the bindings | [11](gdd/11-interface-and-controls.md) | S | The role panels, tutorial, manual, drift help and HUD-mode text name roll, match speed and drift as they are bound now, read from the live bindings where they can be |
+| US-T1188 | Key names in the help match the bindings (built) | [11](gdd/11-interface-and-controls.md) | S | The role panels, tutorial, manual, drift help and HUD-mode text name roll, match speed and drift as they are bound now, read from the live bindings where they can be |
 | US-T1189 | A key and a badge for the Missions board | [10](gdd/10-missions-and-career.md) | S | One key opens the Missions board, and the quiet HUD shows a badge when an offer arrives |
 | US-T1190 | Set the callsign in the game | [10](gdd/10-missions-and-career.md) | S | A text field on the Missions board's pilot line sets the callsign |
 | US-T1191 | Opportunity pay follows the difficulty (built) | [10](gdd/10-missions-and-career.md) | S | Event director payments go through Difficulty::PayFor, as contracts do |

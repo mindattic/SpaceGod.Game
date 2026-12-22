@@ -40,7 +40,7 @@ namespace SpaceGod::Input
 		/// <summary>While piloting a capital ship (U.SPC-T499): W rings its engine telegraph one step ahead, S one step astern (0: neither).</summary>
 		int ThrottleStep = 0;
 
-		/// <summary>While piloting: roll, -1 (Z, anticlockwise) .. 1 (X, clockwise), seen from behind.</summary>
+		/// <summary>While piloting: roll, -1 (Ctrl+A, anticlockwise) .. 1 (Ctrl+D, clockwise), seen from behind.</summary>
 		float Roll = 0;
 
 		/// <summary>US-T838: the joystick's stick through its curves (Input/Joystick.h), x yaw and y pitch, each -1..1;
@@ -63,12 +63,11 @@ namespace SpaceGod::Input
 		/// <summary>US-T834: Shift+Z in a fighter seat, the wing comms menu opened or closed.</summary>
 		bool WingComms = false;
 
-		/// <summary>Held, while piloting or in a fighter seat (US-T87): Alt, the manoeuvre key. The hull swings its nose onto
+		/// <summary>Held, while piloting or in a fighter seat (US-T87): Right Alt, the manoeuvre key. The hull swings its nose onto
 		/// the retrograde for a turn-and-burn (see <see cref="Unity.SpaceGod.Core.PilotFlight.FlipAim"/>).</summary>
 		bool Manoeuvre = false;
 
-		/// <summary>Held, at a fighter's controls (US-T165): R, drift (<see cref="Core.Drift"/>). Shares R with
-		/// <see cref="ToggleReorient"/>, which is the command view's alone (the chase camera is never re-levelled anyway).</summary>
+		/// <summary>Held, at a fighter's controls (US-T165): Left Alt, drift (<see cref="Core.Drift"/>).</summary>
 		bool Drift = false;
 
 		/// <summary>Edge, at the controls (US-T94): the arrow keys share the reactor (a <see cref="Core.PowerKey"/>): Left a pip

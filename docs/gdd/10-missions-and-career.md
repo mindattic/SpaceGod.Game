@@ -219,7 +219,7 @@ boarding.
 **First-session prompts** (US-T901, first Quick Start of a profile): Find a fight, Fly this, Let go, Switch scale.
 Each completes after 20 s at most.
 
-Tutorial step text names keys literally, so rebinding does not change it. The first-session prompts do follow it.
+The tutorial's steps and the first-session prompts name the keys as they are bound now, so rebinding changes them.
 
 ## 10.12 What keeps a player going
 
@@ -241,5 +241,4 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 | Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
 | No way to set the callsign in game | A text field on the pilot line of the board and on New Game | `UI/Hud.Missions.cpp`, New Game page in `UI/MainMenu.cpp` | S |
 | Missions hard to find | A key action that opens the Missions board and a badge when an offer arrives in the quiet HUD | `Input/KeyBindings.cpp`, `UI/Hud.Missions.cpp` | S |
-| Tutorial text is stale and fixed | Build step text from the live bindings; fix "Z and X roll" (roll is Ctrl+A / Ctrl+D) here and in the manual | `Tutorial.cpp`, `GameManual.cpp`, `UnitySpaceApp.Tutorial.cpp` | S |
 | No achievements | A per-profile list fed by the tally, medals, discoveries and contracts, shown under Extras | new `Persistence/Achievements`; `UI/MainMenu.cpp` | M |

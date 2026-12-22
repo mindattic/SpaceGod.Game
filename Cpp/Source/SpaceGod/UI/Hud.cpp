@@ -1400,7 +1400,7 @@ namespace SpaceGod::UI
 			}
 		// The rest of the arsenal (U.SPC-T271): rounds left, and whether the mount is ready.
 		AddMount(line, c, SubsystemKind::EmpLauncher, "EMP", "middle mouse");
-		AddMount(line, c, SubsystemKind::MineLayer, "MINES", "Ctrl");
+		AddMount(line, c, SubsystemKind::MineLayer, "MINES", Input::KeyBindings::Keys(Input::KeyAction::DropMine).c_str());
 		if (line.Count() > 0) DrawLabel(cs::Strings::Join("    ", line), Vector2(x0, y + 12), Dim, true);
 		if (app->PilotControlMode == PilotControl::Helm) DrawBroadside(battle, me, x0, y + 30);
 	}

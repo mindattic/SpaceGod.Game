@@ -81,6 +81,51 @@ namespace SpaceGod
 			}
 		}
 
+		/// US-T1188: a tutorial step's keys and words with the keys as they are bound now (Core's own name the defaults).
+		FirstPromptText StepWords(const TutorialStepInfo& step)
+		{
+			using Input::KeyAction;
+			auto k = [](KeyAction a) { return Input::KeyBindings::Keys(a); };
+			FirstPromptText t{ step.Title, step.Keys, step.Text };
+			switch (step.Step)
+			{
+				case TutorialStep::Focus:
+					t.Keys = k(KeyAction::Focus);
+					t.Text = cs::Cat("Press ", t.Keys, " to put the camera on what you selected and orbit it: drag with the right mouse to circle it, the wheel zooms. Esc lets go again.");
+					break;
+				case TutorialStep::Scale:
+					t.Keys = k(KeyAction::ToggleScale);
+					t.Text = cs::Cat("Press ", t.Keys, " to swap between the gameplay scale, worlds big and close together, and the true scale of space.");
+					break;
+				case TutorialStep::FlyFire:
+					t.Text = cs::Cat("The mouse steers, ", k(KeyAction::MoveForward), " and ", k(KeyAction::MoveBack), " throttle, ", k(KeyAction::StrafeLeft), " and ", k(KeyAction::StrafeRight),
+						" slide, ", k(KeyAction::RollLeft), " and ", k(KeyAction::RollRight), " roll. Hold the left mouse button to fire the forward guns.");
+					break;
+				case TutorialStep::LockMissile:
+					t.Keys = cs::Cat(k(KeyAction::LockTarget), "  \xC2\xB7  right mouse");
+					t.Text = cs::Cat("Hold the crosshair on a hull and press ", k(KeyAction::LockTarget), " to lock it. The right mouse fires homing missiles at the lock (rockets straight down the nose without one).");
+					break;
+				case TutorialStep::Hail:
+					t.Keys = k(KeyAction::Comms);
+					t.Text = cs::Cat("Press ", t.Keys, " for comms: hail any ship or station in range, as the unit you hold. The same key closes it.");
+					break;
+				case TutorialStep::LetGo:
+					t.Keys = k(KeyAction::Pilot);
+					t.Text = cs::Cat("Press ", t.Keys, " again to let go of the controls and float free as the SpaceGod once more.");
+					break;
+				case TutorialStep::Market:
+					t.Keys = k(KeyAction::Market);
+					t.Text = cs::Cat("Press ", t.Keys, " for the market board of the port in view: what it buys and sells, and at what price. The same key closes it.");
+					break;
+				case TutorialStep::GalaxyMap:
+					t.Keys = k(KeyAction::GalaxyMap);
+					t.Text = cs::Cat("Press ", t.Keys, " for the galaxy map: every star, who holds it, its trade and its wars. ", k(KeyAction::SystemMap), " is the map of this system.");
+					break;
+				default: break;
+			}
+			return t;
+		}
+
 		void Outline(Rect r, float thickness)
 		{
 			const auto& w = UI::Icons::White();
@@ -409,8 +454,9 @@ namespace SpaceGod
 			GUI::Label(Rect(r.x + 16, r.y + 10, w - 32, 16), head, tutorialHeading);
 			GUI::color = oldColor;
 			GUI::Label(Rect(r.x + 16, r.y + 28, w - 32, 22), step.Title, tutorialTitle);
-			GUI::Label(Rect(r.x + w * 0.4f, r.y + 26, w * 0.6f - 16, 24), step.Keys, tutorialKeys);
-			GUI::Label(Rect(r.x + 16, r.y + 54, w - 32, 54), step.Text, tutorialText);
+			const auto words = StepWords(step);
+			GUI::Label(Rect(r.x + w * 0.4f, r.y + 26, w * 0.6f - 16, 24), words.Keys, tutorialKeys);
+			GUI::Label(Rect(r.x + 16, r.y + 54, w - 32, 54), words.Text, tutorialText);
 
 			// How far into a two-part step (swim and look, fly and fire, lock and fire a missile).
 			float progress = tutorial->Progress();
