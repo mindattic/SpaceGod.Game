@@ -174,7 +174,10 @@ Status: built.
 
 - A mine arms after 1.5 s, lasts 240 s, trips at `battle.mineTriggerKm` 0.12 and blasts with falloff over 0.6 km.
   `Ctrl+M` lays one.
-- Shooting or sweeping a mine: Not built.
+- A mine has 20 hit points (`battle.mineHp`). Point defence shoots the nearest hostile mine in reach when no missile is
+  coming in, flak bursts hurt every mine in them, and a gun laid by hand breaks one its shot passes within
+  `battle.mineHitKm` (0.03). A broken mine does no harm. Warship crews steer round mines `battle.mineAvoidKm` (0.6)
+  outside their trigger; dogfighters do not (US-T1198).
 - EMP stuns every enemy in radius: no guns or drive, and shield fields halve. The time shortens for hulls over 200 m.
 
 Status: built.
@@ -326,4 +329,3 @@ Status: built, apart from the items below.
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
 | Stations as targets | Shipyards, factories, habitats and depots appear in a nearby battle with hull and mounts, can be disabled, destroyed or boarded, and lose output when damaged | `Battle` (`UnitKind::Platform` path), `War.cpp` battle start, `Settlement`, economy | L |
-| Mine counterplay | Give a mine hit points; point defence and guns can destroy it; AI avoids known fields | `Battle.h` (`Mine` has no hp), `Battle::Fire`, `Battle::Move` | S |

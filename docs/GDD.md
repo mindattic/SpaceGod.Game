@@ -121,7 +121,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1195 | Buy every hull a yard builds (built) | [4](gdd/04-economy.md) | S | The buy list offers each class the yard builds, warships gated by standing |
 | US-T1196 | Taking another power's hull or money is theft (built) | [5](gdd/05-piracy-and-law.md) | S | Enlisting a hull or draining a purse the house does not own needs payment or records a crime with its bounty |
 | US-T1197 | Powers ban goods (built) | [5](gdd/05-piracy-and-law.md) | S | Each power has a banned list that patrols seize, back doors pay for and the market panel shows |
-| US-T1198 | Mines can be shot | [3](gdd/03-combat.md) | S | Mines have hit points and point defence and guns clear them |
+| US-T1198 | Mines can be shot (built) | [3](gdd/03-combat.md) | S | Mines have hit points and point defence and guns clear them |
 | US-T1199 | Losing a controller pauses the game (built) | [11](gdd/11-interface-and-controls.md) | S | A pad or stick unplugged in play pauses and says so, and play goes on when it returns |
 | US-T1200 | Cruise and FTL effects on every ship | [13](gdd/13-art-and-effects.md) | S | AI hulls show the cruise and FTL flashes the helm's hull shows |
 | US-T1201 | Vents follow the halves of a split wreck | [13](gdd/13-art-and-effects.md) | S | Fire and gas come from the drifting bow and stern, not from where the hull was |

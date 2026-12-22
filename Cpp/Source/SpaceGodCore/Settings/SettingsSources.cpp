@@ -88,7 +88,7 @@ namespace SpaceGod::Core
 		// ---- Core/Combat/
 		AlphaStrike::RunClassConstructor(); found++;
 		ArmourAngling::RunClassConstructor(); found++;
-		BattleTuning::EscapeKm(); BattleTuning::HuntPlayerKm(); BattleTuning::MineTriggerKm(); BattleTuning::FireCallWeightKm();
+		BattleTuning::EscapeKm(); BattleTuning::HuntPlayerKm(); BattleTuning::MineTriggerKm(); BattleTuning::MineHp(); BattleTuning::MineHitKm(); BattleTuning::MineAvoidKm(); BattleTuning::FireCallWeightKm();
 		BattleTuning::FallBackStandKm(); BattleTuning::CrippleCallWeightKm(); BattleTuning::WithdrawCoverKm(); BattleTuning::MergeKm();
 		BattleTuning::ExtendKm(); BattleTuning::TailKm(); found++; // US-T540 (not a C# source)
 		BoardingShuttles::TeamSize(); BoardingShuttles::LatchSeconds(); BoardingShuttles::RangeKm(); BoardingShuttles::GateSeizeDays(); found++;

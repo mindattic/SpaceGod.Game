@@ -342,7 +342,8 @@ namespace SpaceGod::Core
 		SG_OPT(Utility)) // US-T89: the components' utility sockets, absent from older saves
 
 	SG_SERIALIZE(Mine, "Unity.SpaceGod.Core.Mine",
-		SG_F(ArmIn), SG_F(BlastKm), SG_F(Damage), SG_F(Gone), SG_F(Life), SG_F(Pos), SG_F(Side), SG_F(Vel))
+		SG_F(ArmIn), SG_F(BlastKm), SG_F(Damage), SG_F(Gone), SG_F(Life), SG_F(Pos), SG_F(Side), SG_F(Vel),
+		SG_OPT(Hp)) // US-T1198: absent from older saves
 
 	SG_SERIALIZE(Missile, "Unity.SpaceGod.Core.Missile",
 		SG_F(Adrift), SG_F(Damage), SG_F(Decoy), SG_F(EmpRadiusKm), SG_F(EmpSeconds), SG_F(Gone), SG_F(Hp),

@@ -29,6 +29,27 @@ namespace SpaceGod::Core
 		return s;
 	}
 
+	const cs::Ref<RangeSetting>& BattleTuning::MineHp()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("battle", "mineHp", "Mine hit points", 20, 1, 1000, 1, "",
+			TuningScope::Simulation, "How much a mine takes from point defence, flak or a gun before it breaks up harmlessly.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& BattleTuning::MineHitKm()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("battle", "mineHitKm", "Mine hit radius", 0.03, 0.002, 0.2, 0.002, "km",
+			TuningScope::Simulation, "How near a mine a shot must pass to strike it.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& BattleTuning::MineAvoidKm()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("battle", "mineAvoidKm", "Crews steer clear of mines within", 0.6, 0, 5, 0.05, "km",
+			TuningScope::Simulation, "How far outside a mine's trigger a warship's crew begins to steer round it (0: they never do).");
+		return s;
+	}
+
 	const cs::Ref<RangeSetting>& BattleTuning::FireCallWeightKm()
 	{
 		static const cs::Ref<RangeSetting> s = Tuning::Knob("battle", "fireCallWeightKm", "Call for fire weight", 40, 0, 120, 1, "km",

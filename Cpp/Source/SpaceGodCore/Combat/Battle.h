@@ -478,6 +478,10 @@ namespace SpaceGod::Core
 		int Side = 0;
 		double Damage = 0, BlastKm = 0;
 
+		/// <summary>US-T1198: what is left of its casing: point defence, flak and any gun's shot that meets it wear it down
+		/// (<see cref="BattleTuning.MineHp"/>; a mine in an older save has this).</summary>
+		double Hp = 20;
+
 		/// <summary>Seconds until it is armed, and until it fizzles out unexploded.</summary>
 		double ArmIn = 0, Life = 0;
 		bool Gone = false;
@@ -1332,6 +1336,16 @@ namespace SpaceGod::Core
 		void StepInterceptor(const cs::Ref<Missile>& m, double dt);
 
 		cs::Ref<Missile> NearestMissile(int side, DVec3 origin, double range);
+
+		/// <summary>US-T1198: the nearest mine another side laid within <paramref name="range"/> of <paramref name="origin"/>, or null.</summary>
+		cs::Ref<Mine> NearestMine(int side, DVec3 origin, double range) const;
+		/// <summary>US-T1198: the first of another side's mines a shot meets before <paramref name="maxKm"/>, how far along in
+		/// <paramref name="t"/>, or null.</summary>
+		cs::Ref<Mine> MineAlong(int side, DVec3 origin, DVec3 dir, double maxKm, double& t) const;
+		/// <summary>US-T1198: a mine struck: broken up harmlessly once its casing is spent.</summary>
+		void StrikeMine(const cs::Ref<Mine>& m, double damage);
+		/// <summary>US-T1198: the velocity that carries <paramref name="u"/> clear of the mines ahead of it (zero for none).</summary>
+		DVec3 ClearOfMines(const cs::Ref<BattleUnit>& u, double maxSpeed) const;
 
 	public:
 		/// <summary>Gunners go for weapons first, then shields, engines and the bridge; the reactor is a lucky shot; and any of

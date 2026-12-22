@@ -21,6 +21,11 @@ namespace SpaceGod::Core
 
 		static const cs::Ref<RangeSetting>& MineTriggerKm();
 
+		/// <summary>US-T1198: a mine's hit points, how near a shot must pass to strike it, and how far off crews steer round one.</summary>
+		static const cs::Ref<RangeSetting>& MineHp();
+		static const cs::Ref<RangeSetting>& MineHitKm();
+		static const cs::Ref<RangeSetting>& MineAvoidKm();
+
 		static const cs::Ref<RangeSetting>& FireCallWeightKm();
 
 		static const cs::Ref<RangeSetting>& FallBackStandKm();

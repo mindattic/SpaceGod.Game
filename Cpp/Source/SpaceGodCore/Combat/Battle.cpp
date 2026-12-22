@@ -1,6 +1,7 @@
 // Port of Unity.SpaceGod Core/Combat/Battle.cs (US-T10).
 
 #include "Combat/Battle.h"
+#include "Combat/BattleTuning.h" // US-T1198
 
 #include "Astro.h"
 #include "Combat/AlphaStrike.h"
@@ -827,6 +828,7 @@ namespace SpaceGod::Core
 		// In a formation its flagship ordered (U.SPC-T425) it keeps its station tightly, fighting from there.
 		bool held = !u->Fleeing && fallBack == nullptr && Broadsides::HoldsFormation(u);
 		if (held) desired = (StationOf(u) - u->Pos) * 0.05 + u->Leader->Vel;
+		if (Mines.Count() > 0) desired = desired + ClearOfMines(u, maxSpeed); // US-T1198
 		if (desired.Length() > maxSpeed) desired = desired.Normalized() * maxSpeed;
 
 		double accel = c->Spec->Accel * (0.3 + 0.7 * c->EngineFactor()) * burn;
@@ -1350,6 +1352,15 @@ namespace SpaceGod::Core
 					Emit(EnergyWeapons::FxOf(s->Kind(), true).value_or(FxKind::PointDefense), origin, missile->Pos, 0, u->Side, u, s->Index);
 					continue;
 				}
+				// US-T1198: with no round coming in, the mines. No random draw, so a fight with none laid runs as it always did.
+				if (auto mine = Mines.Count() > 0 ? NearestMine(u->Side, origin, CombatTuning::RangeKm(w)) : nullptr)
+				{
+					s->Aim = (mine->Pos - origin).Normalized();
+					s->Cooldown = w->Cooldown;
+					Emit(EnergyWeapons::FxOf(s->Kind(), true).value_or(FxKind::PointDefense), origin, mine->Pos, 0, u->Side, u, s->Index);
+					StrikeMine(mine, w->Damage * w->Accuracy * accuracyScale);
+					continue;
+				}
 			}
 
 			cs::Ref<BattleUnit> target;
@@ -1743,6 +1754,13 @@ namespace SpaceGod::Core
 		}
 		cs::Ref<BattleUnit> hit;
 		double t = FirstHostileAlong(u->Side, origin, dir, CombatTuning::RangeKm(w), hit);
+		double mineT = 0;
+		if (auto mine = MineAlong(u->Side, origin, dir, hit != nullptr ? t : CombatTuning::RangeKm(w), mineT)) // US-T1198
+		{
+			Emit(EnergyWeapons::FxOf(s->Kind(), true).value_or(w->AntiSmall ? FxKind::PointDefense : w->Lance ? FxKind::TachyonLance : FxKind::Beam), origin, origin + dir * mineT, damage, u->Side, nullptr, -1);
+			StrikeMine(mine, damage);
+			return;
+		}
 		if (hit == nullptr)
 		{
 			Emit(EnergyWeapons::FxOf(s->Kind(), false).value_or(w->AntiSmall ? FxKind::PointDefense : w->Lance ? FxKind::TachyonLanceMiss : FxKind::BeamMiss), origin, origin + dir * CombatTuning::RangeKm(w), 0, u->Side, nullptr, -1);
@@ -1770,6 +1788,13 @@ namespace SpaceGod::Core
 		{
 			cs::Ref<BattleUnit> hit;
 			double t = FirstHostileAlong(r->Side, r->Pos, step / len, len, hit);
+			double mineT = 0;
+			if (auto mine = MineAlong(r->Side, r->Pos, step / len, hit != nullptr ? t : len, mineT)) // US-T1198
+			{
+				r->Gone = true;
+				StrikeMine(mine, r->Damage);
+				return;
+			}
 			if (hit != nullptr)
 			{
 				auto at = r->Pos + step / len * t;
@@ -1961,6 +1986,7 @@ namespace SpaceGod::Core
 		mine->BlastKm = w->RangeKm;
 		mine->ArmIn = MineArmSeconds;
 		mine->Life = MineLifeSeconds;
+		mine->Hp = BattleTuning::MineHp()->Value; // US-T1198
 		Mines.Add(mine);
 		Emit(FxKind::Deployed, at, at, 0.02, u->Side, u, s->Index);
 	}
@@ -2126,6 +2152,61 @@ namespace SpaceGod::Core
 			for (const auto& g : o->Combat->Subsystems)
 				if (g->Kind() == SubsystemKind::ShieldGenerator) g->Shield *= 0.5;
 		}
+	}
+
+	cs::Ref<Mine> Battle::NearestMine(int side, DVec3 origin, double range) const
+	{
+		cs::Ref<Mine> best;
+		double bestD = range;
+		for (const auto& m : Mines)
+		{
+			if (m->Gone || m->Side == side) continue;
+			double d = (m->Pos - origin).Length();
+			if (d > bestD) continue;
+			bestD = d;
+			best = m;
+		}
+		return best;
+	}
+
+	cs::Ref<Mine> Battle::MineAlong(int side, DVec3 origin, DVec3 dir, double maxKm, double& t) const
+	{
+		cs::Ref<Mine> best;
+		for (const auto& m : Mines)
+		{
+			if (m->Gone || m->Side == side) continue;
+			double at = Gunnery::RaySphere(origin, dir, maxKm, m->Pos, BattleTuning::MineHitKm()->Value);
+			if (at < 0 || (best != nullptr && at >= t)) continue;
+			t = at;
+			best = m;
+		}
+		return best;
+	}
+
+	void Battle::StrikeMine(const cs::Ref<Mine>& m, double damage)
+	{
+		m->Hp -= damage;
+		if (m->Hp > 0 || m->Gone) return;
+		m->Gone = true;
+		Emit(FxKind::MissileKill, m->Pos, m->Pos, 0.08, m->Side, nullptr, -1);
+	}
+
+	DVec3 Battle::ClearOfMines(const cs::Ref<BattleUnit>& u, double maxSpeed) const
+	{
+		DVec3 away = DVec3::Zero;
+		double reach = BattleTuning::MineAvoidKm()->Value;
+		if (reach <= 0) return away;
+		reach += Gunnery::HitRadius(u) + BattleTuning::MineTriggerKm()->Value;
+		for (const auto& m : Mines)
+		{
+			if (m->Gone || m->Side == u->Side) continue;
+			auto off = u->Pos - m->Pos;
+			double d = off.Length();
+			// One already astern of the way it goes is past.
+			if (d > reach || d < 1e-6 || DVec3::Dot(off, u->Vel) > 0) continue;
+			away = away + off / d * (maxSpeed * (1 - d / reach));
+		}
+		return away;
 	}
 
 	void Battle::StepMines(double dt)
@@ -2388,6 +2469,12 @@ namespace SpaceGod::Core
 	void Battle::FlakBurstAt(DVec3 at, int side, double damage, double radiusKm)
 	{
 		if (damage <= 0 || radiusKm <= 0) return;
+		for (const auto& m : Mines) // US-T1198
+		{
+			if (m->Gone || m->Side == side) continue;
+			double d = (m->Pos - at).Length();
+			if (d <= radiusKm) StrikeMine(m, damage * (1 - 0.5 * d / radiusKm));
+		}
 		for (const auto& m : Missiles)
 		{
 			if (m->Gone || m->Side == side) continue;
