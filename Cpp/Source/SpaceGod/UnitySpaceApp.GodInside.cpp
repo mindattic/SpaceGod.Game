@@ -12,6 +12,7 @@
 #include "Views/BodyView.h"
 #include "Views/InteriorWire.h"
 #include "Views/ShipView.h"
+#include "Views/StructureViews.h"
 
 namespace SpaceGod
 {
@@ -65,5 +66,7 @@ namespace SpaceGod
 			}
 			view->SetInterior(fade);
 		}
+
+		if (Structures) Structures->UpdateInteriors(god); // US-T1202
 	}
 }

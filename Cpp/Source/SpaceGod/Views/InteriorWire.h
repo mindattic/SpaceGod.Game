@@ -5,6 +5,8 @@
 
 #include "UnityCompat/UnityRenderingTypes.h"
 
+#include <vector>
+
 namespace SpaceGod::Views
 {
 	class InteriorWire final
@@ -27,6 +29,19 @@ namespace SpaceGod::Views
 
 			/// <summary>The twelve edges of an axis-aligned box.</summary>
 			void Box(Vector3 centre, Vector3 half, Color c);
+		};
+
+		/// <summary>US-T1202: a model's solid parts drawn in a see-through skin while the camera is inside it, their own materials
+		/// kept to give back (its glows, effects and lines are left as they are).</summary>
+		struct Skinned
+		{
+			std::vector<cs::Ref<Renderer>> Parts;
+			std::vector<std::vector<cs::Ref<Material>>> Originals;
+
+			/// <summary>Every solid part under <paramref name="root"/> but <paramref name="wire"/> in <paramref name="skin"/>;
+			/// one given a new material since the last call is kept again.</summary>
+			void Apply(const cs::Ref<GameObject>& root, const cs::Ref<MeshRenderer>& wire, const cs::Ref<Material>& skin);
+			void Restore();
 		};
 
 		/// <summary>A line mesh of <paramref name="lines"/> (owned by the view system, so it goes with the system).</summary>

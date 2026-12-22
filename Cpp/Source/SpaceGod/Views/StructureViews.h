@@ -2,6 +2,7 @@
 // Port of Unity.SpaceGod Runtime/Views/StructureViews.cs (US-T30).
 
 #include "UnityCompat/UnityRenderingTypes.h"
+#include "Views/InteriorWire.h" // US-T1202
 #include "DVec3.h"
 #include "Ships.h" // ShipClass (by value, in View::HullClass)
 
@@ -63,6 +64,13 @@ namespace SpaceGod::Views
 				Vector3 Up;
 			};
 			std::vector<Slot> Berths;
+			/// <summary>US-T1202: the god view from inside the station: its decks as a wireframe (built the first time the camera
+			/// goes in) in the frame of what turns, the box they fill, and its parts in a see-through skin.</summary>
+			cs::Ref<MeshRenderer> InteriorWire;
+			cs::Ref<Material> InteriorSkin;
+			Views::InteriorWire::Skinned Skinned;
+			Bounds InteriorBox;
+			float InteriorShown = 0;
 			/// <summary>US-T435: ships waiting for a berth line up from here (root units) outward along <see cref="HoldOut"/>.</summary>
 			Vector3 HoldFrom;
 			Vector3 HoldOut = Vector3(0, 0, 1);
@@ -76,6 +84,13 @@ namespace SpaceGod::Views
 		bool Frame(const cs::Ref<View>& v, Core::DVec3& scene, double& size, Quaternion& rotation) const;
 
 		cs::Ref<View> ViewOf(const cs::Ref<Core::OrbitalStructure>& s) const;
+
+		/// <summary>US-T1202: the station's model as drawn, in the root's unit frame with its wheel unturned.</summary>
+		static Bounds ModelBox(const cs::Ref<View>& v);
+		static void BuildInterior(const cs::Ref<View>& v);
+		static void SetInterior(const cs::Ref<View>& v, float fade);
+		/// <summary>US-T1202: takes the inside away (the camera left, or the model is about to be rebuilt).</summary>
+		static void DropInterior(const cs::Ref<View>& v);
 
 		/// <summary>US-T143: (re)builds a structure's Space Station Creator model in its owner's livery, hiding the procedural
 		/// one; leaves the procedural model for a kind the pack does not draw or without the pack.</summary>
@@ -151,6 +166,10 @@ namespace SpaceGod::Views
 		void Layout();
 
 		void Update(bool visible);
+
+		/// <summary>US-T1202: the free (god) camera's look inside whichever station it is in (<paramref name="god"/> false, or
+		/// outside them all: every station drawn as ever), as ShipView::SetInterior does a hull's. After Update.</summary>
+		void UpdateInteriors(bool god);
 
 	private:
 		/// <summary>Ribs go up stern to bow as the yard banks build points; then the hull is plated over them.</summary>

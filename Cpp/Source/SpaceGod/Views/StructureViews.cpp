@@ -225,6 +225,7 @@ namespace SpaceGod::Views
 			if (v->Owner != s->Owner())
 			{
 				v->Owner = s->Owner();
+				DropInterior(v); // US-T1202: its parts are about to change
 				v->Model->sharedMesh = ModelMesh(s);
 				if (Alive(v->Station)) AttachStation(v);
 				LayoutBerths(v);
@@ -282,6 +283,130 @@ namespace SpaceGod::Views
 			block.SetColor(ColorId, Color::white());
 			block.SetFloat(HighlightId, app->Selected.Ring == r || app->Hovered.Ring == r ? 1.0f : 0.0f);
 			rv->Renderer->SetPropertyBlock(block);
+		}
+	}
+
+	// ---------------------------------------------------------------- US-T1202: inside, from the god view
+
+	Bounds StructureViews::ModelBox(const cs::Ref<View>& v)
+	{
+		cs::List<cs::Ref<Renderer>> drawn;
+		if (Alive(v->Station))
+			for (int i = cs::Math::Max(0, v->BaseRenderers); i < v->Renderers.Count(); i++) drawn.Add(v->Renderers[i]);
+		else if (v->Renderers.Count() > 0) drawn.Add(v->Renderers[0]);
+		Quaternion spun = v->Spinner->localRotation;
+		v->Spinner->localRotation = Quaternion::identity();
+		HullSurface hull(v->Root->transform, drawn);
+		v->Spinner->localRotation = spun;
+		Vector3 mn = hull.Min(), mx = hull.Max();
+		if ((mx - mn).sqrMagnitude() < 1e-8f) return Bounds(Vector3::zero(), Vector3(0.3f, 0.3f, 1.0f));
+		return Bounds((mn + mx) * 0.5f, mx - mn);
+	}
+
+	void StructureViews::BuildInterior(const cs::Ref<View>& v)
+	{
+		auto s = v->S;
+		v->InteriorBox = ModelBox(v);
+		Vector3 c = v->InteriorBox.center, h = v->InteriorBox.extents;
+		InteriorWire::Lines lines;
+		const Color deck(0.6f, 0.78f, 0.95f, 0.4f), frame(0.6f, 0.78f, 0.95f, 0.22f), core(1.0f, 0.85f, 0.3f, 0.85f), hold(0.85f, 0.7f, 0.45f, 0.8f);
+		const float lengthM = static_cast<float>(s->LengthKm * 1000.0);
+		// A deck every ~12 m, and never so many the lines close up.
+		auto count = [lengthM](float unit, int most) { return Mathf::Clamp(Mathf::RoundToInt(unit * lengthM / 12.0f), 1, most); };
+		if (Berths::Spins(s->Kind))
+		{
+			// A wheel's decks are its rim's floors, one inside the other about the axis (+Z), with the hub, the spokes to it and
+			// the bulkheads across the rim.
+			float rim = Mathf::Max(h.x, h.y) * 0.97f, inner = rim * 0.8f, hub = rim * 0.12f, deep = h.z * 0.85f;
+			const Vector3 x = Vector3::right(), y = Vector3::up();
+			int decks = count(rim - inner, 6);
+			for (int k = 0; k <= decks; k++)
+				for (int side = -1; side <= 1; side += 2)
+					lines.Circle(c + Vector3(0, 0, side * deep), x, y, inner + (rim - inner) * static_cast<float>(k) / static_cast<float>(decks), 96, deck);
+			for (int side = -1; side <= 1; side += 2) lines.Circle(c + Vector3(0, 0, side * deep), x, y, hub, 32, core);
+			for (int i = 0; i < 24; i++)
+			{
+				float a = 2 * Mathf::Pi * static_cast<float>(i) / 24.0f;
+				Vector3 out(Mathf::Cos(a), Mathf::Sin(a), 0), z(0, 0, deep);
+				lines.Segment(c + out * inner - z, c + out * rim - z, frame);
+				lines.Segment(c + out * inner + z, c + out * rim + z, frame);
+				lines.Segment(c + out * inner - z, c + out * inner + z, frame);
+				lines.Segment(c + out * rim - z, c + out * rim + z, frame);
+				if (i % 6 == 0) lines.Segment(c + out * hub, c + out * inner, core);
+			}
+		}
+		else
+		{
+			// Decks stacked up its height with frames across them, a lift shaft through the middle of them all, and its holds or
+			// tanks (a works' or depot's) in two rows down its length.
+			lines.Box(c, h, Color(0.55f, 0.75f, 0.95f, 0.45f));
+			int decks = count(h.y * 2, 10);
+			for (int k = 1; k <= decks; k++)
+			{
+				float y = c.y - h.y + 2 * h.y * static_cast<float>(k) / static_cast<float>(decks + 1);
+				Vector3 dh(h.x * 0.9f, 0, h.z * 0.94f);
+				lines.Box(Vector3(c.x, y, c.z), dh, deck);
+				for (int f = 1; f < 12; f++)
+				{
+					float z = c.z - dh.z + 2 * dh.z * static_cast<float>(f) / 12.0f;
+					lines.Segment(Vector3(c.x - dh.x, y, z), Vector3(c.x + dh.x, y, z), frame);
+				}
+			}
+			float shaft = Mathf::Min(h.x, h.z) * 0.08f;
+			lines.Box(c, Vector3(shaft, h.y * 0.94f, shaft), core);
+			if (s->Kind == StructureKind::Factory || s->Kind == StructureKind::Depot)
+				for (int i = 0; i < 6; i++)
+					for (int side = -1; side <= 1; side += 2)
+						lines.Box(c + Vector3(side * h.x * 0.5f, 0, h.z * (-0.75f + 0.3f * static_cast<float>(i))), Vector3(h.x * 0.3f, h.y * 0.6f, h.z * 0.12f), hold);
+		}
+		cs::String name = s->Name + " Interior";
+		v->InteriorWire = Views::InteriorWire::Attach(name, v->Spinner, Views::InteriorWire::Build(name, lines));
+		v->InteriorSkin = Views::InteriorWire::Skin(name + " Skin");
+	}
+
+	void StructureViews::DropInterior(const cs::Ref<View>& v)
+	{
+		v->Skinned.Restore();
+		v->InteriorShown = 0;
+		if (Alive(v->InteriorWire)) Destroy(v->InteriorWire->gameObject());
+		v->InteriorWire = nullptr;
+	}
+
+	void StructureViews::SetInterior(const cs::Ref<View>& v, float fade)
+	{
+		if (fade <= 0)
+		{
+			if (v->InteriorShown <= 0) return;
+			v->InteriorShown = 0;
+			v->InteriorWire->enabled = false;
+			v->Skinned.Restore();
+			return;
+		}
+		if (!v->InteriorWire) BuildInterior(v);
+		v->InteriorShown = fade;
+		v->InteriorWire->enabled = true;
+		v->InteriorWire->sharedMaterial()->SetColor("_Color", Color(1, 1, 1, 0.3f + 0.7f * fade));
+		InteriorWire::SetSkin(v->InteriorSkin, Color(0.55f, 0.72f, 0.9f), InteriorWire::SkinOpacity(fade, 0.55f, 0.12f));
+		v->Skinned.Apply(v->Root, v->InteriorWire, v->InteriorSkin);
+	}
+
+	void StructureViews::UpdateInteriors(bool god)
+	{
+		for (const auto& v : views)
+		{
+			float fade = 0;
+			auto t = v->Root->transform;
+			float length = t->localScale.x;
+			// The camera is at the origin (floating origin): the root sits at the station's position relative to it.
+			Vector3 rel = t->position();
+			if (god && v->Root->activeSelf && length > 0 && rel.magnitude() < length * 1.5f)
+			{
+				if (!v->InteriorWire) v->InteriorBox = ModelBox(v);
+				Vector3 d = Quaternion::Inverse(t->rotation()) * (-rel) / length - v->InteriorBox.center, e = v->InteriorBox.extents;
+				float depth = Mathf::Min(e.x - Mathf::Abs(d.x), Mathf::Min(e.y - Mathf::Abs(d.y), e.z - Mathf::Abs(d.z)));
+				fade = InteriorWire::Fade(depth, Mathf::Max(Mathf::Min(e.x, Mathf::Min(e.y, e.z)) * 0.2f, 1e-4f));
+			}
+			SetInterior(v, fade);
 		}
 	}
 

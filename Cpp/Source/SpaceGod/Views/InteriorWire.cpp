@@ -2,6 +2,7 @@
 #include "Views/InteriorWire.h"
 #include "Rendering/Materials.h"
 #include "Rendering/Pipeline/RenderBackend.h"
+#include "UnityCompat/ShaderBinding.h"
 
 namespace SpaceGod::Views
 {
@@ -52,6 +53,35 @@ namespace SpaceGod::Views
 		for (int i = 0; i < 8; i++)
 			for (int bit = 1; bit < 8; bit <<= 1)
 				if ((i & bit) == 0) Segment(corner(i), corner(i | bit), c);
+	}
+
+	void InteriorWire::Skinned::Apply(const cs::Ref<GameObject>& root, const cs::Ref<MeshRenderer>& wire, const cs::Ref<Material>& skin)
+	{
+		for (const auto& r : GetComponentsInChildren<Renderer>(root, true))
+		{
+			if (!Alive(r) || r == wire) continue;
+			auto m = r->sharedMaterial();
+			if (m == skin) continue;
+			cs::String shader = m && m->shader ? UnityCompat::ShaderBinding::ShaderName(m->shader.get()) : cs::String();
+			if (shader == "Glow" || shader == "Fx" || shader == "Line" || shader == "Points" || shader == "Ghost" || shader == "Ring") continue;
+			size_t at = 0;
+			while (at < Parts.size() && Parts[at] != r) at++;
+			if (at == Parts.size())
+			{
+				Parts.push_back(r);
+				Originals.push_back(r->sharedMaterials());
+			}
+			else Originals[at] = r->sharedMaterials();
+			r->SetSharedMaterial(skin);
+		}
+	}
+
+	void InteriorWire::Skinned::Restore()
+	{
+		for (size_t i = 0; i < Parts.size(); i++)
+			if (Alive(Parts[i])) Parts[i]->SetSharedMaterials(Originals[i]);
+		Parts.clear();
+		Originals.clear();
 	}
 
 	cs::Ref<Mesh> InteriorWire::Build(const cs::String& name, const Lines& lines)

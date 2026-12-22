@@ -44,7 +44,9 @@ Rules:
   (`SpaceGod/Views/BodyView.cpp`, `SetInterior`). The status line reads "inside <body>".
 - Inside a hull the skin fades (0.55 to 0.12) and decks about 12 m apart and coloured compartments show
   (`SpaceGod/Views/ShipView.cpp`). This is a look inside, not a walkable interior (SPEC 2.2).
-- Stations are not drawn from inside.
+- Inside a station the skin fades the same way. A yard, works, depot or crewed station shows its decks, its lift shaft and
+  its holds; a habitat or gateway shows its wheel's decks one inside the other, the hub and the spokes, turning with it
+  (`SpaceGod/Views/StructureViews.cpp`, US-T1202).
 - Setting: `sg.GodInside`.
 
 Camera settings (`SpaceGod/Camera/SpaceCamera.cpp`): `camera.travelSeconds` 1.6, `camera.quickTravelSeconds` 0.3,
@@ -261,5 +263,4 @@ Status: built.
 | Multi-select | Box or Shift click several ships; the card lists them and orders apply to all | `Selected` in `UnitySpaceApp.h`; `SpaceGod/UI/Hud.Panels.cpp` | M |
 | Player-facing battle staging | Pick hulls, sides and places, start and replay a fight, not only spawn beside the camera | New screen over `UnitySpaceApp.Spawn.cpp`; `War` battle start | M |
 | Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |
-| Stations from inside | The inside view draws a station's decks as it does a hull's | `SpaceGod/Views/StructureViews.cpp` | S |
 | Possessed view leaks | Filter weapon fire, wrecks, craft, mechs and satellites by the seat's contacts | `SpaceGod/Views/BattleFx.cpp`, `FighterViews.cpp`, `MechView.cpp` | M |
