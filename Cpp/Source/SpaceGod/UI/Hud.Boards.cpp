@@ -480,17 +480,17 @@ namespace SpaceGod::UI
 		if (sel.IsBody() && !(*world->Catalog())[sel.Body]->IsStar())
 		{
 			GUI::contentColor = Color::white();
-			float cx = r.xMax() - 12 - 2 * 150;
+			float cx = r.xMax() - 12 - 2 * 190;
 			for (auto ore : { Good::NickelIron, Good::Water })
 			{
-				if (GUI::Button(Rect(cx, y + 24, 146, 20), cs::Cat("Claim ", cs::Strings::ToLowerInvariant(GoodInfo::Of(ore)->Name), " ", Credits(Holdings::ClaimPrice(ore))), button) &&
+				if (GUI::Button(Rect(cx, y + 24, 186, 20), cs::Cat("Claim ", cs::Strings::ToLowerInvariant(GoodInfo::Of(ore)->Name), " ", Credits(Holdings::ClaimPrice(ore))), button) &&
 					!CoopSends("claim", sel.Body, static_cast<int>(ore))) // US-T44 (US-T43)
 					app->ShowToast(h->StakeClaim(sel.Body, ore, jd) != nullptr ? cs::Cat("Claim staked on ", (*world->Catalog())[sel.Body]->Name) : cs::String("Cannot stake that claim"));
-				cx += 150;
+				cx += 190;
 			}
 		}
 		GUI::contentColor = Dim;
-		GUI::Label(Rect(x, y + 26, 460, 18), cs::Cat("Orders use the selected world (a route or patrol to it) or the selected ship (escort).   ",
+		GUI::Label(Rect(x, y + 26, 460, 18), cs::Cat("Orders use the selected world or ship.   ",
 			CloseHint(::SpaceGod::Input::KeyAction::Fleet)), small); // US-T390
 
 		// Ships and property.
@@ -522,7 +522,7 @@ namespace SpaceGod::UI
 				: p->DownUntilJd > jd ? "idle, mending after a raid"
 				: !p->Working ? "idle (stood down)" : "idle";
 			GUI::contentColor = p->Status == PlantStatus::Running ? UiStyle::Good : p->Status == PlantStatus::Idle ? Dim : UiStyle::Warning;
-			GUI::Label(Rect(4, ly, w - 300, rowH), cs::Cat(p->Name, "  ·  ", status, "  ·  ", cs::Fmt(p->Utilisation, "P0"), " of rate  ·  ",
+			GUI::Label(Rect(4, ly, w - 346, rowH), cs::Cat(p->Name, "  ·  ", status, "  ·  ", cs::Fmt(p->Utilisation, "P0"), " of rate  ·  ",
 				p->ProfitPerDay >= 0 ? "+" : "", Credits(p->ProfitPerDay), " a day"), small);
 			GUI::contentColor = Color::white();
 			if (!coop)
@@ -612,6 +612,27 @@ namespace SpaceGod::UI
 		for (const auto& p : h->Properties)
 		{
 			if (p->Lost) continue;
+			// US-T1254: sell it back, asked about once.
+			{
+				const float sx = p->Kind == PropertyKind::Plant ? w - 36 - 302 : w - 36 - 40;
+				if (propertySelling == p)
+				{
+					GUI::contentColor = UiStyle::Warning;
+					GUI::Label(Rect(4, ly, w - 36 - 200, rowH), cs::Cat("Sell the ", p->Name, " for ", Credits(Holdings::PropertyPrice(p)), "?", p->Kind == PropertyKind::Warehouse && p->StoredTonnes() > 0
+						? " What is in it is sold too." : ""), small);
+					GUI::contentColor = Color::white();
+					if (GUI::Button(Rect(w - 36 - 92, ly, 44, rowH - 2), "Sell", button) && !CoopSends("sellproperty", K(h->Properties, p))) SellProperty(p);
+					if (GUI::Button(Rect(w - 36 - 44, ly, 42, rowH - 2), "Keep", button)) propertySelling = nullptr;
+					ly += p->Kind == PropertyKind::Plant ? rowH * 2 : rowH;
+					continue;
+				}
+				if (GUI::Button(Rect(sx, ly, 38, rowH - 2), "Sell", button))
+				{
+					cs::String why;
+					if (h->CanSellProperty(p, why)) propertySelling = p;
+					else app->ShowToast(cs::Cat("Cannot sell the ", p->Name, ": ", why));
+				}
+			}
 			if (p->Kind == PropertyKind::Plant)
 			{
 				DrawPlantRows(p);
@@ -619,7 +640,7 @@ namespace SpaceGod::UI
 			}
 			cs::String extra = p->Kind == PropertyKind::Warehouse ? cs::Cat("  ·  ", Tonnes(p->StoredTonnes()), " of ", Tonnes(p->CapacityTonnes), " stored")
 				: p->Kind == PropertyKind::MiningClaim ? cs::Cat("  ·  ", Tonnes(p->YieldPerDay), " a day") : cs::String();
-			GUI::Label(Rect(4, ly, w - 40, rowH), cs::Cat(p->Name, extra, "  ·  income ", Credits(p->Income), "  ·  upkeep ", Credits(p->Upkeep)), small);
+			GUI::Label(Rect(4, ly, w - 84, rowH), cs::Cat(p->Name, extra, "  ·  income ", Credits(p->Income), "  ·  upkeep ", Credits(p->Upkeep)), small);
 			ly += rowH;
 		}
 		GUI::EndScrollView();
@@ -681,6 +702,14 @@ namespace SpaceGod::UI
 		double paid = app->World()->Holdings->SellHull(o, scrap, app->Clock->Jd, why);
 		if (fleetSelling == o) fleetSelling = nullptr;
 		app->ShowToast(paid > 0 ? cs::Cat("The ", o->Name(), scrap ? " goes to the breakers for " : " is sold for ", Credits(paid)) : cs::Cat("Cannot sell the ", o->Name(), ": ", why));
+	}
+
+	void Hud::SellProperty(const cs::Ref<Property>& p)
+	{
+		cs::String why;
+		double paid = app->World()->Holdings->SellProperty(p, app->Clock->Jd, why);
+		if (propertySelling == p) propertySelling = nullptr;
+		app->ShowToast(why.empty() ? cs::Cat("The ", p->Name, " is sold for ", Credits(paid)) : cs::Cat("Cannot sell the ", p->Name, ": ", why));
 	}
 
 	cs::Ref<StandingOrder> Hud::NextOrders(const cs::Ref<OwnedShip>& o, const Target& sel)

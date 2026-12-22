@@ -312,6 +312,9 @@ so that nothing is left to invent before it is published.
   `-DevScene=<id>` or `sg.DevScene`.
 - **Effects that sell** — US-T1187 ([Effects.md](Effects.md)).
 - **Cruise and FTL effects on every ship** — US-T1200 ([Effects.md](Effects.md)).
+- **Holdings are sold back and prize money is paid** — US-T1254 ([gdd/04](gdd/04-economy.md)).
+- **A loading screen over start-up, New Game and loads** — US-T993 ([gdd/11](gdd/11-interface-and-controls.md)).
+- **The boards photographed by one command** — US-T1258: `sg.Boards shot <folder>`.
 - **A port flies the hull into its berth, and a save keeps it there** — US-T1212, US-T1213 ([gdd/06](gdd/06-travel.md)).
 - **A pilot flies a ship into its berth, or down to a pad on the ground, by hand** — US-T1229, US-T1230 ([gdd/02](gdd/02-pilot-mode.md)).
 - **A pirate career: a clan to join, its jobs, ranks, a share of plunder and a price on a traitor** — US-T1208 ([gdd/05](gdd/05-piracy-and-law.md)).

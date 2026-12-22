@@ -700,6 +700,48 @@ namespace SpaceGod::Core
 		return w;
 	}
 
+	double Holdings::PropertyPrice(const cs::Ref<Property>& p)
+	{
+		if (p == nullptr || p->Lost) return 0;
+		double worth = p->Kind == PropertyKind::StationShare ? SharePrice(p->Settlement, p->Share) : p->PricePaid;
+		return worth * Economy::PropertyResale()->Value;
+	}
+
+	bool Holdings::CanSellProperty(const cs::Ref<Property>& p, cs::String& why) const
+	{
+		why = cs::String();
+		if (p == nullptr || p->Lost || !Properties.Contains(p)) { why = "it is no longer yours"; return false; }
+		if (p->Kind == PropertyKind::MiningClaim) return true;
+		auto port = p->Settlement;
+		if (port == nullptr || port->Fallen || port->Owner == nullptr) { why = "there is nobody to buy it"; return false; }
+		if (!CanTradeAt(port)) { why = cs::Cat(port->Name, " does not deal with you now"); return false; }
+		if (p->Kind == PropertyKind::Warehouse)
+			for (const auto& plant : Properties)
+				if (!plant->Lost && plant->Kind == PropertyKind::Plant && plant->Warehouse == p) { why = cs::Cat("sell the ", plant->Name, " first: it works out of this warehouse"); return false; }
+		if (port->Owner->Treasury < PropertyPrice(p)) { why = cs::Cat(port->Owner->Name, " cannot afford it"); return false; }
+		return true;
+	}
+
+	double Holdings::SellProperty(const cs::Ref<Property>& p, double jd, cs::String& why)
+	{
+		if (!CanSellProperty(p, why)) return 0;
+		double goods = 0;
+		if (p->Kind == PropertyKind::Warehouse)
+			for (int g = 0; g < GoodInfo::Count; g++)
+				if (p->Stock[g] >= 0.01) goods += SellStock(p, p, static_cast<Good>(g), p->Stock[g], jd, true);
+		double paid = PropertyPrice(p);
+		if (p->Kind != PropertyKind::MiningClaim) p->Settlement->Owner->Treasury -= paid;
+		House->Treasury += paid;
+		// Hulls that worked a claim are left without one: their captains hold until told otherwise.
+		if (p->Kind == PropertyKind::MiningClaim)
+			for (const auto& o : Ships)
+				if (!o->Lost && o->Orders != nullptr && o->Orders->Claim == p) o->Orders = StandingOrder::Hold();
+		p->Lost = true;
+		p->LostJd = jd;
+		Book(jd, cs::Cat("Sold the ", p->Name), paid);
+		return paid + goods;
+	}
+
 	double Holdings::SharePrice(const cs::Ref<Settlement>& s, double share) { return s == nullptr ? 0 : s->Population * ValuePerResident * share; }
 
 	cs::Ref<Property> Holdings::BuyShare(const cs::Ref<Settlement>& s, double share, double jd)

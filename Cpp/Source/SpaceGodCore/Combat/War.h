@@ -431,6 +431,10 @@ namespace SpaceGod::Core
 		/// </summary>
 		bool TakeIntoPilotHold(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& captor, const cs::Ref<Battle>& b);
 
+		/// <summary>US-T1254: when the piloted ship fought on <paramref name="captor"/>'s side of <paramref name="b"/>, the captor
+		/// pays the player <see cref="Economy.PrizeShare"/> of <paramref name="worth"/> and the pilot is told.</summary>
+		void PayPrizeMoney(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& captor, const cs::Ref<Battle>& b, double worth);
+
 	public:
 		/// <summary>
 		/// A hull broken up in a collision outside any battle (U.SPC-T60): it is lost like a scuttled ship,

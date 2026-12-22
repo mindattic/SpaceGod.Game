@@ -534,6 +534,17 @@ namespace SpaceGod::Core
 		/// <summary>Buys a warehouse at <paramref name="port"/> (one per port), paid to its owner.</summary>
 		cs::Ref<Property> BuyWarehouse(const cs::Ref<Settlement>& port, double jd);
 
+		/// <summary>US-T1254: what selling <paramref name="p"/> brings: <see cref="Economy.PropertyResale"/> of what it cost, a
+		/// station share by what it is worth today. A warehouse's goods are sold on top.</summary>
+		static double PropertyPrice(const cs::Ref<Property>& p);
+
+		/// <summary>US-T1254: whether <paramref name="p"/> can be sold now, and why not.</summary>
+		bool CanSellProperty(const cs::Ref<Property>& p, cs::String& why) const;
+
+		/// <summary>US-T1254: sells <paramref name="p"/> back to its port (a claim to the registry), a warehouse's goods into the
+		/// port's market first. The credits it brought; 0 and <paramref name="why"/> when it cannot be sold.</summary>
+		double SellProperty(const cs::Ref<Property>& p, double jd, cs::String& why);
+
 		/// <summary>What <paramref name="share"/> of <paramref name="s"/> costs.</summary>
 		static double SharePrice(const cs::Ref<Settlement>& s, double share);
 

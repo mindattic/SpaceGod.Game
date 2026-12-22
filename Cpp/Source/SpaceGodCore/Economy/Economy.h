@@ -173,6 +173,12 @@ namespace SpaceGod::Core
 		/// hull's price.</summary>
 		static const cs::Ref<RangeSetting>& ServiceAllowance();
 
+		/// <summary>US-T1254: what the house gets back for a warehouse, plant, share or claim, as a share of its worth.</summary>
+		static const cs::Ref<RangeSetting>& PropertyResale();
+
+		/// <summary>US-T1254: the player's part of a hull or cargo taken by the side they fought on, as a share of its worth.</summary>
+		static const cs::Ref<RangeSetting>& PrizeShare();
+
 		/// <summary>How much of that allowance is left on <paramref name="ship"/>: none on a hull of the player's own, or one nobody
 		/// but its flag pays for (US-T1205).</summary>
 		static double ServiceLeft(const cs::Ref<Ship>& ship);

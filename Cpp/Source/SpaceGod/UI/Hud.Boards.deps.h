@@ -15,6 +15,7 @@ namespace SpaceGod::Core
 	class Faction;
 	class LawRecord;
 	class OwnedShip;
+	class Property;
 	class HullOrder;
 	class StandingOrder;
 	class Ship;

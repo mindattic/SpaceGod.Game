@@ -49,6 +49,8 @@ private:
 	void BuyHull(const cs::Ref<Core::Settlement>& port, Core::ShipClass cls); // US-T1195
 	void CancelHull(const cs::Ref<Core::HullOrder>& order); // US-T1216
 	void SellHull(const cs::Ref<Core::OwnedShip>& o, bool scrap); // US-T1194
+	cs::Ref<Core::Property> propertySelling; // US-T1254: the holding whose row asks whether to sell it
+	void SellProperty(const cs::Ref<Core::Property>& p);
 	cs::Ref<Core::StandingOrder> NextOrders(const cs::Ref<Core::OwnedShip>& o, const Target& sel);
 
 	// ---------------------------------------------------------------- market board
@@ -142,6 +144,8 @@ private:
 		const OutfitChoice* option, int kind);
 
 public:
+	/// US-T1258: turns the mission board to its campaign page and the spawn screen to its battle page (sg.Boards' pictures).
+	void ShowPages(bool campaign, bool battle) { missionsOnCampaign = campaign; staging = battle; }
 	/// <summary>US-T331: the Mechlab's keys while it is on screen: Up / Down step through the hardpoints and utility sockets
 	/// card by card, Left / Right through what the one picked can take, Enter fits it (as its Fit button does).
 	/// <paramref name="keysFree"/>: no other panel has the keys this frame. True on a frame one was taken (the caller hands

@@ -340,6 +340,24 @@ namespace SpaceGod::Core
 
 	double Economy::HullPrice(ShipClass c) { return HullCost(c) * 1200; }
 
+	const cs::Ref<RangeSetting>& Economy::PropertyResale()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.propertyResale", SettingGroups::Economy,
+			"Property resale", 0.6, 0, 1, 0.05,
+			"What you get back when you sell a warehouse, plant, share or claim, as a share of what it is worth.",
+			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v * 100, "0"), "%"); }), "sell property warehouse plant share claim holdings");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Economy::PrizeShare()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.prizeShare", SettingGroups::Economy,
+			"Prize money", 0.05, 0, 1, 0.01,
+			"Your part of a ship or cargo captured by the side you fought on, as a share of what it is worth. That side pays it.",
+			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v * 100, "0"), "%"); }), "prize money capture boarding share plunder");
+		return s;
+	}
+
 	const cs::Ref<RangeSetting>& Economy::ServiceAllowance()
 	{
 		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.serviceAllowance", SettingGroups::Economy,

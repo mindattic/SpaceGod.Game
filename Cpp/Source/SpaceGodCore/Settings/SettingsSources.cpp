@@ -154,6 +154,7 @@ namespace SpaceGod::Core
 		Holdings::SlipRate(); found++;                                      // US-T1216 (not a C# source)
 		Berths::DockRange(); Berths::DockSpeed(); Berths::ApproachPace(); Berths::BerthingSpeed(); found++; // US-T1212 (not a C# source)
 		Economy::ServiceAllowance(); Galaxy::OpeningPurse(); found++;       // US-T1205 (not a C# source)
+		Economy::PropertyResale(); Economy::PrizeShare(); found++;          // US-T1254 (not a C# source)
 		SystemCruise::TopSpeed(); SystemCruise::BurnPerAu(); found++;       // US-T1210 (not a C# source)
 		TripPlan::ClimbS(); TripPlan::Tries(); found++; // US-T1215 (not a C# source)
 		Towing::RatingMultiple(); Towing::GapKm(); Towing::SettleS(); Towing::HandoverKm(); Towing::SalvageShare(); Towing::RescueShare(); found++; // US-T1214 (not a C# source)

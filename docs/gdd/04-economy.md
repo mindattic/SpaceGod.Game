@@ -235,7 +235,11 @@ cannot cover is owed: the purse goes below zero and the ship goes on.
 - Flying another power's hull never touches that power's treasury, but for its service allowance: the power pays for the
   hull's fuel, repairs and ammunition up to `economy.serviceAllowance` (5% of the hull's price) in 30 days. The player
   pays the rest. New equipment is always the player's to pay for. The port screen shows what is left.
-- Prize money and plunder taken in battle still go to the flag the hull flies.
+- Prize money (US-T1254): when the side the player fights on captures a ship, that side pays them `economy.prizeShare` (5%)
+  of the hull's worth as it stands and of its cargo. The rest is the captor's. A staged fight pays nothing.
+- A warehouse, plant, share or claim is sold on the fleet board (US-T1254) for `economy.propertyResale` (60%) of what it
+  cost, a share by its worth today. A warehouse's goods go to the port's market with it;
+  goods the port has no use for are given up. Its plants are sold first.
 - A player who takes a first helm with no money and no ships gets `economy.openingPurse` (250,000 cr), once.
 - Every reward goes into the purse the port takes payment from (`World::PayPlayer`, US-T1192): pirate kill pay, survey,
   derelict and wreck pay, and harvest contracts. A trade over the comms is paid from it too. Each hull also keeps a
@@ -332,8 +336,5 @@ A freighter's grid is 6 cells wide with rows for each pod.
 
 ## Gaps
 
-| Gap | What it should do | Where | Size |
-|---|---|---|---|
-| Prize money goes to the flag the player flies | A prize court pays the player a share of a hull or cargo taken for another power | `Combat/War.cpp` | S |
-| The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
+None.
 

@@ -291,6 +291,13 @@ namespace SpaceGod::UI
 			if (o != nullptr) SellHull(o, Wire::ParseI(a.at(1)) != 0);
 			return true;
 		}
+		if (verb == "sellproperty") // US-T1254
+		{
+			auto h = world->Holdings;
+			auto p = h != nullptr ? At(h->Properties, a.at(0)) : nullptr;
+			if (p != nullptr) SellProperty(p);
+			return true;
+		}
 		if (verb == "warehouse")
 		{
 			auto h = world->Holdings;

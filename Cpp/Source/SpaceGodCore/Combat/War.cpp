@@ -2,6 +2,7 @@
 
 #include "Combat/War.h"
 #include "Law/PirateCareer.h" // US-T1208
+#include "Combat/StagedFight.h"
 
 #include "Assembly/ShipDesigns.h"
 #include "Astro.h"
@@ -748,8 +749,10 @@ namespace SpaceGod::Core
 		}
 		else
 		{
+			double worth = Core::Economy::HullPrice(ship->Spec->Class) * hull;
 			if (ship->HasCargo)
 			{
+				worth += ship->CargoTonnes * GoodInfo::Of(ship->CargoGood)->BasePrice * 0.8;
 				captor->Treasury += ship->CargoTonnes * GoodInfo::Of(ship->CargoGood)->BasePrice * 0.8;
 				Economy()->Release(ship);
 				ship->HasCargo = false;
@@ -757,6 +760,7 @@ namespace SpaceGod::Core
 				ship->Cargo = cs::String();
 			}
 			how = Steal(ship, captor, b, jd) ? cs::String("taken as a prize") : cs::String("scuttled");
+			PayPrizeMoney(ship, captor, b, worth); // US-T1254
 		}
 		world->Log(jd, cs::Cat("The ", ship->Name, " is ", how, " by the ", captor->Name) + (prisoners >= 1 ? cs::Cat(", ", cs::Fmt(prisoners, "0"), " of its crew taken prisoner") : cs::String("")), WorldEventKind::Capture, Shown(b));
 	}
@@ -845,6 +849,21 @@ namespace SpaceGod::Core
 		pilotNotices.Add(cs::Cat("The ", ship->Name, "'s cargo is yours: ", cs::Fmt(tonnes, "N0"), " t of ", GoodInfo::Of(good)->Name,
 			" in your hold as plunder, to sell at a haven or a lawless station"));
 		return true;
+	}
+
+	void War::PayPrizeMoney(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& captor, const cs::Ref<Battle>& b, double worth)
+	{
+		auto pilot = world->PilotedShip;
+		if (pilot == nullptr || pilot->Destroyed || captor == nullptr || captor->IsHouse || b == nullptr || !(worth > 0)) return;
+		auto pu = b->UnitOf(pilot);
+		if (pu == nullptr || pu->Dead || pu->Captured || pu->Ship == ship) return;
+		if (pilot->Faction != captor && b->SideLeaders[pu->Side] != captor) return;
+		if (StagedFight::IsStaged(ship) || StagedFight::IsStaged(pilot)) return; // a fight put on for show earns nothing
+		double paid = cs::Math::Min(worth * Core::Economy::PrizeShare()->Value, cs::Math::Max(0.0, captor->Treasury));
+		if (paid < 1) return;
+		captor->Treasury -= paid;
+		world->PayPlayer(pilot, paid);
+		pilotNotices.Add(cs::Cat("Prize money for the ", ship->Name, ": ", cs::Fmt(paid, "N0"), " cr from the ", captor->Name));
 	}
 
 	void War::Loot(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& clan, const cs::Ref<Battle>& b)
