@@ -1,4 +1,5 @@
 #include "UI/MainMenu.h"
+#include "Achievements.h" // US-T1227
 #include "CrashReport.h" // US-T1203
 #include "UI/UiMotion.h" // US-T255
 
@@ -193,7 +194,7 @@ namespace SpaceGod::UI
 		}
 		// US-T247: back to Host Co-op from its setup page; US-T245: Host and Join back to the Co-op page.
 		if (escape && page != Page::Main)
-			Open(page == Page::NewGame && newGame.Hosting() ? Page::Host : page == Page::Host || page == Page::Join ? Page::Coop : Page::Main);
+			Open(page == Page::NewGame && newGame.Hosting() ? Page::Host : page == Page::Host || page == Page::Join ? Page::Coop : page == Page::Achievements ? Page::Extras : Page::Main);
 		else if (!escape && page == Page::NewGame) newGame.Keys(); // US-T317
 		else if (!escape) MenuKeys(); // US-T314
 	}
@@ -206,7 +207,8 @@ namespace SpaceGod::UI
 		{
 			case Page::Main: return 10; // Continue, New Game, Quick Start, Load Game, Co-op, Settings, Help, Credits, Extras, Quit
 			case Page::Coop: return 3; // Host Co-op, Join Co-op, Back
-			case Page::Extras: return 5; // Tutorial, Dogfight Demo, Dogfight (Heavy), Showcase Tour, Back
+			case Page::Extras: return 6; // Tutorial, Dogfight Demo, Dogfight (Heavy), Showcase Tour, Achievements, Back
+			case Page::Achievements: return 1; // Back
 			default: return 0;
 		}
 	}
@@ -436,6 +438,7 @@ namespace SpaceGod::UI
 			case Page::NewGame: DrawNewGame(); break; // US-T247
 			case Page::Profiles: DrawProfiles(); break;
 			case Page::Extras: DrawExtras(); break; // US-T245
+			case Page::Achievements: DrawAchievements(); break; // US-T1227
 			case Page::Coop: DrawCoop(); break; // US-T245
 			case Page::Help:
 				help->OnTutorial = [] { GameLaunch::Tutorial(); }; // US-T254: Help's Tutorial button starts one
@@ -546,12 +549,12 @@ namespace SpaceGod::UI
 	void MainMenu::DrawExtras()
 	{
 		// US-T245: what used to crowd the player's list. Each starts a new game of its own.
-		const float w = 480, h = 380;
+		const float w = 480, h = 446;
 		auto r = UnderHeading(w, h);
 		DrawHeading(r);
 		GUI::Box(r, GUIContent::none(), panel);
 		GUI::Label(Rect(r.x + 20, r.y + 14, w - 40, 22), "EXTRAS", title);
-		GUI::Label(Rect(r.x + 20, r.y + 38, w - 40, 18), "Each starts a new game of its own  ·  Esc to go back", small);
+		GUI::Label(Rect(r.x + 20, r.y + 38, w - 40, 18), "The first four start a new game of their own  ·  Esc to go back", small);
 		float y = r.y + 70, bw = w - 40;
 		// US-T254: the guided tutorial, played by doing, any time (a new game with it running; Help has it too).
 		if (KeyButton(Rect(r.x + 20, y, bw, 38), "Tutorial", button, 0)) GameLaunch::Tutorial();
@@ -564,8 +567,38 @@ namespace SpaceGod::UI
 		// US-T147: a new game straight into the showcase tour, every feature in turn (sg.Tour waits for the game it starts).
 		if (KeyButton(Rect(r.x + 20, y + 132, bw, 38), "Showcase Tour", button, 3) && GEngine) GEngine->Exec(nullptr, TEXT("sg.Tour"));
 		GUI::Label(Rect(r.x + 24, y + 172, bw - 8, 18), "Every feature in turn, played for you (Esc ends it)", small);
-		DrawKeyHint(Rect(r.x + 20, y + 200, bw, 18)); // US-T314
-		if (KeyButton(Rect(r.xMax() - 130, r.yMax() - 46, 110, 30), "Back", button, 4)) Open(Page::Main);
+		if (KeyButton(Rect(r.x + 20, y + 198, bw, 38), "Achievements", button, 4)) Open(Page::Achievements); // US-T1227
+		GUI::Label(Rect(r.x + 24, y + 238, bw - 8, 18), "What this profile has done, in every game it has played", small);
+		DrawKeyHint(Rect(r.x + 20, y + 266, bw, 18)); // US-T314
+		if (KeyButton(Rect(r.xMax() - 130, r.yMax() - 46, 110, 30), "Back", button, 5)) Open(Page::Main);
+	}
+
+	void MainMenu::DrawAchievements()
+	{
+		const auto& all = Achievements::All();
+		const float w = 640, rowH = 42, contentH = all.Count() * rowH;
+		const float listH = Mathf::Min(contentH, Mathf::Max(rowH * 3, Screen::height - 200.0f));
+		auto r = Centred(w, 134 + listH);
+		GUI::Box(r, GUIContent::none(), panel);
+		GUI::Label(Rect(r.x + 20, r.y + 14, w - 40, 22), cs::Cat("ACHIEVEMENTS  ·  ", cs::Strings::ToUpperInvariant(ActiveProfile::Current()->Name)), title);
+		GUI::Label(Rect(r.x + 20, r.y + 38, w - 40, 18), cs::Cat(Achievements::EarnedCount(), " of ", all.Count(), " earned  ·  Esc to go back"), small);
+		auto view = Rect(r.x + 20, r.y + 66, w - 40, listH + 2);
+		auto content = Rect(0, 0, view.width - (contentH > listH ? 18 : 0), contentH);
+		achievementScroll = GUI::BeginScrollView(view, achievementScroll, content);
+		auto old = GUI::contentColor;
+		for (int i = 0; i < all.Count(); i++)
+		{
+			cs::String day = Achievements::EarnedOn(all[i].Id);
+			auto line = Rect(0, i * rowH, content.width, rowH - 3);
+			GUI::Box(line, GUIContent::none(), row);
+			if (day.empty()) GUI::contentColor = Color(old.r, old.g, old.b, old.a * 0.5f);
+			GUI::Label(Rect(line.x + 8, line.y + 2, line.width - 130, 20), all[i].Name, text);
+			GUI::Label(Rect(line.x + 8, line.y + 21, line.width - 130, 18), all[i].What, small);
+			GUI::Label(Rect(line.xMax() - 116, line.y + 10, 110, 18), day.empty() ? cs::String("Not yet") : day, small);
+			GUI::contentColor = old;
+		}
+		GUI::EndScrollView();
+		if (KeyButton(Rect(r.xMax() - 130, r.yMax() - 46, 110, 30), "Back", button, 0)) Open(Page::Extras);
 	}
 
 	void MainMenu::DrawLoad()

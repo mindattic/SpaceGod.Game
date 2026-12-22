@@ -232,6 +232,11 @@ The tutorial's steps and the first-session prompts name the keys as they are bou
 | Hour 5 to 20 | ships and fleet, charters, trade, Influence, wars and objectives | economy, US-T105 |
 | Hour 20 to 50 | the frontier past 50 ly, relics, society, galaxy-scale war | US-T1017 |
 
+Achievements (US-T1227, `SpaceGod/Achievements.h`): 20 of them, fed by the career's tally, medals, rank and missions,
+the god's contracts, discoveries and Influence level, and the ships owned. Each is toasted when earned and kept on the
+profile with its date, not in a save; Main menu > Extras > Achievements lists them. An older save earns at once what it
+already holds. Scripted runs earn none.
+
 No campaign, story chain or end condition ties these together. Ranks top out at 800 merit, Influence at level 10.
 
 ## Gaps
@@ -240,4 +245,3 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 |---|---|---|---|
 | No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
 | Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
-| No achievements | A per-profile list fed by the tally, medals, discoveries and contracts, shown under Extras | new `Persistence/Achievements`; `UI/MainMenu.cpp` | M |

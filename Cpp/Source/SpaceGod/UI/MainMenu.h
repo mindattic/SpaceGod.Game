@@ -79,6 +79,7 @@ namespace SpaceGod::UI
 			Credits, // US-T246: the rolling credits (fades itself in)
 			NewGame, // US-T247: the New Game setup page (a new game, or the Host Co-op page's)
 			Coop, // US-T245: the Co-op entry: Host Co-op or Join Co-op
+			Achievements, // US-T1227: what this profile has earned, from Extras
 		};
 
 		Page page = Page::Main;
@@ -178,6 +179,8 @@ namespace SpaceGod::UI
 
 		void DrawCoop(); // US-T245
 		void DrawExtras(); // US-T245
+		void DrawAchievements(); // US-T1227
+		Vector2 achievementScroll;
 
 		/// US-T314: the Main, Co-op and Extras pages' keys: Up / Down (or W / S) pick a button (skipping those that can't be
 		/// pressed), Enter or Space presses it.
