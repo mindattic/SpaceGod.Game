@@ -257,7 +257,7 @@ namespace SpaceGod::Core
 		Drift::Fly(model, f->State, ship->Combat, hull, tuning, input, gravity, dt); // the model, or drift (US-T165)
 		auto pos = f->State.Pos;
 		auto vel = f->State.Vel;
-		Propulsion::ApplyManoeuvre(ship, pos, vel, posBefore, velBefore + gravity * dt, dt, Propulsion::HandBurn()->Value * (f->Boosting ? Propulsion::BoostBurn()->Value : 1));
+		Propulsion::ApplyManoeuvre(ship, pos, vel, posBefore, velBefore + gravity * dt, dt, f->Moored ? 0 : Propulsion::HandBurn()->Value * (f->Boosting ? Propulsion::BoostBurn()->Value : 1));
 		f->State.Pos = pos;
 		f->State.Vel = vel;
 
@@ -266,7 +266,7 @@ namespace SpaceGod::Core
 		f->Input = input;
 		f->PosBefore = posBefore;
 		f->VelBefore = velBefore;
-		f->Burning = dt > 0 && (vel - (velBefore + gravity * dt)).Length() / dt > HelmFlight::BurnKmS2;
+		f->Burning = dt > 0 && !f->Moored && (vel - (velBefore + gravity * dt)).Length() / dt > HelmFlight::BurnKmS2;
 		// With assist off nothing brakes for the pilot (US-T87): what stopping costs, a flip and a burn or the retros.
 		// Assist off, every model flies the Newtonian rules on the class's own turn rate, so that is the flip's rate.
 		f->Note = input.FlightAssistOff && !f->DrivesDown ? PilotFlight::Brake(f->State, hull, tuning.TurnRateDegS).Text() : broadside;

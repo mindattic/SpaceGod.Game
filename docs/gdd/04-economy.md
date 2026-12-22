@@ -26,7 +26,7 @@ Code: `Cpp/Source/SpaceGodCore/Economy/`, port screens `Cpp/Source/SpaceGod/UI/H
 | Gas giant contract / raid a skimmer | Home / Shift+Home at a giant |
 
 Port screen tabs: Market, Outfitting (yards only), repair, Contracts, Bounties, Fleet, Trade desk, Crew, Locals, News.
-Docking takes a berth at the port's station. With every berth taken the hull holds in line (US-T435, US-T266).
+Docking takes a berth at the port's station, and the port flies the hull in (US-T1212). With every berth taken the hull holds in line (US-T435, US-T266).
 
 ## 4.2 Goods
 

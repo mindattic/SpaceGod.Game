@@ -278,7 +278,7 @@ Status: built.
 | Deck landing, launched craft | Line up within 0.15 km off axis, 30 deg nose, under 0.2 km/s; auto-land takes over; boost aborts; guidance from 12 km | Built |
 | Deck service | `dogfight.deckService` 10 s, `dogfight.deckRearm` on, `dogfight.deckHull` 0.4 | Built |
 | Launch tubes | `dogfight.launchTubes` 0 by default (US-T843) | Built |
-| Station docking | `Shift+M` when in the same body's neighbourhood; opens the port screen; berth is not saved (US-T435) | Partly built |
+| Station docking | `Shift+M` in the same body's neighbourhood: the port flies the hull into its berth, then opens the port screen (US-T1212, chapter 6.10); a save keeps the berth (US-T1213) | Built |
 | Flying into a berth or a hull's bay with a helm ship | No physical manoeuvre or arrival | Not built |
 | Planetary landing by the player | A flown hull rests on the surface (`PilotFlight::KeepAboveSurface`); no landing, takeoff or surface port | Not built |
 

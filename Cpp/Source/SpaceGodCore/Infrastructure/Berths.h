@@ -6,6 +6,7 @@
 namespace SpaceGod::Core
 {
 	class OrbitalStructure;
+	class RangeSetting;
 	enum class StructureKind : int;
 
 	/// <summary>
@@ -94,5 +95,16 @@ namespace SpaceGod::Core
 		/// <summary>How many hulls can berth at once: <see cref="BerthTuning::Piers"/> times <see cref="PerPier"/>.</summary>
 		static int Capacity(StructureKind kind, double lengthKm);
 		static int Capacity(const OrbitalStructure& s);
+
+		// ---- docking from a helm (US-T1212)
+
+		/// <summary>How far off a station's plating, as drawn, a hull is close enough to be docked (km).</summary>
+		static const cs::Ref<RangeSetting>& DockRange();
+		/// <summary>The fastest past the station a hull may go and be docked (km/s).</summary>
+		static const cs::Ref<RangeSetting>& DockSpeed();
+		/// <summary>The pace of the automatic approach: the seconds in which it covers two thirds of what is left.</summary>
+		static const cs::Ref<RangeSetting>& ApproachPace();
+		/// <summary>The speed a hull is brought into its berth at, as drawn (km/s).</summary>
+		static const cs::Ref<RangeSetting>& BerthingSpeed();
 	};
 }

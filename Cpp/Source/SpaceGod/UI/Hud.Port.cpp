@@ -84,8 +84,16 @@ namespace SpaceGod::UI
 			DrawBanner(cs::Cat("DOCKED at ", app->DockedAt->Name, "   ·   Shift+M  port screen"));
 			return;
 		}
+		if (app->DockApproachActive()) // US-T1212
+		{
+			DrawBanner(cs::Cat("DOCKING APPROACH  ", app->DockApproachPort()->Name, "   ·   ", cs::Fmt(app->DockApproachKm(), app->DockApproachKm() < 10 ? "0.0" : "N0"),
+				" km   ·   Shift+M or the stick calls it off"));
+			return;
+		}
 		auto port = app->PortAlongside();
-		if (port != nullptr) DrawBanner(cs::Cat("Alongside ", port->Name, "   ·   Shift+M  request docking"));
+		cs::String why;
+		if (port != nullptr) DrawBanner(app->CloseAndSlow(port, why) ? cs::Cat("Alongside ", port->Name, "   ·   Shift+M  request docking")
+			: cs::Cat(port->Name, "   ·   ", why, "   ·   Shift+M  docking approach"));
 	}
 
 	void Hud::DrawPort()

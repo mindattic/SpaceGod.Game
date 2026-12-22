@@ -223,7 +223,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Clear the screen | F11 | anywhere | - |
 | Galaxy map | [ | anywhere | - |
 | System map | Shift+[ | anywhere | - |
-| Dock / port screen | Shift+M | alongside a port | - |
+| Docking approach (again to call it off), dock / port screen | Shift+M | near a port | - |
 | Recovered logs | Shift+L | anywhere | - |
 | Discoveries | Shift+O | anywhere | - |
 | Encyclopedia | Shift+I | anywhere | - |

@@ -543,7 +543,7 @@ namespace SpaceGod::Core
 				  "sparkline and its 30- and 90-day low, high and average, warm when today's price is above the month's average "
 				  "and cool below it. I opens the grid cargo hold: click a crate, then a cell, to move it."), // US-T263
 				T("Port services and docking clearance", // US-T266
-				  "At a helm alongside a port, Shift+M asks for docking clearance: the port weighs its trade with your hull and "
+				  "At a helm near a port, Shift+M asks for docking clearance and the port brings you into a berth (Shift+M again or the stick calls it off): the port weighs its trade with your hull and "
 				  "its owner's standing toward the pilot. Once docked, one port screen holds tabs for the Market, Outfitting (at a "
 				  "yard), Repair and Rearm, Contracts, Bounties, Fleet and property, the Trade desk, Crew, Locals and News; their own keys "
 				  "still open them directly. Repair and Rearm quotes the hull, each hurt hardpoint, the shields, magazines and tanks "

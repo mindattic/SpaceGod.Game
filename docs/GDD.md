@@ -140,7 +140,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1209 | Surrender to the law (built) | [5](gdd/05-piracy-and-law.md) | M | A wanted player can give up cargo and money or serve time, or pay a fine in parts |
 | US-T1210 | The cruise drive has a cost and a limit (built) | [6](gdd/06-travel.md) | M | Crossing a system burns reaction mass by mass and distance, at a speed set by the hull |
 | US-T1211 | Flying by hand burns reaction mass (built) | [4](gdd/04-economy.md) | M | Thrust and boost use propellant, so refuelling matters away from FTL |
-| US-T1212 | Dock by flying there | [6](gdd/06-travel.md) | M | Docking needs the hull close and slow, with an automatic approach on the same key |
+| US-T1212 | Dock by flying there (built) | [6](gdd/06-travel.md) | M | Docking needs the hull close and slow, with an automatic approach on the same key |
 | US-T1213 | The berth survives a save | [2](gdd/02-pilot-mode.md) | M | A docked hull loads docked and leaves from its berth |
 | US-T1214 | Tow a hull | [6](gdd/06-travel.md) | M | The tractor takes a derelict or crippled hull to a yard for salvage or rescue pay |
 | US-T1215 | Plan a whole trip | [6](gdd/06-travel.md) | M | One route to any port over lanes, gates and FTL with its time, fuel and toll, flown by one autopilot |

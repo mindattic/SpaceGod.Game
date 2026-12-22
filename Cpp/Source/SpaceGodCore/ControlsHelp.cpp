@@ -122,7 +122,7 @@ namespace SpaceGod::Core
 
 			cs::New<HelpSection>("TRADE",
 				L("M", "market: Buy / Sell and Refuel appear while piloting near the shown settlement's body"),
-				L("Shift+M", "port services: at a helm alongside a port, ask for docking clearance (by the port's trade with the hull and its owner's standing toward the pilot); docked, one screen with tabs (Market, Outfitting at a yard, Repair & Rearm, Contracts, Bounties, Fleet & property, Trade desk, Crew, News); flying off or leaving the helm undocks"), // US-T266
+				L("Shift+M", "port services: at a helm near a port, ask for docking clearance and be brought into a berth (by the port's trade with the hull and its owner's standing toward the pilot); docked, one screen with tabs (Market, Outfitting at a yard, Repair & Rearm, Contracts, Bounties, Fleet & property, Trade desk, Crew, News); flying off or leaving the helm undocks"), // US-T266
 				More("exploration pays: a find past charted space (a far star, a first body, a void sight, an anomaly, a graveyard) leaves survey data aboard the hull; the market board at a cartographer (a lawful colony or station of 20,000 people or more) buys it, once per faction"), // US-T260
 				L("I", "cargo hold (while piloting): click a crate, then a cell, to move it"),
 				L("\\", "trade desk: runs from your price intelligence, brokers, trade news, charters, insurance, warehouses, the back door"),

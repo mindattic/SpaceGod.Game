@@ -173,7 +173,15 @@ Capital ships that break off a battle spool an escape jump; damage to the drive 
 
 ## 6.10 Docking and berths (US-T266, US-T435)
 
-- Shift+M near a port asks for a berth. No approach is flown: the hull is moored at the berth.
+- Shift+M near a port asks for a berth and starts the docking approach (US-T1212). The port flies the hull round the world
+  to its station, turns it nose-in and brings it into the berth, where the port screen opens. It takes about 20 s from the
+  far side of a world, at either scale. Shift+M again, the stick or a fight calls it off and gives the berth up.
+- Close and slow is within `docking.range` (5 km) of the station's plating as drawn, at under `docking.speed` (0.25 km/s)
+  past it. Closer than that the clamps do the work for nothing. From further out the approach uses the cruise drive, so it
+  burns reaction mass and needs a working drive. A port with nothing in orbit takes a hull near its world at orbital speed.
+- `docking.approachPace` (2.5 s) and `docking.berthingSpeed` (0.4 km/s) set how fast the approach goes.
+- A docked hull burns nothing. A save keeps it docked, in the same berth (US-T1213). A save made on the way in, or in line,
+  takes the approach up again.
 - A station has four piers with a berth every 0.75 km. Lengths: habitat 9 km, gateway 10, shipyard 8, depot 6,
   factory 4.5. Full piers mean a holding line.
 - Flying off undocks.
@@ -222,6 +230,5 @@ seconds, with spool, from the drive's speed law.
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Docking is a key press from anywhere near the body | Require the hull within a few km of the station, under a speed limit, with an auto-dock approach | `UnitySpaceApp.Port.cpp` (`PortAlongside`, `MoorAtBerth`) | M |
 | The tractor cannot tow a disabled hull | Lock a derelict or crippled friendly, tow it to a yard at reduced speed by rated load, deliver for salvage or rescue pay | `Combat/CargoPods` (`TractorBeam`), `UnitySpaceApp.Tractor.cpp`, `Combat/Salvage` | M |
 | No travel planner across the whole trip | One route from here to any port over lanes, gates and FTL, with time, fuel and toll, flown by one autopilot | `Systems/TravelCourse`, `UnitySpaceApp.Course.cpp`, `UnitySpaceApp.SystemMap.cpp` | M |

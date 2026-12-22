@@ -59,6 +59,7 @@
 #include "Economy/Holdings.h"
 #include "Economy/Propulsion.h"
 #include "Economy/TradeDesk.h"
+#include "Infrastructure/Berths.h"
 #include "Law/Law.h"
 #include "Rendering/Skyboxes.h"
 #include "Sensors/Sensors.h"
@@ -144,6 +145,7 @@ namespace SpaceGod::Core
 		TradeRules::RunClassConstructor(); found++;                         // Economy/TradeDesk.cs
 		Holdings::WarshipStanding(); Holdings::CapitalStanding(); found++;  // US-T1195 (not a C# source)
 		Holdings::SlipRate(); found++;                                      // US-T1216 (not a C# source)
+		Berths::DockRange(); Berths::DockSpeed(); Berths::ApproachPace(); Berths::BerthingSpeed(); found++; // US-T1212 (not a C# source)
 		Economy::ServiceAllowance(); Galaxy::OpeningPurse(); found++;       // US-T1205 (not a C# source)
 		SystemCruise::TopSpeed(); SystemCruise::BurnPerAu(); found++;       // US-T1210 (not a C# source)
 		Propulsion::HandBurn(); Propulsion::BoostBurn(); found++;           // US-T1211 (not a C# source)

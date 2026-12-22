@@ -3,12 +3,23 @@
 // is not saved and goes through no co-op frame; what is bought docked goes through the panels' own co-op entries.
 // US-T435: docking takes one of the port's station's berths (Infrastructure::RequestBerth), the same capacity the traffic
 // calling there fills; with every berth taken the hull holds alongside in line and is cleared in as one frees.
+// US-T1212: a hull docks close to the station and slow past it (CloseAndSlow); from further off the same key has the port
+// bring it in (StartDockApproach, UpdateDockApproach).
 
 #include "UnitySpaceApp.h"
 #include "Input/InputDevice.h" // US-T335
 
 #include "World.h"
 #include "BodyCatalog.h"
+#include "BodyDefinition.h"
+#include "Combat/CombatState.h"
+#include "Combat/SystemCruise.h"
+#include "Embodiment/HelmFlight.h"
+#include "Ephemeris.h"
+#include "Infrastructure/Berths.h"
+#include "Persistence/SaveGame.h"
+#include "Settings/GameSetting.h"
+#include "Ships.h"
 #include "Combat/Outfitting.h"
 #include "Infrastructure/Infrastructure.h"
 #include "OrbitalElements.h"
@@ -46,6 +57,11 @@ namespace SpaceGod
 			if (ShowPort) OpenPortTab(PortTabOpen);
 			return;
 		}
+		if (DockApproachActive())
+		{
+			StopDockApproach("you have the helm");
+			return;
+		}
 		if (PendingDock != nullptr && PendingDockStation != nullptr && World()->PilotedShip != nullptr)
 		{
 			ShowToast(cs::Cat("Holding for a berth at ", PendingDockStation->Name, ": ", PendingDockStation->HoldingPlace(World()->PilotedShip) + 1,
@@ -63,10 +79,14 @@ namespace SpaceGod
 			ShowToast("No port alongside: close on a settled world's port to ask for docking clearance");
 			return;
 		}
-		Dock(port);
+		// The port brings it in, from as far off as it can; one with nothing in orbit clears a hull already near and slow.
+		cs::String why;
+		auto station = World()->Infrastructure != nullptr ? World()->Infrastructure->BerthingStationOf(port) : nullptr;
+		if (station == nullptr && CloseAndSlow(port, why)) Dock(port);
+		else StartDockApproach(port);
 	}
 
-	bool UnitySpaceApp::Dock(const cs::Ref<Settlement>& port)
+	bool UnitySpaceApp::Dock(const cs::Ref<Settlement>& port, bool berth)
 	{
 		auto ship = World()->PilotedShip;
 		if (port == nullptr || ship == nullptr) return false;
@@ -84,12 +104,15 @@ namespace SpaceGod
 		}
 		// US-T435: a berth at the port's station (its habitat, gateway, yard, depot or works), if it has one in orbit.
 		auto infra = World()->Infrastructure;
-		auto station = infra != nullptr ? infra->BerthingStationOf(port) : nullptr;
+		auto station = infra != nullptr && berth ? infra->BerthingStationOf(port) : nullptr;
+		int held = -1;
+		if (auto at = infra != nullptr && berth ? infra->BerthedAt(ship, held) : nullptr)
+			if (at->Settlement == port) station = at; // the one it was brought in to
 		cs::String berthNote;
 		if (station != nullptr)
 		{
-			int berth = infra->RequestBerth(station, ship);
-			if (berth < 0)
+			int number = infra->RequestBerth(station, ship);
+			if (number < 0)
 			{
 				PendingDock = port;
 				PendingDockStation = station;
@@ -98,12 +121,14 @@ namespace SpaceGod
 				return false;
 			}
 			DockedStation = station;
-			DockedBerth = berth;
+			DockedBerth = number;
 			DockedShip = ship;
-			berthNote = cs::Cat(", berth ", berth + 1, " of ", station->BerthCount(), " at ", station->Name);
+			berthNote = cs::Cat(", berth ", number + 1, " of ", station->BerthCount(), " at ", station->Name);
 		}
 		PendingDock = nullptr;
 		PendingDockStation = nullptr;
+		dockApproachPort = nullptr;
+		dockApproachShip = nullptr;
 		DockedAt = port;
 		ShowPort = true;
 		OpenPortTab(PortTabOpen);
@@ -203,7 +228,10 @@ namespace SpaceGod
 			{
 				auto port = PendingDock;
 				PendingDock = nullptr;
-				Dock(port);
+				PendingDockStation = nullptr;
+				// Cleared in: brought from where it holds into the berth (US-T1212), or already on its way.
+				if (DockApproachActive()) ShowToast(cs::Cat("Cleared into berth ", berth + 1, " at ", dockApproachStation->Name));
+				else StartDockApproach(port);
 			}
 			return;
 		}
@@ -233,9 +261,7 @@ namespace SpaceGod
 		double jd = Clock->Jd;
 		Core::DVec3 km;
 		if (!SceneToFrameKm(station->Body, scene, station->Orbit->OffsetAt(jd), km)) return;
-		// Moving with the station: its orbital velocity (km/s), from its orbit a minute either side.
-		const double dt = 60.0 / 86400.0;
-		auto velocity = (station->Orbit->OffsetAt(jd + dt) - station->Orbit->OffsetAt(jd - dt)) / (2 * 60.0);
+		auto velocity = StationVelocityKmS(station, jd);
 		if (seed)
 		{
 			auto nose = rotation * Vector3::forward();
@@ -246,6 +272,238 @@ namespace SpaceGod
 			SetpilotOffsetKm(km);
 			SetpilotVelKmS(velocity);
 		}
+	}
+
+	// ---------------------------------------------------------------- the approach (US-T1212)
+
+	Core::DVec3 UnitySpaceApp::StationVelocityKmS(const cs::Ref<OrbitalStructure>& station, double jd)
+	{
+		// Its orbital velocity, from its orbit a minute either side.
+		const double dt = 60.0 / 86400.0;
+		return (station->Orbit->OffsetAt(jd + dt) - station->Orbit->OffsetAt(jd - dt)) / (2 * 60.0);
+	}
+
+	double UnitySpaceApp::DrawnKm(int body, Core::DVec3 a, Core::DVec3 b)
+	{
+		auto def = (*Catalog())[body];
+		return (Scale()->LocalOffset(def, a) - Scale()->LocalOffset(def, b)).Length() / cs::Math::Max(1e-30, Scale()->ShipLength(1));
+	}
+
+	void UnitySpaceApp::DockPoint(const cs::Ref<Settlement>& port, const cs::Ref<OrbitalStructure>& station, Core::DVec3& km, Core::DVec3& velocity, double& offKm)
+	{
+		auto at = pilotOffsetKm();
+		double jd = Clock->Jd;
+		if (station != nullptr && !station->AtLagrange() && station->Orbit != nullptr)
+		{
+			km = station->Orbit->OffsetAt(jd);
+			velocity = StationVelocityKmS(station, jd);
+			offKm = cs::Math::Max(0.0, DrawnKm(port->Body, at, km) - 0.5 * station->LengthKm);
+			return;
+		}
+		if (station != nullptr)
+		{
+			// At a Lagrange point, far out from the world: alongside it in true km, still in its frame.
+			auto centre = station->HelioAt(Ephemeris(), jd) - Ephemeris()->Helio(port->Body);
+			auto away = at - centre;
+			double clear = station->LengthKm * 2;
+			km = centre + (away.LengthSquared() > 1e-9 ? away.Normalized() : Core::DVec3::UnitX) * clear;
+			velocity = Core::DVec3::Zero;
+			offKm = cs::Math::Max(0.0, away.Length() - clear);
+			return;
+		}
+		// Nothing in orbit: off the world itself, no faster than an orbit there.
+		auto def = (*Catalog())[port->Body];
+		Core::DVec3 outward;
+		double standoff = BodyStandoffKm(port->Body, outward);
+		double r = cs::Math::Max(at.Length(), def->RadiusKm);
+		km = (at.LengthSquared() > 1e-9 ? at.Normalized() : outward) * cs::Math::Min(r, standoff);
+		auto v = pilotVelKmS();
+		double speed = v.Length(), orbit = std::sqrt(cs::Math::Max(0.0, def->Gm) / cs::Math::Max(1.0, r));
+		velocity = speed > orbit ? v * (orbit / speed) : v;
+		offKm = cs::Math::Max(0.0, r - standoff);
+	}
+
+	bool UnitySpaceApp::CloseAndSlow(const cs::Ref<Settlement>& port, cs::String& why)
+	{
+		why = cs::String();
+		if (port == nullptr || !NearPort(port)) { why = "out of range"; return false; }
+		auto infra = World()->Infrastructure;
+		Core::DVec3 km, velocity;
+		double off = 0;
+		DockPoint(port, infra != nullptr ? infra->BerthingStationOf(port) : nullptr, km, velocity, off);
+		double speed = (pilotVelKmS() - velocity).Length();
+		if (off > Berths::DockRange()->Value) why = cs::Cat(cs::Fmt(off, off < 10 ? "0.0" : "N0"), " km off");
+		else if (speed > Berths::DockSpeed()->Value) why = cs::Cat(cs::Fmt(speed, "0.00"), " km/s past it, too fast to dock");
+		return why.empty();
+	}
+
+	bool UnitySpaceApp::StartDockApproach(const cs::Ref<Settlement>& port, bool quiet)
+	{
+		auto ship = World()->PilotedShip;
+		if (port == nullptr || ship == nullptr || !IsPiloting()) return false;
+		if (!Economy()->CanTrade(ship, port)) return Dock(port); // it says why not
+		cs::String off;
+		if (!CloseAndSlow(port, off))
+		{
+			auto why = SystemCruiseBlocker();
+			if (!why.empty())
+			{
+				ShowToast(cs::Cat("No docking approach: ", why, ". Come within ", cs::Fmt(Berths::DockRange()->Value, "0.#"), " km of the station and slow down"));
+				return false;
+			}
+		}
+		if (SystemCruiseActive()) DropSystemCruise(cs::String());
+		auto infra = World()->Infrastructure;
+		auto station = infra != nullptr ? infra->BerthingStationOf(port) : nullptr;
+		int held = -1;
+		if (auto at = infra != nullptr ? infra->BerthedAt(ship, held) : nullptr)
+			if (at->Settlement == port) station = at; // the berth it was cleared into
+		cs::String line;
+		if (station != nullptr && infra->RequestBerth(station, ship) < 0)
+		{
+			PendingDock = port;
+			PendingDockStation = station;
+			line = cs::Cat("all ", station->BerthCount(), " berths are taken, you are ", station->HoldingPlace(ship) + 1, " in line");
+		}
+		dockApproachPort = port;
+		dockApproachStation = station;
+		dockApproachShip = ship;
+		dockApproachFinal = dockApproachMoving = false;
+		dockApproachLeftKm = 0;
+		if (!quiet) ShowToast(cs::Cat("DOCKING APPROACH: ", station != nullptr ? station->Name : port->Name, " brings you in",
+			line.empty() ? cs::String() : cs::Cat("; ", line), "   (Shift+M or the stick calls it off)"));
+		return true;
+	}
+
+	void UnitySpaceApp::StopDockApproach(const cs::String& why)
+	{
+		if (dockApproachPort == nullptr) return;
+		auto name = dockApproachPort->Name;
+		if (dockApproachShip != nullptr && World()->Infrastructure != nullptr) World()->Infrastructure->ReleaseBerth(dockApproachShip);
+		dockApproachPort = nullptr;
+		dockApproachStation = nullptr;
+		dockApproachShip = nullptr;
+		PendingDock = nullptr;
+		PendingDockStation = nullptr;
+		ShowToast(cs::Cat("Docking approach to ", name, " called off: ", why));
+	}
+
+	void UnitySpaceApp::UpdateDockApproach(const cs::Ref<Ship>& ship, float dt)
+	{
+		if (dockApproachPort == nullptr) return;
+		auto port = dockApproachPort;
+		auto station = dockApproachStation;
+		if (ship != dockApproachShip) { StopDockApproach("another hull has the helm"); return; }
+		if (port->Fallen || !NearPort(port)) { StopDockApproach("the port is out of reach"); return; }
+		if (ship->Battle != nullptr) { StopDockApproach("you are in a fight"); return; }
+		if (!Economy()->CanTrade(ship, port)) { StopDockApproach("your clearance is revoked"); return; }
+		if (SystemCruiseActive()) { StopDockApproach("the cruise drive is on"); return; }
+		if (PilotStunSeconds() > 0) { StopDockApproach("the drives are knocked out"); return; }
+		if (Input.Move.sqrMagnitude() > 0.0025f || Input.Boost) { StopDockApproach("you have the helm"); return; }
+		if (dt <= 0) return;
+
+		// Where it is bound this frame, and which way it is to lie there: off the end of the berth first, then into it.
+		int body = port->Body;
+		Core::DVec3 goal, velocity;
+		double off = 0;
+		DockPoint(port, station, goal, velocity, off);
+		Core::DVec3 facing = Core::DVec3::Zero;
+		bool orbiting = station != nullptr && !station->AtLagrange() && station->Orbit != nullptr;
+		bool posed = false, holding = PendingDock != nullptr;
+		if (orbiting && Structures != nullptr)
+		{
+			int berth = -1;
+			double length = ShipDisplayLength(ship);
+			Core::DVec3 scene;
+			Quaternion rotation;
+			auto infra = World()->Infrastructure;
+			posed = infra->BerthedAt(ship, berth) == station ? Structures->BerthPose(station, berth, length, scene, rotation)
+				: Structures->HoldPose(station, cs::Math::Max(0, station->HoldingPlace(ship)), length, scene, rotation);
+			if (posed)
+			{
+				auto nose = rotation * Vector3::forward();
+				Core::DVec3 in(nose.x, nose.y, nose.z);
+				Core::DVec3 km;
+				if (SceneToFrameKm(body, dockApproachFinal ? scene : scene - in * (1.5 * length + Scale()->ShipLength(1)), goal, km)) goal = km;
+				else posed = false;
+				facing = in.SwapYZ().Normalized();
+			}
+		}
+		if (!posed) dockApproachFinal = false;
+		// Not in view yet (it is drawn as the hull nears it): make for a spot a little above it.
+		if (orbiting && !posed) goal = goal * (1 + 2 * station->LengthKm / cs::Math::Max(1.0, goal.Length()));
+
+		auto at = dockApproachMoving ? dockApproachAt + (goal - dockApproachGoal) : pilotOffsetKm();
+		double left = DrawnKm(body, at, goal);
+		double creep = Berths::BerthingSpeed()->Value * dt / cs::Math::Max(1e-9, left);
+		double share = cs::Math::Min(1.0, dockApproachFinal ? creep : cs::Math::Max(1 - std::exp(-dt / Berths::ApproachPace()->Value), creep));
+		// Round the world, not through it: the direction from its centre turns as the height changes.
+		auto next = at + (goal - at) * share;
+		double ra = at.Length(), rg = goal.Length();
+		if (ra > 1 && rg > 1)
+		{
+			auto u = at / ra, w = goal / rg;
+			double angle = std::acos(cs::Math::Max(-1.0, cs::Math::Min(1.0, Core::DVec3::Dot(u, w))));
+			if (angle > 0.01)
+			{
+				auto side = w - u * Core::DVec3::Dot(u, w);
+				if (side.LengthSquared() < 1e-12) side = Core::DVec3::Cross(u, std::abs(u.Z) < 0.9 ? Core::DVec3::UnitZ : Core::DVec3::UnitX);
+				next = (u * std::cos(angle * share) + side.Normalized() * std::sin(angle * share)) * (ra + (rg - ra) * share);
+			}
+		}
+		// The long way in is flown under the cruise drive, on the hull's own tanks.
+		if (off > Berths::DockRange()->Value)
+		{
+			double burn = SystemCruise::PropellantFor(ship, (next - at).Length());
+			if (burn >= ship->Propellant() && burn > 0) { StopDockApproach("the tanks are dry"); return; }
+			ship->SetPropellant(ship->Propellant() - burn);
+		}
+		// The nose along the way in, then square to the berth.
+		auto way = goal - at;
+		if (!dockApproachFinal && left > 2 && way.LengthSquared() > 1e-12) facing = way.Normalized();
+		if (facing.LengthSquared() > 0.5)
+		{
+			constexpr double TurnRadS = 1.0;
+			auto nose = pilot().Forward;
+			double angle = std::acos(cs::Math::Max(-1.0, cs::Math::Min(1.0, Core::DVec3::Dot(nose, facing))));
+			if (angle > 1e-4)
+			{
+				auto side = facing - nose * Core::DVec3::Dot(nose, facing);
+				if (side.LengthSquared() < 1e-12) side = pilot().Up;
+				double turn = cs::Math::Min(angle, TurnRadS * dt);
+				pilot().Forward = (nose * std::cos(turn) + side.Normalized() * std::sin(turn)).Normalized();
+				auto up = pilot().Up - pilot().Forward * Core::DVec3::Dot(pilot().Up, pilot().Forward);
+				if (up.LengthSquared() > 1e-6) pilot().Up = up.Normalized();
+				ResetPilotAim();
+			}
+		}
+		SetpilotOffsetKm(next);
+		SetpilotVelKmS(velocity);
+		dockApproachAt = next;
+		dockApproachGoal = goal;
+		dockApproachMoving = true;
+		dockApproachLeftKm = DrawnKm(body, next, goal) + (posed && !dockApproachFinal && !holding ? 1 : 0);
+		if (share < 1 && DrawnKm(body, next, goal) > 0.05) return;
+
+		if (posed && !dockApproachFinal)
+		{
+			dockApproachFinal = true;
+			dockApproachMoving = false;
+			return;
+		}
+		// (A station not drawn at all, its view off, clears the hull in from here, or keeps it here while it waits.)
+		if (orbiting && !posed && holding) return;
+		if (holding)
+		{
+			// In its place in the line: it lies there until a berth frees (UpdateDocking).
+			auto name = station->Name;
+			dockApproachPort = nullptr;
+			dockApproachStation = nullptr;
+			dockApproachShip = nullptr;
+			ShowToast(cs::Cat("Holding off ", name, " until a berth frees"));
+			return;
+		}
+		Dock(port);
 	}
 
 	bool UnitySpaceApp::SceneToFrameKm(int body, Core::DVec3 scene, Core::DVec3 guessKm, Core::DVec3& km)

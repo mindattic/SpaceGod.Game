@@ -40,6 +40,10 @@ namespace SpaceGod::Core
 		/// <summary>The hull is inside a port's approach, where a hauler's Ctrl is docking mode (U.SPC-T443).</summary>
 		bool DockingApproach = false;
 
+		/// <summary>A port has the hull (US-T1212): in its berth, or being brought in by the automatic approach. Its own drive
+		/// holds nothing, so it burns nothing.</summary>
+		bool Moored = false;
+
 		/// <summary>Drift held and let go (US-T165): drifting, or boosting out of it. Not saved.</summary>
 		DriftControl Drift;
 

@@ -410,9 +410,43 @@ public:
 	/// any stick input casts off. <paramref name="seed"/> on docking: brings it in, facing the station.</summary>
 	void MoorAtBerth(bool seed);
 
+	/// <summary>US-T1212: the automatic approach. Shift+M away from a port's station has the port bring the hull in: round the
+	/// world and up to the station under the cruise drive, then into its berth, where it docks. Shift+M again, the stick or a
+	/// fight calls it off. While it flies (<see cref="DockApproachActive"/>) it alone moves the hull.</summary>
+	bool DockApproachActive() const { return dockApproachPort != nullptr; }
+	const cs::Ref<Core::Settlement>& DockApproachPort() const { return dockApproachPort; }
+	/// <summary>How far it has to go, km as drawn.</summary>
+	double DockApproachKm() const { return dockApproachLeftKm; }
+	bool StartDockApproach(const cs::Ref<Core::Settlement>& port, bool quiet = false);
+	void StopDockApproach(const cs::String& why);
+
+	/// <summary>US-T1212: whether the hull flown is close enough to <paramref name="port"/>'s station and slow enough past it to
+	/// be docked (<see cref="Core::Berths::DockRange"/>, <see cref="Core::Berths::DockSpeed"/>), and if not, why. A port with no
+	/// station in orbit takes a hull that is near its world and no faster than an orbit there.</summary>
+	bool CloseAndSlow(const cs::Ref<Core::Settlement>& port, cs::String& why);
+
 	/// <summary>US-T435: the offset from <paramref name="body"/> (km, ecliptic) the scale model draws at
 	/// <paramref name="scene"/>, by Newton's method from <paramref name="guessKm"/> (in the body's neighbourhood).</summary>
 	bool SceneToFrameKm(int body, Core::DVec3 scene, Core::DVec3 guessKm, Core::DVec3& km);
+
+	/// <summary>US-T1212: the approach under way (see <see cref="StartDockApproach"/>): its port, the station there (null for
+	/// none in orbit) and hull, whether it is on the last straight leg, and where the hull and the spot it makes for were last
+	/// frame (km from the world), so the station's own motion carries it along.</summary>
+	cs::Ref<Core::Settlement> dockApproachPort;
+	cs::Ref<Core::OrbitalStructure> dockApproachStation;
+	cs::Ref<Core::Ship> dockApproachShip;
+	bool dockApproachFinal = false, dockApproachMoving = false;
+	Core::DVec3 dockApproachAt, dockApproachGoal;
+	double dockApproachLeftKm = 0;
+	void UpdateDockApproach(const cs::Ref<Core::Ship>& ship, float dt);
+
+	/// <summary>Where a hull docks at <paramref name="port"/>: the spot (km from its world), the velocity it moves at, and how far
+	/// the hull is outside it, km as drawn.</summary>
+	void DockPoint(const cs::Ref<Core::Settlement>& port, const cs::Ref<Core::OrbitalStructure>& station, Core::DVec3& km, Core::DVec3& velocity, double& offKm);
+
+	/// <summary>The km between two offsets from <paramref name="body"/> as the scale in view draws them, in the ships' own size.</summary>
+	double DrawnKm(int body, Core::DVec3 a, Core::DVec3 b);
+	static Core::DVec3 StationVelocityKmS(const cs::Ref<Core::OrbitalStructure>& station, double jd);
 
 	/// <summary>The port screen (US-T266), open while docked; Esc closes it without undocking (Shift+M opens it again).</summary>
 	bool ShowPort = false;
@@ -427,8 +461,10 @@ public:
 	/// whether it trades with the hull at all); docked, opens the port screen, or closes it when it is open.</summary>
 	void DockKey();
 
-	/// <summary>Asks <paramref name="port"/> for clearance and docks there; says why not on a toast.</summary>
-	bool Dock(const cs::Ref<Core::Settlement>& port);
+	/// <summary>Asks <paramref name="port"/> for clearance and docks there; says why not on a toast. It does not look how far
+	/// off the hull is (<see cref="CloseAndSlow"/>): what has just brought it in calls this. <paramref name="berth"/> false docks
+	/// it where it stands, with no berth at the station in orbit.</summary>
+	bool Dock(const cs::Ref<Core::Settlement>& port, bool berth = true);
 
 	/// <summary>Casts off from the port docked at: closes the port screen and the panel its tab opened. Says <paramref name="why"/>.</summary>
 	void Undock(const cs::String& why);

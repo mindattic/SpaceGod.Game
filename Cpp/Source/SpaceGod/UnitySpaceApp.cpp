@@ -1557,6 +1557,7 @@ namespace SpaceGod
 		helmFlight->AssistOff = pilotFlightAssistOff;
 		helmFlight->DrivesDown = PilotStunSeconds() > 0;
 		helmFlight->DockingApproach = PortApproach();
+		helmFlight->Moored = DockApproachActive() || (DockedBerth >= 0 && ship == DockedShip); // US-T1212
 		// The hull flies behind its helm (U.SPC-T449): its class's own flight model (U.SPC-T17, docs/FLIGHT_MODELS.md), on
 		// its own tanks, with what its role's controls add (a hauler's load, a capital's telegraph and weak-patch roll).
 		EmbodimentInput stick;
@@ -1586,8 +1587,15 @@ namespace SpaceGod
 		// Tab, an active ping; Shift+F3, go dark or power up again (US-T93): a command the helm lands, said on a toast.
 		stick.Sensor = SensorCommand(ship);
 		CruiseStick(stick); // US-T127: cruising, the stick turns the hull and the drive carries it
+		if (DockApproachActive()) // US-T1212: the port flies it
+		{
+			stick.Aim = pilot().Forward;
+			stick.Throttle = stick.StrafeRight = stick.StrafeUp = stick.Roll = 0;
+			stick.TelegraphStep = 0;
+			stick.Boost = stick.Cruise = stick.Manoeuvre = stick.Drift = false;
+		}
 		// US-T736: the virtual stick's rate demand, unless Cruise to is still swinging the nose onto its target.
-		stick.RateStick = rateStick && !(SystemCruiseActive() && cruiseAlign);
+		stick.RateStick = rateStick && !(SystemCruiseActive() && cruiseAlign) && !DockApproachActive();
 		stick.StickRight = stickOut.x;
 		stick.StickUp = stickOut.y;
 		helmFlight->FrameBody = pilotFrameBody;
@@ -1613,6 +1621,7 @@ namespace SpaceGod
 		// US-T151: where the hull flown really is (its schedule is only a pin), so every free ship keeps clear of it.
 		Fleet()->ReportHeld(ship, Ephemeris()->HelioAt(pilotFrameBody, Clock->Jd) + pilotOffsetKm(), pilot().Vel + FrameVelocityKmS(pilotFrameBody, Clock->Jd), Clock->Jd);
 		UpdateSystemCruise(ship, dt); // US-T127: Shift+J, and the cruise drive's leg this frame (past the swept collision test)
+		UpdateDockApproach(ship, dt); // US-T1212
 		UpdatePropellant(ship, dt);
 
 		UpdatePilotBattle(ship, dt);

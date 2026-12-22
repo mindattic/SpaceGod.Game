@@ -3,6 +3,8 @@
 #include "Infrastructure/Berths.h"
 
 #include "Infrastructure/Infrastructure.h"
+#include "Settings/GameSetting.h"
+#include "Settings/Tuning.h"
 
 namespace SpaceGod::Core
 {
@@ -71,4 +73,32 @@ namespace SpaceGod::Core
 	int Berths::Capacity(StructureKind kind, double lengthKm) { return BerthTuning::Piers * PerPier(kind, lengthKm); }
 
 	int Berths::Capacity(const OrbitalStructure& s) { return s.Real ? 0 : Capacity(s.Kind, s.LengthKm); }
+
+	const cs::Ref<RangeSetting>& Berths::DockRange()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("docking", "range", "Docking range", 5, 0.5, 100, 0.5, " km",
+			TuningScope::Simulation, "How near a station's plating your ship has to be for its clamps to take it.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Berths::DockSpeed()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("docking", "speed", "Docking speed", 0.25, 0.01, 5, 0.01, " km/s",
+			TuningScope::Simulation, "The fastest you may pass a station and still be docked.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Berths::ApproachPace()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("docking", "approachPace", "Docking approach pace", 2.5, 0.5, 20, 0.5, " s",
+			TuningScope::Simulation, "How long the automatic approach takes to cover two thirds of the way that is left. More is slower.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Berths::BerthingSpeed()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("docking", "berthingSpeed", "Berthing speed", 0.4, 0.05, 5, 0.05, " km/s",
+			TuningScope::Simulation, "How fast a ship is brought into its berth over the last of the way.");
+		return s;
+	}
 }
