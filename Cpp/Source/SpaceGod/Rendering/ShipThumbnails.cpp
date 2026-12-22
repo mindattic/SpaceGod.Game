@@ -243,7 +243,7 @@ namespace SpaceGod::Rendering
 				UnityCompat::UnityScene::SyncNow();
 				if (UWorld* world = UnityCompat::UnityScene::World())
 				{
-					world->UpdateParameterCollectionInstances(true, true);
+					world->UpdateParameterCollectionInstances(true, false); // US-T1256: values only; a rebuilt buffer leaves drawn hulls pointing at a freed one
 					world->SendAllEndOfFrameUpdates();
 				}
 				for (const auto& job : Batch()) Shoot(capture, job);

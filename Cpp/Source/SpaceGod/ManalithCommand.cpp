@@ -233,7 +233,7 @@ namespace
 			SpaceGod::UnityCompat::UnityScene::SyncNow();
 			if (UWorld* world = SpaceGod::UnityCompat::UnityScene::World())
 			{
-				world->UpdateParameterCollectionInstances(true, true);
+				world->UpdateParameterCollectionInstances(true, false); // US-T1256: values only; a rebuilt buffer leaves drawn hulls pointing at a freed one
 				world->SendAllEndOfFrameUpdates();
 			}
 			// D at 70% of the height at 30 degrees; the camera on -Z of the satellite, unrotated, as the Unity rig's.
