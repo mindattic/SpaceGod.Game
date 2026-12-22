@@ -34,23 +34,24 @@ Canon powers in 3026 (`docs/HISTORY.md`):
 | Independents | MV | 2520s | none | Free traders and unaligned crews |
 | Black Banner | none | 2840s | havens (Blackwater, on Deimos) | Pirate confederation of the long lanes |
 
-Local powers that exist in the game but are not in the HISTORY powers table (`World.cpp`, `Systems/NearbySocieties.cpp`):
+Beyond Sol, with the founding year of each (US-T1244). HISTORY tells how each began, and `Lore/Canon.cpp` repeats it for the
+Encyclopedia's Origins section and the universe export.
 
-| System | Authority | Companies and traders | Raiders |
+| System | Governed by | Companies and traders | Raiders |
 |---|---|---|---|
-| Alpha Centauri | Centauri Accord | Toliman Combine, Kentaurus Free Traders, Kentaurus Carrying Company, Toliman Bulk, Proxima Line | Long Dark |
-| Barnard's Star | Sol Federation | Arrowhead Metals, Runaway Star Traders | The Drift |
-| Luhman 16 | Twin Dark Authority | Cloudline Extraction, Ember Lantern Traders | |
-| Wolf 359 | Wolf Flare Accord | Leo Mining Combine, Flarewatch Free Traders | |
-| Lalande 21185 | Ursa Commonwealth | Hearthstone Combine, Great Bear Carriers | |
-| Sirius | Sirian Directorate | Canis Major Foundries, Dogstar Free Traders | |
-| Epsilon Eridani | Eridani Union | Aegir Deepworks, River Traders | Wave Daughters |
-| Ross 128 | Ross Landing Council | Virgo Quarrying, Quiet Star Freight | |
-| Epsilon Indi | Indus Protectorate | Indus Gas and Ore, Peacock Free Traders | |
-| Tau Ceti | Ceti Federation | Whale Road Mining, Cetus Free Traders | |
-| GJ 1061 | Horologe Council | Clockwork Metals, Escapement Carriers | |
-| Luyten's Star | Sonar Assembly | Canis Minor Mining, Signal Free Traders | |
-| Teegarden's Star | Aries Settlement Board | Ramshorn Mining, Fleece Carriers | |
+| Alpha Centauri | Centauri Accord, 2716, from New Kentaurus | Toliman Combine 2733, Kentaurus Free Traders 2721, Kentaurus Carrying Company 2748, Toliman Bulk 2740, Proxima Line 2712 | Long Dark 2795 |
+| Barnard's Star | Sol Federation, a province since 2742 | Arrowhead Metals 2824, Runaway Star Traders 2730 | The Drift 2851 |
+| Luhman 16 | Twin Dark Authority, 2771, from Cloudbreak | Cloudline Extraction 2826, Ember Lantern Traders 2790 |  |
+| Wolf 359 | Wolf Flare Accord, 2784, from Flarewall | Leo Mining Combine 2829, Flarewatch Free Traders 2788 |  |
+| Lalande 21185 | Ursa Commonwealth, 2922, from Ursa Station | Hearthstone Combine 2822, Great Bear Carriers 2850 |  |
+| Sirius | Sirian Directorate, 2760, from Canicula | Canis Major Foundries 2831, Dogstar Free Traders 2775 |  |
+| Epsilon Eridani | Eridani Union, 2744, from Eridanus | Aegir Deepworks 2835, River Traders 2749 | Wave Daughters 2876 |
+| Ross 128 | Ross Landing Council, 2756, from Calm Harbour | Virgo Quarrying 2840, Quiet Star Freight 2770 |  |
+| Epsilon Indi | Indus Protectorate, 2912, from Indus Station | Indus Gas and Ore 2838, Peacock Free Traders 2860 |  |
+| Tau Ceti | Ceti Federation, 2766, from Cetus Station | Whale Road Mining 2827, Cetus Free Traders 2780 |  |
+| GJ 1061 | Horologe Council, 2868, from Tidewater | Clockwork Metals 2845, Escapement Carriers 2872 |  |
+| Luyten's Star | Sonar Assembly, 2797, from Sonar Landing | Canis Minor Mining 2843, Signal Free Traders 2801 |  |
+| Teegarden's Star | Aries Settlement Board, 2806, from Golden Fleece | Ramshorn Mining 2848, Fleece Carriers 2855 |  |
 
 Species. Canon has humans and the Biomass. There are no aliens. The Biomass is never explained: do not give it an origin,
 mind or plan.
@@ -104,8 +105,8 @@ From `docs/HISTORY.md` and the code:
 | Discoveries | Shift+O | DiscoveryLog (US-T259) | built |
 
 Encyclopedia categories: Controls, Guides, Lore, Astronomy, Commerce, Factions, Ships, Stations, Settlements, Systems,
-Pilots, Society. Entries unlock as the player discovers things; knowledge is saved with the galaxy. Faction origin text
-exists for the Sol Federation, Belt Consortium, Outer Reach Compact, Independent and Black Banner only.
+Pilots, Society. Entries unlock as the player discovers things; knowledge is saved with the galaxy. Every
+faction the game starts with has its founding (`Lore/Canon.cpp`); one founded in play has none.
 
 Manual: chapters cover play and end with "History" (US-T862), a nine-century summary.
 
@@ -155,6 +156,5 @@ Status: built (pipeline), not built (content).
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | No approved lore ships | Owner approves the Prose drafts; pull and commit descriptions for every faction, settlement, system, hull and named body, books for ships and settlements, encounter and social bark pools | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |
-| Canon covers only the Sol powers | Add history, founding year and seat for the Centauri powers and the twelve nearby-system societies to HISTORY, the Encyclopedia and the export | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp` (`FactionOrigin`), `tools/universe-export/UniverseExport.cpp` | M |
 | No canon people or ships beyond Lantern | A written set of historical figures and famous ships per era, each with an Encyclopedia article and, where it still exists, a wreck or museum to find | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp`, `Systems/Graveyards.cpp` | M |
 | History is one manual chapter | Encyclopedia Lore articles per era and per key event, unlocked by visiting its place | `Lore/Encyclopedia.cpp` | M |

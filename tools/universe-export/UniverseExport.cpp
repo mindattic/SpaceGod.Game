@@ -32,6 +32,7 @@
 #include "Combat/Diplomacy.h"
 #include "Combat/Outfitting.h"
 #include "Comms/Pilots.h"
+#include "Lore/Canon.h"
 #include "Lore/LoreKeys.h"
 #include "Lore/ScanTabs.h" // US-T239: the scanner readings the scan card shows
 #include "Radio/ChatterLines.h"
@@ -527,6 +528,8 @@ namespace
 				e.Details.S("polityKind", kind).S("prefix", f->Prefix).B("pirate", f->IsPirate).B("military", f->IsMilitary).B("house", f->IsHouse)
 					.N("treasuryCredits", f->Treasury).N("marineQuality", f->MarineQuality).N("crewMorale", f->CrewMorale).Raw("color", Rgb3(f->Color));
 				if (std::isfinite(f->Manpower)) e.Details.N("manpower", f->Manpower);
+				if (const auto* canon = SpaceGod::Core::Canon::Power(f->Name)) // US-T1244: docs/HISTORY.md
+					e.Details.I("founded", canon->Founded).S("seat", canon->Seat).S("origin", canon->Origin);
 				e.Tags = { "faction", EnumSlug(kind) };
 				if (f->IsPirate) e.Tags.push_back("pirate");
 				Add(std::move(e), false);
