@@ -8,6 +8,7 @@
 #include "Combat/Crews.h"
 #include "Combat/Salvage.h"
 #include "Combat/Wreck.h"
+#include "Difficulty.h"
 #include "Economy/CargoHold.h"
 #include "Economy/Goods.h"
 #include "Economy/Propulsion.h"
@@ -744,6 +745,8 @@ namespace SpaceGod::Core
 			patron->Treasury -= paid;
 			r.Credits = op->Reward.Credits = r.Credits - owed + paid;
 		}
+		// Scaled by the difficulty as a contract's pay is (US-T1191): the patron still pays what it offered.
+		if (r.Credits > 0) r.Credits = op->Reward.Credits = Difficulty::PayFor(true, r.Credits);
 		if (purse != nullptr) purse->Treasury += r.Credits;
 		// Cargo into the hold of the ship that came, while it still exists and is still theirs; else
 		// into the ship they fly now, if it is their own.

@@ -103,7 +103,7 @@ treasury, capped by it.
 | Escape pods | 8,000 per person rescued; pirates 20,000 per head | 5 (pirates 3) | at the pod | 1000 |
 | Anomalies | Ghost transponder 120,000; venting ice 60,000 + 1 He-3 crate; lensing 220,000; silent pod 40,000 + platinum; old probe 150,000 + electronics | - | 3 d | 1000 |
 
-The `pay` difficulty factor is not applied to these payments (see Gaps).
+Credits are scaled by the `pay` difficulty factor, as contract pay is (US-T1191). The patron still pays what it offered.
 
 ## 10.5 Contracts (F7 board)
 
@@ -239,7 +239,6 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 |---|---|---|---|
 | No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
 | Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
-| Director pay ignores difficulty | Apply `Difficulty::PayFor` to `EventDirector` payments, as contracts do | `Events/EventDirector` pay | S |
 | No way to set the callsign in game | A text field on the pilot line of the board and on New Game | `UI/Hud.Missions.cpp`, New Game page in `UI/MainMenu.cpp` | S |
 | Missions hard to find | A key action that opens the Missions board and a badge when an offer arrives in the quiet HUD | `Input/KeyBindings.cpp`, `UI/Hud.Missions.cpp` | S |
 | Tutorial text is stale and fixed | Build step text from the live bindings; fix "Z and X roll" (roll is Ctrl+A / Ctrl+D) here and in the manual | `Tutorial.cpp`, `GameManual.cpp`, `UnitySpaceApp.Tutorial.cpp` | S |
