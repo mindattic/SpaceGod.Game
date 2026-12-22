@@ -162,6 +162,8 @@ namespace SpaceGod::Core
 	public:
 		/// <summary>The share of a dry ship's tanks a pilot answering its call pumps across (as much as they can spare).</summary>
 		double DryTanksTransfer = 0.3;
+		/// US-T1257: the share of its own tanks a rescuer never pumps across.
+		static constexpr double RescuerKeeps = 0.5;
 
 	private:
 		cs::Ref<Opportunity> DistressDry(const cs::Ref<Ship>& s, double jd, const cs::Ref<EventSources>& src);

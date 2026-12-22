@@ -563,7 +563,9 @@ namespace SpaceGod::Core
 				{
 					if (op->Engaged && player != nullptr && !player->Destroyed && s->OutOfPropellant)
 					{
-						double moved = Propulsion::Transfer(player, s, s->PropellantCapacity() * DryTanksTransfer);
+						// US-T1257: never the rescuer's own way home, half its tanks.
+						double spare = cs::Math::Max(0.0, player->Propellant() - player->PropellantCapacity() * RescuerKeeps);
+						double moved = Propulsion::Transfer(player, s, cs::Math::Min(spare, s->PropellantCapacity() * DryTanksTransfer));
 						if (moved > 0)
 						{
 							// Enough to get going on: it does not wait for the tanker.
