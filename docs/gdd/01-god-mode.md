@@ -293,5 +293,4 @@ Status: built.
 
 ## Gaps
 
-| Gap | What it should do | Where in the code | Size |
-|---|---|---|---|
+None.

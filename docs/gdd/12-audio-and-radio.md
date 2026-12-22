@@ -104,5 +104,4 @@ kept (`Captions.h`). Size and background are settings. Radio lines are not capti
 
 ## Gaps
 
-| Gap | What it should do | Where | Size |
-|---|---|---|---|
+None.

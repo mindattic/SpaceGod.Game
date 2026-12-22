@@ -316,5 +316,4 @@ Self-destruct fuses: small craft 5 s, light hull 8 s, capital 15 s, station 20 s
 
 ## Gaps
 
-| Gap | What it should do | Where in the code | Size |
-|---|---|---|---|
+None.

@@ -252,5 +252,4 @@ seconds, with spool, from the drive's speed law.
 
 ## Gaps
 
-| Gap | What it should do | Where | Size |
-|---|---|---|---|
+None.
