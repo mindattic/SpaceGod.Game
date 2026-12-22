@@ -72,8 +72,10 @@ built, except docking traffic. Design and costs: [COMMS_RADIO.md](../COMMS_RADIO
 - **Tuner** (Shift+C): dial, activity, tune, monitor or mute each channel, presets 1 to 8, scan.
 - **Situations** (8 lines each): Idle, DockingRequest, Clearance, Departure, PatrolCheckIn, ContactReport, TradeQuote,
   ConvoyCall, Distress, BattleCallout, BattleOver, PirateTaunt, BountyNotice, RelayBulletin.
-- The world raises no arrival or departure at a settlement, so docking and undocking traffic never plays
-  (`ChatterEvents.h`, TODO US-T577).
+- Docking and undocking is heard on the port's Traffic channel (`ChatterEvents.h`, US-T1225): a ship coming in asks for a
+  berth, the port clears it by name (a few seconds later, or when its turn at the ring comes), and a ship leaving calls its
+  departure. Escorts, raiders and the hull in the player's hands make no such calls. At most 3 a frame; none past about
+  900x warp.
 - Settings: `radio.chatterDensity`, `radio.minPriority`, `radio.subtitles`, `radio.effect`, `radio.squelch`.
   Console `sg.Radio`; stats `stat SpaceGodRadio`.
 
@@ -104,4 +106,3 @@ kept (`Captions.h`). Size and background are settings. Radio lines are not capti
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Docking and undocking radio traffic | Raise arrival and departure events at settlements and play DockingRequest, Clearance, Departure | `SpaceGodCore/Radio/ChatterEvents.h`, Fleet events | M |

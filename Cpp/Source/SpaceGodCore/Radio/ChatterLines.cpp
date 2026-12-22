@@ -458,6 +458,11 @@ namespace SpaceGod::Core
 			else if (sender.Party.Ship != nullptr) f.Callsign = sender.Party.Ship->Name;
 			else if (sender.Party.Station != nullptr) f.Callsign = sender.Party.Station->Name;
 
+			// US-T1225: a port's clearance names the ship it clears.
+			if (sender.Party.Station != nullptr && m.AddresseeKey != 0)
+				if (const Sender to = SenderOf(world, m.AddresseeKey); to.Party.Ship != nullptr)
+					f.Callsign = to.Pilot != nullptr && !to.Pilot->Callsign.empty() ? to.Pilot->Callsign : to.Party.Ship->Name;
+
 			if (world != nullptr && world->Economy != nullptr)
 				for (const auto& s : world->Economy->Settlements)
 					if (s != nullptr && s->Id == m.Args[0]) { f.Station = s->Name; break; }

@@ -1,6 +1,11 @@
 #include "Radio/ChatterEvents.h"
 
+#include "Astro.h"
 #include "BodyCatalog.h"
+#include "Comms/Comms.h"
+#include "Comms/Pilots.h"
+#include "Infrastructure/Infrastructure.h"
+#include "Sensors/Sensors.h"
 #include "Economy/Economy.h"
 #include "Economy/Settlement.h"
 #include "Ephemeris.h"
@@ -45,8 +50,11 @@ namespace SpaceGod::Core
 			cursorJd = events.Count() > 0 ? cs::Math::Max(events[events.Count() - 1].Jd, jd) : jd;
 			readAtCursor = 0;
 			for (int i = events.Count() - 1; i >= 0 && events[i].Jd == cursorJd; i--) readAtCursor++;
+			watched.clear();
+			watchedJd = jd;
 			return;
 		}
+		Traffic(*at, channels.For(at, systemId), systemId, jd, out);
 
 		int first = events.Count();
 		while (first > 0 && events.Count() - first < MaxBacklog && events[first - 1].Jd > cursorJd) first--;
@@ -71,6 +79,75 @@ namespace SpaceGod::Core
 				readAtCursor = 1;
 			}
 			else if (e == cursorJd) readAtCursor++;
+		}
+	}
+
+	void ChatterEvents::Traffic(const StarSystem& at, const RadioChannelSet& set, int systemId, double jd, std::vector<Chatter>& out)
+	{
+		const World& w = *at.World;
+		if (w.Fleet == nullptr || w.Economy == nullptr || w.Sensors == nullptr) return;
+		const bool heard = (jd - watchedJd) * Astro::SecondsPerDay <= MaxTrafficStepS;
+		watchedJd = jd;
+		const auto& ships = w.Fleet->Ships();
+		const int total = ships.Count();
+		if (static_cast<int>(watched.size()) != total) watched.resize(static_cast<size_t>(total));
+		if (total == 0) return;
+		int calls = 0;
+		for (int n = cs::Math::Min(total, ShipsPerPump); n > 0; n--)
+		{
+			if (watchCursor >= total) watchCursor = 0;
+			const auto& s = ships[watchCursor];
+			Watched& last = watched[static_cast<size_t>(watchCursor++)];
+			if (s == nullptr) continue;
+			const Watched was = last;
+			last.Id = s->Id;
+			last.Phase = static_cast<int>(s->Phase);
+			last.Body = s->Ring != nullptr && (s->Phase == ShipPhase::Queued || s->Planetside()) ? s->Ring->Body
+				: s->Phase == ShipPhase::Parked && s->Orbit != nullptr && !s->Orbit->Fixed ? s->Orbit->Body : -1;
+			if (was.Id != s->Id || was.Phase == last.Phase || !heard || calls >= MaxTrafficPerPump) continue;
+			// A follower goes where its leader's call has taken it; a raider asks nobody.
+			if (s->Destroyed || s->GateDeparted || s->Scrapped || s->Derelict || s->IsEscort() || s->StrandedInFlight || s->Battle != nullptr
+				|| s == w.PilotedShip || (s->Faction != nullptr && s->Faction->IsPirate)) continue;
+
+			const auto from = static_cast<ShipPhase>(was.Phase);
+			const bool underWay = from == ShipPhase::Transit || from == ShipPhase::Lane;
+			const bool toOrbit = underWay && s->Phase == ShipPhase::Parked, toQueue = underWay && s->Phase == ShipPhase::Queued;
+			const bool cleared = from == ShipPhase::Queued && s->Phase == ShipPhase::Descent;
+			const bool leaves = (from == ShipPhase::Landed && s->Phase == ShipPhase::Ascent) || (from == ShipPhase::Parked && s->Phase == ShipPhase::Transit);
+			if (!toOrbit && !toQueue && !cleared && !leaves) continue;
+			const Settlement* settlement = SettlementAt(w, leaves ? was.Body : last.Body);
+			if (settlement == nullptr || settlement->Fallen) continue;
+			cs::Ref<Settlement> port;
+			for (const auto& st : w.Economy->Settlements)
+				if (st.get() == settlement) port = st;
+			const RadioChannel* traffic = set.TrafficOf(port);
+			if (traffic == nullptr) continue;
+
+			RadioMessage m;
+			m.SystemId = systemId;
+			m.ChannelId = traffic->Id;
+			m.Args[0] = port->Id;
+			m.Args[1] = s->CargoTonnes > 0 ? static_cast<int>(s->CargoGood) : -1;
+			m.Id = Characters::Mix(static_cast<uint32_t>(s->Id) ^ Characters::Mix(static_cast<uint32_t>(static_cast<int64_t>(jd * Astro::SecondsPerDay))));
+			const uint64_t ship = ChatterLines::EmitterKey(CommsParty::OfShip(s)), station = ChatterLines::EmitterKey(CommsParty::OfStation(port));
+			auto say = [&](bool byShip, ChatterSituation situation, double afterS)
+			{
+				RadioMessage call = m;
+				call.SentJd = jd + afterS / Astro::SecondsPerDay;
+				call.EmitterKey = byShip ? ship : station;
+				call.AddresseeKey = byShip ? station : ship;
+				call.Power = byShip ? RadioPower::Ship : RadioPower::Station;
+				call.FactionId = byShip && s->Faction != nullptr ? w.Fleet->Factions().IndexOf(s->Faction) : -1;
+				call.OriginKm = byShip ? w.Sensors->HelioOf(s, jd) : at.Ephemeris->HelioAt(port->Body, jd);
+				call.Situation = static_cast<uint16_t>(situation);
+				out.push_back({ call, {} });
+				m.Id = Characters::Mix(m.Id);
+			};
+			if (toOrbit || toQueue) say(true, ChatterSituation::DockingRequest, 0);
+			if (toOrbit) say(false, ChatterSituation::Clearance, ClearanceReplyS);
+			if (cleared) say(false, ChatterSituation::Clearance, 0);
+			if (leaves) say(true, ChatterSituation::Departure, 0);
+			calls++;
 		}
 	}
 
