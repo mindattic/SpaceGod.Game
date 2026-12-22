@@ -3,6 +3,7 @@
 #include "Audio/AmbientSounds.h" // US-T448
 #include "Audio/CombatSounds.h" // US-T241
 #include "Audio/FlightSounds.h" // US-T242
+#include "Audio/SeatSounds.h" // US-T1226
 #include "Audio/InterfaceSounds.h" // US-T244
 #include "Audio/Music.h" // US-T243
 #include "Voice/CommsVoice.h" // US-T589
@@ -176,6 +177,7 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 		Rendering::HyperspaceToll::Tick(nullptr, RealDelta); // US-T191
 		SpaceGod::Audio::Music::Poll(nullptr); // US-T243: the menu's score
 		SpaceGod::Audio::FlightSounds::Poll(nullptr); // US-T242: no craft flown here, every engine stilled
+		SpaceGod::Audio::SeatSounds::Poll(nullptr); // US-T1226
 		SpaceGod::Audio::CombatSounds::Poll(nullptr); // US-T241: no fight here, the weapons' sound hook let go
 		SpaceGod::Audio::AmbientSounds::Poll(nullptr); // US-T448: no space here, every bed fades out
 		ApplyCamera();
@@ -194,6 +196,7 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 	SpaceGod::Audio::InterfaceSounds::Poll(App.get()); // US-T244: panels, toasts, hails, comms, contracts and credits heard, on every peer
 	SpaceGod::Audio::Music::Poll(App.get()); // US-T243: the adaptive score follows the game (local to this peer; reads the app, never writes it)
 	SpaceGod::Audio::FlightSounds::Poll(App.get()); // US-T242: the craft flown's engine, thrusters, drives and alerts, and engines passing (local)
+	SpaceGod::Audio::SeatSounds::Poll(App.get()); // US-T1226: a mech's steps and jets, the repair torch, the crossing of a possession (local)
 	SpaceGod::Audio::CombatSounds::Poll(App.get()); // US-T241: every gun, launch, hit and blast of the fights the frame raised (local; the hook only listens)
 	SpaceGod::Audio::AmbientSounds::Poll(App.get()); // US-T448: the sound of space itself where the listener is, under the rest (local; reads the app, never writes it)
 	Input::Gamepad::MenuMode = App->PadMenusOpen(); // US-T250: the pad is the GUI's next frame while a menu or panel is up
