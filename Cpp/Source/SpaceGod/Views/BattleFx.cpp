@@ -1,5 +1,6 @@
 // Port of Unity.SpaceGod Runtime/Views/BattleFx.cs (US-T30).
 #include "Views/BattleFx.h"
+#include "Rendering/MountSeats.h"
 
 #include "UnitySpaceApp.h"
 #include "Rendering/Materials.h"
@@ -150,6 +151,12 @@ namespace SpaceGod::Views
 		e.Battle = b;
 		e.Kind = fx.Kind;
 		e.A = fx.A;
+		// US-T1253: a shot leaves the gun where it is drawn, not where the layout has it.
+		if (fx.By != nullptr && fx.ByMount != nullptr && DVec3::Distance(fx.A, fx.By->PointOf(fx.ByMount->Def)) < fx.By->LengthKm * 0.002)
+		{
+			auto shift = Rendering::MountSeats::ShiftOf(fx.ByMount.get());
+			e.A = fx.A + fx.By->LocalDirToWorld(DVec3(shift.x, shift.y, shift.z)) * fx.By->LengthKm;
+		}
 		e.B = fx.B;
 		e.Size = fx.Size;
 		e.Born = now;

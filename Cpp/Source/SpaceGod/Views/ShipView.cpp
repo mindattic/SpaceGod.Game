@@ -4,6 +4,7 @@
 #include "Rendering/HullMaterial.h"
 #include "Rendering/Materials.h"
 #include "Rendering/MeshFactory.h"
+#include "Rendering/MountSeats.h"
 #include "Rendering/ShipMeshFactory.h"
 #include "Rendering/ShipModels.h"
 #include "Rendering/StarSparrowKit.h"
@@ -46,6 +47,10 @@ namespace SpaceGod::Views
 		bool ShownDestroyed = false;
 		bool Turret = false;
 		Quaternion Rest;
+		~Part()
+		{
+			if (Sub) Rendering::MountSeats::Forget(Sub.get());
+		}
 	};
 
 	class ShipView::Glow final
@@ -117,8 +122,10 @@ namespace SpaceGod::Views
 		if (!bow) return;
 
 		const auto& subs = ship->Combat->Subsystems;
+		seats = cs::New<Rendering::MountSeats>(Root->transform, renderers); // US-T1253
 		for (int i = 0; i < subs.Count(); i++) parts.Add(BuildPart(subs[i]));
 		BuildUtilityMarks();
+		seats = nullptr;
 
 		// Breach points along the upper hull, fixed per ship so the damage reads consistently.
 		cs::Random rng(ship->Id * 7919 + 13);
@@ -209,6 +216,7 @@ namespace SpaceGod::Views
 			float spread = 0.035f * (index - 0.5f * (count - 1));
 			Vector3 pos(static_cast<float>(m->Centre.X) + spread, static_cast<float>(m->HalfExtent.Y * 0.6), static_cast<float>(m->Centre.Z));
 			auto section = SectionFor(pos.z);
+			if (seats) pos = seats->Seat(SubsystemKind::NaniteRepair, pos); // US-T1253
 			auto housing = ShipModels::Part(section, MeshFactory::BuiltinCube(), cs::Cat("Utility ", ToString(static_cast<UtilityKind>(kind))));
 			housing->transform()->localPosition = pos;
 			housing->transform()->localScale = Vector3(0.022f, 0.009f, 0.034f);
@@ -554,6 +562,13 @@ namespace SpaceGod::Views
 		part->Sub = sub;
 		auto section = SectionFor(static_cast<float>(d->Z));
 		Vector3 pos(static_cast<float>(d->X), static_cast<float>(d->Y), static_cast<float>(d->Z));
+		// US-T1253: on the skin of the hull that is drawn; its shots start there too (BattleFx).
+		if (seats && !d->Spinal && !d->Buried && sub->Kind() != SubsystemKind::Engine && sub->Kind() != SubsystemKind::Reactor)
+		{
+			Vector3 laid = pos;
+			pos = seats->Seat(sub->Kind(), pos);
+			Rendering::MountSeats::SetShift(sub.get(), pos - laid);
+		}
 		// Mounts under the keel hang upside down.
 		bool under = d->Y < -0.005;
 		part->Rest = Quaternion::Euler(0, d->FacesAft ? 180.0f : 0.0f, under ? 180.0f : 0.0f);

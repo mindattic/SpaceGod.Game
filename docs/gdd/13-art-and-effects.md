@@ -138,6 +138,9 @@ single-frame hitches over 1 s. **The target is not met.**
 - **Hangar doors and spinal guns from the kit** (US-T1249, `Rendering/UscKit.cpp`): with the Ultimate Spaceships Creator
   pack there, a hangar's lit mouth has an armoured frame and a door run half up, and a spinal gun is a trunk, breech and
   barrel of kit modules with its lit coils standing out of them. Without the pack both are the procedural parts, as before.
+- **Fittings sit on the hull that is drawn** (US-T1253, `Rendering/MountSeats.cpp`): a layout places its hardpoints for the
+  plain hull, so on a kit hull each turret, launcher, emitter and hangar mouth moves to the nearest spot of skin that will
+  hold it, and its shots start there. The fight still aims and hits by the layout's own places.
 - **Each spacecraft has its own shape** (US-T1250): a relay, a probe, Hubble, Webb, the ISS and Tiangong are told apart at a
   glance.
 

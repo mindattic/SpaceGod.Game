@@ -14,6 +14,11 @@ namespace SpaceGod::Core
 	class CapturedRock;
 }
 
+namespace SpaceGod::Rendering
+{
+	class MountSeats;
+}
+
 namespace SpaceGod::Views
 {
 	class HullThrusters;
@@ -46,6 +51,8 @@ namespace SpaceGod::Views
 		class Part;
 		class Glow;
 		cs::List<cs::Ref<Part>> parts;
+		/// US-T1253: the drawn hull's skin, only while the parts are being put on it.
+		cs::Ref<Rendering::MountSeats> seats;
 		cs::List<cs::Ref<Glow>> glows;
 		cs::List<cs::Ref<Glow>> breaches;
 		bool visible = true;

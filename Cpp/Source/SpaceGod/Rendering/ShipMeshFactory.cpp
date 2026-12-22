@@ -543,7 +543,14 @@ namespace SpaceGod::Rendering
 				break;
 			case SubsystemKind::ShieldGenerator:
 				b.Cylinder(Vector3(0, 0.008f, 0), 0.008f, 0.016f, b.Dark);
-				b.Box(Vector3(0, 0.018f, 0), Vector3(0.03f, 0.004f, 0.03f), b.Glow(Color(0.4f, 0.75f, 1.0f)));
+				// US-T1253: a dark plate, a lit core and eight emitters round it; one lit slab read as a bare card.
+				b.Box(Vector3(0, 0.016f, 0), Vector3(0.026f, 0.003f, 0.026f), b.Dark);
+				b.Sphere(Vector3(0, 0.018f, 0), 0.005f, b.Glow(Color(0.4f, 0.75f, 1.0f)));
+				for (int k = 0; k < 8; k++)
+				{
+					float a = k * Mathf::Pi * 0.25f;
+					b.Box(Vector3(Mathf::Cos(a) * 0.0105f, 0.0185f, Mathf::Sin(a) * 0.0105f), Vector3(0.0032f, 0.003f, 0.0032f), b.Glow(Color(0.4f, 0.75f, 1.0f)));
+				}
 				break;
 			case SubsystemKind::Bridge:
 				b.Box(Vector3(0, 0.02f, 0), Vector3(0.004f, 0.04f, 0.004f), b.Light);
