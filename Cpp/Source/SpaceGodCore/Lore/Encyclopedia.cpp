@@ -671,7 +671,7 @@ namespace SpaceGod::Core
 			cs::String banned;
 			for (const auto& f : factions)
 				if (f != nullptr && f->Contraband.Contains(good)) banned = cs::Cat(banned, banned.empty() ? "" : ", ", f->Name);
-			if (!banned.empty()) a->AddSection("Contraband", cs::Cat("Banned by ", banned, ": a patrol's scan that finds it in a hold confiscates it."));
+			if (!banned.empty()) a->AddSection("Contraband", cs::Cat("Banned by ", banned, " to outsiders it does not trust: a patrol's scan that finds it in a hold confiscates it."));
 			Add(a);
 		}
 

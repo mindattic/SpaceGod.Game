@@ -153,6 +153,9 @@ namespace SpaceGod::Core
 		/// <summary>Runs a day at a time up to <paramref name="jd"/>.</summary>
 		void Update(double jd);
 
+		/// <summary>How far <paramref name="g"/> feeds a war: 1 for munitions, 0 for goods of peace.</summary>
+		static double WarWeight(::SpaceGod::Core::Good g);
+
 	private:
 		void Daily(double jd);
 
@@ -186,8 +189,6 @@ namespace SpaceGod::Core
 		void Blockades(double jd);
 
 		// ---------------------------------------------------------------- embargoes
-
-		static double WarWeight(::SpaceGod::Core::Good g);
 
 		void OnSold(const cs::Ref<Ship>& ship, const cs::Ref<Settlement>& port, ::SpaceGod::Core::Good good, double tonnes);
 

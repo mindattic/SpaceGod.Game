@@ -13,11 +13,13 @@
 #include "Combat/War.h"
 #include "Comms/Pilots.h" // US-T138: Law.Pilots's registration
 #include "Economy/CargoHold.h"
+#include "Economy/Contracts.h"
 #include "Economy/Economy.h"
 #include "Economy/Goods.h"
 #include "Economy/Settlement.h"
 #include "Ephemeris.h"
 #include "Events/EventSources.h"
+#include "Economy/MarketShocks.h"
 #include "Fleet.h"
 #include "Hyperlanes.h"
 #include "Law/Outlaws.h"
@@ -100,6 +102,20 @@ namespace SpaceGod::Core
 	{
 		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "pirateKillStanding", "Pirate kill standing", 2, 0, 20, 0.5, "",
 			TuningScope::Simulation, "The standing the lawful authority grants the player for each pirate hull killed or taken.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Law::ArmsLicence()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "armsLicence", "Standing to carry banned goods", 25, -25, 100, 1, "",
+			TuningScope::Simulation, "How well a power has to think of you before it lets you trade and carry the goods it bans to outsiders.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Law::WarBanWeight()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "warBanWeight", "Goods banned in war", 0.5, 0.05, 1, 0.05, "",
+			TuningScope::Simulation, "How warlike a good must be for a power at war to ban outsiders from carrying it: 1 bans munitions, 0.5 electronics too, 0.1 alloys as well.");
 		return s;
 	}
 
@@ -359,11 +375,15 @@ namespace SpaceGod::Core
 	{
 		if (cs::Double::IsNaN(lastJd))
 		{
+			for (const auto& f : world->Fleet->Factions()) f->Contraband = BannedBy(f);
 			lastJd = jd;
 			return;
 		}
 		double dt = jd - lastJd;
 		if (dt <= 0) return;
+		// The powers' lists of banned goods follow their wars (US-T1197).
+		if (cs::Math::Floor(jd) != cs::Math::Floor(lastJd))
+			for (const auto& f : world->Fleet->Factions()) f->Contraband = BannedBy(f);
 		lastJd = jd;
 		double fade = cs::Math::Pow(0.5, dt / NotorietyHalfLifeDays);
 		AdoptLegacy();
@@ -639,8 +659,32 @@ namespace SpaceGod::Core
 		cs::List<cs::Ref<CargoItem>> found;
 		if (ship == nullptr) return found;
 		for (const auto& item : ship->PersonalHold()->Items())
-			if (item->Stolen || (f != nullptr && f->Contraband.Contains(item->Good))) found.Add(item);
+			if (item->Stolen || Bans(ship, f, item->Good)) found.Add(item);
 		return found;
+	}
+
+	bool Law::Bans(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, Good good)
+	{
+		if (ship == nullptr || f == nullptr || ship->Faction == f || !f->Contraband.Contains(good)) return false;
+		auto rec = FindRecord(ship);
+		if (rec != nullptr && rec->StandingWith(f) >= ArmsLicence()->Value) return false;
+		if (world->Contracts != nullptr && ship == world->PilotedShip)
+			for (const auto& c : world->Contracts->PlayerActive())
+				if (c->Kind == ContractKind::Freight && c->Good == good && c->Destination != nullptr && c->Destination->Owner == f) return false;
+		return true;
+	}
+
+	cs::HashSet<Good> Law::BannedBy(const cs::Ref<Faction>& f) const
+	{
+		cs::HashSet<Good> banned;
+		if (f == nullptr || f->IsPirate || f->IsHouse || !f->IsMilitary) return banned;
+		bool atWar = false;
+		for (const auto& other : world->Fleet->Factions())
+			if (other != f && !other->IsPirate && world->Diplomacy()->Get(f, other) == Relation::War) atWar = true;
+		double weight = atWar ? WarBanWeight()->Value : 1;
+		for (int g = 0; g < GoodInfo::Count; g++)
+			if (MarketShocks::WarWeight(static_cast<Good>(g)) >= weight) banned.Add(static_cast<Good>(g));
+		return banned;
 	}
 
 	void Law::UpdatePilot(const cs::Ref<Ship>& ship, int body, DVec3 offsetKm, DVec3 forward, double jd)

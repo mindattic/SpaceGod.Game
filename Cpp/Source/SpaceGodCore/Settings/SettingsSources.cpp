@@ -126,6 +126,7 @@ namespace SpaceGod::Core
 		Holdings::WarshipStanding(); Holdings::CapitalStanding(); found++;  // US-T1195 (not a C# source)
 		// ---- Core/Law/
 		Law::PirateKillPayShare(); Law::PirateKillStanding(); found++;      // US-T958 (not a C# source)
+		Law::ArmsLicence(); Law::WarBanWeight(); found++;                   // US-T1197 (not a C# source)
 		// ---- Core/Rendering/
 		SkyboxSettings::DefaultSky(); SkyboxSettings::Brightness(); SkyboxSettings::NebulaResolution(); found++; // Rendering/Skyboxes.cs
 		// ---- Core/Sensors/

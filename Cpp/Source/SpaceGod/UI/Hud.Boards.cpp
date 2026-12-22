@@ -754,8 +754,12 @@ namespace SpaceGod::UI
 			auto good = static_cast<Good>(g);
 			auto info = GoodInfo::Of(good);
 			double ratio = market != nullptr ? market->Price[g] / info->BasePrice : app->Economy()->PriceIndex(good);
-			GUI::contentColor = Color::white();
-			GUI::Label(Rect(r.x + 12, y, 160, rowH), info->Name, small);
+			// US-T1197: what the port's owner keeps to its own ships and to captains it trusts.
+			bool banned = market != nullptr && market->Owner != nullptr && !market->Lawless && market->Owner->Contraband.Contains(good);
+			auto flownHere = app->World()->PilotedShip;
+			if (banned && flownHere != nullptr && app->World()->Law != nullptr) banned = app->World()->Law->Bans(flownHere, market->Owner, good);
+			GUI::contentColor = banned ? UiStyle::Warning : Color::white();
+			GUI::Label(Rect(r.x + 12, y, 160, rowH), banned ? cs::Cat(info->Name, "  (banned)") : info->Name, small);
 			if (market != nullptr)
 			{
 				GUI::Label(Rect(r.x + 170, y, 80, rowH), Tonnes(market->Stock[g]), small);
@@ -828,6 +832,7 @@ namespace SpaceGod::UI
 			case Economy::TradeOutcome::CannotDock: message = "Not welcome to trade here"; break;
 			case Economy::TradeOutcome::Refused: message = cs::Cat("Docking refused: your standing with ", market->Owner->Name, " is too low"); break;
 			case Economy::TradeOutcome::Contraband: message = "No lawful market will take stolen goods"; break;
+			case Economy::TradeOutcome::Banned: message = cs::Cat(market->Owner->Name, " bans ", cs::Strings::ToLowerInvariant(GoodInfo::Of(good)->Name), " to outsiders"); break;
 			default: message = "Can't buy that right now"; break;
 			}
 			app->ShowToast(message);
@@ -877,6 +882,7 @@ namespace SpaceGod::UI
 			case Economy::TradeOutcome::CannotDock: message = "Not welcome to trade here"; break;
 			case Economy::TradeOutcome::Refused: message = cs::Cat("Docking refused: your standing with ", market->Owner->Name, " is too low"); break;
 			case Economy::TradeOutcome::Contraband: message = "No lawful market will take stolen goods"; break;
+			case Economy::TradeOutcome::Banned: message = cs::Cat(market->Owner->Name, " bans ", cs::Strings::ToLowerInvariant(GoodInfo::Of(good)->Name), " to outsiders"); break;
 			default: message = "Can't sell that right now"; break;
 			}
 			app->ShowToast(message);

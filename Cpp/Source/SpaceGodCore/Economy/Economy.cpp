@@ -958,6 +958,7 @@ namespace SpaceGod::Core
 			case Economy::TradeOutcome::NothingToSell: return "NothingToSell";
 			case Economy::TradeOutcome::Refused: return "Refused";
 			case Economy::TradeOutcome::Contraband: return "Contraband";
+			case Economy::TradeOutcome::Banned: return "Banned";
 		}
 		return "";
 	}
@@ -973,6 +974,7 @@ namespace SpaceGod::Core
 		bought = 0;
 		stoppedBy = TradeOutcome::Ok;
 		if (!CanTrade(ship, s)) return stoppedBy = LawRefuses(ship, s) ? TradeOutcome::Refused : TradeOutcome::CannotDock;
+		if (Banned != nullptr && Banned(ship, s, good)) return stoppedBy = TradeOutcome::Banned;
 		double unitTonnes = CargoFootprint::Of(good).Tonnes;
 		double factor = PriceFactorOf(ship, s);
 		auto stopped = TradeOutcome::Ok;
@@ -1003,6 +1005,7 @@ namespace SpaceGod::Core
 	{
 		sold = 0;
 		if (!CanTrade(ship, s)) return LawRefuses(ship, s) ? TradeOutcome::Refused : TradeOutcome::CannotDock;
+		if (Banned != nullptr && Banned(ship, s, good)) return TradeOutcome::Banned;
 		auto hold = ship->PersonalHold();
 		// A lawful market will not touch stolen goods; a haven takes anything, and a lawless station's black market
 		// takes stolen goods at its own prices (U.SPC-T94).

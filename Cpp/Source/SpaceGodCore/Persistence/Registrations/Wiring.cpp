@@ -244,6 +244,7 @@ namespace SpaceGod::Core
 			auto law = Law;
 			economy->DockAllowed = [law](cs::Ref<Ship> ship, cs::Ref<Settlement> s) { return law->AllowsDocking(ship, s); };
 			economy->PriceFactor = [law](cs::Ref<Ship> ship, cs::Ref<Settlement> s) { return law->PriceFactorFor(ship, s); };
+			economy->Banned = [law](cs::Ref<Ship> ship, cs::Ref<Settlement> s, Good g) { return !s->Lawless && law->Bans(ship, s->Owner, g); }; // US-T1197
 		}
 		// ---- World::WireColonisation
 		if (auto c = Colonisation)

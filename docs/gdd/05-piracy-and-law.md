@@ -89,7 +89,13 @@ is lost as court costs (U.SPC-T389).
 
 ### Contraband and smuggling
 
-- Stolen cargo is always contraband. No faction bans any good today.
+- Stolen cargo is always contraband.
+- Each military power bans outsiders from trading or carrying munitions (US-T1197). At war it bans every good at or above
+  `law.warBanWeight` (0.5): munitions and electronics. The list follows its wars, day by day.
+- The ban spares the power's own ships, a captain at standing `law.armsLicence` (25) or better, and a freight contract
+  bound for one of its ports. The port's market marks a banned good and will not buy or sell it; the back door will.
+- A patrol scan seizes banned goods from the personal hold, as it does stolen ones. Independent and corporate powers ban
+  nothing. The rule does not touch computer traders, nor the house's own captains.
 - The back door works at lawful ports only. The local price is the higher of the market price and half the base price.
   With `trade.backDoorPremium` p (1.5):
 
@@ -202,6 +208,5 @@ Raids cut stock and move prices (chapter 4). Lane danger changes AI routes and i
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| No faction bans any good (`Faction::Contraband` is never filled) | Each polity gets a banned list by law and war (for example Munitions to outsiders). Show it on the market panel. Scans and the back door already read it | `World.cpp` polity setup, `Law/Law.cpp`, `UI/Hud.Boards.cpp` | S |
 | No pirate career beyond robbing | Join a clan at a haven; haven board with jobs (raid a route, run smuggled goods, ambush, escort); clan standing, ranks, a share of plunder, expulsion and a price on a traitor | `Contracts.cpp` (excludes havens), `Systems/PirateClans.cpp`, `Comms/Pilots.cpp`, port screen | L |
 | A wanted player can only pay in full or fight | Surrender: the patrol seizes cargo and what money there is, or the captain serves time (days skipped); installments at a port | `Law::AnswerHail`, `Law::PayFine`, `UnitySpaceApp::UpdateLawHail` | M |

@@ -30,6 +30,7 @@ namespace SpaceGod::Core
 	class RangeSetting;
 	struct LaneHop;
 	enum class ContactLevel : int;
+	enum class Good : int;
 
 	/// <summary>The crimes a faction's law knows (see <see cref="Law"/>).</summary>
 	enum class CrimeKind : int
@@ -366,7 +367,22 @@ namespace SpaceGod::Core
 
 		/// <summary>The contraband a patrol of <paramref name="f"/> would find in a ship's grid hold: stolen goods
 		/// (bought at a pirate haven) and any good <paramref name="f"/> bans (<see cref="Faction.Contraband"/>).</summary>
-		static cs::List<cs::Ref<CargoItem>> ContrabandIn(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f);
+		cs::List<cs::Ref<CargoItem>> ContrabandIn(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f);
+
+		/// <summary>Whether <paramref name="f"/>'s law forbids <paramref name="ship"/> to carry <paramref name="good"/> (US-T1197). Its
+		/// ban is on outsiders: not on its own ships, nor a captain it trusts (<see cref="ArmsLicence"/>), nor a load it is paying
+		/// the player to bring.</summary>
+		bool Bans(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, Good good);
+
+		/// <summary>What <paramref name="f"/> bans as things stand: a military power, war goods of the most warlike kind; one at war,
+		/// everything <see cref="WarBanWeight"/> or more of a war good (US-T1197).</summary>
+		cs::HashSet<Good> BannedBy(const cs::Ref<Faction>& f) const;
+
+		/// <summary>The standing at which a power licenses a captain to carry what it bans (US-T1197).</summary>
+		static const cs::Ref<RangeSetting>& ArmsLicence();
+
+		/// <summary>How much of a war good (<see cref="MarketShocks.WarWeight"/>) a power at war bans (US-T1197).</summary>
+		static const cs::Ref<RangeSetting>& WarBanWeight();
 
 		/// <summary>
 		/// Advances the law around the player's ship, flown at <paramref name="offsetKm"/> from <paramref name="body"/>:

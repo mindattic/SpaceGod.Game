@@ -219,6 +219,10 @@ namespace SpaceGod::Core
 		/// and its sales fetch this much less (see <see cref="Law.PriceFactor"/>); null for 1.</summary>
 		cs::Func<double, cs::Ref<Ship>, cs::Ref<Settlement>> PriceFactor;
 
+		/// <summary>US-T1197: whether the port's owner bans the ship from trading a good there (see <see cref="Law.Bans"/>); null for never.
+		/// Not saved: the world hangs it up again.</summary>
+		cs::Func<bool, cs::Ref<Ship>, cs::Ref<Settlement>, Good> Banned;
+
 	private:
 		double PriceFactorOf(const cs::Ref<Ship>& ship, const cs::Ref<Settlement>& s) const;
 
@@ -390,6 +394,9 @@ namespace SpaceGod::Core
 
 			/// <summary>All there is of that good aboard is stolen, and a lawful market will not take it.</summary>
 			Contraband,
+
+			/// <summary>US-T1197: the port's owner bans the good to outsiders.</summary>
+			Banned,
 		};
 		friend SPACEGODCORE_API const char* ToString(TradeOutcome v);
 

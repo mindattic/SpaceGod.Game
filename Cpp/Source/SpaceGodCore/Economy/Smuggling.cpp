@@ -55,7 +55,7 @@ namespace SpaceGod::Core
 		if (!HasBackDoor(s) || item == nullptr || ship == nullptr) return BackDoorReason::None;
 		if (World()->Diplomacy()->BlockadedBy(s) != nullptr) return BackDoorReason::Blockade;
 		if (World()->Diplomacy()->IsEmbargoed(s->Owner, ship->Faction)) return BackDoorReason::Embargo;
-		if (s->Owner->Contraband.Contains(item->Good)) return BackDoorReason::Contraband;
+		if (World()->Law != nullptr && World()->Law->Bans(ship, s->Owner, item->Good)) return BackDoorReason::Contraband;
 		if (item->Stolen) return BackDoorReason::Stolen;
 		return BackDoorReason::None;
 	}
