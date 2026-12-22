@@ -83,7 +83,7 @@ namespace SpaceGod::Core
 	class SPACEGODCORE_API ClanBoard final
 	{
 	public:
-		/// <summary>Open and taken jobs (a finished one is dropped).</summary>
+		/// <summary>Jobs open here or taken here (a finished one is dropped).</summary>
 		cs::List<cs::Ref<ClanJob>> Jobs;
 		/// <summary>The last day each haven posted.</summary>
 		cs::Dictionary<cs::Ref<Settlement>, int> PostedDay;
@@ -93,7 +93,7 @@ namespace SpaceGod::Core
 	};
 
 	/// <summary>The player's bond with a clan. It is kept on their own house (<see cref="Faction.Oath"/>), so it holds whatever
-	/// ship they fly and in whatever system. Null until they first join one.</summary>
+	/// ship they fly, and goes with their account from system to system (<see cref="PirateCareer.Carry"/>). Null until they first join one.</summary>
 	class SPACEGODCORE_API ClanOath final
 	{
 	public:
@@ -111,6 +111,12 @@ namespace SpaceGod::Core
 		cs::Ref<Faction> Betrayed;
 		double Price = 0;
 		double PriceUntilJd = 0;
+
+		/// <summary>US-T1261: the captain whose record bears the price: it moves to the next hull the player takes.</summary>
+		cs::Ref<Ship> PricedOn;
+
+		/// <summary>US-T1261: the jobs taken, in whatever system.</summary>
+		cs::List<cs::Ref<ClanJob>> Jobs;
 
 		SG_SERIALIZABLE(ClanOath);
 	};
@@ -175,10 +181,13 @@ namespace SpaceGod::Core
 		/// <summary>What joining costs this captain: nothing to one already notorious.</summary>
 		static double StakeFor(const cs::Ref<World>& world);
 
-		/// <summary>The jobs open at a haven, and those the player has taken in this system.</summary>
+		/// <summary>The jobs open at a haven, and those the player has taken in any system.</summary>
 		static cs::List<cs::Ref<ClanJob>> OpenAt(const cs::Ref<World>& world, const cs::Ref<Settlement>& haven);
 		static cs::List<cs::Ref<ClanJob>> Mine(const cs::Ref<World>& world);
-		static cs::String Describe(const cs::Ref<ClanJob>& job, double jd);
+		static cs::String Describe(const cs::Ref<World>& world, const cs::Ref<ClanJob>& job, double jd);
+
+		/// <summary>The player's account goes to another system, and their bond with it (<see cref="Holdings.HandAccount"/>).</summary>
+		static void Carry(const cs::Ref<World>& from, const cs::Ref<World>& to);
 
 		/// <summary>The player's ship is near a world (<see cref="Contracts.UpdatePilot"/>): boards post, goods are handed over,
 		/// bands are met and the share is paid.</summary>
@@ -199,6 +208,10 @@ namespace SpaceGod::Core
 		static void Finish(const cs::Ref<World>& world, const cs::Ref<ClanJob>& job, double jd);
 		static void Fail(const cs::Ref<World>& world, const cs::Ref<ClanJob>& job, double cost, const cs::String& why, double jd);
 		static void CallOff(const cs::Ref<World>& world, const cs::Ref<ClanJob>& job, const cs::String& why);
+		/// <summary>Whether a job belongs to this system.</summary>
+		static bool Here(const cs::Ref<World>& world, const cs::Ref<ClanJob>& job);
+		/// <summary>Keeps the price on the record of whatever hull the player flies, until it is paid.</summary>
+		static void KeepPrice(const cs::Ref<World>& world, const cs::Ref<ClanOath>& oath, double jd);
 		static void Drop(const cs::Ref<World>& world, const cs::Ref<ClanJob>& job);
 		/// <summary>Moves the standing; says so on a new rank, and casts out below <see cref="CastOutAt"/>.</summary>
 		static void Shift(const cs::Ref<World>& world, double by, double jd);

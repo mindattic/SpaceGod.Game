@@ -1,6 +1,7 @@
 // Port of Unity.SpaceGod Assets/UnitySpace/Core/Economy/Holdings.cs (US-T18).
 
 #include "Economy/Holdings.h"
+#include "Law/PirateCareer.h" // US-T1261
 
 #include "BodyCatalog.h"
 #include "BodyDefinition.h"
@@ -195,6 +196,7 @@ namespace SpaceGod::Core
 	void Holdings::HandAccount(const cs::Ref<Holdings>& to)
 	{
 		if (to == nullptr || to.get() == this) return;
+		PirateCareer::Carry(world, to->world); // US-T1261
 		double all = House->Treasury;
 		House->Treasury = 0;
 		BookBalance -= all;
@@ -718,6 +720,14 @@ namespace SpaceGod::Core
 		if (p->Kind == PropertyKind::Warehouse)
 			for (const auto& plant : Properties)
 				if (!plant->Lost && plant->Kind == PropertyKind::Plant && plant->Warehouse == p) { why = cs::Cat("sell the ", plant->Name, " first: it works out of this warehouse"); return false; }
+		// US-T1262: goods the port won't take would go with the building.
+		if (p->Kind == PropertyKind::Warehouse)
+			for (int g = 0; g < GoodInfo::Count; g++)
+				if (p->Stock[g] >= 0.01 && port->Demand[g] <= 0)
+				{
+					why = cs::Cat("move the ", cs::Strings::ToLowerInvariant(GoodInfo::Of(static_cast<Good>(g))->Name), " out first: nobody buys it here");
+					return false;
+				}
 		if (port->Owner->Treasury < PropertyPrice(p)) { why = cs::Cat(port->Owner->Name, " cannot afford it"); return false; }
 		return true;
 	}

@@ -196,6 +196,7 @@ namespace SpaceGod::Core
 		world->Log(jd, cs::Cat(haven->Owner->Name, " takes its price off a captain who paid it"), WorldEventKind::Law, -1);
 		oath->Betrayed = nullptr;
 		oath->Price = 0;
+		oath->PricedOn = nullptr;
 		return cs::String();
 	}
 
@@ -228,16 +229,54 @@ namespace SpaceGod::Core
 		oath->Clan = nullptr;
 		oath->Standing = 0;
 		oath->ShareOwed = 0;
+		oath->PricedOn = nullptr;
 		EndJobs(world);
-		// On the hull's own record too, so bounty hunters take it up as they do any other.
-		if (oath->Price > 0 && world->Law != nullptr && world->PilotedShip != nullptr && !world->PilotedShip->Destroyed)
-		{
-			auto rec = world->Law->RecordOf(world->PilotedShip);
-			rec->Bounty[clan] = oath->Price;
-			rec->BountyUntil[clan] = oath->PriceUntilJd;
-		}
+		KeepPrice(world, oath, jd);
 		world->Log(jd, cs::Cat(clan->Name, " puts ", Cr(oath->Price), " on one of its own, ", how), WorldEventKind::Law, -1);
 		Notice(world, cs::Cat("You are cast out of ", clan->Name, " for ", how, ". It puts ", Cr(oath->Price), " on your head, and its raiders will be looking for you"));
+	}
+
+	void PirateCareer::KeepPrice(const cs::Ref<World>& world, const cs::Ref<ClanOath>& oath, double jd)
+	{
+		if (oath->Price <= 0 || world->Law == nullptr) return;
+		if (oath->PricedOn != nullptr)
+		{
+			// Gone from a record that still stands: a hunter or the clan has collected it, or it was paid.
+			auto was = world->Law->FindRecord(oath->PricedOn);
+			if (was != nullptr && !was->Bounty.ContainsKey(oath->Betrayed))
+			{
+				Notice(world, cs::Cat("The price ", oath->Betrayed->Name, " put on you is settled"));
+				oath->Price = 0;
+				oath->Betrayed = nullptr;
+				oath->PricedOn = nullptr;
+				return;
+			}
+		}
+		auto pilot = world->PilotedShip;
+		if (pilot == nullptr || pilot->Destroyed || pilot->Controller() == oath->PricedOn) return;
+		// On the hull's own record, so bounty hunters take it up as they do any other.
+		if (oath->PricedOn != nullptr)
+			if (auto was = world->Law->FindRecord(oath->PricedOn)) Law::ClearBounty(was, oath->Betrayed);
+		auto rec = world->Law->RecordOf(pilot);
+		rec->Bounty[oath->Betrayed] = oath->Price;
+		rec->BountyUntil[oath->Betrayed] = oath->PriceUntilJd;
+		oath->PricedOn = pilot->Controller();
+	}
+
+	void PirateCareer::Carry(const cs::Ref<World>& from, const cs::Ref<World>& to)
+	{
+		auto oath = Player(from);
+		if (oath == nullptr || to == nullptr || to->Holdings == nullptr) return;
+		if (oath->PricedOn != nullptr)
+		{
+			// A price already collected there stays collected; one still standing goes on to the next hull.
+			KeepPrice(from, oath, from->Jd);
+			auto was = oath->PricedOn != nullptr && from->Law != nullptr ? from->Law->FindRecord(oath->PricedOn) : nullptr;
+			if (was != nullptr) Law::ClearBounty(was, oath->Betrayed);
+			oath->PricedOn = nullptr;
+		}
+		from->Holdings->House->Oath = nullptr;
+		to->Holdings->House->Oath = oath;
 	}
 
 	// ---------------------------------------------------------------- the board
@@ -254,10 +293,10 @@ namespace SpaceGod::Core
 		return cs::String();
 	}
 
-	cs::String PirateCareer::Describe(const cs::Ref<ClanJob>& j, double jd)
+	cs::String PirateCareer::Describe(const cs::Ref<World>& world, const cs::Ref<ClanJob>& j, double jd)
 	{
 		static const char* const Dot = "  \xC2\xB7  ";
-		cs::String text = cs::Cat(j->Title(), Dot, Cr(j->Pay));
+		cs::String text = cs::Cat(j->Title(), Dot, Cr(j->Pay), Here(world, j) ? cs::String() : cs::Cat(Dot, "in another system"));
 		if (j->Kind == ClanJobKind::Ambush && !Gone(j->Mark))
 			text += cs::Cat(Dot, j->Mark->Faction->Name, j->BodyLabel.empty() ? cs::String() : cs::Cat(", last seen by ", j->BodyLabel));
 		if (j->State == ClanJobState::Open) return text + cs::Cat(Dot, cs::Fmt(j->DeadlineDays, "0"), " d to do it, offer ends in ", cs::Fmt(cs::Math::Max(0.0, j->ExpiresJd - jd), "0"), " d");
@@ -278,11 +317,8 @@ namespace SpaceGod::Core
 
 	cs::List<cs::Ref<ClanJob>> PirateCareer::Mine(const cs::Ref<World>& world)
 	{
-		cs::List<cs::Ref<ClanJob>> list;
-		if (world->ClanJobs != nullptr)
-			for (const auto& j : world->ClanJobs->Jobs)
-				if (j->State == ClanJobState::Taken) list.Add(j);
-		return list;
+		auto oath = Player(world);
+		return oath != nullptr ? cs::List<cs::Ref<ClanJob>>(oath->Jobs) : cs::List<cs::Ref<ClanJob>>();
 	}
 
 	void PirateCareer::Post(const cs::Ref<World>& world, const cs::Ref<Settlement>& haven, double jd)
@@ -411,6 +447,7 @@ namespace SpaceGod::Core
 			}
 		}
 		j->State = ClanJobState::Taken;
+		Player(world)->Jobs.Add(j);
 		j->DueJd = jd + j->DeadlineDays;
 		return cs::String();
 	}
@@ -422,7 +459,14 @@ namespace SpaceGod::Core
 		return cs::String();
 	}
 
-	void PirateCareer::Drop(const cs::Ref<World>& world, const cs::Ref<ClanJob>& j) { world->ClanJobs->Jobs.Remove(j); }
+	bool PirateCareer::Here(const cs::Ref<World>& world, const cs::Ref<ClanJob>& j) { return world->ClanJobs != nullptr && world->ClanJobs->Jobs.Contains(j); }
+
+	void PirateCareer::Drop(const cs::Ref<World>& world, const cs::Ref<ClanJob>& j)
+	{
+		// (One from another system leaves that system's board at its own next step, see Update.)
+		if (world->ClanJobs != nullptr) world->ClanJobs->Jobs.Remove(j);
+		if (auto oath = Player(world)) oath->Jobs.Remove(j);
+	}
 
 	void PirateCareer::EndJobs(const cs::Ref<World>& world)
 	{
@@ -440,10 +484,13 @@ namespace SpaceGod::Core
 		auto oath = Player(world);
 		if (oath == nullptr || oath->Clan != j->Clan) return;
 		oath->JobsDone++;
-		j->Clan->Treasury -= j->Pay;
-		world->Holdings->House->Treasury += j->Pay;
-		world->Log(jd, cs::Cat(j->Clan->Name, " pays ", Cr(j->Pay), " for a job done: ", j->Title()), WorldEventKind::Info, -1);
-		Notice(world, cs::Cat("Job done: ", j->Title(), ". ", j->Clan->Name, " pays ", Cr(j->Pay)));
+		// No more than the clan has (US-T1261).
+		double paid = cs::Math::Min(j->Pay, cs::Math::Max(0.0, j->Clan->Treasury));
+		j->Clan->Treasury -= paid;
+		world->Holdings->House->Treasury += paid;
+		world->Log(jd, cs::Cat(j->Clan->Name, " pays ", Cr(paid), " for a job done: ", j->Title()), WorldEventKind::Info, -1);
+		Notice(world, cs::Cat("Job done: ", j->Title(), ". ", j->Clan->Name, " pays ", Cr(paid),
+			paid < j->Pay ? cs::Cat(", all it has of the ", Cr(j->Pay), " promised") : cs::String()));
 		Shift(world, JobStanding, jd);
 	}
 
@@ -484,9 +531,22 @@ namespace SpaceGod::Core
 		{
 			oath->Price = 0;
 			oath->Betrayed = nullptr;
+			oath->PricedOn = nullptr;
 		}
-		if (world->ClanJobs == nullptr) return;
-		auto jobs = cs::List<cs::Ref<ClanJob>>(world->ClanJobs->Jobs);
+		if (oath != nullptr) KeepPrice(world, oath, jd);
+		// This system's offers, and the player's own jobs wherever they were taken (US-T1261).
+		cs::List<cs::Ref<ClanJob>> jobs;
+		if (world->ClanJobs != nullptr)
+		{
+			world->ClanJobs->Jobs.RemoveAll([](const cs::Ref<ClanJob>& j) { return j->State != ClanJobState::Open && j->State != ClanJobState::Taken; });
+			for (const auto& j : world->ClanJobs->Jobs)
+			{
+				if (j->State == ClanJobState::Open) jobs.Add(j);
+				// Taken before the oath kept its jobs (a save from US-T1208).
+				else if (oath != nullptr && oath->Clan == j->Clan && !oath->Jobs.Contains(j)) oath->Jobs.Add(j);
+			}
+		}
+		for (const auto& j : Mine(world)) jobs.Add(j);
 		for (const auto& j : jobs)
 		{
 			if (j->State != ClanJobState::Open && j->State != ClanJobState::Taken) continue; // ended with an earlier one this step
@@ -531,9 +591,9 @@ namespace SpaceGod::Core
 			oath->SharePaid += paid;
 			Notice(world, cs::Cat("Your share of ", s->Owner->Name, "'s plunder: ", Cr(paid)));
 		}
-		if (world->ClanJobs == nullptr) return;
 		for (const auto& j : Mine(world))
 		{
+			if (!Here(world, j)) continue;
 			if (j->Kind == ClanJobKind::Escort && j->Haven->Body == body && !cs::Double::IsNaN(j->HomeJd)) Finish(world, j, jd);
 			else if (j->Kind == ClanJobKind::Smuggle && j->Market != nullptr && j->Market->Body == body && !j->Market->Fallen)
 			{
@@ -576,7 +636,7 @@ namespace SpaceGod::Core
 		for (const auto& j : Mine(world))
 		{
 			if (j->Kind == ClanJobKind::Ambush && j->Mark == victim) Finish(world, j, jd);
-			else if (j->Kind == ClanJobKind::Raid && j->Body == body && !j->Robbed.Contains(victim))
+			else if (j->Kind == ClanJobKind::Raid && Here(world, j) && j->Body == body && !j->Robbed.Contains(victim))
 			{
 				j->Robbed.Add(victim);
 				if (j->Robbed.Count() >= j->Ships) Finish(world, j, jd);
@@ -634,5 +694,5 @@ namespace SpaceGod::Core
 
 	SG_SERIALIZE(ClanOath, "SpaceGod.Core.ClanOath",
 		SG_F(Clan), SG_F(Standing), SG_F(JoinedJd), SG_F(JobsDone), SG_F(ShareOwed), SG_F(SharePaid), SG_F(Betrayed),
-		SG_F(Price), SG_F(PriceUntilJd))
+		SG_F(Price), SG_F(PriceUntilJd), SG_OPT(PricedOn), SG_OPT(Jobs)) // US-T1261, absent from older saves
 }

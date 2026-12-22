@@ -245,7 +245,7 @@ namespace SpaceGod::UI
 			{
 				float y = y0 + 22 + i * rowH;
 				GUI::contentColor = Color(1.0f, 0.8f, 0.55f);
-				GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(clanJobs[i], jd), small);
+				GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(app->World(), clanJobs[i], jd), small);
 				if (GUI::Button(Rect(r.xMax() - 90, y, 78, rowH - 2), "Give up", button) && !CoopSends("clan", "abandon", -1, i)) ClanAct("abandon", nullptr, i);
 			}
 		}
@@ -303,7 +303,7 @@ namespace SpaceGod::UI
 		for (int i = 0; i < board.Count(); i++, y += rowH)
 		{
 			GUI::contentColor = Color::white();
-			GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(board[i], jd), small);
+			GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(world, board[i], jd), small);
 			if (alongside && sworn && GUI::Button(Rect(r.xMax() - 90, y, 78, rowH - 2), "Take", button) && !CoopSends("clan", "take", K(haven), i)) ClanAct("take", haven, i);
 		}
 		if (mine.Count() > 0)
@@ -315,7 +315,7 @@ namespace SpaceGod::UI
 			for (int i = 0; i < mine.Count(); i++, y += rowH)
 			{
 				GUI::contentColor = mine[i]->DueJd - jd < 1 ? UiStyle::Danger : Color(1.0f, 0.8f, 0.55f);
-				GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(mine[i], jd), small);
+				GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(world, mine[i], jd), small);
 				if (GUI::Button(Rect(r.xMax() - 90, y, 78, rowH - 2), "Give up", button) && !CoopSends("clan", "abandon", K(haven), i)) ClanAct("abandon", haven, i);
 			}
 		}

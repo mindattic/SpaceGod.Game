@@ -141,7 +141,8 @@ stays posted, but that power's patrols leave the captain be for 15 days.
 
 ### Sailing with a clan (US-T1208)
 
-A haven's contracts board (F7) is the clan's. The bond is the player's own: it holds in any ship they fly and in any system.
+A haven's contracts board (F7) is the clan's. The bond is the player's own: it holds in any ship they fly, and goes
+with their account from system to system, jobs and price included (US-T1261). A job is still done where it was taken.
 
 - Joining costs `clan.stake` (100,000 cr), or nothing at notoriety 20 or more. One clan at a time. Leaving on good terms
   is free, with no jobs in hand and standing not below 0.
@@ -155,6 +156,8 @@ A haven's contracts board (F7) is the clan's. The bond is the player's own: it h
 | Smuggle | 1 to 4 crates of the haven's stolen goods brought to a lawless station, or a back door if there is none | 40,000 and 40% of their worth |
 | Ambush | one laden merchant robbed, taken or destroyed | 100,000 and 5% of its cargo's worth |
 | Escort | the player is at the haven within a day of a band coming home; taking the job calls it home | 120,000 |
+
+A clan pays no more than it has.
 
 - Standing: a job done +8, a merchant robbed +0.5, a job failed -8, given up -5, a smuggling run lost -15 and the goods paid
   for. Ranks are Hand, Raider (25), Mate (50), Captain (75) and Right hand (100).
