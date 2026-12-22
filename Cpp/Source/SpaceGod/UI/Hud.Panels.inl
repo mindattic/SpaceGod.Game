@@ -95,6 +95,12 @@ private:
 	/// and its Accept button, and the newest debriefing (the board opens on a new one).</summary>
 	void DrawMissions();
 
+	/// <summary>US-T1189: how many missions came on offer since the board was last open (its badge), and what that is told by:
+	/// the career it was read on and its newest mission then.</summary>
+	int NewMissionOffers();
+	std::weak_ptr<Core::PilotCareer> missionsSeenOf;
+	int missionsSeen = 0;
+
 	/// <summary>The mission whose briefing is shown (0: the newest debriefing).</summary>
 	int missionShown = 0;
 	/// <summary>US-T906: the debriefing on the board came in at the controls: closing the board returns to command.</summary>

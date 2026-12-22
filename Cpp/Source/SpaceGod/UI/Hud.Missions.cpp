@@ -11,9 +11,29 @@
 
 namespace SpaceGod::UI
 {
+	int Hud::NewMissionOffers()
+	{
+		auto career = Core::PilotCareer::Find(app->World());
+		if (career == nullptr) return 0;
+		if (missionsSeenOf.lock() != career) // a new game or a loaded save: what is on its board already counts as new
+		{
+			missionsSeenOf = career;
+			missionsSeen = 0;
+		}
+		int fresh = 0;
+		for (const auto& m : career->Missions)
+			if (m->State == Core::MissionState::Offered && m->Id > missionsSeen) fresh++;
+		return fresh;
+	}
+
 	void Hud::DrawMissions()
 	{
 		auto career = Core::PilotCareer::Find(app->World());
+		if (career != nullptr)
+		{
+			NewMissionOffers();
+			for (const auto& m : career->Missions) missionsSeen = Mathf::Max(missionsSeen, m->Id);
+		}
 		constexpr float w = 760, rowH = 22, textH = 230;
 		int rows = career != nullptr ? Mathf::Min(career->Missions.Count(), Core::PilotCareer::MaxOpen) : 0;
 		float h = 74 + Mathf::Max(1, rows) * rowH + 8 + textH;

@@ -161,6 +161,9 @@ namespace SpaceGod::Input
 		/// <summary>The contracts board of the port in view (F7): jobs to take, and the player's own (U.SPC-T101).</summary>
 		bool ToggleContracts = false;
 
+		/// <summary>US-T1189: Shift+F7, the Missions board.</summary>
+		bool ToggleMissions = false;
+
 		/// <summary>The player's own fleet and property (F10; F9 is the model viewer's): owned ships, captains, standing orders, the books.</summary>
 		bool ToggleFleet = false;
 

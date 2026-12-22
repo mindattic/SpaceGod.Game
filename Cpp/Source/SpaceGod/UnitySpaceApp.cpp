@@ -158,7 +158,7 @@ namespace SpaceGod
 	bool UnitySpaceApp::ClickPanelOpen() const
 	{
 		if (coopPanelOverride.has_value()) return *coopPanelOverride; // US-T44 (US-T43): the helm holder's, while its frame is flown in co-op
-		return !ScreenCleared && (ShowSpawn || ShowSaves || ShowGalaxyMap || ShowSystemMap /* US-T258 */ || ShowHelp || ShowLogs /* US-T261 */ || ShowDiscoveries /* US-T259 */ || ShowEncyclopedia /* US-T271 */ || ShowSociety /* US-T293 */ || (ShowHud && (ShowMarket || ShowCargo || ShowNews || ShowOutfit || ShowBounties || ShowContracts || ShowFleet || ShowTrade || ShowPicker || ShowPort))); // US-T266: the port screen too; a cleared screen (F11) shows none of them; market, cargo, outfitting, bounties, contracts and news are HUD panels, hidden with it
+		return !ScreenCleared && (ShowSpawn || ShowSaves || ShowGalaxyMap || ShowSystemMap /* US-T258 */ || ShowHelp || ShowLogs /* US-T261 */ || ShowDiscoveries /* US-T259 */ || ShowEncyclopedia /* US-T271 */ || ShowSociety /* US-T293 */ || (ShowHud && (ShowMarket || ShowCargo || ShowNews || ShowOutfit || ShowBounties || ShowContracts || ShowMissions /* US-T1189 */ || ShowFleet || ShowTrade || ShowPicker || ShowPort))); // US-T266: the port screen too; a cleared screen (F11) shows none of them; market, cargo, outfitting, bounties, contracts and news are HUD panels, hidden with it
 	}
 
 	bool UnitySpaceApp::IsSol() const { return ActiveSystem->Catalog->Root()->Name == "Sun"; }
@@ -779,7 +779,7 @@ namespace SpaceGod
 			// US-T389: the full screens too, on the same bits OpenPanels gives them, so one opened while the screen is cleared
 			// (F11) brings the UI back instead of taking keys unseen.
 			(ShowSystemMap ? 1 << 14 : 0) | (ShowLogs ? 1 << 15 : 0) | (ShowDiscoveries ? 1 << 16 : 0) | (ShowEncyclopedia ? 1 << 22 : 0) |
-			(ShowSociety ? 1 << 23 : 0);
+			(ShowSociety ? 1 << 23 : 0) | (ShowMissions ? 1 << 24 : 0); // US-T1189
 	}
 
 	bool UnitySpaceApp::ScreenHasKeys() const
@@ -832,6 +832,7 @@ namespace SpaceGod
 		if (i.ToggleOutfit) ShowOutfit = !ShowOutfit;
 		if (i.ToggleBounties) ShowBounties = !ShowBounties;
 		if (i.ToggleContracts) ShowContracts = !ShowContracts;
+		if (i.ToggleMissions) ShowMissions = !ShowMissions; // US-T1189: Shift+F7
 		if (i.ToggleFleet) ShowFleet = !ShowFleet;
 		if (i.ToggleTrade) ShowTrade = !ShowTrade;
 		if (i.ToggleGalaxyMap) ShowGalaxyMap = !ShowGalaxyMap;
@@ -907,6 +908,7 @@ namespace SpaceGod
 			case EscapeAction::ClosePanels:
 				ShowSpawn = ShowSaves = ShowMarket = ShowCargo = ShowNews = ShowOutfit = ShowBounties = ShowContracts = ShowFleet = ShowTrade = ShowGalaxyMap = ShowHelp = ShowPicker = false;
 				ShowPort = false; // US-T266: the screen closes, the hull stays docked (Shift+M opens it again)
+				ShowMissions = false; // US-T1189
 				ShowSystemMap = false; // US-T258
 				ShowLogs = false; // US-T261
 				ShowDiscoveries = false; // US-T259

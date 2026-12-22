@@ -21,6 +21,7 @@
 #include "Combat/Battle.h"
 #include "Combat/PilotCareer.h" // US-T812
 #include "Coop/CoopPeer.h"
+#include "Input/KeyBindings.h"
 #include "Systems/CruiseDrive.h"
 
 #include "World.h"
@@ -267,6 +268,12 @@ namespace SpaceGod::UI
 					if (app->AtControls()) debriefReturn = true;
 				}
 				return true;
+			};
+			s.badge = true; // US-T1189: an offer not yet looked at shows on the quiet screen, with the key that opens it
+			s.alert = [this]
+			{
+				int fresh = NewMissionOffers();
+				return fresh > 0 ? DrawerAlert{ 1, cs::Cat(fresh, fresh == 1 ? " new offer  " : " new offers  ", ::SpaceGod::Input::KeyBindings::Keys(::SpaceGod::Input::KeyAction::Missions)) } : DrawerAlert();
 			};
 			AddPanel(s, [this] { DrawMissions(); }, &app->ShowMissions);
 		}

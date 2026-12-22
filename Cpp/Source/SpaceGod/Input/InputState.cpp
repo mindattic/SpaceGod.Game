@@ -170,6 +170,7 @@ namespace SpaceGod::Input
 		SensorPing = hit(A::SensorPing);
 		ToggleBounties = hit(A::Bounties);
 		ToggleContracts = hit(A::Contracts);
+		ToggleMissions = hit(A::Missions); // US-T1189
 		ToggleFleet = hit(A::Fleet);
 		ToggleTrade = hit(A::Trade);
 		ToggleGalaxyMap = hit(A::GalaxyMap);
@@ -442,6 +443,7 @@ namespace SpaceGod::Input
 		ToggleOrbits = ToggleLabels = ToggleHelp = ToggleHud = ClearScreen = ToggleMarket = DockPort = ToggleCargo = ToggleOutfit = ToggleSilent = ToggleBounties = ToggleContracts = ToggleFleet = ToggleTrade = ToggleGalaxyMap = ToggleNews = ToggleSpawn = WatchBattle = ToggleLanes = ToggleSatellites = ToggleReorient = CycleShips = CycleBackward = Home = Pilot = MatchSpeed = WingComms = LockTarget = LockAttacker = ActivateGate = EngageFtl = false;
 		QuickSave = QuickLoad = ToggleSaves = Rewind = HoldRewind = false;
 		ToggleSystemMap = false; // US-T258
+		ToggleMissions = false; // US-T1189
 		SpawnPractice = false;
 		ToggleCheatMenu = false; // US-T126
 		ToggleLogs = false; // US-T261

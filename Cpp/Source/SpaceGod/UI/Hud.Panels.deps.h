@@ -15,6 +15,7 @@ namespace SpaceGod::Core
 	class Ship;
 	class Battle;
 	class Opportunity;
+	class PilotCareer; // US-T1189
 	class BodyDefinition;
 	class OrbitalStructure;
 	class DockingRing;

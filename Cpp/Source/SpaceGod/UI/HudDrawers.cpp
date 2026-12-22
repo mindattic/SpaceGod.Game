@@ -954,7 +954,7 @@ namespace SpaceGod::UI
 			const auto& w = windows[wi];
 			if (VisibleNow(w, f.hudMode, f.bare) && w.drawn) continue; // in its window (a group's tab strip shows the rest)
 			auto a = AlertOf(s.id);
-			if (!f.hudMode && a.level < 2) continue; // the minimal HUD shows only the tabs that raise something urgent (US-T439)
+			if (!f.hudMode && a.level < (s.badge ? 1 : 2)) continue; // the minimal HUD shows only the tabs that raise something urgent (US-T439), and the badges
 			cs::String label = !f.hudMode && !a.text.empty() ? cs::Cat(s.title, UiStyle::Glyph::Separator, a.text) : s.title;
 			int e = static_cast<int>(HomeEdge(w, f));
 			on[e].push_back({ s.id, label, a.level });

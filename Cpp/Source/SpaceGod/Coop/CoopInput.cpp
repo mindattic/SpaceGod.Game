@@ -74,7 +74,7 @@ namespace SpaceGod::Coop
 				SG_FIELD(TimeFaster), SG_FIELD(TimeSlower), SG_FIELD(ToggleBoarding), SG_FIELD(ToggleBounties), SG_FIELD(ToggleCargo),
 				SG_FIELD(ToggleContracts), SG_FIELD(ToggleFleet), SG_FIELD(ToggleFlightAssist), SG_FIELD(ToggleFtlAutopilot),
 				SG_FIELD(ToggleGalaxyMap), SG_FIELD(ToggleHelp), SG_FIELD(ToggleHud), SG_FIELD(ToggleLabels), SG_FIELD(ToggleLanes),
-				SG_FIELD(ToggleMarket), SG_FIELD(ToggleNews), SG_FIELD(ToggleOrbits), SG_FIELD(ToggleOutfit), SG_FIELD(TogglePause),
+				SG_FIELD(ToggleMarket), SG_FIELD(ToggleMissions), SG_FIELD(ToggleNews), SG_FIELD(ToggleOrbits), SG_FIELD(ToggleOutfit), SG_FIELD(TogglePause),
 				SG_FIELD(TogglePicker), SG_FIELD(ToggleReorient), SG_FIELD(ToggleRollPatches), SG_FIELD(ToggleRunHot),
 				SG_FIELD(ToggleSatellites), SG_FIELD(ToggleSaves), SG_FIELD(ToggleScale), SG_FIELD(ToggleSilent), SG_FIELD(ToggleSpawn),
 				SG_FIELD(ToggleSystemCruise), // US-T127: Shift+J at the helm, the cruise drive, an edge

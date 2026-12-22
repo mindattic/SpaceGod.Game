@@ -83,6 +83,8 @@ namespace SpaceGod::UI
 		std::function<bool()> available;
 		/// What it raises now (null: never).
 		std::function<DrawerAlert()> alert;
+		/// US-T1189: a notice (level 1) shows its tab, with the line, in the minimal HUD too: a badge.
+		bool badge = false;
 		/// Draws the content into the rect handed (GUI units, screen space). Called once per GUI pass while it shows.
 		std::function<void(Rect)> draw;
 

@@ -21,7 +21,8 @@ the code; where a doc differs, the code wins. Core paths are under `Cpp/Source/S
 
 **For the player.** Short combat jobs that drop them straight into a fight. Ticket US-T812. Status: built.
 
-**Sees and does.** The Missions drawer lists offers with Brief, Accept and Launch. Accept drops the player into the
+**Sees and does.** `Shift+F7` opens the Missions board, and a MISSIONS badge at the screen's edge says how many offers
+came in since it was last open, in the quiet HUD too (US-T1189). The board lists offers with Brief, Accept and Launch. Accept drops the player into the
 fight through Fly this. Only one mission is accepted at a time. A result banner ("MISSION COMPLETE" or "FAILED") shows
 for 8 s (US-T903), and the debrief is on the board.
 
@@ -240,5 +241,4 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 | No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
 | Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
 | No way to set the callsign in game | A text field on the pilot line of the board and on New Game | `UI/Hud.Missions.cpp`, New Game page in `UI/MainMenu.cpp` | S |
-| Missions hard to find | A key action that opens the Missions board and a badge when an offer arrives in the quiet HUD | `Input/KeyBindings.cpp`, `UI/Hud.Missions.cpp` | S |
 | No achievements | A per-profile list fed by the tally, medals, discoveries and contracts, shown under Extras | new `Persistence/Achievements`; `UI/MainMenu.cpp` | M |

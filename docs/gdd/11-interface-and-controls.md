@@ -45,6 +45,7 @@ and per-group reset), Display (Apply, 10 s revert), Credits, Developer (not in S
 | Dev menu | Shift+F1 (Shift+F2 opens Spawn) | All, Spawn, Enemies, Travel, Helm, Combat, Embodiment, Presentation, Showcase, Developer |
 | Port | Shift+M | tabs Market (M), Outfitting (F2, yards), Repair and Rearm, Contracts (F7), Bounties (F4), Fleet and property (F10), Trade desk (\), Crew, Locals, News (X); number keys |
 | Trade desk | \ | tabs Runs, News, Charters, Insurance, Warehouses |
+| Missions | Shift+F7 | the pilot's callsign, rank, medals and tally, the missions on offer, the last debriefing |
 | Comms | Shift+H (envoy F12) | hail and replies; wing orders Shift+Z; radio tuner Shift+C |
 
 ## 11.3 The HUD
@@ -147,6 +148,7 @@ ability slot, Alt for a fire group, Alt+Shift for its fire mode.
 | Screen: outfitting | F2 | `outfit` |
 | Screen: bounty board | F4 | `bounties` |
 | Screen: contracts | F7 | `contracts` |
+| Screen: missions | Shift+F7 | `missions` |
 | Screen: fleet | F10 | `fleet` |
 | Screen: trade desk | Backslash | `trade` |
 | Screen: envoy (hail polity) | F12 | `hail` |

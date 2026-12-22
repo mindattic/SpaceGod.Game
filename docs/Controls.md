@@ -175,6 +175,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Trade desk | \ | anywhere | - |
 | Trade desk: next / previous page, scroll the runs | Tab / Shift+Tab, Page Up / Page Down on Runs (US-T329) | trade desk open | the page buttons |
 | Contracts / bounties / outfitting | F7 / F4 / F2 | port in view | market > Outfit |
+| Missions board | Shift+F7 (US-T1189) | any time | the MISSIONS tab |
 | News feed | X | command | - |
 | Hail polity | F12 | anywhere | galaxy map > Diplomacy |
 | Radio tuner: the dial, this system's channels, tune, monitor or mute each, presets 1-8 | Shift+C | anywhere | docs/COMMS_RADIO.md |
