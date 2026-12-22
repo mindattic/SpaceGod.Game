@@ -466,6 +466,16 @@ may use these placeholders; one an event lacks reads as a plain noun ("someone",
 **Slant tags**: `spacegod/social-slant-for` and `spacegod/social-slant-against` are short tails an outlet adds when it
 runs a story for or against `{faction}` (" A triumph for {faction}.").
 
+**Radio chatter (US-T1243)**: a radio call is worded when it is heard, from a **bark** named `radio-<situation>`: `radio-idle`,
+`radio-docking-request`, `radio-clearance`, `radio-departure`, `radio-patrol-check-in`, `radio-contact-report`,
+`radio-trade-quote`, `radio-convoy-call`, `radio-distress`, `radio-battle-callout`, `radio-battle-over`,
+`radio-pirate-taunt`, `radio-bounty-notice`, `radio-relay-bulletin`. On a pirate or fleet net the name with `-pirate` or
+`-fleet` on the end is asked first (`radio-idle-pirate`). The faction's own pool (`faction-black-banner/radio-idle`) comes before
+everybody's (`spacegod/radio-idle`). The faction is the speaker's own; `{faction}` is the one the call is about, which may be
+the enemy's. Slots are `{callsign}`, `{station}`, `{good}`, `{price}`, `{range}`, `{bearing}` and
+`{faction}`. A line with a slot the call cannot fill is passed over. With no pool, or no line that fills, the game says one of
+its own (`Radio/ChatterLines.cpp`). The export lists each situation as a `concept` with those lines.
+
 **Organisation names**: `spacegod/names-<kind>` for each kind (`party`, `faith`, `syndicate`, `union`, `bank`, `outlet`, `team`, `charity`, `mercenaries`, `school`, `agency`, `insurgents`). A
 name pool's lines are names, picked by the organisation's seed; `{world}` and `{house}` are filled. With no pool the
 organisation keeps the name the simulation gave it.

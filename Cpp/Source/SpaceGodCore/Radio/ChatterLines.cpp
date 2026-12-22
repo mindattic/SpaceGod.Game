@@ -9,6 +9,7 @@
 #include "Economy/Settlement.h"
 #include "Fleet.h"
 #include "Law/Law.h"
+#include "Lore/LoreKeys.h"
 #include "Ships.h"
 #include "World.h"
 
@@ -494,6 +495,26 @@ namespace SpaceGod::Core
 			return Pools[static_cast<int>(situation)];
 		}
 
+		ChatterLines::LineSource& Source()
+		{
+			static ChatterLines::LineSource source;
+			return source;
+		}
+
+		/// <summary>US-T1243: a line of the first approved pool that has one whose slots all fill, or false.</summary>
+		bool Authored(ChatterSituation situation, RadioChannelKind kind, const cs::String& factionName, const Fills& fills, uint32_t pick, cs::String& text)
+		{
+			if (!Source()) return false;
+			for (const auto& key : ChatterLines::Keys(situation, kind, factionName))
+			{
+				const cs::List<cs::String> lines = Source()(key);
+				const uint32_t n = static_cast<uint32_t>(lines.Count());
+				for (uint32_t i = 0; i < n; i++)
+					if (Fill(lines[static_cast<int>((pick % n + i) % n)], fills, text) && !text.empty()) return true;
+			}
+			return false;
+		}
+
 		cs::String Greeting(double jd)
 		{
 			double hour = (jd + 0.5 - std::floor(jd + 0.5)) * 24;
@@ -521,6 +542,44 @@ namespace SpaceGod::Core
 		case ChatterSituation::RelayBulletin: return "RelayBulletin";
 		default: return "Count";
 		}
+	}
+
+	void ChatterLines::SetSource(LineSource source) { Source() = std::move(source); }
+
+	cs::String ChatterLines::Slug(ChatterSituation situation)
+	{
+		cs::String slug = "radio";
+		for (const char* c = ToString(situation); *c != 0; c++)
+		{
+			const bool upper = *c >= 'A' && *c <= 'Z';
+			if (upper) slug += '-';
+			slug += upper ? static_cast<char>(*c - 'A' + 'a') : *c;
+		}
+		return slug;
+	}
+
+	cs::List<cs::String> ChatterLines::Keys(ChatterSituation situation, RadioChannelKind kind, const cs::String& factionName)
+	{
+		const cs::String name = Slug(situation);
+		const char* net = kind == RadioChannelKind::Pirate ? "-pirate" : kind == RadioChannelKind::Fleet ? "-fleet" : "";
+		cs::List<cs::String> keys;
+		const auto add = [&](const cs::String& speaker)
+		{
+			if (*net != 0) keys.Add(LoreKeys::Named(speaker, cs::Cat(name, net)));
+			keys.Add(LoreKeys::Named(speaker, name));
+		};
+		if (!factionName.empty()) add(LoreKeys::Faction(factionName));
+		add(LoreKeys::Universe);
+		return keys;
+	}
+
+	cs::List<cs::String> ChatterLines::Templates(ChatterSituation situation, RadioChannelKind kind)
+	{
+		const LinePool& pool = PoolFor(situation, kind);
+		cs::List<cs::String> lines;
+		for (const char* l : pool.Clipped) lines.Add(l);
+		for (const char* l : pool.Loose) lines.Add(l);
+		return lines;
 	}
 
 	uint64_t ChatterLines::EmitterKey(const CommsParty& party)
@@ -559,7 +618,9 @@ namespace SpaceGod::Core
 		uint32_t pick = Characters::Mix(message.Id ^ VariantSalt);
 
 		cs::String text;
-		bool filled = false;
+		// The sender's own power's pool; {faction} is often somebody else's (the hull they are shooting at).
+		cs::Ref<Faction> own = sender.Party.Ship != nullptr ? sender.Party.Ship->Faction : sender.Party.Station != nullptr ? sender.Party.Station->Owner : nullptr;
+		bool filled = Authored(situation, kind, own != nullptr ? own->Name : fills.Faction, fills, pick, text);
 		for (int i = 0; i < Variants && !filled; i++)
 			filled = Fill(lines[(pick + i) % Variants], fills, text);
 		if (!filled) text = Generic[static_cast<int>(situation)];

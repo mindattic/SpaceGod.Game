@@ -99,7 +99,7 @@ From `docs/HISTORY.md` and the code:
 | Scan text | Scan a target | `Lore/ScanTabs` (US-T239) | built, no approved text |
 | Books and logs | Shift+L | `LoreBooks` (US-T261) | built, no approved text |
 | Encounters | Answer a hail | encounter screen (US-T239) | built, no approved text |
-| Barks and radio | Listen | `Radio/ChatterLines` | built |
+| Barks and radio | Listen | `Radio/ChatterLines`; approved pools by situation and faction first (US-T1243) | built, no approved text |
 | Society news | Shift+G | Civilization Narrator | built |
 | Discoveries | Shift+O | DiscoveryLog (US-T259) | built |
 
@@ -119,7 +119,8 @@ accept-surrender, plunder, let-go, refuse-surrender, sign-off.
 
 Radio situations (`ChatterSituation`): Idle, DockingRequest, Clearance, Departure, PatrolCheckIn, ContactReport,
 TradeQuote, ConvoyCall, Distress, BattleCallout, BattleOver, PirateTaunt, BountyNotice, RelayBulletin. Each has 8
-hard-coded variants. At most 8 lines a pump, 64 backlog. Radio travels at light speed and is spoken by Piper, or the
+built-in variants in two manners, and an approved bark pool replaces them: the faction's `radio-<situation>`, then
+everybody's (US-T1243, keys in `docs/PROSE.md`). At most 8 lines a pump, 64 backlog. Radio travels at light speed and is spoken by Piper, or the
 Windows voice (`SpaceGod/Voice`).
 
 A player who brings their own Anthropic key can have story calls reworded in a chosen persona (US-T139,
@@ -156,6 +157,4 @@ Status: built (pipeline), not built (content).
 | No approved lore ships | Owner approves the Prose drafts; pull and commit descriptions for every faction, settlement, system, hull and named body, books for ships and settlements, encounter and social bark pools | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |
 | Canon covers only the Sol powers | Add history, founding year and seat for the Centauri powers and the twelve nearby-system societies to HISTORY, the Encyclopedia and the export | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp` (`FactionOrigin`), `tools/universe-export/UniverseExport.cpp` | M |
 | No canon people or ships beyond Lantern | A written set of historical figures and famous ships per era, each with an Encyclopedia article and, where it still exists, a wreck or museum to find | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp`, `Systems/Graveyards.cpp` | M |
-| Universe export describes the wrong era | Era text says 3026 and the canon powers | `tools/universe-export/UniverseExport.cpp` (era string) | S |
-| Radio chatter cannot take authored lines | `ChatterLines` reads a bark pool per situation and faction from the lore library, falling back to the built-in variants | `Radio/ChatterLines`, `Lore/LoreKeys` | S |
 | History is one manual chapter | Encyclopedia Lore articles per era and per key event, unlocked by visiting its place | `Lore/Encyclopedia.cpp` | M |

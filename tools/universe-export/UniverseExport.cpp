@@ -34,6 +34,7 @@
 #include "Comms/Pilots.h"
 #include "Lore/LoreKeys.h"
 #include "Lore/ScanTabs.h" // US-T239: the scanner readings the scan card shows
+#include "Radio/ChatterLines.h"
 #include "Economy/Industry.h"
 #include "Combat/Boarding.h" // Interior: a hull's crew and marines
 #include "Economy/BeltMining.h"
@@ -344,6 +345,7 @@ namespace
 			}
 
 			Catalogues();
+			RadioSituations(); // US-T1243
 			Factions();
 			for (const auto& s : galaxy->Systems) System(s);
 			VoidStationsAll();
@@ -1218,6 +1220,25 @@ namespace
 			}
 		}
 
+		// US-T1243: what a radio call can be about, each a Prose bark pool (docs/PROSE.md, "Radio chatter").
+		void RadioSituations()
+		{
+			using SpaceGod::Core::ChatterLines;
+			using SpaceGod::Core::ChatterSituation;
+			for (int i = 0; i < static_cast<int>(ChatterSituation::Count); i++)
+			{
+				const auto situation = static_cast<ChatterSituation>(i);
+				const std::string slug = ChatterLines::Slug(situation);
+				const std::string key = LoreKeys::Named(LoreKeys::Universe, slug);
+				std::string lines;
+				for (const auto& l : ChatterLines::Templates(situation)) { if (!lines.empty()) lines += " | "; lines += l; }
+				Entity e{ slug, "concept", ToString(situation), cs::Cat("A kind of radio call, worded from the bark pool ", key, ".") };
+				e.Details.S("kind", "radio-situation").S("key", key).S("fallbackLines", lines);
+				e.Tags = { "concept", "radio-situation" };
+				Add(std::move(e));
+			}
+		}
+
 		// -------------------------------------------------------------- politics and the edges by name
 
 		std::string ResolveName(const std::string& name)
@@ -1366,7 +1387,7 @@ namespace
 		o << "    \"id\": \"spacegod\",\n";
 		o << "    \"name\": \"SpaceGod\",\n";
 		o << "    \"tagline\": " << Esc("Become any unit in a living galaxy that runs whether you watch it or not.") << ",\n";
-		o << "    \"era\": " << Esc("The near future: the Sol Federation, the Centauri Accord and the frontier colonies, joined by jump gates and void stations.") << ",\n";
+		o << "    \"era\": " << Esc("3026, nine centuries after the first settlements off Earth: the Sol Federation and the Outer Reach Compact are at war, the Belt Consortium trades with both, the Independents carry the cargo and the Black Banner raids it, across Sol and the systems beyond the jump gates, from the Centauri Accord to the frontier colonies.") << ",\n";
 		o << "    \"setting\": " << Esc("The real neighbourhood of the Sun out to 100 light-years at its real positions, every system simulated on one clock: economies, trade, mining, wars, pirates and the space between the stars.") << ",\n";
 		o << "    \"logline\": " << Esc("The SpaceGod can embody any ship, station, turret, worker or pilot; whatever it does in a body, that pilot did, and owns it afterwards.") << ",\n";
 		o << "    \"rules\": [\n";

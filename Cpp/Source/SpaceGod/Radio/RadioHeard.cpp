@@ -6,6 +6,7 @@
 #include "Comms/Pilots.h"
 #include "Comms/VoiceCasting.h"
 #include "Fleet.h"
+#include "GameLore.h"
 #include "Information/LightSpeed.h"
 #include "Information/Ranges.h"
 #include "Radio/ChatterLines.h"
@@ -24,6 +25,7 @@ namespace SpaceGod::Radio
 	RadioHeard::RadioHeard(UnitySpaceApp& app) : app(app)
 	{
 		app.GameRadio().AddSink(this);
+		ChatterLines::SetSource([](const cs::String& key) { return GameLore().Lines(key); }); // US-T1243
 		// US-T703: a radio line the arbiter's full queue drops is counted into the host's digest.
 		Voice::VoiceArbiter::SetDigest([this](const Voice::RadioLine& evicted)
 		{
