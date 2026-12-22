@@ -297,7 +297,22 @@ namespace SpaceGod::Core
 		return false;
 	}
 
-	cs::Ref<OwnedShip> Holdings::Buy(const cs::Ref<Settlement>& yard, ShipClass cls, const cs::String& name, double jd)
+	double HullOrder::Needs() const { return Economy::HullCost(Class); }
+
+	double HullOrder::Fraction() const { return cs::Math::Min(1.0, Done / cs::Math::Max(1.0, Needs())); }
+
+	double HullOrder::DaysLeft() const { return LastDay > 0 ? cs::Math::Ceiling(cs::Math::Max(0.0, Needs() - Done) / LastDay) : cs::Double::PositiveInfinity; }
+
+	const cs::Ref<RangeSetting>& Holdings::SlipRate()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.slipRate", SettingGroups::Economy,
+			"Shipyard pace", 1000, 100, 100000, 100,
+			"The most work a yard puts into a hull of yours in a day. A courier takes 1,500, a freighter 9,000 and a battleship 70,000.",
+			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v, "N0"), " a day"); }), "shipyard build time order hull days");
+		return s;
+	}
+
+	cs::Ref<HullOrder> Holdings::Buy(const cs::Ref<Settlement>& yard, ShipClass cls, const cs::String& name, double jd)
 	{
 		cs::String unused;
 		if (!CanBuyAt(yard) || !Licensed(yard->Owner, cls, unused)) return nullptr;
@@ -305,17 +320,68 @@ namespace SpaceGod::Core
 		if (House->Treasury < price) return nullptr;
 		House->Treasury -= price;
 		yard->Owner->Treasury += price;
-		auto ship = world->Fleet->AddShip(cs::Strings::IsNullOrEmpty(name) ? cs::Cat("Venture ", Ships.Count() + 1) : name, cls, House, RoleFor(StandingOrderKind::Hold, cls));
+		auto order = cs::New<HullOrder>();
+		order->Yard = yard;
+		order->Class = cls;
+		order->Name = cs::Strings::IsNullOrEmpty(name) ? cs::Cat("Venture ", Ships.Count() + OnOrder.Count() + 1) : name;
+		order->Price = price;
+		order->OrderedJd = jd;
+		OnOrder.Add(order);
+		if (cs::Double::IsNaN(nextTickJd)) nextTickJd = jd + TickDays;
+		cs::String what = cs::Strings::ToLowerInvariant(ShipClassSpec::Of(cls)->DisplayName);
+		Book(jd, cs::Cat("Ordered the ", what, " ", order->Name, " at ", yard->Name), -price, /*earned:*/ false);
+		world->Log(jd, cs::Cat(yard->Name, " lays down the ", what, " ", order->Name, " for your fleet"), WorldEventKind::Economy, yard->Body);
+		return order;
+	}
+
+	double Holdings::CancelHull(const cs::Ref<HullOrder>& order, double jd)
+	{
+		if (order == nullptr || !OnOrder.Contains(order)) return 0;
+		OnOrder.Remove(order);
+		double back = order->Price * (1 - order->Fraction());
+		if (order->Yard->Owner != nullptr) order->Yard->Owner->Treasury -= back;
+		House->Treasury += back;
+		Book(jd, cs::Cat("The ", order->Name, " cancelled at ", order->Yard->Name), back, /*earned:*/ false);
+		return back;
+	}
+
+	void Holdings::BuildOrders(double jd)
+	{
+		for (const auto& order : cs::List<cs::Ref<HullOrder>>(OnOrder))
+		{
+			auto yard = order->Yard;
+			if (yard->Fallen)
+			{
+				// The slip went with the port, and the money with its owner.
+				OnOrder.Remove(order);
+				Book(jd, cs::Cat("The ", order->Name, " is lost on the slip at ", yard->Name), -order->Price, true, /*cash:*/ false);
+				world->Log(jd, cs::Cat("Your ", order->Name, " is lost on the slip at ", yard->Name), WorldEventKind::Loss, yard->Body);
+				continue;
+			}
+			// A yard that no longer deals with the house stops work until it does again.
+			order->LastDay = CanBuyAt(yard) ? cs::Math::Max(0.0, cs::Math::Min(order->Needs() - order->Done, cs::Math::Min(yard->BuildPoints, SlipRate()->Value * TickDays))) : 0;
+			yard->BuildPoints -= order->LastDay;
+			order->Done += order->LastDay;
+			if (order->Done >= order->Needs() - 1e-6) Deliver(order, jd);
+		}
+	}
+
+	void Holdings::Deliver(const cs::Ref<HullOrder>& order, double jd)
+	{
+		OnOrder.Remove(order);
+		auto yard = order->Yard;
+		auto cls = order->Class;
+		double price = order->Price;
+		auto ship = world->Fleet->AddShip(order->Name, cls, House, RoleFor(StandingOrderKind::Hold, cls));
 		ship->CapacityTonnes = Economy::CapacityOf(cls);
 		ship->Ports = world->PortBodies();
 		ship->Route = cs::List<int>{ yard->Body };
 		// The house's before it is in space: its first plan is its (captainless) own, not a merchant's.
-		auto owned = Add(ship, jd, price);
+		Add(ship, jd, price);
 		world->Launch(ship, yard, jd);
-		Book(jd, cs::Cat("Bought the ", cs::Strings::ToLowerInvariant(ship->Spec->DisplayName), " ", ship->Name, " at ", yard->Name), -price, /*earned:*/ false);
-		world->Log(jd, cs::Cat(yard->Name, " sells the ", cs::Strings::ToLowerInvariant(ship->Spec->DisplayName), " ", ship->Name, " to your fleet"), WorldEventKind::Launch, yard->Body);
+		Book(jd, cs::Cat("The ", ship->Name, " is delivered at ", yard->Name), 0, /*earned:*/ false);
+		world->Log(jd, cs::Cat(yard->Name, " launches the ", cs::Strings::ToLowerInvariant(ship->Spec->DisplayName), " ", ship->Name, " for your fleet"), WorldEventKind::Launch, yard->Body);
 		world->NotifyAdded(ship);
-		return owned;
 	}
 
 	cs::Ref<OwnedShip> Holdings::Enlist(const cs::Ref<Ship>& ship, double jd)
@@ -1084,6 +1150,7 @@ namespace SpaceGod::Core
 
 	void Holdings::Tick(double jd)
 	{
+		BuildOrders(jd);
 		for (const auto& o : Ships)
 		{
 			if (o->Lost) continue;

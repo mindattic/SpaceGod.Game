@@ -53,6 +53,7 @@
 #include "Information/News.h"
 #include "Law/Law.h"
 #include "Law/Outlaws.h"
+#include "Settings/GameSetting.h"
 #include "Sensors/Sensors.h"
 #include "Sensors/SensorPosture.h"
 #include "Systems/CruiseDrive.h"
@@ -257,6 +258,7 @@ namespace SpaceGod::UI
 		constexpr float w = 820, rowH = 20;
 		int shipRows = 0, propRows = 0;
 		for (const auto& o : h->Ships) if (!o->Lost) shipRows++;
+		shipRows += h->OnOrder.Count(); // US-T1216
 		for (const auto& p : h->Properties) if (!p->Lost) propRows += p->Kind == PropertyKind::Plant ? 2 : 1; // a plant: its state, then its goods (US-T265)
 		float listH = Mathf::Min((shipRows + propRows + 2) * rowH, 260.0f);
 		float h0 = 128 + 24 + listH + 6 * 16;
@@ -377,6 +379,17 @@ namespace SpaceGod::UI
 		fleetScroll = GUI::BeginScrollView(view, fleetScroll, content);
 		float ly = 0;
 		bool coop = Coop::CoopPeer::Current() != nullptr; // US-T265: a plant's switches are the host's alone
+		// Hulls on the slip (US-T1216): how far along, and when they are due.
+		for (const auto& order : cs::List<cs::Ref<HullOrder>>(h->OnOrder))
+		{
+			GUI::contentColor = order->LastDay > 0 ? Color::white() : UiStyle::Warning;
+			GUI::Label(Rect(4, ly, w - 120, rowH), cs::Cat(order->Name, "  ·  ", ShipClassSpec::Of(order->Class)->DisplayName, "  ·  building at ", order->Yard->Name, "  ·  ",
+				Percent(order->Fraction()), "  ·  ", order->DaysLeft() < cs::Double::PositiveInfinity ? cs::Cat("about ", cs::Fmt(order->DaysLeft(), "0"), " days to go")
+				: cs::String("waiting for the yard")), small);
+			GUI::contentColor = Color::white();
+			if (GUI::Button(Rect(w - 36 - 72, ly, 70, rowH - 2), "Cancel", button) && !CoopSends("cancelhull", K(h->OnOrder, order))) CancelHull(order);
+			ly += rowH;
+		}
 		// A plant's two rows (US-T265): its state and switches, then its goods.
 		auto DrawPlantRows = [&](const cs::Ref<Property>& p)
 		{
@@ -533,7 +546,13 @@ namespace SpaceGod::UI
 		if (!h->CanBuyAt(port)) why = cs::Cat(port->Name, " builds no ships for you");
 		else if (h->Licensed(port->Owner, cls, why) && h->Balance() < Economy::HullPrice(cls)) why = "The house account cannot pay for it";
 		auto bought = why.empty() ? h->Buy(port, cls, cs::String(), app->Clock->Jd) : nullptr;
-		app->ShowToast(bought != nullptr ? cs::Cat("Bought the ", bought->Name(), " at ", port->Name) : why);
+		app->ShowToast(bought != nullptr ? cs::Cat(port->Name, " lays down the ", bought->Name, ": ", cs::Fmt(cs::Math::Ceiling(bought->Needs() / Holdings::SlipRate()->Value), "0"), " days at the least") : why);
+	}
+
+	void Hud::CancelHull(const cs::Ref<HullOrder>& order)
+	{
+		double back = app->World()->Holdings->CancelHull(order, app->Clock->Jd);
+		app->ShowToast(cs::Cat("The ", order->Name, " is cancelled: ", Credits(back), " back"));
 	}
 
 	void Hud::SellHull(const cs::Ref<OwnedShip>& o, bool scrap)

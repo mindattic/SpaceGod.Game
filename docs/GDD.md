@@ -144,7 +144,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1213 | The berth survives a save | [2](gdd/02-pilot-mode.md) | M | A docked hull loads docked and leaves from its berth |
 | US-T1214 | Tow a hull | [6](gdd/06-travel.md) | M | The tractor takes a derelict or crippled hull to a yard for salvage or rescue pay |
 | US-T1215 | Plan a whole trip | [6](gdd/06-travel.md) | M | One route to any port over lanes, gates and FTL with its time, fuel and toll, flown by one autopilot |
-| US-T1216 | A bought hull is built | [4](gdd/04-economy.md) | M | A hull ordered at a yard takes its build points and is delivered when done |
+| US-T1216 | A bought hull is built (built) | [4](gdd/04-economy.md) | M | A hull ordered at a yard takes its build points and is delivered when done |
 | US-T1217 | Orders from the god view | [1](gdd/01-god-mode.md) | L | Select ships and order them to move, attack, defend, follow or hold, limited by Influence |
 | US-T1218 | Select several ships | [1](gdd/01-god-mode.md) | M | Shift click or a box picks several ships and orders go to all of them |
 | US-T1219 | Stage a battle | [1](gdd/01-god-mode.md) | M | Pick hulls, sides and a place, start the fight and replay it |

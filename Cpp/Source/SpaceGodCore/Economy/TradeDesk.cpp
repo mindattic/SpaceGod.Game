@@ -267,6 +267,7 @@ namespace SpaceGod::Core
 	{
 		auto h = Holdings();
 		double v = h->Balance() + h->CargoAfloat();
+		for (const auto& order : h->OnOrder) v += Companies::ResaleShare * order->Price;
 		for (const auto& o : h->Ships)
 		{
 			if (o->Lost) continue;

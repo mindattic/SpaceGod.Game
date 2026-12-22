@@ -128,6 +128,7 @@ namespace SpaceGod::Core
 		// ---- Core/Economy/
 		TradeRules::RunClassConstructor(); found++;                         // Economy/TradeDesk.cs
 		Holdings::WarshipStanding(); Holdings::CapitalStanding(); found++;  // US-T1195 (not a C# source)
+		Holdings::SlipRate(); found++;                                      // US-T1216 (not a C# source)
 		Economy::ServiceAllowance(); Galaxy::OpeningPurse(); found++;       // US-T1205 (not a C# source)
 		SystemCruise::TopSpeed(); SystemCruise::BurnPerAu(); found++;       // US-T1210 (not a C# source)
 		Propulsion::HandBurn(); Propulsion::BoostBurn(); found++;           // US-T1211 (not a C# source)

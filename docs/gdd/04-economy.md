@@ -179,7 +179,11 @@ Hull price is build points x 1,200 cr (`Economy::HullCost`, `HullPrice`).
 The player buys any class at a lawful port with a shipyard: the buy row in "Your fleet" steps through all 22
 (`Holdings::YardClasses`, US-T1195). A warship is sold only to a house in good standing with the yard's owner:
 `economy.warshipStanding` (5), and `economy.capitalStanding` (25) for a cruiser or anything bigger. The standing counted is
-the best of the player's pilot and the house's captains. The price goes from the house account to the yard's owner. The hull appears at once (`Holdings::Buy`). AI yards build with shipyard build
+the best of the player's pilot and the house's captains. The price goes from the house account to the yard's owner. The hull is then built (US-T1216): each day the order takes build
+points the yard has banked, up to `economy.slipRate` (1,000), until it has the hull's cost, and the ship is launched there.
+A courier takes 2 days at that pace, a freighter 9, a battleship 70, and longer at a yard that makes less or is building
+for its owner. "Your fleet" shows how far along each order is. Cancelling returns the price of the part not built. A yard
+that stops dealing with the house stops work, and one that falls loses the hull. AI yards build with shipyard build
 points. Warships and platforms cost 7.8% of hull price a year in upkeep.
 
 "Sell" on a hull's row in "Your fleet" offers both ways out of it (US-T1194). A yard pays 0.55 of the price less the hull's
@@ -332,5 +336,4 @@ A freighter's grid is 6 cells wide with rows for each pod.
 |---|---|---|---|
 | Prize money goes to the flag the player flies | A prize court pays the player a share of a hull or cargo taken for another power | `Combat/War.cpp` | S |
 | The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
-| Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |
 

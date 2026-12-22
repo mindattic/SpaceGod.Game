@@ -256,6 +256,25 @@ namespace SpaceGod::Core
 		cs::String ToString() const;
 	};
 
+	/// <summary>A hull the house has paid a yard to build (US-T1216).</summary>
+	class SPACEGODCORE_API HullOrder final
+	{
+	public:
+		cs::Ref<::SpaceGod::Core::Settlement> Yard;
+		ShipClass Class = static_cast<ShipClass>(0);
+		cs::String Name;
+		double Price = 0, OrderedJd = 0;
+
+		/// <summary>Build points laid into it, of the hull's cost; and how many the yard spared it on the last day.</summary>
+		double Done = 0, LastDay = 0;
+
+		double Needs() const;
+		double Fraction() const;
+
+		/// <summary>Days to go at the last day's pace; infinite while the yard has nothing to spare.</summary>
+		double DaysLeft() const;
+	};
+
 	/// <summary>
 	/// The player's own fleet and property (U.SPC-T102). The player can buy hulls at any shipyard that will deal with
 	/// them (or put a ship they have taken into their fleet), hire captains to fly them under standing orders -- a
@@ -280,6 +299,15 @@ namespace SpaceGod::Core
 
 		/// <summary>The books, newest last (the latest <see cref="LedgerLength"/>).</summary>
 		cs::List<cs::Ref<LedgerEntry>> Ledger = cs::List<cs::Ref<LedgerEntry>>();
+
+		/// <summary>Hulls being built for the house, oldest first (US-T1216).</summary>
+		cs::List<cs::Ref<HullOrder>> OnOrder = cs::List<cs::Ref<HullOrder>>();
+
+		/// <summary>The most build points a yard lays into one of the house's hulls in a day (US-T1216).</summary>
+		static const cs::Ref<RangeSetting>& SlipRate();
+
+		/// <summary>Stops work on <paramref name="order"/>: the yard's owner pays back the part not built yet. Returns the credits (US-T1216).</summary>
+		double CancelHull(const cs::Ref<HullOrder>& order, double jd);
 
 		/// <summary>Over the house's life, credits: everything its ships and property brought in, everything they cost to
 		/// run, and the value of what was lost (hulls and cargoes).</summary>
@@ -408,7 +436,7 @@ namespace SpaceGod::Core
 		/// crew signed on in port. It lies in port until a captain is hired. Null if the yard will not deal or the
 		/// account cannot pay.
 		/// </summary>
-		cs::Ref<OwnedShip> Buy(const cs::Ref<Settlement>& yard, ShipClass cls, const cs::String& name, double jd);
+		cs::Ref<HullOrder> Buy(const cs::Ref<Settlement>& yard, ShipClass cls, const cs::String& name, double jd);
 
 		/// <summary>
 		/// Takes a ship the player already has (the hull they fly, a prize they claimed) into the house fleet: it
@@ -449,6 +477,11 @@ namespace SpaceGod::Core
 		/// </summary>
 		double SellHull(const cs::Ref<OwnedShip>& owned, bool scrap, double jd, cs::String& why);
 	private:
+		/// <summary>A day's work on the house's orders: each takes what its yard has banked, up to <see cref="SlipRate"/>; one
+		/// done is launched there (US-T1216).</summary>
+		void BuildOrders(double jd);
+		void Deliver(const cs::Ref<HullOrder>& order, double jd);
+
 		cs::Ref<OwnedShip> Add(const cs::Ref<Ship>& ship, double jd, double price);
 
 	public:

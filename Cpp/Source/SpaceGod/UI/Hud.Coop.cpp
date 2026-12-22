@@ -276,6 +276,13 @@ namespace SpaceGod::UI
 			BuyHull(port, cls);
 			return true;
 		}
+		if (verb == "cancelhull") // US-T1216
+		{
+			auto h = world->Holdings;
+			auto order = h != nullptr ? At(h->OnOrder, a.at(0)) : nullptr;
+			if (order != nullptr) CancelHull(order);
+			return true;
+		}
 		if (verb == "sellhull") // US-T1194
 		{
 			auto h = world->Holdings;

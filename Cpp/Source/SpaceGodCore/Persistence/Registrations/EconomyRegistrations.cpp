@@ -244,11 +244,16 @@ namespace SpaceGod::Core
 	SG_SERIALIZE(Holdings, "Unity.SpaceGod.Core.Holdings",
 		SG_P(BookBalance), SG_P(LastRefusal), SG_F(House), SG_F(Ledger), SG_F(PilotFrameBody), SG_F(Properties),
 		SG_F(PropertyLost), SG_F(ShipLost), SG_F(Ships), SG_F(TotalCosts), SG_F(TotalEarned), SG_F(TotalLost),
-		SG_F(byShip), SG_F(captainNames), SG_F(nextTickJd), SG_F(rng), SG_F(world))
+		SG_F(byShip), SG_F(captainNames), SG_F(nextTickJd), SG_F(rng), SG_F(world),
+		SG_OPT(OnOrder)) // US-T1216, absent from older saves
 
 	SG_SERIALIZE(InsurancePolicy, "Unity.SpaceGod.Core.InsurancePolicy",
 		SG_F(Active), SG_F(Cover), SG_F(EndedHow), SG_F(EndedJd), SG_F(Id), SG_F(Paid), SG_F(PremiumPerDay),
 		SG_F(PremiumsPaid), SG_F(Property), SG_F(Ship), SG_F(SinceJd))
+
+	// US-T1216: a hull on order, absent from older saves.
+	SG_SERIALIZE(HullOrder, "SpaceGod.Core.HullOrder",
+		SG_F(Yard), SG_F(Class), SG_F(Name), SG_F(Price), SG_F(OrderedJd), SG_F(Done), SG_F(LastDay))
 
 	SG_SERIALIZE(LedgerEntry, "Unity.SpaceGod.Core.LedgerEntry",
 		SG_F(Amount), SG_F(Cash), SG_F(Jd), SG_F(Text))

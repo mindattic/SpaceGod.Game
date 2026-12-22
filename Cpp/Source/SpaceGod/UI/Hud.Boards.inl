@@ -43,6 +43,7 @@ private:
 	void BuyOutHull(); // US-T1196
 	void StealHull();
 	void BuyHull(const cs::Ref<Core::Settlement>& port, Core::ShipClass cls); // US-T1195
+	void CancelHull(const cs::Ref<Core::HullOrder>& order); // US-T1216
 	void SellHull(const cs::Ref<Core::OwnedShip>& o, bool scrap); // US-T1194
 	cs::Ref<Core::StandingOrder> NextOrders(const cs::Ref<Core::OwnedShip>& o, const Target& sel);
 
