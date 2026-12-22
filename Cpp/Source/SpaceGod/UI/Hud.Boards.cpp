@@ -289,16 +289,24 @@ namespace SpaceGod::UI
 			GUI::Label(Rect(x, y + 2, 170, 18), cs::Cat(port->Name, ":"), small);
 			float bx = x + 170;
 			if (h->CanBuyAt(port))
-				for (auto cls : { ShipClass::Freighter, ShipClass::Miner, ShipClass::Courier, ShipClass::Destroyer })
-				{
-					if (GUI::Button(Rect(bx, y, 112, 20), cs::Cat(ShipClassSpec::Of(cls)->DisplayName, " ", Credits(Economy::HullPrice(cls))), button) &&
-						!CoopSends("hull", K(port), static_cast<int>(cls))) // US-T44 (US-T43)
-					{
-						auto bought = h->Buy(port, cls, cs::String(), jd);
-						app->ShowToast(bought != nullptr ? cs::Cat("Bought the ", bought->Name(), " at ", port->Name) : cs::String("Cannot afford it here"));
-					}
-					bx += 116;
-				}
+			{
+				// Every class the yard builds, one at a time (US-T1195): the arrows go through them.
+				const auto& classes = Holdings::YardClasses();
+				int n = classes.Count();
+				if (GUI::Button(Rect(bx, y, 24, 20), "<", button)) fleetBuying = (fleetBuying + n - 1) % n;
+				if (GUI::Button(Rect(bx + 280, y, 24, 20), ">", button)) fleetBuying = (fleetBuying + 1) % n;
+				auto cls = classes[fleetBuying % n];
+				cs::String why;
+				bool may = h->Licensed(port->Owner, cls, why);
+				double needs = Holdings::StandingFor(cls);
+				GUI::contentColor = !may ? UiStyle::Warning : Economy::HullPrice(cls) > h->Balance() ? UiStyle::Danger : Color::white();
+				GUI::Label(Rect(bx + 30, y + 2, 248, 18), cs::Cat(ShipClassSpec::Of(cls)->DisplayName, "  ", Credits(Economy::HullPrice(cls)),
+					cs::Double::IsNaN(needs) ? cs::String() : cs::Cat("  ·  standing ", cs::Fmt(needs, "0"))), small);
+				GUI::contentColor = Color::white();
+				if (GUI::Button(Rect(bx + 308, y, 60, 20), "Buy", button) && !CoopSends("hull", K(port), static_cast<int>(cls))) // US-T44 (US-T43)
+					BuyHull(port, cls);
+				bx += 372;
+			}
 			if (GUI::Button(Rect(bx, y, 96, 20), "Warehouse", button) && !CoopSends("warehouse", K(port))) // US-T44 (US-T43)
 				app->ShowToast(h->BuyWarehouse(port, jd) != nullptr ? cs::Cat("A warehouse at ", port->Name, " for ", Credits(Holdings::WarehousePrice)) : cs::String("Not for sale"));
 			bx += 100;
@@ -491,6 +499,16 @@ namespace SpaceGod::UI
 				cs::Math::Abs(e->Amount) >= 1 ? cs::Cat("  ", e->Amount > 0 ? "+" : "", Credits(e->Amount), e->Cash ? "" : " (loss)") : cs::String()), small);
 		}
 		GUI::contentColor = old;
+	}
+
+	void Hud::BuyHull(const cs::Ref<Settlement>& port, ShipClass cls)
+	{
+		auto h = app->World()->Holdings;
+		cs::String why;
+		if (!h->CanBuyAt(port)) why = cs::Cat(port->Name, " builds no ships for you");
+		else if (h->Licensed(port->Owner, cls, why) && h->Balance() < Economy::HullPrice(cls)) why = "The house account cannot pay for it";
+		auto bought = why.empty() ? h->Buy(port, cls, cs::String(), app->Clock->Jd) : nullptr;
+		app->ShowToast(bought != nullptr ? cs::Cat("Bought the ", bought->Name(), " at ", port->Name) : why);
 	}
 
 	void Hud::SellHull(const cs::Ref<OwnedShip>& o, bool scrap)

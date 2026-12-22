@@ -17,6 +17,7 @@
 #include "Economy/Settlement.h"
 #include "Fleet.h"
 #include "Infrastructure/Infrastructure.h"
+#include "Law/Law.h"
 #include "Settings/DevFlags.h"
 #include "Settings/GameSetting.h"
 #include "Ships.h"
@@ -241,9 +242,73 @@ namespace SpaceGod::Core
 		return yard != nullptr && yard->HasShipyard() && !yard->Fallen && yard->Owner != nullptr && !yard->Owner->IsPirate && world->Diplomacy()->CanDockAt(House, yard);
 	}
 
+	const cs::List<ShipClass>& Holdings::YardClasses()
+	{
+		static const cs::List<ShipClass> all =
+		{
+			ShipClass::Freighter, ShipClass::Miner, ShipClass::Courier, ShipClass::Explorer, ShipClass::OreTug, ShipClass::CaptureTug, ShipClass::LaneTender,
+			ShipClass::Interceptor, ShipClass::Fighter, ShipClass::Gunship, ShipClass::Recon, ShipClass::Bomber, ShipClass::AssaultShuttle, ShipClass::GatePicket,
+			ShipClass::Corvette, ShipClass::Frigate, ShipClass::Destroyer, ShipClass::Cruiser, ShipClass::CommandCruiser, ShipClass::Battleship,
+			ShipClass::GateBreaker, ShipClass::Carrier,
+		};
+		return all;
+	}
+
+	const cs::Ref<RangeSetting>& Holdings::WarshipStanding()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.warshipStanding", SettingGroups::Economy,
+			"Standing to buy a warship", 5, -25, 50, 1,
+			"How well a power has to think of you before its yards sell you anything built to fight.",
+			cs::Func<cs::String, double>([](double v) { return cs::Fmt(v, "0"); }), "warship standing buy hull yard licence");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Holdings::CapitalStanding()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.capitalStanding", SettingGroups::Economy,
+			"Standing to buy a capital ship", 25, -25, 100, 1,
+			"How well a power has to think of you before its yards sell you a cruiser or anything bigger.",
+			cs::Func<cs::String, double>([](double v) { return cs::Fmt(v, "0"); }), "capital warship standing buy hull yard licence");
+		return s;
+	}
+
+	bool Holdings::IsCapital(ShipClass cls)
+	{
+		return cls == ShipClass::Cruiser || cls == ShipClass::CommandCruiser || cls == ShipClass::Battleship || cls == ShipClass::GateBreaker || cls == ShipClass::Carrier;
+	}
+
+	double Holdings::StandingFor(ShipClass cls)
+	{
+		return IsCapital(cls) ? CapitalStanding()->Value : ShipClassSpec::Of(cls)->IsMilitary ? WarshipStanding()->Value : cs::Double::NaN;
+	}
+
+	double Holdings::StandingWith(const cs::Ref<Faction>& f) const
+	{
+		double best = cs::Double::NaN;
+		auto weigh = [&](const cs::Ref<LawRecord>& r)
+		{
+			if (r != nullptr && (cs::Double::IsNaN(best) || r->StandingWith(f) > best)) best = r->StandingWith(f);
+		};
+		if (world->Law == nullptr) return 0;
+		weigh(world->Law->PlayerRecord());
+		for (const auto& o : Ships)
+			if (!o->Lost) weigh(world->Law->FindRecord(o->Ship));
+		return cs::Double::IsNaN(best) ? 0 : best;
+	}
+
+	bool Holdings::Licensed(const cs::Ref<Faction>& seller, ShipClass cls, cs::String& why) const
+	{
+		why = cs::String();
+		double needs = StandingFor(cls);
+		if (cs::Double::IsNaN(needs) || StandingWith(seller) >= needs) return true;
+		why = cs::Cat(seller->Name, " sells a ", cs::Strings::ToLowerInvariant(ShipClassSpec::Of(cls)->DisplayName), " at standing ", cs::Fmt(needs, "0"), " or better; yours is ", cs::Fmt(StandingWith(seller), "0"));
+		return false;
+	}
+
 	cs::Ref<OwnedShip> Holdings::Buy(const cs::Ref<Settlement>& yard, ShipClass cls, const cs::String& name, double jd)
 	{
-		if (!CanBuyAt(yard)) return nullptr;
+		cs::String unused;
+		if (!CanBuyAt(yard) || !Licensed(yard->Owner, cls, unused)) return nullptr;
 		double price = Economy::HullPrice(cls);
 		if (House->Treasury < price) return nullptr;
 		House->Treasury -= price;

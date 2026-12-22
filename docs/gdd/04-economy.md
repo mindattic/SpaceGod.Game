@@ -176,8 +176,10 @@ Hull price is build points x 1,200 cr (`Economy::HullCost`, `HullPrice`).
 | Miner | 8.4 M | Courier | 1.8 M |
 | Ore tug, lane tender, corvette | 7.2 M | | |
 
-The player buys a Freighter, Miner, Courier or Destroyer at a lawful port with a shipyard. The price goes from the
-house account to the yard's owner. The hull appears at once (`Holdings::Buy`). AI yards build with shipyard build
+The player buys any class at a lawful port with a shipyard: the buy row in "Your fleet" steps through all 22
+(`Holdings::YardClasses`, US-T1195). A warship is sold only to a house in good standing with the yard's owner:
+`economy.warshipStanding` (5), and `economy.capitalStanding` (25) for a cruiser or anything bigger. The standing counted is
+the best of the player's pilot and the house's captains. The price goes from the house account to the yard's owner. The hull appears at once (`Holdings::Buy`). AI yards build with shipyard build
 points. Warships and platforms cost 7.8% of hull price a year in upkeep.
 
 "Sell" on a hull's row in "Your fleet" offers both ways out of it (US-T1194). A yard pays 0.55 of the price less the hull's
@@ -326,4 +328,4 @@ A freighter's grid is 6 cells wide with rows for each pod.
 | Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
 | The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
 | Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |
-| The player can buy only four hull classes | Offer each class the yard builds, gated by standing and licence (warships by polity standing) | `UI/Hud.Boards.cpp` buy list, `Holdings::CanBuyAt` | S |
+

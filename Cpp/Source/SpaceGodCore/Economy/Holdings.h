@@ -12,6 +12,7 @@ namespace SpaceGod::Core
 	class Ship;
 	class Settlement;
 	class BodyCatalog;
+	class RangeSetting;
 	class Charter;
 	class Economy;
 	class Recipe;
@@ -382,6 +383,25 @@ namespace SpaceGod::Core
 
 		/// <summary>Whether <paramref name="yard"/> will sell the house a hull.</summary>
 		bool CanBuyAt(const cs::Ref<Settlement>& yard) const;
+
+		/// <summary>Every class a shipyard builds, merchant hulls first, for the buy list (US-T1195).</summary>
+		static const cs::List<ShipClass>& YardClasses();
+
+		/// <summary>The standing a power wants before its yards sell the house a warship, and a capital ship (US-T1195).</summary>
+		static const cs::Ref<RangeSetting>& WarshipStanding();
+		static const cs::Ref<RangeSetting>& CapitalStanding();
+		static bool IsCapital(ShipClass cls);
+
+		/// <summary>The standing <paramref name="cls"/> is sold at, or NaN for a hull anyone may buy.</summary>
+		static double StandingFor(ShipClass cls);
+
+		/// <summary>The house's standing with <paramref name="f"/>: the best of its captains' and of the pilot the player is, since a
+		/// record is a captain's own (US-T148).</summary>
+		double StandingWith(const cs::Ref<Faction>& f) const;
+
+		/// <summary>Whether <paramref name="seller"/> would sell the house a <paramref name="cls"/>, or the reason in
+		/// <paramref name="why"/>: a warship goes only to a house in good standing with it (US-T1195).</summary>
+		bool Licensed(const cs::Ref<Faction>& seller, ShipClass cls, cs::String& why) const;
 
 		/// <summary>
 		/// Buys a new <paramref name="cls"/> off <paramref name="yard"/>'s slip at its price (<see cref="Economy.HullPrice"/>),

@@ -274,9 +274,9 @@ namespace SpaceGod::UI
 		{
 			auto h = world->Holdings;
 			auto port = Port(a.at(0));
-			if (h == nullptr || port == nullptr || !h->CanBuyAt(port)) return true;
-			auto bought = h->Buy(port, static_cast<ShipClass>(Wire::ParseI(a.at(1))), cs::String(), jd);
-			app->ShowToast(bought != nullptr ? cs::Cat("Bought the ", bought->Name(), " at ", port->Name) : cs::String("Cannot afford it here"));
+			auto cls = static_cast<ShipClass>(Wire::ParseI(a.at(1)));
+			if (h == nullptr || port == nullptr || !Holdings::YardClasses().Contains(cls)) return true; // (a peer's class is unchecked)
+			BuyHull(port, cls);
 			return true;
 		}
 		if (verb == "sellhull") // US-T1194

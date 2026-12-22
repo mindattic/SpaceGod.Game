@@ -26,6 +26,7 @@ private:
 	// ---------------------------------------------------------------- the player's fleet (U.SPC-T102)
 
 	Vector2 fleetScroll;
+	int fleetBuying = 0; // US-T1195: the class the buy row shows, into Holdings::YardClasses
 	cs::Ref<Core::OwnedShip> fleetSelling; // US-T1194: the hull whose row asks whether to sell it, scrap it or keep it
 
 	/// <summary>
@@ -39,6 +40,7 @@ private:
 
 	/// <summary>Steps a ship to the next standing orders it can carry out: hold, a trade route between where it is and the
 	/// selected world, mining the house's first claim it can work, escorting the selected (or flown) ship, a patrol.</summary>
+	void BuyHull(const cs::Ref<Core::Settlement>& port, Core::ShipClass cls); // US-T1195
 	void SellHull(const cs::Ref<Core::OwnedShip>& o, bool scrap); // US-T1194
 	cs::Ref<Core::StandingOrder> NextOrders(const cs::Ref<Core::OwnedShip>& o, const Target& sel);
 

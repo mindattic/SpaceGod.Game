@@ -118,7 +118,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1192 | Every reward is money the player can spend (built) | [4](gdd/04-economy.md) | S | Pirate kill, survey, derelict and harvest pay reaches the purse a port takes payment from |
 | US-T1193 | The player pays lane and gate tolls (built) | [4](gdd/04-economy.md) | S | Joining a lane and crossing a gate charge the hull the toll the AI pays, and a crossing takes its days on the clock |
 | US-T1194 | Sell or scrap a hull the house owns (built) | [4](gdd/04-economy.md) | S | The fleet panel sells a hull at a yard for part of its price less damage, or scraps it |
-| US-T1195 | Buy every hull a yard builds | [4](gdd/04-economy.md) | S | The buy list offers each class the yard builds, warships gated by standing |
+| US-T1195 | Buy every hull a yard builds (built) | [4](gdd/04-economy.md) | S | The buy list offers each class the yard builds, warships gated by standing |
 | US-T1196 | Taking another power's hull or money is theft | [5](gdd/05-piracy-and-law.md) | S | Enlisting a hull or draining a purse the house does not own needs payment or records a crime with its bounty |
 | US-T1197 | Powers ban goods | [5](gdd/05-piracy-and-law.md) | S | Each power has a banned list that patrols seize, back doors pay for and the market panel shows |
 | US-T1198 | Mines can be shot | [3](gdd/03-combat.md) | S | Mines have hit points and point defence and guns clear them |
