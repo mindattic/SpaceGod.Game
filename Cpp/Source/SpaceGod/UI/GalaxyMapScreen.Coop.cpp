@@ -12,6 +12,7 @@
 #include "Ships.h"
 #include "SimClock.h"
 #include "World.h"
+#include "Economy/Terraforming.h"
 #include "Systems/Galaxy.h"
 #include "Systems/Polities.h"
 #include "Systems/Statecraft.h"
@@ -123,6 +124,11 @@ namespace SpaceGod::UI
 		return CoopSendsText(app, "build", cs::Cat(KF(app, commanded), " ", Wire::I(IndexOf(BuildPlan::All(), p))));
 	}
 
+	bool GalaxyMapScreen::CoopSendsTerraform(const cs::Ref<World>& w, int body)
+	{
+		return CoopSendsText(app, "terraform", cs::Cat(KF(app, commanded), " ", KW(app, w), " ", Wire::I(body)));
+	}
+
 	bool GalaxyMapScreen::CoopSendsResearch(const cs::Ref<ResearchTrack>& t)
 	{
 		return CoopSendsText(app, "research", cs::Cat(KF(app, commanded), " ", Wire::I(t == nullptr ? -1 : IndexOf(ResearchTrack::All(), t))));
@@ -195,6 +201,13 @@ namespace SpaceGod::UI
 			auto f = F(app, a.at(0));
 			int i = Wire::ParseI(a.at(1));
 			if (f != nullptr && i >= 0 && i < BuildPlan::All().Count()) command->SetBuild(f, BuildPlan::All()[i]);
+			return true;
+		}
+		if (verb == "terraform") // US-T1238
+		{
+			auto f = F(app, a.at(0));
+			auto w = W(app, a.at(1));
+			if (f != nullptr && w != nullptr) app->ShowToast(Terraforming::Order(w, Wire::ParseI(a.at(2)), f, jd));
 			return true;
 		}
 		if (verb == "research")

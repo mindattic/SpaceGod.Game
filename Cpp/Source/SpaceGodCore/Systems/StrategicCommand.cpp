@@ -13,6 +13,7 @@
 #include "Economy/Holdings.h"
 #include "Economy/Industry.h"
 #include "Economy/Settlement.h"
+#include "Economy/Terraforming.h"
 #include "Fleet.h"
 #include "Settings/GameSetting.h"
 #include "Ships.h"
@@ -620,6 +621,9 @@ namespace SpaceGod::Core
 			for (const auto& f : cs::List<cs::Ref<Faction>>(polities->Factions()))
 				if (f != Player && !f->IsPirate && f->IsMilitary && f->Kind == PolityKind::State) Review(f, jd);
 		}
+		if (Acts(Terraforming::AiTerraforms()) && cs::Math::Floor(jd) == cs::Math::Floor(jd / ReviewDays) * ReviewDays) // US-T1238
+			for (const auto& f : cs::List<cs::Ref<Faction>>(polities->Factions()))
+				if (f != Player && !f->IsPirate && f->Kind == PolityKind::State && f->Treasury > RichAt && !polities->AtWar(f)) Terraforming::Consider(*polities, f, jd);
 		for (const auto& d : directives.Values()) Research(d, jd);
 		cs::Ref<cs::List<cs::Ref<Ship>>> gone = nullptr;
 		// C# enumerates the dictionary itself (its body only edits the objective values); a snapshot of the pairs walks

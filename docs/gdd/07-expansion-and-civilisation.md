@@ -499,9 +499,21 @@ people keeps the burn line. The setting is `biomass.exclusion` (on). The Earth p
 
 News tells when the line falls under 75, 50 and 25%, when a breach starts and when it is over.
 
-Terraforming: Not built. No code changes a world's environment.
+Terraforming (US-T1238, `Economy/Terraforming.h`). For the player: pick a system on the galaxy map, and COMMAND lists the
+worlds your power holds there that can be changed. Start, stop and resume it from there. In co-op it is a session command.
 
-Status: built (Biomass); not built (terraforming).
+- A world must have solid ground, a bare-rock temperature of 180 to 320 K, 0.3 to 2 g and a settlement of 100000 people.
+  Earth is left out. The power needs 1 billion credits to begin. In Sol that leaves Mars.
+- Three stages, each a third of `economy.terraformYears` (default 12): air, water, life.
+- It costs 400000 cr a day from whoever holds the world, and 40 t a day of nitrogen, then water, then machinery from the
+  world's biggest port, never more than a tenth of its stock. Without the goods it runs at a quarter of the pace. Without
+  the money it stops.
+- Each stage done multiplies the people its settlements can house by 1.5 and their farms by 1.25.
+- The globe changes with it: a blue rim of air, then haze and a bluer ground, then green (`BodyView::SetTerraformed`).
+- Powers with over 1.5 billion credits and no war begin one of their own (`economy.aiTerraforms`, on), one at a time. If a
+  world changes hands, the new holder goes on with it.
+
+Status: built.
 
 ## 7.17 Threats from the sky and the dark
 
@@ -541,4 +553,3 @@ Status: built.
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
-| No terraforming | A long project on a world (stages, goods, cost, years) that raises habitability, population ceiling and farm output, with a changed globe | new module beside `Economy/Colonisation.h`; planet view in `Shared/Plugins/SpaceGodRender` | L |

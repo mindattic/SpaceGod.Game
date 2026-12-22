@@ -269,6 +269,7 @@ namespace SpaceGod::UI
 		cs::Ref<Core::PolityDirectives> CoopDirectives(const cs::Ref<Core::StrategicCommand>& command, const cs::Ref<Core::Faction>& f);
 		bool CoopSendsProduction(const cs::Ref<Core::ProductionFocus>& p);
 		bool CoopSendsBuild(const cs::Ref<Core::BuildPlan>& p);
+		bool CoopSendsTerraform(const cs::Ref<Core::World>& w, int body); // US-T1238
 		bool CoopSendsResearch(const cs::Ref<Core::ResearchTrack>& t);
 		bool CoopSendsOrder(Core::ObjectiveKind kind, const cs::Ref<Core::StarSystem>& target, const cs::Ref<Core::World>& from, const cs::Ref<Core::Ship>& charge);
 		bool CoopSendsClear(const cs::Ref<Core::World>& from);

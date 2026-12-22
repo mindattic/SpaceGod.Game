@@ -16,6 +16,11 @@
 #include "Combat/Diplomacy.h"
 #include "Systems/Kardashev.h"
 #include "Systems/StrategicCommand.h"
+#include "Economy/Economy.h"
+#include "Economy/Goods.h"
+#include "Economy/Settlement.h"
+#include "Economy/Terraforming.h"
+#include "Settings/GameSetting.h"
 #include "Information/GalaxyMap.h"
 #include "Information/LightSpeed.h"
 #include "Information/News.h"
@@ -959,6 +964,31 @@ namespace SpaceGod::UI
 		y += 4;
 
 		auto target = selected != nullptr ? selected : app->ActiveSystem;
+		// US-T1238: the worlds the state holds in the system picked that can be changed, or are being.
+		bool terraformHead = false;
+		if (target->World != nullptr && target->World->Economy != nullptr)
+		{
+			cs::List<int> bodies;
+			for (const auto& s : target->World->Economy->Settlements)
+				if (s->Owner == commanded && !s->Fallen && !bodies.Contains(s->Body)) bodies.Add(s->Body);
+			for (int body : bodies)
+			{
+				auto p = Terraforming::Find(target->World, body);
+				if (p == nullptr && !Terraforming::WhyNot(target->World, body, commanded).empty()) continue;
+				if (!terraformHead) Heading(y, x, w, "TERRAFORMING");
+				terraformHead = true;
+				const cs::String& name = (*target->World->Catalog())[body]->Name;
+				cs::String order = p == nullptr ? cs::Cat("Terraform ", name, "  (", cs::Fmt(Terraforming::Years()->Value, "0"), " years, ", cs::Fmt(Terraforming::CostPerDay, "N0"), " cr a day)")
+					: p->Done() ? cs::Cat(name, ": air, water and life") : cs::Cat(p->Paused ? "Take up " : "Stop ", name, ": ", Terraforming::StageName(p->Stage()), ", ", cs::Fmt(p->Progress * 100, "0.0"), "%");
+				if (GUI::Button(Rect(x, y, w, 22), order, p != nullptr && !p->Paused ? buttonOn : button) && !(p != nullptr && p->Done()) && !CoopSendsTerraform(target->World, body))
+					app->ShowToast(Terraforming::Order(target->World, body, commanded, jd));
+				y += 24;
+				if (p != nullptr && !p->Done() && !p->Paused && p->Supply < 0.9)
+					Line(y, x, w, p->Supply <= 0 ? cs::String("Halted: the treasury cannot pay") : cs::Cat("Slowed to ", cs::Fmt(p->Supply * 100, "0"), "%: its port is short of ",
+						cs::Strings::ToLowerInvariant(GoodInfo::Of(Terraforming::StageGood(p->Stage()))->Name)), FrontColor);
+			}
+		}
+		if (terraformHead) y += 4;
 		Heading(y, x, w, cs::Cat("ORDERS FOR ", cs::Strings::ToUpperInvariant(target->Name)));
 		float third = (w - 8) / 3;
 		const char* scopes[] = { "SQUADRON", "SYSTEM", "EMPIRE" };

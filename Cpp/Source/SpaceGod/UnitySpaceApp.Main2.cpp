@@ -33,6 +33,7 @@
 #include "Combat/CombatState.h"
 #include "Combat/Diplomacy.h"
 #include "Combat/EnergyWeapons.h"
+#include "Economy/Terraforming.h"
 #include "Combat/FlightModels.h"
 #include "Combat/Morale.h"
 #include "Combat/Outfitting.h"
@@ -1878,6 +1879,7 @@ namespace SpaceGod
 			bodyViews[i]->Apply(Relative(bodyScene[i]), static_cast<float>(bodyRadius[i]), north, meridian,
 				target == Selected || target == Hovered, forward);
 			bodyViews[i]->UpdateWeather(Clock->Jd, warp);
+			if (auto project = Core::Terraforming::Find(World(), i)) bodyViews[i]->SetTerraformed(static_cast<float>(project->Progress)); // US-T1238
 		}
 		if (IsSol() && AsteroidBelt != nullptr) AsteroidBelt->Render(Clock->Jd, Scale(), Relative(bodyScene[0]));
 

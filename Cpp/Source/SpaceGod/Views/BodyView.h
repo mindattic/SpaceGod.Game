@@ -160,6 +160,9 @@ namespace SpaceGod::Views
 		/// </summary>
 		void UpdateWeather(double jd, double simSecondsPerSecond);
 
+		/// <summary>US-T1238: draws the globe as far changed as its project is (0..1): air first, then cloud and blue, then green.</summary>
+		void SetTerraformed(float progress);
+
 		void SetVisible(bool visible);
 
 		/// <summary>US-T459: hangs the Ascension Tether off this body (the Earth): placed with it, hidden with it.</summary>

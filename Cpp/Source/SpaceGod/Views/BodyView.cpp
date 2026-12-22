@@ -811,6 +811,21 @@ namespace SpaceGod::Views
 		}
 	}
 
+	void BodyView::SetTerraformed(float progress)
+	{
+		if (progress <= 0 || material == nullptr || Body->IsStar() || Body->GasGiant) return;
+		float air = Mathf::Clamp01(progress * 3), water = Mathf::Clamp01(progress * 3 - 1), life = Mathf::Clamp01(progress * 3 - 2);
+		const Color own(Body->AtmosphereColor.R, Body->AtmosphereColor.G, Body->AtmosphereColor.B), sky(0.4f, 0.65f, 1.0f);
+		material->SetColor("_AtmoColor", Color::Lerp(own, sky, air));
+		material->SetFloat("_AtmoStrength", Mathf::Lerp(Body->AtmosphereStrength, Mathf::Max(Body->AtmosphereStrength, 0.65f), air));
+		material->SetColor("_HazeColor", Color(0.82f, 0.9f, 1.0f));
+		material->SetFloat("_Haze", Mathf::Max(Body->SurfaceHaze, 0.08f * air + 0.12f * water));
+		// The map's own colour under it all; set each frame, since a map arriving late puts its white back.
+		const bool mapped = material->GetFloat("_UseTexture") > 0 && !Body->TintTexture;
+		const Color ground = mapped ? Color::white() : Color(Body->Color.R, Body->Color.G, Body->Color.B);
+		material->SetColor("_Color", Color::Lerp(Color::Lerp(ground, Color(0.5f, 0.68f, 0.95f), 0.45f * water), Color(0.42f, 0.72f, 0.4f), 0.5f * life));
+	}
+
 	void BodyView::SetVisible(bool visible)
 	{
 		renderer->enabled = visible && Body->IsVisible() && !sscRoot;

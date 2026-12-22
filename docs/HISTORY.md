@@ -471,6 +471,8 @@ them a voice. Only what the metal shows is told, as three chains of readings (US
 
 ## Rules for new canon
 
+- No world has been terraformed by 1 January 3026. Mars has been talked about for nine centuries. A world changed in play
+  (US-T1238) is the first.
 - The Encyclopedia has an article for each era and for its main events (US-T1246), in `Lore/Canon.cpp`. They shorten what
   this file says and add no facts of their own; change both together.
 - Dates in game text come from this file. A founding year, a war, a first flight: look here first, and add here when

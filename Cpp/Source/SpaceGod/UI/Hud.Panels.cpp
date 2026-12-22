@@ -30,6 +30,7 @@
 #include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
 #include "Combat/Exclusion.h"
+#include "Economy/Terraforming.h"
 #include "Settings/GameSetting.h"
 #include "Combat/FlightModels.h"
 #include "Combat/PilotTuning.h"
@@ -969,6 +970,9 @@ namespace SpaceGod::UI
 				lines.Add(SelectionLine{ "Held by", cs::Strings::Join(", ", holders) });
 			}
 			else lines.Add(SelectionLine{ "Settled", "No known settlement" });
+			if (auto project = Terraforming::Find(app->World(), t.Body)) // US-T1238
+				lines.Add(SelectionLine{ "Terraforming", project->Done() ? cs::String("done: air, water and life") : cs::Cat(Terraforming::StageName(project->Stage()), ", ",
+					cs::Fmt(project->Progress * 100, "0.0"), "% of the way", project->Paused ? cs::String(", stopped") : cs::String()) });
 			if (auto exclusion = app->World()->Exclusion; exclusion != nullptr && b->Name == "Earth") // US-T1236
 			{
 				auto keepers = Exclusion::KeepersPort(app->World());

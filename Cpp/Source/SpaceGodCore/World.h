@@ -56,6 +56,7 @@ namespace SpaceGod::Core
 	class Facility;
 	class BioMass;
 	class Exclusion;
+	class Terraforming;
 	class GasHarvest;
 	struct TugDanger;
 	struct HeavyLanePath;
@@ -211,6 +212,9 @@ namespace SpaceGod::Core
 
 		/// <summary>This system's Bio Mass, made now (with its own random stream, seeded from the system's name) if it has none.</summary>
 		cs::Ref<::SpaceGod::Core::BioMass> EnsureBioMass(double jd);
+
+		/// <summary>The worlds here being terraformed (US-T1238): null until a project is begun.</summary>
+		cs::Ref<::SpaceGod::Core::Terraforming> Terraforming;
 
 		/// <summary>The burn line round the Biomass on Earth (US-T1236): Sol's only, made by the game's first day.</summary>
 		cs::Ref<::SpaceGod::Core::Exclusion> Exclusion;
