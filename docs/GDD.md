@@ -166,7 +166,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1230 | Land on a planet | [2](gdd/02-pilot-mode.md) | L | Approach a surface port, land, trade and lift off, seen from outside |
 | US-T1231 | Kardashev tiers gate the navies (built) | [7](gdd/07-expansion-and-civilisation.md) | M | A power builds a class of warship only once its index unlocks it |
 | US-T1232 | AI powers choose research and build plans (built) | [7](gdd/07-expansion-and-civilisation.md) | S | A strategy review picks a research track and a build plan that fit the war and the purse |
-| US-T1233 | More than one war at a time | [7](gdd/07-expansion-and-civilisation.md) | S | Powers not already fighting can go to war while another war runs, up to a set number |
+| US-T1233 | More than one war at a time (built) | [7](gdd/07-expansion-and-civilisation.md) | S | Powers not already fighting can go to war while another war runs, up to a set number |
 | US-T1234 | War opinion moves the war | [7](gdd/07-expansion-and-civilisation.md) | S | War news moves WarHawk, and WarHawk moves the odds of war and recruiting |
 | US-T1235 | Faith in the god counts | [7](gdd/07-expansion-and-civilisation.md) | M | Devoted worlds grow Influence and doubting worlds resist the god's hand |
 | US-T1236 | The Earth Exclusion has upkeep and breaches | [7](gdd/07-expansion-and-civilisation.md) | S | The burn line costs its keepers, and a breach is an event to fight |

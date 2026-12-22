@@ -236,7 +236,8 @@ may take war objectives in the drawer's OBJECTIVES tab or with `sg.Objectives` (
 How a war starts (`Systems/InterstellarWars.h` and `.cpp`, U.SPC-T92, T93, T474):
 
 - By the player or a pact-breaking declaration.
-- On its own: checked every 30 days, only while no war is running anywhere, between neighbours across a gate link, with a
+- On its own: checked every 30 days, while fewer than `war.mostWars` (default 2, 1 to 8, US-T1233) wars are running
+  anywhere, between neighbours across a gate link neither of which is at war already, with a
   12% chance (`DeclareChancePerMonth`) and a force ratio of 3 (`DeclareRatio`). Pacts, truces and opinion above 40 stop it.
 
 How it is fought. Missions are invade, second front, relieve and raid. Campaign stages are Marching, Invading, Holding,
@@ -509,7 +510,6 @@ Status: built.
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
-| Only one war can start on its own at a time | Allow a second AI war between powers not already fighting, with a cap setting, so distant fronts are possible | `Systems/InterstellarWars.cpp` (`wars.Count() > 0` return) | S |
 | WarHawk opinion has no cause and no effect | Push it from war news, occupations and losses; let it raise or lower the AI declare-war chance and recruiting | `Systems/Civilization/Populace.Perceive.cpp`, `Populace.Feedback.cpp` | S |
 | GodFaith changes nothing the god feels | Devoted worlds grant influence XP over time and doubting worlds resist hands; show it on the Opinion map | `Systems/Civilization/Populace.Feedback.cpp`, `Embodiment/Influence.cpp` | M |
 | No terraforming | A long project on a world (stages, goods, cost, years) that raises habitability, population ceiling and farm output, with a changed globe | new module beside `Economy/Colonisation.h`; planet view in `Shared/Plugins/SpaceGodRender` | L |

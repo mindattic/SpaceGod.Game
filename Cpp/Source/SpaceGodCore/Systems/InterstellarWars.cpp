@@ -1285,9 +1285,19 @@ namespace SpaceGod::Core
 
 	// ---------------------------------------------------------------- ambition
 
+	const cs::Ref<RangeSetting>& InterstellarWars::MostWars()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("war.mostWars", SettingGroups::Civilizations,
+			"Wars at once", 2, 1, 8, 1,
+			"How many wars may be running when the powers start one more of their own accord. No power fights two such wars at a time.",
+			[](double v) { return cs::Fmt(v, "0"); }, "war wars declare ai fronts");
+		return s;
+	}
+
 	void InterstellarWars::Ambitions(double jd)
 	{
-		if (wars.Count() > 0 || galaxy->Network == nullptr || rng.NextDouble() > DeclareChancePerMonth) return;
+		int most = Polities()->Command != nullptr && Polities()->Command->PowersAct ? MostWars()->IntValue() : 1;
+		if (wars.Count() >= most || galaxy->Network == nullptr || rng.NextDouble() > DeclareChancePerMonth) return;
 		struct Option
 		{
 			cs::Ref<Faction> f, g;

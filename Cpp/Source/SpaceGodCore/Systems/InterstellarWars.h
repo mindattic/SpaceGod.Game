@@ -21,6 +21,7 @@ namespace SpaceGod::Core
 	class Diplomacy;
 	class InterstellarTraffic;
 	class MilitaryLogistics;
+	class RangeSetting;
 	enum class ForceKind : int;
 	enum class CampaignMission : int;
 
@@ -247,7 +248,11 @@ namespace SpaceGod::Core
 		/// <summary>A state goes to war of its own accord only with a navy this many times the neighbour's.</summary>
 		static constexpr double DeclareRatio = 3;
 
-		/// <summary>Monthly chance that a state able to (see <see cref="DeclareRatio"/>) goes to war, when no war is being fought.</summary>
+		/// <summary>The most wars the powers will have running at once when they start one of their own accord (US-T1233); one
+		/// where the powers do not act (<see cref="StrategicCommand.PowersAct"/>, the Bench).</summary>
+		static const cs::Ref<RangeSetting>& MostWars();
+
+		/// <summary>Monthly chance that a state able to (see <see cref="DeclareRatio"/>) goes to war, while there is room for one (<see cref="MostWars"/>).</summary>
 		double DeclareChancePerMonth = 0.12;
 
 		InterstellarWars(cs::Ref<::SpaceGod::Core::Galaxy> galaxy, double jd, int seed = 9203);
