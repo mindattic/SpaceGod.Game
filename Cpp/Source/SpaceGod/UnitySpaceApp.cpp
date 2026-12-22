@@ -1555,11 +1555,12 @@ namespace SpaceGod
 
 		// What the world does to the hull this frame, for the helm to fly in: the pull of the bodies near it, flight assist,
 		// drives knocked out by an interdiction pulse (U.SPC-T42), and a port's approach for a hauler's docking mode (U.SPC-T443).
-		helmFlight->Gravity = PilotGravity();
+		bool held = StepBerthGuide(ship, dt); // US-T1229: held with the station it is berthing at
+		helmFlight->Gravity = held ? DVec3::Zero : PilotGravity();
 		helmFlight->AssistOff = pilotFlightAssistOff;
-		helmFlight->DrivesDown = PilotStunSeconds() > 0;
+		helmFlight->DrivesDown = PilotStunSeconds() > 0 || BerthHauling();
 		helmFlight->DockingApproach = PortApproach();
-		helmFlight->Moored = DockApproachActive() || (DockedBerth >= 0 && ship == DockedShip); // US-T1212
+		helmFlight->Moored = DockApproachActive() || BerthHauling() || (DockedBerth >= 0 && ship == DockedShip); // US-T1212
 		// The hull flies behind its helm (U.SPC-T449): its class's own flight model (U.SPC-T17, docs/FLIGHT_MODELS.md), on
 		// its own tanks, with what its role's controls add (a hauler's load, a capital's telegraph and weak-patch roll).
 		EmbodimentInput stick;

@@ -351,6 +351,9 @@ namespace SpaceGod::Core
 		/// </summary>
 		int RequestBerth(const cs::Ref<OrbitalStructure>& station, const cs::Ref<Ship>& ship);
 
+		/// <summary>US-T1229: <paramref name="berth"/> itself, for a ship flown into it by hand; false if another has it.</summary>
+		bool ReserveBerth(const cs::Ref<OrbitalStructure>& station, const cs::Ref<Ship>& ship, int berth);
+
 		/// <summary>Gives up whatever berth or place in a line <paramref name="ship"/> has, and its request; the next ship
 		/// holding there is cleared in.</summary>
 		void ReleaseBerth(const cs::Ref<Ship>& ship);

@@ -291,6 +291,8 @@ private:
 	/// in each, what is still aboard, the part most worth stripping and the number-key choices.
 	/// </summary>
 	void DrawSalvage();
+	/// <summary>US-T1229: the way into a berth: its marks and the pilot's line.</summary>
+	void DrawBerthGuide();
 
 	/// <summary>
 	/// The boarding panel (B at the controls, U.SPC-T468): the fight aboard the hull the player commands one side of, compartment

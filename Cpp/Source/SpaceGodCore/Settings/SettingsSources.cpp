@@ -73,6 +73,7 @@
 #include "Systems/Galaxy.h"
 #include "Systems/GalaxyStreaming.h"
 #include "Combat/Exclusion.h"
+#include "Infrastructure/BerthGuide.h" // US-T1229
 #include "Combat/StationDefence.h" // US-T1228
 #include "Combat/PilotCareer.h" // US-T1206
 #include "Combat/PilotCampaign.h" // US-T1207
@@ -183,6 +184,7 @@ namespace SpaceGod::Core
 		StrategicCommand::ResearchPace(); StrategicCommand::NavyTiers(); StrategicCommand::AiPlans(); InterstellarWars::MostWars(); InterstellarColonisation::BeyondGates(); InterstellarColonisation::DriveReach(); InterstellarColonisation::MostBeyond(); Populace::WarMoods(); Populace::HawkPull(); Populace::FaithCounts(); Populace::FaithXp(); Populace::DoubtGuard();
 		StationDefence::Enabled(); StationDefence::FactoryShare(); StationDefence::HabitatShare(); StationDefence::DepotShare(); StationDefence::RepairDays();
 		StationDefence::RebuildDays(); StationDefence::Price(); StationDefence::HeldPay(); StationDefence::RetakeDays(); found++; // US-T1228
+		BerthGuide::GuideKm(); BerthGuide::SpeedLimit(); found++; // US-T1229
 		Exclusion::Enabled(); Exclusion::UpkeepPerDay(); Terraforming::Years(); Terraforming::AiTerraforms(); found++;
 		PilotCareer::MissionPay(); found++; // US-T1206
 		PilotCampaign::Reward(); found++; // US-T1207

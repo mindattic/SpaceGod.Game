@@ -331,6 +331,8 @@ namespace SpaceGod
 		Core::DVec3 km, velocity;
 		double off = 0;
 		DockPoint(port, infra != nullptr ? infra->BerthingStationOf(port) : nullptr, km, velocity, off);
+		// US-T1229: held with a station by its guidance, the hull's speed is its speed against that station.
+		if (berthStation != nullptr) velocity = velocity - StationVelocityKmS(berthStation, Clock->Jd);
 		double speed = (pilotVelKmS() - velocity).Length();
 		if (off > Berths::DockRange()->Value) why = cs::Cat(cs::Fmt(off, off < 10 ? "0.0" : "N0"), " km off");
 		else if (speed > Berths::DockSpeed()->Value) why = cs::Cat(cs::Fmt(speed, "0.00"), " km/s past it, too fast to dock");

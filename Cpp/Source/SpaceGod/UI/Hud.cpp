@@ -301,6 +301,7 @@ namespace SpaceGod::UI
 		// minimal HUD (the HUD mode off) shows the pinned ones, the alerts and what a key opened, besides the reticle, the
 		// world's markers and the combat overlays above, the prompts and banners here.
 		DrawSalvage();
+		DrawBerthGuide(); // US-T1229
 		DrawBoarding();
 		DrawHail();
 		DrawBattlePlot(); // US-T367

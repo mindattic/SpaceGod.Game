@@ -469,6 +469,20 @@ namespace SpaceGod::Core
 		return -1;
 	}
 
+	bool Infrastructure::ReserveBerth(const cs::Ref<OrbitalStructure>& station, const cs::Ref<Ship>& ship, int berth)
+	{
+		if (station == nullptr || ship == nullptr || berth < 0 || berth >= station->BerthCount()) return false;
+		while (station->Berthed.Count() < station->BerthCount()) station->Berthed.Add(nullptr);
+		if (station->Berthed[berth] != nullptr && station->Berthed[berth] != ship) return false;
+		ReleaseBerth(ship);
+		// Giving up its old place may have cleared the next in line into this one.
+		if (station->Berthed[berth] != nullptr) return false;
+		station->Berthed[berth] = ship;
+		requested[ship] = station;
+		IndexBerths();
+		return true;
+	}
+
 	void Infrastructure::ReleaseBerth(const cs::Ref<Ship>& ship)
 	{
 		if (ship == nullptr) return;

@@ -1703,6 +1703,37 @@ namespace SpaceGod::UI
 		return cs::Strings::Join(",  ", parts);
 	}
 
+	void Hud::DrawBerthGuide()
+	{
+		if (app->BerthLine.empty() || !app->IsPiloting()) return;
+		// Squares down the way in, brighter toward the slot, joined at their middles.
+		Vector2 last;
+		bool hasLast = false;
+		for (int i = 0; i < app->BerthGates.Count(); i++)
+		{
+			Vector2 p;
+			float depth = 0;
+			if (!app->ToGui(app->BerthGates[i], p, depth) || depth <= 0) { hasLast = false; continue; }
+			float half = Mathf::Clamp(static_cast<float>(app->BerthGateSize / depth * app->PixelsPerUnitAtUnitDistance()), 5.0f, 260.0f);
+			auto colour = Color(0.45f, 1.0f, 0.75f, 0.85f - 0.1f * i);
+			Vector2 a(p.x - half, p.y - half), b(p.x + half, p.y - half), c(p.x + half, p.y + half), d(p.x - half, p.y + half);
+			DrawLine(a, b, colour, 1.5f);
+			DrawLine(b, c, colour, 1.5f);
+			DrawLine(c, d, colour, 1.5f);
+			DrawLine(d, a, colour, 1.5f);
+			if (hasLast) DrawLine(last, p, Color(0.45f, 1.0f, 0.75f, 0.25f), 1.0f);
+			last = p;
+			hasLast = true;
+		}
+		UiMotion::Scope motion("hud.berth-guide");
+		auto line = GUIContent(app->BerthLine);
+		float lw = text->CalcSize(line).x + 28;
+		auto lr = Panel(Rect((Screen::width - lw) * 0.5f, Screen::height - 110, lw, 30));
+		GUI::contentColor = Accent;
+		GUI::Label(Rect(lr.x + 14, lr.y + 6, lw, 20), line, text);
+		GUI::contentColor = Color::white();
+	}
+
 	void Hud::DrawSalvage()
 	{
 		auto s = app->Salvage;

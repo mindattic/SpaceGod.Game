@@ -22,6 +22,7 @@
 #include "Combat/War.h"
 #include "Combat/Wreck.h"
 #include "Infrastructure/Infrastructure.h"
+#include "Infrastructure/Berths.h" // US-T1229
 #include "Sensors/Sensors.h"
 #include "Settings/DevFlags.h"
 #include "Settings/GameSetting.h"
@@ -218,9 +219,14 @@ namespace SpaceGod
 		{
 			if (battle != nullptr && st->Fighting) continue; // US-T1228: struck above, as the fight's unit
 			DVec3 pos = st->HelioAt(Ephemeris(), jd) - frameHelio;
-			double r = cs::Math::Max(0.01, st->LengthKm * 0.5);
+			double r = cs::Math::Max(0.01, Berths::SolidKm(*st) * 0.5); // its core: the piers round it are open (US-T1229)
+			if (st == DockedStation || (DockApproachActive() && st == dockApproachStation)) continue; // US-T1212: in its berth, or flown there by the port
+			bool guided = st == berthStation;
+			// On the way in it threads the piers: only off that line does it meet the station.
+			if (guided && (BerthHauling() || berthLeaving || berthInLane)) continue;
 			if (!Near(pos, r)) continue;
-			CollisionBody other = SphereBody(pos, VelocityKmS([this, st](double j) { return st->HelioAt(Ephemeris(), j); }, jd) - frameVel, r, 0, false);
+			// Held with the station, the hull's speed is its speed against it.
+			CollisionBody other = SphereBody(pos, guided ? DVec3::Zero : VelocityKmS([this, st](double j) { return st->HelioAt(Ephemeris(), j); }, jd) - frameVel, r, 0, false);
 			SectionImpact hit = CollideBodies(me, other, posBefore, dt);
 			if (!hit.Hit.Hit || hit.Hit.EnergyTJ <= 0) continue;
 			if (!HitMe(hit, ContactKey::Of(st), st->Name)) return false;

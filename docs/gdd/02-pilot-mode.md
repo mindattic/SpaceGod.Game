@@ -279,10 +279,12 @@ Status: built.
 | Deck service | `dogfight.deckService` 10 s, `dogfight.deckRearm` on, `dogfight.deckHull` 0.4 | Built |
 | Launch tubes | `dogfight.launchTubes` 0 by default (US-T843) | Built |
 | Station docking | `Shift+M` in the same body's neighbourhood: the port flies the hull into its berth, then opens the port screen (US-T1212, chapter 6.10); a save keeps the berth (US-T1213) | Built |
-| Flying into a berth or a hull's bay with a helm ship | No physical manoeuvre or arrival | Not built |
+| Flying into a berth | Within `pilot.berthGuideKm` (90 km) of a station that will have the ship, the ship moves with the station and the way in to the nearest free berth is marked. Within 0.35 km of the slot, 0.2 km off the line, 30 deg of nose and `pilot.berthSpeed` (60 m/s), tractors take it in and the port opens. Works at every station with berths, not while the port flies the ship in, in a fight or in cruise (US-T1229) | Built |
+| Flying a helm ship into a carrier's or station's bay | Only launched craft land on decks | Not built |
 | Planetary landing by the player | A flown hull rests on the surface (`PilotFlight::KeepAboveSurface`); no landing, takeoff or surface port | Not built |
 
-Source: `Combat/FlightDecks.cpp` (`Capturing`, `Guidance`), `SpaceGod/UnitySpaceApp.Port.cpp`.
+Source: `Combat/FlightDecks.cpp` (`Capturing`, `Guidance`), `Infrastructure/BerthGuide.cpp`, `SpaceGod/UnitySpaceApp.Berth.cpp`,
+`SpaceGod/UnitySpaceApp.Port.cpp`.
 
 ## 2.13 Travel from the helm
 
@@ -315,5 +317,4 @@ Self-destruct fuses: small craft 5 s, light hull 8 s, capital 15 s, station 20 s
 
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
-| Docking manoeuvre for helm hulls | Fly into a berth or a carrier or station bay with guidance, as craft do on decks; open the port on arrival | `Combat/FlightDecks.*` (generalise), `SpaceGod/UnitySpaceApp.Port.cpp` | L |
 | Planetary landing and takeoff | Approach a surface port, land, trade, lift off; view from outside only | `Combat/PilotFlight.*`, `ShipPhase::Landed`, port screen | L |

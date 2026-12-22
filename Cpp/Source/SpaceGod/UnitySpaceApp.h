@@ -128,6 +128,7 @@ namespace SpaceGod
 #include "UnitySpaceApp.HoldRewind.inl" // US-T409: hold to rewind the last seconds, let go to play on (docs/REWIND.md)
 #include "UnitySpaceApp.Possession.inl" // US-T446: possession as a show, and the possessed view (docs/Possession.md)
 #include "UnitySpaceApp.Effects.inl" // US-T447: the world's effects: exhaust clouds, venting, a fight's sparks and smoke (docs/Effects.md)
+#include "UnitySpaceApp.Berth.inl" // US-T1229: flying a ship into its berth
 #include "UnitySpaceApp.Radio.inl" // US-T656: the radio host, ticked once a frame
 #include "UnitySpaceApp.RideAlong.inl" // US-T954: riding along in a ship that keeps doing its job (docs/Possession.md)
 	};
