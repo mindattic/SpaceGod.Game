@@ -156,12 +156,20 @@ namespace SpaceGod
 		if (ship->Phase == ShipPhase::Lane) return "riding a lane";
 		if (PilotStunSeconds() > 0 || helmFlight->DrivesDown) return "the drives are knocked out";
 		if (SensorPosture::Offline(ship->Combat)) return "powered down (Shift+F3 to power up)";
-		if (ship->OutOfPropellant) return "the tanks are dry";
+		if (ship->OutOfPropellant || ship->Propellant() <= 1e-6) return "the tanks are dry";
 		if (!(HullDynamics::Of(ship->Combat->Spec).MainAccel > 0)) return "this hull has no drive";
 		return cs::String();
 	}
 
 	// ---------------------------------------------------------------- engaging and dropping out
+
+	cs::String UnitySpaceApp::CruiseBurnText(const cs::Ref<Ship>& ship, double km)
+	{
+		double need = SystemCruise::PropellantFor(ship, km);
+		if (need <= 0) return cs::String();
+		if (need > ship->Propellant()) return ", FURTHER THAN THE TANKS WILL TAKE YOU";
+		return cs::Cat(", ", cs::Fmt(cs::Math::Ceiling(need / ship->PropellantCapacity() * 100), "0"), "% of a full tank");
+	}
 
 	void UnitySpaceApp::ToggleSystemCruise()
 	{
@@ -211,7 +219,7 @@ namespace SpaceGod
 			}
 			else cruiseTarget = CruiseNoseTarget(helio, pilotForward(), 20);
 		}
-		if (!systemCruise.Engage(helmFlight->Input, HullDynamics::Of(ship->Combat->Spec).MassKt))
+		if (!systemCruise.Engage(helmFlight->Input, HullDynamics::Of(ship->Combat->Spec).MassKt, ship->MassTonnes() / 1000))
 		{
 			ShowToast("No cruise: the drive answers only a helmsman's hands");
 			return;
@@ -222,7 +230,7 @@ namespace SpaceGod
 		double standoff;
 		cs::String name;
 		bool bound = !cruiseTarget.IsNone() && CruiseTargetAt(cruiseTarget, at, standoff, name);
-		ShowToast(cs::Cat("CRUISE DRIVE SPOOLING, ", cs::Fmt(systemCruise.SpoolS, "0.0"), " s", bound ? cs::Cat(": bound for ", name, ", ", CruiseDistanceText((at - helio).Length())) : cs::String(": no target, put the nose on a world"),
+		ShowToast(cs::Cat("CRUISE DRIVE SPOOLING, ", cs::Fmt(systemCruise.SpoolS, "0.0"), " s", bound ? cs::Cat(": bound for ", name, ", ", CruiseDistanceText((at - helio).Length()), CruiseBurnText(ship, (at - helio).Length())) : cs::String(": no target, put the nose on a world"),
 			"  (Shift+J drops out; the mouse steers)"));
 	}
 
@@ -424,9 +432,19 @@ namespace SpaceGod
 			ShowToast(cs::Cat("CRUISE DRIVE ENGAGED", cruiseTargetKm < cs::Double::PositiveInfinity ? cs::Cat(": ", name, " ", CruiseDistanceText(cruiseTargetKm)) : cs::String(": free cruise")));
 		if (!systemCruise.Cruising()) return;
 
+		// The drive burns as it goes (US-T1210): the last of the tanks takes the hull as far as it will.
+		double burn = SystemCruise::PropellantFor(ship, move), left = ship->Propellant();
+		bool dry = burn > 0 && burn >= left;
+		if (dry) move *= left / burn;
+		if (burn > 0) ship->SetPropellant(dry ? 0 : left - burn);
 		SetpilotOffsetKm(pilotOffsetKm() + forward * move);
 		SetpilotVelKmS(DVec3::Zero);
 		RebaseCruiseFrame();
+		if (dry)
+		{
+			DropSystemCruise("Out of cruise: the tanks are dry. Call a tanker or refuel");
+			return;
+		}
 		if (cruiseToDropKm < cs::Double::PositiveInfinity && cruiseToDropKm - move <= 1e-6)
 		{
 			DropSystemCruise(cs::Cat("Dropped out of cruise ", CruiseDistanceText(standoff), " off ", name));
@@ -617,7 +635,7 @@ namespace SpaceGod
 			}
 			if (cruising)
 			{
-				double span = std::log10(SystemCruise::MaxKmS / SystemCruise::MinKmS);
+				double span = std::log10(systemCruise.TopKmS / SystemCruise::MinKmS);
 				double pace = cs::Math::Max(0.0, cs::Math::Min(1.0, std::log10(cs::Math::Max(SystemCruise::MinKmS, systemCruise.SpeedKmS) / SystemCruise::MinKmS) / span));
 				CruiseStreaks(0.25f + 0.75f * static_cast<float>(pace));
 			}
@@ -666,14 +684,15 @@ namespace SpaceGod
 			head = held ? cs::Cat("CRUISE DRIVE READY  ·  PATH BLOCKED BY ", cs::Strings::ToUpperInvariant(cruiseBlockedBy), ": TURN THE NOSE OFF IT")
 				: aligning ? cs::Cat("CRUISE DRIVE READY  ·  ALIGNING ON ", cs::Strings::ToUpperInvariant(cruiseTargetName))
 				: cs::Cat("CRUISE DRIVE SPOOLING  ·  ", cs::Fmt(systemCruise.SpoolFraction() * 100, "N0"), "%  ·  ENGAGES IN ", CruiseSecondsText(systemCruise.SpoolLeftS));
-			tail = bound ? cs::Cat("bound for ", cruiseTargetName, ", ", CruiseDistanceText(cruiseTargetKm), "   ·   Shift+J calls it off")
+			tail = bound ? cs::Cat("bound for ", cruiseTargetName, ", ", CruiseDistanceText(cruiseTargetKm), CruiseBurnText(Piloted.Ship, cruiseToDropKm), "   ·   Shift+J calls it off")
 				: cs::String("no target: put the nose on a world or station to make for it   ·   Shift+J calls it off");
 		}
 		else
 		{
 			head = cs::Cat("CRUISE  ·  ", CruiseSpeedText(systemCruise.SpeedKmS), bound ? cs::Cat("  ·  ", cs::Strings::ToUpperInvariant(cruiseTargetName), " ", CruiseDistanceText(cruiseTargetKm),
 				"  ·  DROP IN ", CruiseSecondsText(systemCruise.EtaS(cruiseToDropKm))) : cs::String("  ·  FREE CRUISE"));
-			tail = cs::Cat(bound ? cs::String("the mouse steers; it slows as it closes and drops out off the target") : cs::String("put the nose on a world or station to make for it"),
+			tail = cs::Cat("tanks ", cs::Fmt(Piloted.Ship->PropellantFraction() * 100, "0"), "%", bound ? CruiseBurnText(Piloted.Ship, cruiseToDropKm) : cs::String(), "   ·   ",
+				bound ? cs::String("the mouse steers; it drops out off the target") : cs::String("put the nose on a world or station to make for it"),
 				"   ·   Shift+J drops out   ·   true km and seconds at either scale (", ScaleGoal > 0.5 ? "game" : "realistic", " scale now)");
 		}
 		float w = 760, h = 48;

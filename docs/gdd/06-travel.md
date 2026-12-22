@@ -52,7 +52,12 @@ ends on boost, a fight, damage, throttling down or a turn. Guns do not fire.
 ## 6.4 Cruise drive (US-T127)
 
 - Spool is 2.5 + 1.4 x log10(1 + mass in kt x 10) seconds, between 2.5 and 8.
-- Speed runs from 300 km/s to 300,000,000 km/s (about 1,000 c), rising over about a second.
+- Speed starts at 300 km/s and multiplies by e each second, up to the hull's top speed (US-T1210): `cruise.topSpeed`
+  (500 c) x (1 + 10 x mass in kt)^-0.3, with cargo and fuel in the mass. That is about 400 c for a fighter, 220 c for a
+  corvette, 75 c for a full freighter and 50 c for a battleship.
+- It burns reaction mass by mass and distance (US-T1210): each AU costs what a burn of `cruise.burnPerAu` (10 km/s) would.
+  Earth to Neptune takes about a fifth of a warship's tanks and all of a laden freighter's. Lanes burn none. The readout
+  names the cost of the trip, and the drive drops out where the tanks run dry.
 - It is bound for the world, station or locked hull on the nose, and slows to drop out short of it.
 - It refuses in a fight, on a lane, between the stars, deep in a gravity well, powered down, with dry tanks or with
   drives knocked out. A hit on hull or shields, a hull in the path, or Shift+J drops it.
@@ -203,12 +208,12 @@ The Ascension Tether on Earth (US-T459) is scenery. Nothing rides it.
 The simulation uses true kilometres. The realistic and gameplay scales (G) change only the drawing, so travel times are
 the same in both.
 
-| Distance | Freighter burn, 0.06 g | Courier burn, 1.2 g | Lane | Cruise drive |
+| Distance | Freighter burn, 0.06 g | Courier burn, 1.2 g | Lane | Cruise drive, fighter / full freighter |
 |---|---|---|---|---|
-| Earth to Moon (384,400 km) | 14 h | 3 h | - | about 20 s |
-| 1 AU | 12 days | 2.6 days | 7 h | about 40 s |
-| 4.2 AU | 24 days | 5 days | 29 h | about 45 s |
-| 29 AU | 63 days | 14 days | 5 days | about 1 min |
+| Earth to Moon (384,400 km) | 14 h | 3 h | - | about 20 s / 25 s |
+| 1 AU | 12 days | 2.6 days | 7 h | about 40 s / 45 s |
+| 4.2 AU | 24 days | 5 days | 29 h | about 45 s / 1 min |
+| 29 AU | 63 days | 14 days | 5 days | about 1.5 min / 4 min |
 
 Burn times are straight flip-and-burn from rest, ignoring gravity. Lane times ignore the ramps. Cruise times are real
 seconds, with spool, from the drive's speed law.
@@ -217,7 +222,6 @@ seconds, with spool, from the drive's speed law.
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| The cruise drive makes every distance in a system under a minute, free, while AI takes days | Give it a cost and a limit: burn reaction mass by mass and distance, cap speed by hull class, or set time warp so sim time passes | `Combat/SystemCruise`, `UnitySpaceApp.Cruise.cpp` | M |
 | Docking is a key press from anywhere near the body | Require the hull within a few km of the station, under a speed limit, with an auto-dock approach | `UnitySpaceApp.Port.cpp` (`PortAlongside`, `MoorAtBerth`) | M |
 | The tractor cannot tow a disabled hull | Lock a derelict or crippled friendly, tow it to a yard at reduced speed by rated load, deliver for salvage or rescue pay | `Combat/CargoPods` (`TractorBeam`), `UnitySpaceApp.Tractor.cpp`, `Combat/Salvage` | M |
 | No travel planner across the whole trip | One route from here to any port over lanes, gates and FTL, with time, fuel and toll, flown by one autopilot | `Systems/TravelCourse`, `UnitySpaceApp.Course.cpp`, `UnitySpaceApp.SystemMap.cpp` | M |

@@ -28,6 +28,8 @@ public:
 
 	/// <summary>Why the hull flown cannot cruise now, or empty.</summary>
 	cs::String SystemCruiseBlocker();
+	/// <summary>What <paramref name="km"/> of cruise takes out of the tanks, for a toast or the readout, or that it is too far (US-T1210).</summary>
+	static cs::String CruiseBurnText(const cs::Ref<Core::Ship>& ship, double km);
 
 	/// <summary>US-T197: the one speed regime of the hull flown (Core::DriveRegime): ordinary flight, the cruise drive
 	/// spooling or engaged, riding a lane, or between the stars. The lane and FTL code reads the same answer.</summary>

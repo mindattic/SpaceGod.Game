@@ -191,7 +191,7 @@ sold with it, its captain is paid off and its insurance ends.
 
 - Reaction mass is water or hydrocarbons, with He-3 at 0.0005 t per tonne. Refuel at a port's market or repair tab.
 - A tanker can be called: 40,000 cr plus 94.5 cr per tonne. AI tops up below 97%; lane rides burn none.
-- At the helm, flight and the cruise drive burn no reaction mass. FTL jumps and the autopilot's run out do.
+- At the helm the cruise drive, FTL jumps and the autopilot's run out burn reaction mass. Flying by hand burns next to none.
 - Repair (`Combat/PortRepairs.cpp`, US-T266): hull costs 6,000 t of alloys and 400 t of electronics per km of hull;
   a mount 60 + 20 t per km (at least 0.5); shields 4 per km (at least 0.1); a missile 1.5 t of munitions, a round 0.05.
   Priced at the port's market, plus tax and yard labour.
@@ -321,7 +321,7 @@ A freighter's grid is 6 cells wide with rows for each pod.
 - Sources: production, trade margins, contracts, bounties, salvage, mining, property income.
 - Sinks: port tax, wages, tolls, upkeep, repairs, fuel, insurance, fines, hull purchases, raids.
 - A freighter costs 43 times the Freighter captain's starting purse.
-- At the helm the cruise drive crosses a system in under a minute and burns nothing. AI haulers take days (chapter 6).
+- At the helm the cruise drive crosses a system in minutes and burns reaction mass (chapter 6). AI haulers take days.
 
 ## Gaps
 

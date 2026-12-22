@@ -276,7 +276,7 @@ Source: `Combat/FlightDecks.cpp` (`Capturing`, `Guidance`), `SpaceGod/UnitySpace
 
 | Drive | Figures |
 |---|---|
-| Cruise (in system) | 300 to 3e8 km/s, rise 1 s, clearance 1.5 s; spool 2.5 s (fighter) to 8 s (carrier) |
+| Cruise (in system) | 300 km/s to the hull's top (50 to 400 c, US-T1210), rise 1 s, clearance 1.5 s; spool 2.5 s (fighter) to 8 s (carrier) |
 | Hyperlane | Strafe 750 km/s, response 0.3 s; keys `1`, `2`-`9`, `Y` back into lane |
 | FTL | Align within 3 deg, hold within 8; capital drive 1 ly/day, 7 ly a jump, 6 h spool, 12 h cool; survey drive 2 ly/day, 9 ly; jump ring 1 ly/day, 5 ly, up to 3000 t, 150,000 cr |
 

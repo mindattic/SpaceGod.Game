@@ -1,7 +1,12 @@
 // US-T127: the in-system cruise drive (see Combat/SystemCruise.h).
 
 #include "Combat/SystemCruise.h"
+#include "Astro.h"
 #include "Combat/PilotFlight.h"
+#include "Economy/Propulsion.h"
+#include "Settings/GameSetting.h"
+#include "Settings/Tuning.h"
+#include "Ships.h"
 
 #include <cmath>
 
@@ -25,11 +30,36 @@ namespace SpaceGod::Core
 		return cs::Math::Max(2.5, cs::Math::Min(8.0, s));
 	}
 
-	bool SystemCruise::Engage(const PilotInput& input, double massKt)
+	const cs::Ref<RangeSetting>& SystemCruise::TopSpeed()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("cruise", "topSpeed", "Cruise drive top speed", 500, 50, 1000, 10, " c",
+			TuningScope::Simulation, "The lightest hull's top speed under the cruise drive, times light's. Heavier hulls are slower.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& SystemCruise::BurnPerAu()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("cruise", "burnPerAu", "Cruise drive burn", 10, 0, 100, 1, " km/s",
+			TuningScope::Simulation, "The reaction mass the cruise drive burns over each AU, as the change of speed it would buy the hull. 0 burns none.");
+		return s;
+	}
+
+	double SystemCruise::TopSpeedFor(double massKt)
+	{
+		return cs::Math::Min(MaxKmS, TopSpeed()->Value * LightKmS * std::pow(1 + cs::Math::Max(0.0, massKt) * 10, -0.3));
+	}
+
+	double SystemCruise::PropellantFor(const cs::Ref<Ship>& ship, double km)
+	{
+		return ship != nullptr && km > 0 ? Propulsion::PropellantFor(ship, BurnPerAu()->Value * km / Astro::AuKm) : 0;
+	}
+
+	bool SystemCruise::Engage(const PilotInput& input, double massKt, double ladenKt)
 	{
 		if (!input.Piloted || Active()) return false;
 		Phase = SystemCruisePhase::Spooling;
 		SpoolS = SpoolLeftS = SpoolSecondsFor(massKt);
+		TopKmS = TopSpeedFor(ladenKt);
 		SpeedKmS = 0;
 		return true;
 	}
@@ -41,9 +71,9 @@ namespace SpaceGod::Core
 		SpeedKmS = 0;
 	}
 
-	double SystemCruise::SpeedLimit(double toDropKm, double clearanceKm)
+	double SystemCruise::SpeedLimit(double toDropKm, double clearanceKm) const
 	{
-		double v = MaxKmS;
+		double v = TopKmS;
 		if (toDropKm < cs::Double::PositiveInfinity) v = cs::Math::Min(v, toDropKm / ApproachS);
 		if (clearanceKm < cs::Double::PositiveInfinity) v = cs::Math::Min(v, cs::Math::Max(0.0, clearanceKm) / ClearanceS);
 		return cs::Math::Max(MinKmS, v);
