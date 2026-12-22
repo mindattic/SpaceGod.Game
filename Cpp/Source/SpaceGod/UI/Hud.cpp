@@ -905,6 +905,7 @@ namespace SpaceGod::UI
 
 		DrawTargetMarker(app->Hovered, false);
 		DrawTargetMarker(app->Selected, true);
+		DrawGroupMarkers(); // US-T1218
 		DrawOpportunityMarkers();
 		DrawBioMassMarkers(); // US-T125
 		DrawHarvest(); // US-T146

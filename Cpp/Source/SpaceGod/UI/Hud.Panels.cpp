@@ -1222,6 +1222,11 @@ namespace SpaceGod::UI
 		// US-T256: the locked hull's card is its own drawer (US-T440), under this one; this card takes what the edge leaves.
 		auto t = app->Selected;
 		if (t.IsNone()) return;
+		if (auto group = app->SelectedShips(); group.Count() > 1) // US-T1218
+		{
+			DrawGroup(group);
+			return;
+		}
 		// US-T239: a new selection opens on its overview (unless sg.ScanView has just asked for a tab).
 		if (scanFor != t)
 		{

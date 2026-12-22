@@ -273,6 +273,13 @@ private:
 
 	void DrawSelection();
 
+	/// <summary>US-T1218: the selection's card for several ships: each by name, class and side, a click picking one.</summary>
+	void DrawGroup(const cs::List<cs::Ref<Core::Ship>>& ships);
+	Vector2 groupScroll;
+
+	/// <summary>US-T1218: the brackets round every ship of the group, and the box while it is dragged.</summary>
+	void DrawGroupMarkers();
+
 	/// US-T256 (Hud.Target.cpp): the hull the controls held have locked -- name, class, flag and stance, range and closing
 	/// speed, hull, each shield emitter's patch, gun heat, its subsystems by kind and the weak point the guns go for, with the
 	/// key that picks another. BottomRight over the sensors, sized to what the column has free; taken before the selection

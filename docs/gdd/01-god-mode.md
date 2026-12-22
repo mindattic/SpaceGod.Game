@@ -99,7 +99,9 @@ Status: built.
 
 The player clicks one thing and reads about it, acts on it, or takes it over.
 
-- One thing is selected at a time (`Selected`, a single `Target`). There is no multi-select.
+- A click selects one thing. `Shift`+click adds a ship to the selection or takes it out, and the left button dragged
+  across the view boxes ships (at most 60 at once, US-T1218). Each is bracketed; the selection card lists them by name,
+  class and side, and a click on one picks it alone (`SpaceGod/UnitySpaceApp.Orders.cpp`, `UI/Hud.Group.cpp`).
 - The selection card (`SpaceGod/UI/Hud.Panels.cpp`) has tabs, and the buttons `Focus`, `Deselect`, `Fly this`,
   `Inhabit` and `Ride along`.
 - The navigator lists star systems (click to travel), jump gates and construction. The top bar has time controls,
@@ -260,7 +262,6 @@ Status: built.
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
 | God orders to ships and fleets | Select an owned or influenced ship, then order move, attack, defend, follow or hold by click; gated by Influence | `Target` actions in `SpaceGod/UnitySpaceApp.cpp`; orders beside `StandingOrders` and `SquadOrders`; new session command | L |
-| Multi-select | Box or Shift click several ships; the card lists them and orders apply to all | `Selected` in `UnitySpaceApp.h`; `SpaceGod/UI/Hud.Panels.cpp` | M |
 | Player-facing battle staging | Pick hulls, sides and places, start and replay a fight, not only spawn beside the camera | New screen over `UnitySpaceApp.Spawn.cpp`; `War` battle start | M |
 | Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |
 | Possessed view leaks | Filter weapon fire, wrecks, craft, mechs and satellites by the seat's contacts | `SpaceGod/Views/BattleFx.cpp`, `FighterViews.cpp`, `MechView.cpp` | M |

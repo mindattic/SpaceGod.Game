@@ -100,7 +100,16 @@ namespace SpaceGod::Input
 			}
 		}
 
-		if (mouse.leftButton.wasPressedThisFrame) pressPosition = MousePosition;
+		if (mouse.leftButton.wasPressedThisFrame)
+		{
+			pressPosition = MousePosition;
+			pressOnView = !pointerOverUi;
+		}
+		// US-T1218: the left button dragged from the view draws a box round ships.
+		SelectMore = kb[Key::LeftShift].isPressed || kb[Key::RightShift].isPressed;
+		BoxFrom = pressPosition;
+		BoxSelected = BoxSelecting && mouse.leftButton.wasReleasedThisFrame;
+		BoxSelecting = pressOnView && mouse.leftButton.isPressed && (BoxSelecting || (MousePosition - pressPosition).sqrMagnitude() >= 144);
 		if (mouse.leftButton.wasReleasedThisFrame && !pointerOverUi && (MousePosition - pressPosition).sqrMagnitude() < 36)
 		{
 			SelectClicked = true;

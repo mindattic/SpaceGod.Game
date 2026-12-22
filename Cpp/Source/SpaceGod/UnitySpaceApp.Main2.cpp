@@ -2311,7 +2311,14 @@ namespace SpaceGod
 	{
 		// The fire trigger shares the left button; a locked, centred cursor while piloting would
 		// otherwise register every release as an in-place click and reselect something underfoot.
-		if (!Input.SelectClicked || Travel->Active || AtControls()) return;
+		if (Travel->Active || AtControls()) return;
+		if (Input.BoxSelected) SelectInBox(Input.SelectMore); // US-T1218
+		if (!Input.SelectClicked) return;
+		if (Input.SelectMore && Hovered.IsShip())
+		{
+			ToggleInSelection(Hovered.Ship);
+			return;
+		}
 		Select(Hovered);
 		if (Input.SelectDoubleClicked && !Hovered.IsNone()) SpaceCamera->FocusOn(Hovered);
 	}

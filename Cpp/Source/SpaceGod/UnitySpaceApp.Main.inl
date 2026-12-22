@@ -50,6 +50,20 @@ public:
 	Input::InputState Input;
 
 	Target Selected = Target::None();
+
+	/// <summary>US-T1218: the ships picked together (Shift+click, or a box dragged round them); empty while one thing or none
+	/// is. <see cref="Selected"/> is one of them, the one the camera and the seats' commands take.</summary>
+	cs::List<cs::Ref<Core::Ship>> GroupPicked;
+
+	/// <summary>US-T1218: the ships selected, still flying: the group's, or the one selected ship, or none.</summary>
+	cs::List<cs::Ref<Core::Ship>> SelectedShips() const;
+
+	/// <summary>US-T1218: adds <paramref name="ship"/> to the ships selected, or takes it out if it is one of them.</summary>
+	void ToggleInSelection(const cs::Ref<Core::Ship>& ship);
+
+	/// <summary>US-T1218: selects every ship drawn inside the box dragged across the view (at most <see cref="MaxGroup"/>).</summary>
+	void SelectInBox(bool add);
+	static constexpr int MaxGroup = 60;
 	Target Hovered = Target::None();
 
 	/// <summary>The ship under direct player control, if any (ship-only, or <see cref="Target.None"/>).</summary>

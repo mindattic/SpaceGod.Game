@@ -675,7 +675,13 @@ namespace SpaceGod
 
 	void UnitySpaceApp::DropLostTargets()
 	{
-		if (Selected.IsShip() && Selected.Ship->Destroyed) Select(Target::None());
+		if (Selected.IsShip() && Selected.Ship->Destroyed)
+		{
+			// US-T1218: the rest of a group stay selected.
+			auto rest = SelectedShips();
+			Select(rest.Count() > 0 ? Target::OfShip(rest[0]) : Target::None());
+			if (rest.Count() > 1) GroupPicked = rest;
+		}
 		if (Hovered.IsShip() && Hovered.Ship->Destroyed) Hovered = Target::None();
 		if (IsPiloting() && Piloted.Ship->Destroyed) ReturnToCommand(cs::String("destroyed")); // US-T904: the ghost leaves the wreck for the god's eye
 		else if (IsPiloting() && World()->PilotedShip != Piloted.Ship) LoseHelm();
@@ -1026,6 +1032,7 @@ namespace SpaceGod
 			return;
 		}
 		Selected = target;
+		GroupPicked.Clear(); // US-T1218
 	}
 
 	void UnitySpaceApp::FocusSelected()

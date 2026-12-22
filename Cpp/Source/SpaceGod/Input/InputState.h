@@ -332,6 +332,7 @@ namespace SpaceGod::Input
 		Vector2 lastClickPosition;
 		bool rightDragged = false;
 		Vector2 rightPressPosition;
+		bool pressOnView = false; // US-T1218: the left button went down on the view, not on a panel
 		/// US-T97: when Shift+Backspace went down (-1 while it is not held) and whether this press has armed already.
 		float selfDestructDownAt = -1.0f;
 		bool selfDestructArmed = false;
@@ -360,6 +361,12 @@ namespace SpaceGod::Input
 	public:
 		/// <summary>True on the frame the right button was released without dragging (a "right click").</summary>
 		bool RightClicked = false;
+
+		/// <summary>US-T1218: Shift was down for this frame's click or box: it adds to what is selected. The left button is being
+		/// dragged across the view (a box, from <see cref="BoxFrom"/> to the pointer), and the frame that box was let go.
+		/// Of this machine's own view: never a pilot's input, so co-op does not carry them.</summary>
+		bool SelectMore = false, BoxSelecting = false, BoxSelected = false;
+		Vector2 BoxFrom;
 
 		/// <summary>Reads this frame's input; with <paramref name="suspended"/> (another screen has the
 		/// keyboard and mouse, such as the model viewer) everything reads as idle instead.</summary>
