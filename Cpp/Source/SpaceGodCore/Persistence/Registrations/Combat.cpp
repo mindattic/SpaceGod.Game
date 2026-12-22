@@ -30,6 +30,7 @@
 #include "Combat/PilotFlight.h"
 #include "Combat/Pursuit.h"
 #include "Combat/SquadOrders.h" // US-T140: War.Squads
+#include "Combat/GodOrders.h" // US-T1217: War.Directives
 #include "Combat/RaidDistress.h" // US-T194: War.Distress
 #include "Combat/TacticalWriteBack.h" // US-T809: War.WriteBack
 #include "Combat/PilotCareer.h" // US-T812: War.Career
@@ -152,6 +153,7 @@ namespace SpaceGod::Core
 	SG_ENUM(MountType, "Unity.SpaceGod.Core.MountType")
 
 	SG_ENUM(OrderKind, "Unity.SpaceGod.Core.OrderKind")
+	SG_ENUM(GodOrderKind, "SpaceGod.Core.GodOrderKind") // US-T1217
 
 	SG_ENUM(PhaserTuning, "Unity.SpaceGod.Core.PhaserTuning")
 
@@ -399,6 +401,7 @@ namespace SpaceGod::Core
 		SG_F(nextPodSweepJd), SG_F(pilotNotices), SG_F(pulseReady), SG_F(raidersRaised), SG_F(retreating), SG_F(rng),
 		SG_F(siegeDays), SG_F(warStartJd), SG_F(world),
 		SG_OPT(Squads), // US-T140: bands closing on marks and those stood down, absent from older saves
+		SG_OPT(Directives), // US-T1217: the god's orders to ships, absent from older saves
 		SG_OPT(Distress), // US-T194: distress calls and the patrols answering them, absent from older saves
 		SG_OPT(WriteBack), // US-T809: the fights the player flew in, absent from older saves
 		SG_OPT(Career)) // US-T812: the pilot's career and missions, absent from older saves

@@ -4,7 +4,9 @@
 
 #include "UnitySpaceApp.h"
 #include "Combat/Battle.h"
+#include "Combat/GodOrders.h"
 #include "Ships.h"
+#include "World.h"
 
 namespace SpaceGod::UI
 {
@@ -12,8 +14,9 @@ namespace SpaceGod::UI
 	{
 		constexpr float w = 410, rowH = 21;
 		float listH = ships.Count() * rowH;
-		float shownH = Mathf::Min(listH, Mathf::Max(rowH * 2, PlaceRoom() - 100));
-		auto r = Place(w, 60 + shownH + 38);
+		float ordersH = app->AtControls() ? 0.0f : OrdersH; // US-T1217
+		float shownH = Mathf::Min(listH, Mathf::Max(rowH * 2, PlaceRoom() - 100 - ordersH));
+		auto r = Place(w, 60 + shownH + 38 + ordersH);
 		auto old = GUI::contentColor;
 		GUI::contentColor = Accent;
 		GUI::Label(Rect(r.x + 14, r.y + 8, w - 28, 24), cs::Cat(ships.Count(), " ships selected"), title);
@@ -36,10 +39,48 @@ namespace SpaceGod::UI
 			GUI::contentColor = old;
 		}
 		GUI::EndScrollView();
+		if (ordersH > 0) DrawOrders(Rect(r.x + 14, r.yMax() - 36 - ordersH, w - 28, ordersH), ships);
 
 		if (GUI::Button(Rect(r.x + 14, r.yMax() - 32, 150, 24), "Focus  [F]", buttonActive)) app->FocusSelected();
 		if (GUI::Button(Rect(r.x + 172, r.yMax() - 32, 150, 24), "Deselect  [Esc]", button)) app->Select(Target::None());
 		if (only != nullptr) app->Select(Target::OfShip(only));
+	}
+
+	void Hud::DrawOrders(Rect r, const cs::List<cs::Ref<Core::Ship>>& ships)
+	{
+		using Core::GodOrderKind;
+		if (ships.Count() == 0) return;
+		auto world = app->World();
+		cs::String why;
+		bool may = false;
+		cs::Ref<Core::GodOrder> held;
+		for (const auto& s : ships)
+		{
+			cs::String w;
+			if (Core::GodOrders::May(world, s, w)) may = true;
+			else if (why.empty()) why = w;
+			if (held == nullptr) held = Core::GodOrders::Of(world, s);
+		}
+		auto old = GUI::contentColor;
+		GUI::contentColor = Dim;
+		cs::String line = !may ? cs::Cat("No orders: ", why)
+			: app->ArmedOrder >= 0 ? cs::Cat(Core::ToString(static_cast<GodOrderKind>(app->ArmedOrder)), ": click a ship or a world")
+			: held != nullptr ? cs::Cat("Your order: ", Core::GodOrders::Describe(world, held))
+			: cs::String("Orders  ·  right-click a ship or a world to send them there");
+		GUI::Label(Rect(r.x, r.y, r.width, 18), line, small);
+		GUI::contentColor = old;
+		if (!may) return;
+		constexpr int n = 6;
+		float bw = r.width / n;
+		for (int i = 0; i < n; i++)
+		{
+			auto kind = static_cast<GodOrderKind>(i);
+			bool now = kind == GodOrderKind::Hold || kind == GodOrderKind::Release;
+			if (kind == GodOrderKind::Release && held == nullptr) continue;
+			if (!GUI::Button(Rect(r.x + i * bw, r.y + 20, bw - 3, 22), Core::ToString(kind), app->ArmedOrder == i ? buttonActive : button)) continue;
+			if (now) app->OrderSelected(i, Target::None());
+			else app->ArmedOrder = app->ArmedOrder == i ? -1 : i;
+		}
 	}
 
 	void Hud::DrawGroupMarkers()

@@ -216,9 +216,19 @@ Status: built for societies. Direct powers: Not built.
 - Ships the player owns take standing orders from the fleet board (`F10`, `SpaceGod/UI/Hud.Boards.cpp`): Hold, Trade
   route, Mining, Escort, Patrol, Free trade.
 - In a battle, orders are given only from inside a seat (helm abilities, wing comms, boarding panel; chapter 03).
-- Orders from the god view to a selected ship or fleet (move, attack, defend): Not built.
+- Orders from the god view (US-T1217, `SpaceGodCore/Combat/GodOrders.h`): the selection card has Move, Attack, Defend,
+  Follow, Hold and Release for the ships selected. A button waits for a click on a ship or a world. A right click gives
+  the order it means at once: attack an enemy ship or port, follow another ship, go to a world.
+  - An order is a group's: an escort's goes to its leader. It lasts until its mark is gone, its port has fallen, or
+    Release. Ships still fly their own schedules, so one in port sets out within the hour, one in a lane at the end of
+    it, and one in a fight when the fight is over. `Hold` for a ship under way means at the place it is bound for.
+  - The player's own ships always obey. Others need the Influence of their hull (1.6; `gameplay.freePossession` lifts
+    this), and only 2 groups per Influence level can be under orders at once (`orders.groupsPerLevel`).
+  - Refused, with the reason: a hull in a pilot's hands, one bound for another star, colony ships, a works' tugs and
+    tenders, attack or defence by a hull that is no warship, an attack on somebody it is not at war with.
+  - Orders are saved, and in co-op they go through the `godorder` session command.
 
-Status: partly built.
+Status: built.
 
 ## 1.9 Spawning and staging
 
@@ -261,7 +271,6 @@ Status: built.
 
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
-| God orders to ships and fleets | Select an owned or influenced ship, then order move, attack, defend, follow or hold by click; gated by Influence | `Target` actions in `SpaceGod/UnitySpaceApp.cpp`; orders beside `StandingOrders` and `SquadOrders`; new session command | L |
 | Player-facing battle staging | Pick hulls, sides and places, start and replay a fight, not only spawn beside the camera | New screen over `UnitySpaceApp.Spawn.cpp`; `War` battle start | M |
 | Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |
 | Possessed view leaks | Filter weapon fire, wrecks, craft, mechs and satellites by the seat's contacts | `SpaceGod/Views/BattleFx.cpp`, `FighterViews.cpp`, `MechView.cpp` | M |

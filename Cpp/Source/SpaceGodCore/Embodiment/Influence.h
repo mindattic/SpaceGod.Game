@@ -96,6 +96,9 @@ namespace SpaceGod::Core
 		/// </summary>
 		static int Needed(const cs::Ref<World>& world, const cs::Ref<IEmbodiable>& seat, cs::String& why);
 
+		/// <summary>The same for a hull itself, whoever sits in it: what commanding it from the god view asks for (US-T1217).</summary>
+		static int NeededForShip(const cs::Ref<World>& world, const cs::Ref<Ship>& ship, cs::String& why);
+
 		SG_SERIALIZABLE(SpaceGodInfluence);
 	};
 }

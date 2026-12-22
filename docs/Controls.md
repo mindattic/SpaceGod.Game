@@ -91,6 +91,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Select, focus | Left-click, double-click | command | - |
 | Add a ship to the selection, or take it out | Shift+left-click | command | - |
 | Select the ships in a box | Drag the left button | command | - |
+| Order the selected ships (attack an enemy, follow a ship, go to a world) | Right-click it | command | - |
 | Focus selection | F | command | - |
 | System view | Home, Backspace | command | - |
 | Planets (twice to focus) | 1-9, 0 | command | - |

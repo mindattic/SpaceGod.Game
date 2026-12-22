@@ -1033,6 +1033,7 @@ namespace SpaceGod
 		}
 		Selected = target;
 		GroupPicked.Clear(); // US-T1218
+		ArmedOrder = -1; // US-T1217
 	}
 
 	void UnitySpaceApp::FocusSelected()

@@ -30,6 +30,7 @@ namespace SpaceGod::Core
 	class Hyperlanes;
 	class BuildPlan;
 	class SquadOrders;
+	class GodOrders; // US-T1217
 	class RaidDistress; // US-T194
 	class TacticalWriteBack; // US-T809
 	class PilotCareer; // US-T812
@@ -523,6 +524,9 @@ namespace SpaceGod::Core
 
 		/// <summary>The squads' book (US-T140): bands closing on marks, and those stood down. Null until first used (older saves).</summary>
 		cs::Ref<SquadOrders> Squads;
+
+		/// <summary>The god's orders to ships (US-T1217, <see cref="GodOrders"/>). Null until the first is given (older saves).</summary>
+		cs::Ref<GodOrders> Directives;
 
 		/// <summary>The distress calls of the fights under way (US-T194): freighters set upon by raiders, and the patrols
 		/// answering them. Null until the first call (older saves).</summary>

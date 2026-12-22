@@ -1291,7 +1291,8 @@ namespace SpaceGod::UI
 		// US-T272: the Encyclopedia's keywords, a wrapped row of links over the buttons.
 		cs::List<Rect> linkRects = ScanLinkRects(w - 28);
 		float linksH = linkRects.Count() == 0 ? 0.0f : linkRects[linkRects.Count() - 1].yMax() + 8;
-		float maxLinesH = Mathf::Max(19.0f * 2, PlaceRoom() - (64 + 30 + tabsH + linksH)); // US-T440: what its edge leaves it
+		float ordersH = t.IsShip() && !app->AtControls() ? OrdersH : 0.0f; // US-T1217
+		float maxLinesH = Mathf::Max(19.0f * 2, PlaceRoom() - (64 + 30 + tabsH + linksH + ordersH)); // US-T440: what its edge leaves it
 		bool scrolls = linesH > maxLinesH;
 		if (scrolls)
 		{
@@ -1299,7 +1300,7 @@ namespace SpaceGod::UI
 			for (const auto& l : lines) linesH += rowHeight(l, w - 162);
 		}
 		float shownH = scrolls ? maxLinesH : linesH;
-		float h = 64 + tabsH + shownH + 30 + linksH;
+		float h = 64 + tabsH + shownH + 30 + linksH + ordersH;
 		auto r = Place(w, h); // US-T440: the selection's drawer, up the right edge over the target card
 		auto old = GUI::contentColor;
 		GUI::contentColor = headingColor;
@@ -1364,6 +1365,7 @@ namespace SpaceGod::UI
 		GUI::contentColor = old;
 
 		// US-T272: each keyword opens its Encyclopedia article (the first is the thing itself, where it has one).
+		if (ordersH > 0) DrawOrders(Rect(r.x + 14, r.yMax() - 34 - linksH - ordersH, w - 28, ordersH), app->SelectedShips());
 		float linksY = r.yMax() - 32 - linksH + 2;
 		for (int i = 0; i < linkRects.Count() && i < scanLinks.Count(); i++)
 		{

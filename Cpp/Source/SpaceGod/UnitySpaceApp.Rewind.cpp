@@ -698,6 +698,7 @@ namespace SpaceGod
 			if (ship != nullptr && to != nullptr) StartCrewCourse(ship, to, a.at(1) == "1");
 		}
 		else if (verb == "tanker") CallTanker();
+		else if (verb == "godorder") RunGodOrder(args); // US-T1217
 		else if (verb == "civ")
 		{
 			bool sent = false;

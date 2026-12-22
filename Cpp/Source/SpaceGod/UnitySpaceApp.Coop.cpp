@@ -1302,6 +1302,7 @@ namespace SpaceGod
 			if (ship != nullptr && to != nullptr) StartCrewCourse(ship, to, a.at(1) == "1");
 		}
 		else if (verb == "tanker") CallTanker();
+		else if (verb == "godorder") RunGodOrder(args); // US-T1217
 		else if (verb == "mech") CoopDeployMech(peer, seat, Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1))); // US-T270: Shift+N
 		else if (verb == "flylaunch") CoopLaunchFighter(peer, seat, Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1)),
 			DVec3(Wire::ParseD(a.at(2)), Wire::ParseD(a.at(3)), Wire::ParseD(a.at(4)))); // US-T1135: "Fly this" from the god view

@@ -2313,7 +2313,7 @@ namespace SpaceGod
 		// otherwise register every release as an in-place click and reselect something underfoot.
 		if (Travel->Active || AtControls()) return;
 		if (Input.BoxSelected) SelectInBox(Input.SelectMore); // US-T1218
-		if (!Input.SelectClicked) return;
+		if (HandleOrderClicks() || !Input.SelectClicked) return; // US-T1217
 		if (Input.SelectMore && Hovered.IsShip())
 		{
 			ToggleInSelection(Hovered.Ship);

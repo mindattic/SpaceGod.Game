@@ -277,6 +277,10 @@ private:
 	void DrawGroup(const cs::List<cs::Ref<Core::Ship>>& ships);
 	Vector2 groupScroll;
 
+	/// <summary>US-T1217: the order buttons for the ships selected (or why they take none), one row of a card.</summary>
+	void DrawOrders(Rect r, const cs::List<cs::Ref<Core::Ship>>& ships);
+	static constexpr float OrdersH = 50;
+
 	/// <summary>US-T1218: the brackets round every ship of the group, and the box while it is dragged.</summary>
 	void DrawGroupMarkers();
 

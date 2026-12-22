@@ -190,6 +190,13 @@ namespace SpaceGod::Core
 		return cs::Math::Min(need, MaxLevel);
 	}
 
+	int SpaceGodInfluence::NeededForShip(const cs::Ref<World>& world, const cs::Ref<Ship>& ship, cs::String& why)
+	{
+		int need = HullTier(ship, why);
+		Epic(world, ship, need, why);
+		return cs::Math::Min(need, MaxLevel);
+	}
+
 	// ================================================================ ObjectGraph registration (docs/PERSISTENCE.md)
 
 	SG_SERIALIZE(SpaceGodInfluence, "SpaceGod.Core.SpaceGodInfluence",

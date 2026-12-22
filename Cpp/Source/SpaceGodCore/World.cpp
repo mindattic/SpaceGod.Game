@@ -28,6 +28,7 @@
 #include "Economy/Economy.h"
 #include "Economy/Escorts.h"
 #include "Economy/Goods.h"
+#include "Combat/GodOrders.h"
 #include "Economy/Holdings.h"
 #include "Economy/Industry.h"
 #include "Economy/LocalTraffic.h"
@@ -574,6 +575,7 @@ namespace SpaceGod::Core
 		// The player's captains keep their own time in port (mining a claim, waiting on a charge).
 		fleet->Dwell = [this, war](cs::Ref<Ship> ship, double normal)
 		{
+			if (auto ordered = GodOrders::Dwell(shared_from_this(), ship)) return *ordered; // US-T1217
 			return Holdings->Owns(ship) ? Holdings->Dwell(ship, normal)
 				: ship->Role == ShipRole::Tender ? LaneUpkeep->Dwell(ship)
 				: ship->Role == ShipRole::Tug || ship->Role == ShipRole::Hauler ? normal : war->Dwell(ship, normal);
@@ -624,6 +626,8 @@ namespace SpaceGod::Core
 				int ordered = VoyageOrders(ship, here, when);
 				if (ordered >= 0) return ordered;
 			}
+			// The god's own word to it (US-T1217), over its trade, its captain's orders and its navy's.
+			if (int told = GodOrders::ChooseNext(shared_from_this(), ship, here, when); told >= 0) return told;
 			// A colony ship's hull flies its voyage: to the site, or home with colonists it could not land (U.SPC-T524).
 			if (ship->Role == ShipRole::Colonist)
 			{

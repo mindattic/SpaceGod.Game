@@ -64,6 +64,20 @@ public:
 	/// <summary>US-T1218: selects every ship drawn inside the box dragged across the view (at most <see cref="MaxGroup"/>).</summary>
 	void SelectInBox(bool add);
 	static constexpr int MaxGroup = 60;
+
+	/// <summary>US-T1217: the order button pressed and waiting for a click on what it is about (a Core::GodOrderKind); -1 none.</summary>
+	int ArmedOrder = -1;
+
+	/// <summary>US-T1217: gives the ships selected an order about <paramref name="at"/> (a body or a ship; nothing for hold and
+	/// release), through the session command stream.</summary>
+	void OrderSelected(int kind, const Target& at);
+
+	/// <summary>US-T1217: a right click on something gives the ships selected the order it means; the click after an armed order
+	/// button gives that one. True when it took this frame's click.</summary>
+	bool HandleOrderClicks();
+
+	/// <summary>US-T1217: the session command behind them, on every peer: "kind body-or-ship ship,ship,...".</summary>
+	void RunGodOrder(const cs::String& args);
 	Target Hovered = Target::None();
 
 	/// <summary>The ship under direct player control, if any (ship-only, or <see cref="Target.None"/>).</summary>

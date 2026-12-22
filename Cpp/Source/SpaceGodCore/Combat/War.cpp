@@ -38,6 +38,7 @@
 #include "Combat/RaidDoctrine.h"
 #include "Combat/Salvage.h"
 #include "Combat/SquadOrders.h" // US-T140
+#include "Combat/GodOrders.h" // US-T1217
 #include "Combat/RaidDistress.h" // US-T194
 #include "Combat/TacticalWriteBack.h" // US-T809
 #include "Embodiment/ShipHelm.h" // US-T140: ShipHelm::FrameOf, where a mark is
@@ -215,6 +216,7 @@ namespace SpaceGod::Core
 		Interdictions(jd);
 		GateAmbushes(jd);
 		if (Squads != nullptr) SquadOrders::Advance(world, jd); // US-T140: bands closing on their marks (none in the Bench)
+		if (Directives != nullptr) GodOrders::Advance(world, jd); // US-T1217: the god's orders (none in the Bench)
 		RaidDistress::Advance(world, jd); // US-T194: freighters set upon by raiders call for help, patrols answer
 		if (jd >= nextPodSweepJd)
 		{
@@ -1243,7 +1245,7 @@ namespace SpaceGod::Core
 			return nullptr;
 		}
 		Battles.Add(b);
-		world->Log(jd, cs::Cat(b->Name, ": ", raiders[0]->Faction->Name, " raiders (", raiders[0]->Name, ") fall on the ", mark->Name), WorldEventKind::Battle, Shown(b));
+		world->Log(jd, cs::Cat(b->Name, ": ", raiders[0]->Faction->Name, raiders[0]->Faction->IsPirate ? " raiders (" : " warships (", raiders[0]->Name, ") fall on the ", mark->Name), WorldEventKind::Battle, Shown(b));
 		BumpDanger(body, 1);
 		Started(b);
 		return b;
@@ -2214,6 +2216,7 @@ namespace SpaceGod::Core
 			if (s->Leader == dead && s != heir) s->Leader = heir;
 		cs::Ref<GroupOrder> o;
 		if (Orders.TryGetValue(dead, o)) Orders[heir] = o;
+		if (auto word = GodOrders::Of(world, dead)) word->Ship = heir; // US-T1217
 		// The objective its polity's command gave the group goes on under the heir (U.SPC-T423).
 		if (world->Polities != nullptr) world->Polities->Command->OnSuccession(dead, heir);
 		cs::Ref<GroupOrder> prior;
