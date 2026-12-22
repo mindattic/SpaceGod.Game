@@ -84,7 +84,10 @@ aimSensitivity, invertAim, invertMove, swapSticks, triggerDeadZone, vibration, p
 ### Joystick and HOTAS
 
 `Input/Joystick.h` (US-T825). Up to 8 axes mapped to Pitch, Yaw, Roll, StrafeX, StrafeY and Throttle, each with source,
-invert, inner and outer dead zones and exponent. **Joystick buttons cannot be bound.** Status: partly built.
+invert, inner and outer dead zones and exponent. Up to 128 buttons and 4 hats a stick can be bound in any slot with any
+trigger mode, like a key; a hat is four inputs, and a diagonal is two of them at once. Each binding belongs to the stick it
+was pressed on, so button 1 of the stick and button 1 of the throttle are different (`Input/JoystickButtons.h`, US-T1223).
+Two sticks of the same model count as one. Status: built.
 
 ### Rebinding
 
@@ -295,7 +298,6 @@ No photo mode. No localisation: all text is English literals in code. No loading
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Joystick buttons and hats | Read buttons and hats; let them be bound in any slot with trigger modes | `Input/Joystick.h`, `JoystickDevice`, `Input/KeyBindings.cpp` | M |
 | Loading screen and title screen | A screen over start-up, New Game, load and shader warm-up, so no hitch or black frame shows (US-T993) | `Game/`, `Config/DefaultEngine.ini` | M |
 | Localisation | Move UI and help strings to string tables; a language setting | `UI/`, `SpaceGodCore/GameManual.cpp` | L |
 | Photo mode | Free camera with the HUD off, time frozen, FOV, roll, depth of field, a screenshot key that needs no `-capture` | new `UI/PhotoMode`, `Camera/` | M |

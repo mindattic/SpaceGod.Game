@@ -31,7 +31,9 @@ Click a slot (or pick the row with Up / Down, the slot with Left / Right, and pr
 - a key, with Shift / Ctrl / Alt held for a chord (a modifier pressed and let go alone binds the modifier itself);
 - a mouse button: the side buttons (Mouse 4, Mouse 5) and the middle as they are, the left and right only with a modifier held
   (alone they fire, select and look, and press the page's buttons); a wheel step up or down, with modifiers too;
-- a pad button, a trigger (at the pad's own click) or a stick pushed one way (past 60% to be taken; it then counts past 50%).
+- a pad button, a trigger (at the pad's own click) or a stick pushed one way (past 60% to be taken; it then counts past 50%);
+- a joystick's or throttle's button or hat direction (US-T1223). It is taken for that stick alone, so the stick's button 1 and
+  the throttle's button 1 can do different things; with two connected the page names them Joystick 1 and Joystick 2.
 
 Esc cancels; so does waiting 6 s (a pad has no Esc: its B binds). Clear empties the slot (Backspace on the picked slot does it
 from the keys). Under each slot its **trigger mode** steps on a click (M from the keys): **Press**, **Hold**, **Double-tap**,
@@ -69,7 +71,8 @@ The text a profile keeps for an action (`controls.key.<action>` in the Key bindi
 bindings joined by ", ", `None` when every slot is empty. One binding is `[Mode:]input`, the mode one of `Press`, `Hold`,
 `DoubleTap`, `LongPress` (none: the action's own), the input `[Ctrl+][Shift+][Alt+]KeyName` (`T`, `Shift+T`, `NumpadMultiply`),
 `[mods]MouseLeft|MouseRight|MouseMiddle|Mouse4|Mouse5|WheelUp|WheelDown`, `Pad:A|B|X|Y|LB|RB|View|Menu|LS|RS|DPadUp|DPadDown|DPadLeft|DPadRight`,
-`Pad:LT|RT[>NN]` or `Pad:LeftStickUp ... Pad:RightStickRight[>NN]` (`>NN`: past NN%). Examples: `Shift+K, NumpadMultiply`,
+`Pad:LT|RT[>NN]` or `Pad:LeftStickUp ... Pad:RightStickRight[>NN]` (`>NN`: past NN%), `Joy:Button1..128[@VVVVPPPP]` or
+`Joy:Hat1Up ... Joy:Hat4Right[@VVVVPPPP]` (that stick's USB vendor and product; none: any stick). Examples: `Shift+K, NumpadMultiply`,
 `Mouse4, DoubleTap:Pad:A`, `LongPress:Shift+R`. A line from before US-T437 (keys only, no `Pad:`) loads exactly as it did and gains
 the action's default pad binding in a free slot, as the old pad map still worked; once a player clears an action's pad binding,
 `Pad:None` is written to keep it cleared. The double-tap window, the long-press time, a stick's default threshold, the capture

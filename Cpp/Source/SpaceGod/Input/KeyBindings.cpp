@@ -2,6 +2,7 @@
 
 #include "Input/KeyBindings.h"
 #include "Input/Gamepad.h"
+#include "Input/Joystick.h" // US-T1223
 #include "KeyNames.h"
 #include "Settings/SettingsRegistry.h"
 #include "UnityCompat/UnityRuntime.h"
@@ -368,6 +369,12 @@ namespace SpaceGod::Input
 					if (!pad.present) break;
 					r.down = StickValue(pad, b.code) >= (b.thresholdPct > 0 ? b.thresholdPct / 100.0f : KeyBindings::Tuning().StickThreshold);
 					break;
+				case BindSource::JoyButton: // US-T1223
+					fromButton(JoystickDevice::current().Button(b.device, b.code), true);
+					break;
+				case BindSource::JoyHat:
+					fromButton(JoystickDevice::current().Hat(b.device, b.code), true);
+					break;
 				default:
 					break;
 			}
@@ -486,6 +493,15 @@ namespace SpaceGod::Input
 	void KeyBindings::Declare()
 	{
 		static_assert(static_cast<int>(KeyAction::Count) > 0, "no key actions");
+		static_assert(JoyButtons == JoystickDevice::ButtonCount && JoyHats == JoystickDevice::HatCount, "joystick inputs out of step with the device");
+		JoystickName = [](unsigned id) // US-T1223: numbered in the order heard from, once there are two
+		{
+			const auto& sticks = JoystickDevice::current().sticks;
+			if (id != 0 && sticks[1].id != 0)
+				for (int i = 0; i < JoystickDevice::StickCount; i++)
+					if (sticks[i].id == id) return "Joystick " + std::to_string(i + 1);
+			return std::string("Joystick");
+		};
 		for (int i = 0; i < static_cast<int>(KeyAction::Count); i++) Binding(static_cast<KeyAction>(i));
 		KeyNames::SetReader([](const char* action) // US-T1188: Core's role panels name the keys as they are bound now
 		{
@@ -687,6 +703,22 @@ namespace SpaceGod::Input
 					return true;
 				}
 			}
+		}
+		for (const JoystickDevice::Stick& s : JoystickDevice::current().sticks) // US-T1223
+		{
+			if (s.id == 0) continue;
+			for (int i = 0; i < JoystickDevice::ButtonCount; i++)
+				if (s.buttons[i].wasPressedThisFrame)
+				{
+					binding = InputBinding::OfJoyButton(i, s.id);
+					return true;
+				}
+			for (int i = 0; i < JoystickDevice::HatCount * 4; i++)
+				if (s.hats[i].wasPressedThisFrame)
+				{
+					binding = InputBinding::OfJoyHat(i, s.id);
+					return true;
+				}
 		}
 		return false;
 	}

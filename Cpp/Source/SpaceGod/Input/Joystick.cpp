@@ -11,6 +11,55 @@ namespace SpaceGod::Input
 	void JoystickDevice::Clear()
 	{
 		for (float& a : axes) a = 0;
+		ClearButtons();
+	}
+
+	void JoystickDevice::ClearButtons()
+	{
+		for (Stick& s : sticks)
+		{
+			for (ButtonControl& c : s.buttons) c = ButtonControl();
+			for (ButtonControl& c : s.hats) c = ButtonControl();
+		}
+	}
+
+	JoystickDevice::Stick* JoystickDevice::StickOf(unsigned id, bool add)
+	{
+		for (Stick& s : sticks)
+		{
+			if (s.id == id) return &s;
+			if (s.id != 0) continue;
+			if (!add) return nullptr;
+			s.id = id;
+			return &s;
+		}
+		return nullptr;
+	}
+
+	namespace
+	{
+		ButtonControl Either(const ButtonControl& a, const ButtonControl& b)
+		{
+			return ButtonControl{ a.isPressed || b.isPressed, a.wasPressedThisFrame || b.wasPressedThisFrame, a.wasReleasedThisFrame || b.wasReleasedThisFrame };
+		}
+	}
+
+	ButtonControl JoystickDevice::Button(unsigned id, int button)
+	{
+		ButtonControl c;
+		if (button >= 0 && button < ButtonCount)
+			for (const Stick& s : sticks)
+				if (s.id != 0 && (id == 0 || s.id == id)) c = Either(c, s.buttons[button]);
+		return c;
+	}
+
+	ButtonControl JoystickDevice::Hat(unsigned id, int direction)
+	{
+		ButtonControl c;
+		if (direction >= 0 && direction < HatCount * 4)
+			for (const Stick& s : sticks)
+				if (s.id != 0 && (id == 0 || s.id == id)) c = Either(c, s.hats[direction]);
+		return c;
 	}
 
 	JoystickDevice& JoystickDevice::current()

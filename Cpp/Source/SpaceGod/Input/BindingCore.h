@@ -15,6 +15,8 @@
 //   input, the pad:        Pad:A|B|X|Y|LB|RB|View|Menu|LS|RS|DPadUp|DPadDown|DPadLeft|DPadRight     (buttons)
 //                          Pad:LT|RT[>NN]                      (triggers; >NN: pulled past NN%, else the pad's own click)
 //                          Pad:LeftStickUp|...|RightStickRight[>NN]  (a stick pushed that way past NN%, default 50%)
+//   input, a joystick:     Joy:Button1..128, Joy:Hat1Up|Hat1Down|Hat1Left|Hat1Right ..Hat4 (US-T1223), each with @VVVVPPPP
+//                          after it for one stick alone (its USB vendor and product in hex); none: any stick's
 // An action's slots: the bindings joined by ", " ("Shift+K, NumpadMultiply"), "None" when all are empty. Before
 // US-T437 a profile held keys only and the pad had its own map; such text (no "Pad:" in it) loads as it always did and
 // gains the action's default pad bindings in its free slots, so the pad keeps working; once the player clears an
@@ -268,6 +270,19 @@ namespace SpaceGod::Input
 		return ShownPadPrompts == PadPrompts::PlayStation ? playStation[i] : names[i];
 	}
 
+	/// <summary>US-T1223: how the page names the stick with a USB id when more than one is connected ("Joystick 2"); set by
+	/// KeyBindings::Declare, "Joystick" until then (and in BindingCoreTests).</summary>
+	inline std::string (*JoystickName)(unsigned device) = nullptr;
+
+	/// <summary>US-T1223: a hat's direction, four a hat ("Hat1Up").</summary>
+	inline std::string HatToken(int code)
+	{
+		static const char* const ways[] = { "Up", "Down", "Left", "Right" };
+		return "Hat" + std::to_string(code / 4 + 1) + ways[code % 4];
+	}
+
+	inline constexpr int JoyButtons = 128, JoyHats = 4;
+
 	/// <summary>Modifier flags of a key, mouse button or wheel binding (a pad binding has none).</summary>
 	namespace KeyMods
 	{
@@ -278,7 +293,8 @@ namespace SpaceGod::Input
 
 	/// <summary>What kind of input a binding names. A pad trigger is its own source (pulled past a threshold, or the pad's
 	/// own click); a stick direction too. Codes: a <see cref="Key"/>, a <see cref="MouseButton"/>, the wheel (0 up, 1 down),
-	/// a <see cref="PadButton"/>, a trigger (0 left, 1 right), a <see cref="StickDir"/>.</summary>
+	/// a <see cref="PadButton"/>, a trigger (0 left, 1 right), a <see cref="StickDir"/>, a joystick's button (0 is its button
+	/// 1) and its hats' directions (four a hat: up, down, left, right).</summary>
 	enum class BindSource : int
 	{
 		None,
@@ -288,6 +304,8 @@ namespace SpaceGod::Input
 		PadButton,
 		PadTrigger,
 		PadStick,
+		JoyButton,
+		JoyHat,
 	};
 
 	/// <summary>How a binding turns its input into the action. Auto: the action's own way (a held action is held while the
@@ -378,6 +396,8 @@ namespace SpaceGod::Input
 		/// A pad trigger's or stick's threshold in percent (1..100); 0: the default (a trigger's own click, a stick's
 		/// BindingTuning::StickThreshold).
 		int thresholdPct = 0;
+		/// US-T1223: a joystick input's own stick (USB vendor << 16 | product); 0: any.
+		unsigned device = 0;
 
 		InputBinding() = default;
 		/// A key (an empty slot for Key::None), so a table can write <c>{ Key::W }</c> or <c>InputBinding(Key::T, Shift)</c>.
@@ -394,10 +414,14 @@ namespace SpaceGod::Input
 		static InputBinding OfTrigger(bool right, int pct = 0) { InputBinding r = Make(BindSource::PadTrigger, right ? 1 : 0, 0); r.thresholdPct = pct; return r; }
 		static InputBinding OfStick(StickDir d, int pct = 0) { InputBinding r = Make(BindSource::PadStick, static_cast<int>(d), 0); r.thresholdPct = pct; return r; }
 
+		static InputBinding OfJoyButton(int button, unsigned device = 0) { InputBinding r = Make(BindSource::JoyButton, button, 0); r.device = device; return r; }
+		static InputBinding OfJoyHat(int direction, unsigned device = 0) { InputBinding r = Make(BindSource::JoyHat, direction, 0); r.device = device; return r; }
+
 		InputBinding With(Trigger t) const { InputBinding r = *this; r.trigger = t; return r; }
 
 		bool Empty() const { return source == BindSource::None; }
 		bool IsPad() const { return source == BindSource::PadButton || source == BindSource::PadTrigger || source == BindSource::PadStick; }
+		bool IsJoystick() const { return source == BindSource::JoyButton || source == BindSource::JoyHat; }
 		bool IsMouse() const { return source == BindSource::Mouse || source == BindSource::Wheel; }
 		bool UsesMods() const { return source == BindSource::Key || source == BindSource::Mouse || source == BindSource::Wheel; }
 		/// An analog reading against a threshold (its edges come from the last frame's reading, not the device's).
@@ -408,9 +432,9 @@ namespace SpaceGod::Input
 		bool SameInput(const InputBinding& o) const
 		{
 			if (Empty() || o.Empty()) return Empty() && o.Empty();
-			return source == o.source && code == o.code && (!UsesMods() || mods == o.mods);
+			return source == o.source && code == o.code && (!UsesMods() || mods == o.mods) && (device == o.device || device == 0 || o.device == 0);
 		}
-		bool operator==(const InputBinding& o) const { return SameInput(o) && (Empty() || (trigger == o.trigger && thresholdPct == o.thresholdPct)); }
+		bool operator==(const InputBinding& o) const { return SameInput(o) && (Empty() || (trigger == o.trigger && thresholdPct == o.thresholdPct && device == o.device)); }
 		bool operator!=(const InputBinding& o) const { return !(*this == o); }
 
 		/// <summary>As a profile keeps it: "Shift+T", "Mouse4", "Pad:LeftStickUp", "DoubleTap:Z", "None".</summary>
@@ -427,6 +451,17 @@ namespace SpaceGod::Input
 				if (thresholdPct > 0) s += ">" + std::to_string(thresholdPct);
 				return s;
 			}
+			if (IsJoystick())
+			{
+				s += "Joy:" + (source == BindSource::JoyButton ? "Button" + std::to_string(code + 1) : HatToken(code));
+				if (device != 0)
+				{
+					static const char* const hex = "0123456789ABCDEF";
+					s += "@";
+					for (int shift = 28; shift >= 0; shift -= 4) s += hex[(device >> shift) & 15u];
+				}
+				return s;
+			}
 			s += ModsPrefix(mods);
 			s += InputToken();
 			return s;
@@ -439,6 +474,12 @@ namespace SpaceGod::Input
 			if (Empty()) return "";
 			std::string s;
 			if (IsPad()) s = std::string("Pad ") + PadGlyph();
+			else if (IsJoystick())
+			{
+				static const char* const ways[] = { " up", " down", " left", " right" };
+				s = (JoystickName != nullptr ? JoystickName(device) : std::string("Joystick"))
+					+ (source == BindSource::JoyButton ? " button " + std::to_string(code + 1) : " hat " + std::to_string(code / 4 + 1) + ways[code % 4]);
+			}
 			else if (source == BindSource::Mouse)
 			{
 				static const char* const names[] = { "Mouse left", "Mouse right", "Mouse middle", "Mouse 4", "Mouse 5" };
@@ -520,6 +561,25 @@ namespace SpaceGod::Input
 					}
 					if (!found) return false;
 				}
+			}
+			else if (t.compare(0, 4, "Joy:") == 0)
+			{
+				std::string name = t.substr(4);
+				unsigned stick = 0;
+				size_t at = name.find('@');
+				if (at != std::string::npos)
+				{
+					std::string id = name.substr(at + 1);
+					if (id.size() != 8 || id.find_first_not_of("0123456789ABCDEFabcdef") != std::string::npos) return false;
+					stick = static_cast<unsigned>(std::strtoul(id.c_str(), nullptr, 16));
+					name = name.substr(0, at);
+				}
+				bool found = false;
+				for (int i = 0; i < JoyButtons && !found; i++)
+					if (name == "Button" + std::to_string(i + 1)) { b = OfJoyButton(i, stick); found = true; }
+				for (int i = 0; i < JoyHats * 4 && !found; i++)
+					if (name == HatToken(i)) { b = OfJoyHat(i, stick); found = true; }
+				if (!found) return false;
 			}
 			else
 			{

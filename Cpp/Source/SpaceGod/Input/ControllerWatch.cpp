@@ -3,6 +3,7 @@
 #include "Input/ControllerWatch.h"
 #include "Input/Gamepad.h"
 #include "Input/Joystick.h"
+#include "Input/JoystickButtons.h"
 
 #include "CoreMinimal.h"
 #include "GenericPlatform/GenericPlatformInputDeviceMapper.h"
@@ -67,6 +68,7 @@ namespace SpaceGod::Input
 			sticksWanted = sticks;
 		}
 		if (stickLost && now >= sticksWanted) stickLost = false;
+		if (now != sticks) JoystickButtons::Forget(); // US-T1223
 		sticks = now;
 	}
 

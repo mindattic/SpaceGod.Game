@@ -12,6 +12,7 @@
 // No Unreal headers here: only UnrealInputDevice.cpp touches the engine.
 
 #include "Cs/Cs.h"
+#include "Input/InputDevice.h" // US-T1223: ButtonControl
 
 namespace SpaceGod::Core
 {
@@ -36,7 +37,26 @@ namespace SpaceGod::Input
 		bool present = false;
 		float axes[AxisCount] = {};
 
-		/// <summary>Every axis 0; <see cref="present"/> left as it is.</summary>
+		/// <summary>US-T1223: one stick's or throttle's buttons (0 is its button 1) and hats (four a hat: up, down, left, right),
+		/// known by its USB vendor and product, so a binding finds it again after a restart.</summary>
+		static constexpr int ButtonCount = 128, HatCount = 4, StickCount = 6;
+		struct Stick
+		{
+			unsigned id = 0;
+			ButtonControl buttons[ButtonCount];
+			ButtonControl hats[HatCount * 4];
+		};
+		/// <summary>In the order first heard from; the ones with no id are free.</summary>
+		Stick sticks[StickCount];
+
+		/// <summary>The stick with <paramref name="id"/>, taking a free place for a new one with <paramref name="add"/>; else null.</summary>
+		Stick* StickOf(unsigned id, bool add = false);
+		/// <summary>A binding's input this frame, from its own stick (<paramref name="id"/> 0: any).</summary>
+		ButtonControl Button(unsigned id, int button);
+		ButtonControl Hat(unsigned id, int direction);
+		void ClearButtons();
+
+		/// <summary>Every axis 0 and every button up; <see cref="present"/> left as it is.</summary>
 		void Clear();
 
 		/// <summary>The one joystick (the axes of every connected one read into the same).</summary>

@@ -81,7 +81,7 @@ namespace SpaceGod::Input
 		constexpr int Command = 1, Controls = 2, Both = 3;
 	}
 
-	/// <summary>US-T437: which devices a read listens to (flags).</summary>
+	/// <summary>US-T437: which devices a read listens to (flags). A joystick's buttons (US-T1223) answer with the keyboard's.</summary>
 	namespace BindSources
 	{
 		constexpr int Keyboard = 1, Mouse = 2, Pad = 4, KeyboardMouse = Keyboard | Mouse, All = Keyboard | Mouse | Pad;
@@ -179,7 +179,8 @@ namespace SpaceGod::Input
 		static void BeginCapture(const GamepadDevice& pad);
 		/// <summary>The bindings page listening: an input pressed this frame (a non-modifier key with what is held, or a
 		/// modifier let go of on its own; a mouse button or wheel step, the left and right buttons only with a modifier; a
-		/// pad button, trigger or stick pushed past BindingTuning::CaptureStick). Esc is never taken (it cancels).</summary>
+		/// pad button, trigger or stick pushed past BindingTuning::CaptureStick; a joystick's button or hat, on that stick
+		/// alone). Esc is never taken (it cancels).</summary>
 		static bool Capture(const InputDevice& kb, const GamepadDevice& pad, InputBinding& binding);
 
 		/// <summary>The other actions live where <paramref name="action"/> is that one touch of <paramref name="binding"/>

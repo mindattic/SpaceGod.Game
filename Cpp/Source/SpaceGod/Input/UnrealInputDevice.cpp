@@ -1,6 +1,7 @@
 #include "Input/UnrealInputDevice.h"
 #include "Input/Gamepad.h" // US-T250
 #include "Input/Joystick.h" // US-T838
+#include "Input/JoystickButtons.h" // US-T1223
 #include "Console/GameConsole.h" // US-T622
 #include "UnrealSpace.h"
 
@@ -183,6 +184,7 @@ namespace SpaceGod::Input
 				stick.axes[i] = FMath::Clamp(pc->PlayerInput->GetRawKeyValue(keys[i]), -1.0f, 1.0f);
 				if (stick.axes[i] != 0.0f) stick.present = true;
 			}
+			JoystickButtons::Feed(stick); // US-T1223
 		}
 
 		/// US-T250: the keyboard or the mouse touched this frame (a key or button down, the pointer moved, the wheel).
