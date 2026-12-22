@@ -1,0 +1,246 @@
+---
+layer: design
+status: living
+---
+# 10. Missions and career
+
+What the player is offered to do, what it pays, and what carries them from minute one to hour fifty. Numbers are from
+the code; where a doc differs, the code wins. Core paths are under `Cpp/Source/SpaceGodCore/`, game paths under
+`Cpp/Source/SpaceGod/`.
+
+## 10.1 The reward currencies
+
+| Currency | Earned by | Spent or read by | Code |
+|---|---|---|---|
+| Credits | contracts, opportunities, bounties, harvest protection, trade, salvage, ransom | ships, fittings, trade, charters | `Economy/`, `Law/` |
+| Faction standing | missions (+3), contracts, opportunities, pirate kills | who hires and who lets you dock | `Law/Law.cpp` |
+| Pilot merit | missions (+10) and battle contribution | rank | `Combat/PilotCareer.cpp` |
+| Influence (god XP) | talking a squad down, piloting, contracts, discoveries, objectives | levels 1 to 10 | `Embodiment/` |
+
+## 10.2 Missions (the war's asks)
+
+**For the player.** Short combat jobs that drop them straight into a fight. Ticket US-T812. Status: built.
+
+**Sees and does.** The Missions drawer lists offers with Brief, Accept and Launch. Accept drops the player into the
+fight through Fly this. Only one mission is accepted at a time. A result banner ("MISSION COMPLETE" or "FAILED") shows
+for 8 s (US-T903), and the debrief is on the board.
+
+**Rules** (`Combat/PilotCareer.h/.cpp`, generated in `World::UpdateAdventures` while a player is present):
+
+| Kind | Offered when | Succeeds when |
+|---|---|---|
+| `DefendStation` | a live battle has a station on one side | that side wins |
+| `StrikeCapital` | a live battle with a capital still standing (and no station) | at least one capital crippled |
+| `EscortConvoy` | a director convoy-escort opportunity | the ship is safe and the fight not lost, or the opportunity completed |
+| `InterceptRaid` | a director pirate-ambush opportunity | the raid is beaten |
+
+| Constant | Value |
+|---|---|
+| Scan interval | 0.002 days |
+| `MaxOpen` | 4 |
+| `OfferDays` (battle missions) | 0.5 |
+| `HistoryCap` | 30 |
+| `MissionMerit` | 10 |
+| `MissionStanding` | 3 (`Law::Credit`) |
+
+Missions pay **no credits**: merit and standing only. Titles are "Operation" plus one of 16 words (Hammerfall, Lantern,
+Iron Veil, Nightjar, Cold Harbor, Sabre, Long Watch, Ember, Black Tide, Kestrel, Bulwark, Far Light, Thunderhead,
+Silent Oath, Gauntlet, Meridian). Generation draws no random numbers.
+
+**Opening skirmish** (US-T919). 120 s after the career is made, if there is no battle and no offer, two pirate
+destroyers and the Sol frigate "SFS Vigilant" start a fight near the nearest world.
+
+**Console.** `sg.Missions [show|accept <n>|callsign <name>]`.
+
+**Touches.** Fly this (`UnitySpaceApp.Embodiment.cpp`) picks a free fighter or launches one from a carrier, else the
+ship's helm, and sets warp 0. Losing the player craft returns to command (US-T904).
+
+## 10.3 Pilot career
+
+**For the player.** A record that says who they are and how they did. Status: built, except naming.
+
+- **Callsign.** Default "Alpha One". The board shows it. It changes only by `sg.Missions callsign <name>`: no screen
+  edits it.
+- **Rank** by merit. Merit also grows from `BattleContribution` standing for any fight, so an unflown fight that earns
+  something still gets a "Sortie:" debrief.
+
+| Merit | 0 | 20 | 50 | 100 | 180 | 300 | 500 | 800 |
+|---|---|---|---|---|---|---|---|---|
+| Rank | Ensign | Lieutenant (j.g.) | Lieutenant | Lt. Commander | Commander | Captain | Commodore | Rear Admiral |
+
+- **Medals** (once each): Combat Wings (first sortie), Ace's Star (5 or more kills, hulls plus craft), Capital Strike
+  Cross (a capital crippled), Carrier Shield (carriers saved and won), Medal of Valor (won with 3 or more hull kills),
+  Distinguished Service Medal (5 missions won).
+- **Tally:** Sorties, Victories, Defeats, Kills, CraftKills, CapitalsCrippled, CarriersSaved, CraftLost, MissionsWon,
+  MissionsFailed.
+
+The board (`UI/Hud.Missions.cpp`, 760 wide, US-T906) shows the pilot line, rank, medals, mission rows, the briefing or
+newest debrief, and "Back to command".
+
+## 10.4 Opportunities (the event director)
+
+**For the player.** Things that happen nearby that can be answered or ignored. Status: built.
+
+**Sees and does.** The Opportunities drawer and world markers (`UI/Hud.Panels.cpp`, `DrawOpportunityBoard`). Callers'
+lines vary through `StoryHooks` (presentation only).
+
+**Rules** (`Events/EventDirector`): at most 5 active; spawned within 0.3 AU (bounties 2 AU); arrival at 150,000 km,
+pods at 50 km; scanned every 0.002 days; history 40; bait share 0.35. Priority when choosing: distress and pods,
+escort, ambush, bounty, derelict, wreck, anomaly. A patron that will not hire is skipped. The patron pays from its
+treasury, capped by it.
+
+| Kind | Pays (cr) | Standing | Ends or expires | Rest days |
+|---|---|---|---|---|
+| Distress, under attack | 100,000 + 2% of cargo value | 6 | when the battle ends; 0.25 d | 1 |
+| Distress, adrift | 60,000 | 3 | on arrival; 1 d | 1 |
+| Distress, dry tanks | 50,000 | 3 | pumps 30% of the target's capacity | 1 |
+| Distress, lure (bait) | reads as adrift; sprung, an ambush of 300,000 | 8 | 0.5 d | - |
+| Derelict | 180,000 military, 60,000 civil, + 15,000 per survivor | +4 per survivor | working the hulk; min(5 d, derelict life + 25) | 1000 |
+| Wreck | 25,000 | - | 6 d | 1000 |
+| Pirate ambush | 300,000 | 8 (pirate hunters) | 2 d | 4 |
+| Convoy escort | 80,000 + 3% of cargo value | 5 | the lane leg ends | 2 |
+| Bounty | 650,000 + the law bounty | 10 | 12 d; alive full, dead half on a scanned wreck | 30 |
+| Escape pods | 8,000 per person rescued; pirates 20,000 per head | 5 (pirates 3) | at the pod | 1000 |
+| Anomalies | Ghost transponder 120,000; venting ice 60,000 + 1 He-3 crate; lensing 220,000; silent pod 40,000 + platinum; old probe 150,000 + electronics | - | 3 d | 1000 |
+
+The `pay` difficulty factor is not applied to these payments (see Gaps).
+
+## 10.5 Contracts (F7 board)
+
+**For the player.** Paid work taken at a port. Status: built.
+
+`ContractKind`: Freight, Passengers, Colonists, Escort, Patrol, Survey, Bounty. States: Open, Taken, Completed, Failed,
+Abandoned, Expired. The player takes one at the board alongside the port (`Economy/Contracts.cpp`).
+
+| Rule | Value |
+|---|---|
+| Board cap | 14 |
+| Offer life | 12 days (survey 30) |
+| NPC take chance | 0.6 |
+| History cap | 200 |
+| Standing: complete / urgent / fail / abandon | 2 / 3 / 6 / 4 |
+| Minimum standing to take / to dock | -10 / -25 |
+| Influence on completion | 40 + min(60, pay / 20,000) |
+
+Price = round to 100 of (base + perAU x AU) x (1 + 2 x danger) x (1 + 0.5 x urgency).
+
+| Kind | Base | Per AU | Deadline (days) |
+|---|---|---|---|
+| Freight | goods + 20,000 + 15% of goods | 30,000 + 10% of goods | max(5, 3 x travel x (1 - 0.4 x urgency)) |
+| Passengers | 2,500 per head | 3,000 per head | max(6, 3 x travel) |
+| Colonists | 150 per head | 200 per head | max(6, 3 x travel) |
+| Escort (cargo 2,000,000, window 1 d) | 60,000 + 2% of value | 40,000 | - |
+| Patrol (station 1 d, danger 0.3) | 120,000 | - | 12 |
+| Survey | 50,000 | 40,000 | max(10, 3 x travel) |
+| Bounty | the law total (at least 100,000) | - | 60 |
+
+Pay uses `Difficulty::PayFor`. Refusals are `TakeOutcome`: NotOpen, NotOffered, NotHere, NoRoom, Unarmed, NoGoods.
+
+## 10.6 Other paid work
+
+| Work | Rule | Code |
+|---|---|---|
+| Charters | offers every 5 d, up 15 d, at most 8, term 30 to 120 d, recall costs 10 days' hire; on the trade desk | `Economy/Charters` |
+| Gas-harvest protection | 6 d offers, 2 open per works, 45,000 x orbits x (1 + danger), standing +3 / -5; Home takes it, Shift+Home raids a skimmer | `Economy/GasHarvest`, `HarvestPlay.cpp` |
+| Pirate kills (US-T958) | 1% of the hull's yard price (`law` knob `pirateKillPay`, 0 to 0.1) and +2 standing | `Law/Law.cpp` |
+| Law bounties and prisoners | kill bounty 40,000; robbery 30,000; ransom 20,000; dead pays half; ransom share 0.75, at least 50,000 | `Law/Outlaws` |
+| Smuggling and the black market | premium price against customs risk | `Economy/`, `Law/` |
+| Relic salvage | within 5,000 km, speed matched to 0.05 km/s, cut 20 s, yields 2 to 8 | `Relics` |
+| Exploration surveys | within 100,000 km; Influence 15 per star, 5 per find | `Exploration` |
+
+## 10.7 God objectives and the living war
+
+**For the player.** Strategic asks tied to live wars. Ticket US-T105. Status: built.
+
+One Take or Hold objective per live war: Offered, Accepted, Declined, Completed, Failed or Lapsed. Completion gives 150
+Influence. Lasting consequences follow: refugee tribes (share 0.15, at least 500 people, 30 days fleeing, 180 brewing,
+a plot every 240). They show in the bottom drawer's Objectives tab (`Systems/LastingConsequences`).
+
+## 10.8 Influence (god progression)
+
+Ticket US-T140. Levels 1 to 10, XP to reach level L is 50 L (L - 1). Titles: Whisper, Murmur, Voice, Presence, Hand,
+Will, Dominion, Sovereign, Ascendant, Godhead.
+
+| Source | XP |
+|---|---|
+| Talk a squad down | 25 |
+| Take a pilot for the first time | 10 |
+| Pilot interventions | 20 x owned |
+| Pilot promotion | 30 + 20 x rank |
+| Contract completed | 40 to 100 |
+| Discovery: star / other find | 15 / 5 |
+| Objective completed | 150 |
+
+Hulls have a tier that Influence unlocks: most hulls 1, gunship and corvette 2, frigate and destroyer 3, cruiser 4,
+carrier and battleship 5, command cruiser 6, gate breaker 7; station 3, gate fort 5, satellite 1. The setting
+`gameplay.freePossession` ("Free possession", `PlayerOptions.cpp`) is **on by default**, so in solo play the limits do
+not apply unless the player turns it off. Co-op always applies them.
+
+## 10.9 Encounters (hails)
+
+Hailing opens a conversation from the Prose pools (Hail, Trader, Patrol, Pirate, Distress, Surrender, Station). Verbs:
+Hail, AskAdvice, AskNews, AskTrade, Buy, AskStory, AskRumours, Threaten, AcceptSurrender, RefuseSurrender, Plunder,
+LetGo, SignOff. Status: built (`Lore/Encounters`).
+
+## 10.10 New game, situations and difficulty
+
+**New Game** (US-T247) sets:
+
+| Field | Values |
+|---|---|
+| Date | default 3026-01-01 12:00; years 1900 to 3100 |
+| Seed | default 1977; random 1 to 999999; words are hashed |
+| Situation | God view by Earth; fighter pilot on patrol; freighter captain ("Wayfarer", 250,000 cr); capital helm in a war zone (the largest lawful capital in a live fight, else a Home Guard cruiser against a destroyer, 2 corvettes, a fighter and an interceptor) |
+| Difficulty | see below |
+
+Quick Start skips the page: Sol, god view.
+
+**Difficulty** (US-T253), `gameplay.difficulty`: Story, Normal, Hard, Custom. It affects only units the player holds.
+It is saved, and in co-op the host's applies to everyone.
+
+| Factor | Custom key | Range | Story | Normal | Hard |
+|---|---|---|---|---|---|
+| Damage taken | `gameplay.custom.damageTaken` | 0.25 to 2.5 | 0.5 | 1 | 1.5 |
+| Enemy accuracy | `gameplay.custom.accuracy` | 0.25 to 2 | 0.6 | 1 | 1.3 |
+| Enemy lock time | `gameplay.custom.lockTime` | 0.25 to 3 | 2.0 | 1 | 0.6 |
+| Pirate aggression | `gameplay.custom.pirateAggression` | 0 to 2 | 0.4 | 1 | 1.6 |
+| Contract pay | `gameplay.custom.pay` | 0.25 to 3 | 1.25 | 1 | 0.85 |
+| Reaction time | `gameplay.custom.reaction` | 0.25 to 3 | 1.6 | 1 | 0.65 |
+
+## 10.11 Teaching the first session
+
+**Tutorial** (US-T254). 13 steps: Swim and look; Select; Focus (F); Time warp; Scale (G); Navigator; Embody
+(P / Shift+V); Fly and fire; Lock and missiles (T, right mouse); Hail (Shift+H); Let go (P); Market (M); Galaxy map
+([). Offered once per profile after New Game; also from Help and Extras. Shift+Enter skips a step, Shift+Esc ends it.
+
+**Hints** (16 s, once per profile, `controls.tutorialHints`, on by default): first battle, lane, gate, void stop,
+boarding.
+
+**First-session prompts** (US-T901, first Quick Start of a profile): Find a fight, Fly this, Let go, Switch scale.
+Each completes after 20 s at most.
+
+Tutorial step text names keys literally, so rebinding does not change it. The first-session prompts do follow it.
+
+## 10.12 What keeps a player going
+
+| Time | Hook | Built by |
+|---|---|---|
+| Minute 1 | Quick Start, the god view, first prompts | US-T901 |
+| Minute 2 to 10 | opening skirmish, Fly this, debrief, first medal | US-T919, US-T812 |
+| Hour 1 to 5 | opportunities, contracts, rank, discoveries | director, boards |
+| Hour 5 to 20 | ships and fleet, charters, trade, Influence, wars and objectives | economy, US-T105 |
+| Hour 20 to 50 | the frontier past 50 ly, relics, society, galaxy-scale war | US-T1017 |
+
+No campaign, story chain or end condition ties these together. Ranks top out at 800 merit, Influence at level 10.
+
+## Gaps
+
+| Gap | What it should do | Where | Size |
+|---|---|---|---|
+| No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
+| Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
+| Director pay ignores difficulty | Apply `Difficulty::PayFor` to `EventDirector` payments, as contracts do | `Events/EventDirector` pay | S |
+| No way to set the callsign in game | A text field on the pilot line of the board and on New Game | `UI/Hud.Missions.cpp`, New Game page in `UI/MainMenu.cpp` | S |
+| Missions hard to find | A key action that opens the Missions board and a badge when an offer arrives in the quiet HUD | `Input/KeyBindings.cpp`, `UI/Hud.Missions.cpp` | S |
+| Tutorial text is stale and fixed | Build step text from the live bindings; fix "Z and X roll" (roll is Ctrl+A / Ctrl+D) here and in the manual | `Tutorial.cpp`, `GameManual.cpp`, `UnitySpaceApp.Tutorial.cpp` | S |
+| No achievements | A per-profile list fed by the tally, medals, discoveries and contracts, shown under Extras | new `Persistence/Achievements`; `UI/MainMenu.cpp` | M |

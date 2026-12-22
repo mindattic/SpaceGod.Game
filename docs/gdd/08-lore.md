@@ -1,0 +1,161 @@
+---
+layer: design
+status: living
+---
+# 08. Lore
+
+The game opens on 1 January 3026. `docs/HISTORY.md` is the canon for dates and powers. Read it before writing any game
+text. This chapter summarises it and describes how lore reaches the player.
+
+Paths are relative to `Cpp/Source/SpaceGodCore/` unless they start with `SpaceGod/`, `docs/`, `Data/` or `tools/`.
+
+## 8.1 History to 3026
+
+| Years | Era | What happened |
+|---|---|---|
+| 2100-2160 | Long Recovery | Earth leaves the climate century. Shackleton Station crewed for good (2118, first child 2124). Solar power satellite (2131). Orbital Accords (2146). First Mars stay, Arcadia Planitia (2157). |
+| 2160-2290 | Cislunar Age | The Ascension Tether, "the Thread", at Isla Isabela (2163-2191). Tycho City (2204). Kepler Freight Lines (2238). Fusion torch (2251). Ares Prime (2266). Aphrodite Aerostat and Caloris Works (2280s). |
+| 2290-2420 | Expansion | Ceres Hub (2296), the Belt rush, Jupiter settlements from 2341, Stickney Depot, Kraken Port (2394). The Sol Authority (2302) governs. |
+| 2420-2560 | Charter Wars | Ceres Strike (2423). Belt Consortium (2431). First Charter War to 2449, Treaty of Vesta. Sol Federation (2452). Outer Reach Compact (2489). Second Charter War (2503-2531). Independents (2520s). |
+| 2560-2700 | Lightless Crossing | Sleeper ship Lantern leaves (2566), reaches Alpha Centauri (2611). Eleven more ships; three are lost. Cruise drive (2614). Proxima settlement (2640s). |
+| 2700-2810 | Gate Century | First jump gate, L1 to Proxima (2709). Biomass found at Barnard's Star (2734). Gate Protocol (2748). Carolina Fall and the Exclusion (2751). |
+| 2810-2960 | Long Frontier | Frontier Charter (2822). Black Banner (2840s). Gate War (2870-2874). Navies build carriers (2900s). |
+| 2960-3026 | Threshold | Humanity passes 1e16 W, Type I (2968). Compact refuses to renew the Charter (3009). Third Federation-Compact war (3019), still on in 3026. |
+
+## 8.2 Powers, factions and species
+
+Canon powers in 3026 (`docs/HISTORY.md`):
+
+| Power | Tag | Founded | Seat | Character |
+|---|---|---|---|---|
+| Sol Federation | SFS | 2452 | Earth Orbital | Earth, Moon, Mars, the inner system and its frontier |
+| Belt Consortium | BCS | 2431 | Ceres Hub | Rich on trade, neutral when that pays |
+| Outer Reach Compact | ORS | 2489 | Kraken Port | Saturn and outward; at war with the Federation since 3019 |
+| Independents | MV | 2520s | none | Free traders and unaligned crews |
+| Black Banner | none | 2840s | havens (Blackwater, on Deimos) | Pirate confederation of the long lanes |
+
+Local powers that exist in the game but are not in the HISTORY powers table (`World.cpp`, `Systems/NearbySocieties.cpp`):
+
+| System | Authority | Companies and traders | Raiders |
+|---|---|---|---|
+| Alpha Centauri | Centauri Accord | Toliman Combine, Kentaurus Free Traders, Kentaurus Carrying Company, Toliman Bulk, Proxima Line | Long Dark |
+| Barnard's Star | Sol Federation | Arrowhead Metals, Runaway Star Traders | The Drift |
+| Luhman 16 | Twin Dark Authority | Cloudline Extraction, Ember Lantern Traders | |
+| Wolf 359 | Wolf Flare Accord | Leo Mining Combine, Flarewatch Free Traders | |
+| Lalande 21185 | Ursa Commonwealth | Hearthstone Combine, Great Bear Carriers | |
+| Sirius | Sirian Directorate | Canis Major Foundries, Dogstar Free Traders | |
+| Epsilon Eridani | Eridani Union | Aegir Deepworks, River Traders | Wave Daughters |
+| Ross 128 | Ross Landing Council | Virgo Quarrying, Quiet Star Freight | |
+| Epsilon Indi | Indus Protectorate | Indus Gas and Ore, Peacock Free Traders | |
+| Tau Ceti | Ceti Federation | Whale Road Mining, Cetus Free Traders | |
+| GJ 1061 | Horologe Council | Clockwork Metals, Escapement Carriers | |
+| Luyten's Star | Sonar Assembly | Canis Minor Mining, Signal Free Traders | |
+| Teegarden's Star | Aries Settlement Board | Ramshorn Mining, Fleece Carriers | |
+
+Species. Canon has humans and the Biomass. There are no aliens. The Biomass is never explained: do not give it an origin,
+mind or plan.
+
+Unexplained things met in play, which HISTORY does not cover:
+
+- Void Raiders: their story is told in stages as news and ends on descendants of crews that never arrived
+  (`Systems/VoidRaiders.cpp`).
+- The Watcher: told in stages, never shown (`Systems/VoidWatcher.cpp`).
+- Unison: a silent 3 km cube at the heart of the Wolf 359 Muster, "a vessel of the Unison, the many-in-one"
+  (`Systems/Graveyards.cpp`, US-T85).
+- Frontier relics that "nobody living built" (chapter 09).
+- The Somnolith at Nightglass is an easter egg outside canon.
+
+## 8.3 Notable people, ships and places
+
+Canon names one ship, Lantern, and no notable people. People met in play are generated: pilots, families, houses,
+leaders (chapter 07). Career call signs and raider names are generated too.
+
+Places with canon dates: Shackleton Station, Isla Isabela (the Thread), Earth Orbital, Tycho City, Ares Prime, Ceres Hub,
+Kraken Port, Stickney Depot, Aphrodite Aerostat, Caloris Works, Blackwater, the Exclusion.
+
+Other Sol settlements in the game: Conamara Station, Ganymede Union, Valhalla Mines, Loki Sulphide Works,
+Skamandrios Diggings, Queta Camp, Tiger Stripe, Gertrude Base, Oberon Deep, Triton Station, Charon Outpost.
+
+Alpha Centauri: New Kentaurus, Ember Station, Far Reach, Rigil Gate, Aurora Skimmer, Toliman Forge, Blackhollow.
+
+## 8.4 Tone and naming rules
+
+From `docs/HISTORY.md` and the code:
+
+- Dates come from HISTORY. Add them there when a new one is needed.
+- Before 2100 is real history. Nothing from GLMZ. Nothing about the Manalith in canon. Keep the Biomass small.
+- It is "Somnolith" in player-facing prose and "Manalith" in code (US-T998).
+- Made-from-seed systems are named "SGC XXXX-XXXX" (`Systems/ProceduralSystems.cpp`).
+- Secession powers are "<system> Free State" and similar (chapter 07).
+- Lore ids are slugs.
+- Never in the product (`docs/SPEC.md` 2.2): walkable interiors, stories written by a language model at run time.
+
+## 8.5 How lore reaches the player
+
+| Channel | What the player does | Rules and source | Status |
+|---|---|---|---|
+| Encyclopedia | Shift+I; search; follow links | `Lore/Encyclopedia.h` (US-T271, T272, T288) | built |
+| Manual | Help (H or F1, main menu, Esc menu) | `GameManual.cpp`, `SpaceGod/UI/HelpScreen.cpp` | built |
+| Scan text | Scan a target | `Lore/ScanTabs` (US-T239) | built, no approved text |
+| Books and logs | Shift+L | `LoreBooks` (US-T261) | built, no approved text |
+| Encounters | Answer a hail | encounter screen (US-T239) | built, no approved text |
+| Barks and radio | Listen | `Radio/ChatterLines` | built |
+| Society news | Shift+G | Civilization Narrator | built |
+| Discoveries | Shift+O | DiscoveryLog (US-T259) | built |
+
+Encyclopedia categories: Controls, Guides, Lore, Astronomy, Commerce, Factions, Ships, Stations, Settlements, Systems,
+Pilots, Society. Entries unlock as the player discovers things; knowledge is saved with the galaxy. Faction origin text
+exists for the Sol Federation, Belt Consortium, Outer Reach Compact, Independent and Black Banner only.
+
+Manual: chapters cover play and end with "History" (US-T862), a nine-century summary.
+
+Scan tabs: Star, World, Station, Settlement, Ship, Warship, Pilot. A tab with nothing says "No record on file."
+
+Books: a ship's log is recovered by salvaging or prizing it; a settlement's records on docking clearance.
+
+Encounter kinds: hail, trader, patrol, pirate, distress, surrender, station. Lookup order is pilot, then faction, then
+`spacegod/encounter-kind`, then encounter-hail. Line tags include rumours, advice, news, trade, buy, story, threaten,
+accept-surrender, plunder, let-go, refuse-surrender, sign-off.
+
+Radio situations (`ChatterSituation`): Idle, DockingRequest, Clearance, Departure, PatrolCheckIn, ContactReport,
+TradeQuote, ConvoyCall, Distress, BattleCallout, BattleOver, PirateTaunt, BountyNotice, RelayBulletin. Each has 8
+hard-coded variants. At most 8 lines a pump, 64 backlog. Radio travels at light speed and is spoken by Piper, or the
+Windows voice (`SpaceGod/Voice`).
+
+A player who brings their own Anthropic key can have story calls reworded in a chosen persona (US-T139,
+`Comms/StoryVoice.h`, `SpaceGod/GameVoice.cpp`; `sg.Voice`). Without a key the built-in pools are used.
+
+Society news uses Prose bark pools `spacegod/social-<slug>` when present, else built-in sentences.
+
+Discovery kinds: star charted or visited, body, settlement, haven, graveyard, derelict station, sight, sighting (Biomass,
+Void Raider, Watcher), pilot met, phenomenon (US-T449).
+
+## 8.6 The lore data pipeline
+
+Full reference: `docs/PROSE.md`.
+
+1. `tools/universe-export.ps1` writes the simulated universe to `Data/Prose/spacegod.universe.json` (not committed).
+2. The Prose kit pushes it (`push --map --prune`).
+3. Drafts are written in Prose. Only the owner approves them.
+4. A pull lands in `Data/Prose/pending`; `tools/prose_apply.py` writes `Data/Lore/<kind>/<id>.json` and logs to
+   `Data/Prose/applied.jsonl`.
+5. The game loads the lore from the first of these that exists: `SPACEGOD_LORE_DIR`, the packaged `Lore/` folder,
+   the repo's `Data/Lore` (`GameLore.h`).
+
+Schema `spacegod-text/1` has four kinds: description, book, bark, conversation. Debug commands: `sg.Lore`, `sg.LoreView`,
+`sg.ScanView`, `sg.EncounterView`.
+
+Today `Data/Lore` holds no approved texts, so every channel above that reads it shows its fallback.
+
+Status: built (pipeline), not built (content).
+
+## Gaps
+
+| gap | what it should do (concrete enough to code from) | where in the code it would go | size |
+|---|---|---|---|
+| No approved lore ships | Owner approves the Prose drafts; pull and commit descriptions for every faction, settlement, system, hull and named body, books for ships and settlements, encounter and social bark pools | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |
+| Canon covers only the Sol powers | Add history, founding year and seat for the Centauri powers and the twelve nearby-system societies to HISTORY, the Encyclopedia and the export | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp` (`FactionOrigin`), `tools/universe-export/UniverseExport.cpp` | M |
+| No canon people or ships beyond Lantern | A written set of historical figures and famous ships per era, each with an Encyclopedia article and, where it still exists, a wreck or museum to find | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp`, `Systems/Graveyards.cpp` | M |
+| Universe export describes the wrong era | Era text says 3026 and the canon powers | `tools/universe-export/UniverseExport.cpp` (era string) | S |
+| Radio chatter cannot take authored lines | `ChatterLines` reads a bark pool per situation and faction from the lore library, falling back to the built-in variants | `Radio/ChatterLines`, `Lore/LoreKeys` | S |
+| History is one manual chapter | Encyclopedia Lore articles per era and per key event, unlocked by visiting its place | `Lore/Encyclopedia.cpp` | M |

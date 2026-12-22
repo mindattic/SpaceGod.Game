@@ -21,6 +21,8 @@ The whole finished product (every epic, feature and story, built or not, and wha
 [docs/SPEC.md](SPEC.md). The current finish line, SpaceGod 1.0's playable Fly-this loop, is
 [docs/RELEASE.md](RELEASE.md); co-op 1.1 and the finished game 1.2 follow it.
 
+The design of the whole game, chapter by chapter, with what is still to build, is [docs/GDD.md](GDD.md).
+
 ## The game
 
 What is in the game today, and where it is written down.
@@ -37,6 +39,8 @@ What is in the game today, and where it is written down.
   Accept (which drops into the fight through Fly this) and the debrief: the Missions drawer ([HUD.md](HUD.md)).
 - **Inhabiting.** Any ship's helm, a launched craft, a gun, a station, a satellite, a mech or a repair robot; riding
   along (Ctrl+P); one holder per seat in co-op: [ROLES.md](ROLES.md), [Possession.md](Possession.md).
+- **The Developer Scene.** One ship, weapon, explosion or drive alone and on a loop, to judge how it looks:
+  [DeveloperScene.md](DeveloperScene.md).
 - **The frontier.** Past 50 ly the galaxy is less charted, less travelled and stranger: survey data and relic salvage
   into rare goods (US-T1017): [Frontier.md](Frontier.md).
 - **Rewind.** Shift+F8 rewinds the session to an earlier moment; Shift+R held plays the last seconds backward in real

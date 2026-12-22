@@ -303,6 +303,18 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
   As the owner, I want to play the whole game end to end from the Shipping package (Quick Start, fights, missions,
   inhabiting, frontier, rewind), solo and co-op, both scales, with every docs page current.
 
+### E14. Everything the design document describes — US-T1180 — active
+As the owner, I want the whole game written down in [GDD.md](GDD.md), built to match it, and every asset signed off by me,
+so that nothing is left to invent before it is published.
+
+- **The design document** — US-T1185: `docs/GDD.md` and its fourteen chapters.
+- **The Developer Scene** — US-T1186 ([DeveloperScene.md](DeveloperScene.md)): any one asset alone, on a loop, from
+  `-DevScene=<id>` or `sg.DevScene`.
+- **Effects that sell** — US-T1187 ([Effects.md](Effects.md)).
+- **The build list** — US-T1184: 62 stories, US-T1188 to US-T1249, listed with what each does in
+  [GDD.md](GDD.md#still-to-build).
+- **The sign-off board** — SGS-T57, in SpaceGod.Studio.
+
 ### Added by MAT-T477 (owner stories and cross-repo links)
 - **F US-T1086 Art imports through the shared pipeline** (epic US-T891, MS-14)
   - S US-T1087 Imports art through AssetForge's mesh normalisation: requires AssetForge AF-T28; spacegod_import_resources.py keeps no mesh fix-ups of its own.
@@ -338,3 +350,4 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
 | 2026-11-30 | MAT-T462 single-source pass: US-T891 and US-T1004 renamed to outcomes/capabilities; 0 buckets; requires added: 1.1 co-op (US-T1006) after every 1.0 epic, 1.2 (US-T1015) after the 1.1 polish (US-T1013), each polish feature after the features it polishes; single-feature epic US-T893 kept (its one capability is the whole outcome) | MAT-T472 |
 | 2026-11-30 | MAT-T477 owner story for AssetForge adoption | MAT-T477 |
 | 2026-12-07 | MS-149 record (US-T1126): relic salvage US-T1017 and its feature US-T1016 built; US-T994 and US-T998 built; replaced fights kept (US-T1019) on main but unbuilt until its proofs run (US-T1111, US-T1117); stories whose proof needs /test or a package stay active (US-T941, US-T1111, US-T1146 and the co-op smoke tickets); US-T1022 waits for the owner. Machines only and the seamless seat transition added as F9.7 (US-T1151) | US-T1126 |
+| 2026-12-22 | E14 added: the design document, the Developer Scene, the effects pass, the build list of 62 stories and the asset sign-off board | US-T1180 |

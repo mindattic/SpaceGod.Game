@@ -1,0 +1,223 @@
+---
+layer: design
+status: living
+---
+# 6. Travel
+
+Status: built. The gaps are listed at the end.
+
+The player crosses a system by cruise drive or hyperlane and reaches other stars by jump gate or FTL drive. AI ships
+use the same gates and lanes, on the sim clock.
+
+Code: `Cpp/Source/SpaceGodCore/{Hyperlanes,Trajectories,Fleet,SimClock,ScaleModel}`, `Systems/`, `Combat/`;
+UI `Cpp/Source/SpaceGod/UnitySpaceApp.{Cruise,Lanes,Ftl,Course,Tractor,Port}.cpp`.
+
+## 6.1 Controls
+
+| Action | Key |
+|---|---|
+| Thrust, strafe, rise | W S, A D, Q E |
+| Tactical cruise (hold) | J |
+| Cruise drive: spool, drop out | Shift+J |
+| Lane: come off / carry on | 1 / 2-9 |
+| Lane: surge / drop out | Shift / Ctrl |
+| Back into a lane | Y |
+| Activate a gate | Y |
+| Plot an FTL course / clear | PgDn, PgUp / Del |
+| FTL spool | Enter |
+| FTL autopilot | End |
+| Galaxy map / system map | `[` / Shift+`[` |
+| Dock | Shift+M |
+| Time warp slower, faster, pause | `,` `.` Space |
+
+## 6.2 Speeds at the helm
+
+| Hull | Top km/s | Cruise multiplier / ramp s | Acceleration for AI trips, g |
+|---|---|---|---|
+| Courier | 0.52 | 10 / 1.2 | 1.2 |
+| Destroyer | 0.24 | 7 / 3.5 | 0.3 |
+| Freighter | 0.18 | 8 / 6 | 0.06 |
+| Miner | 0.16 | 8 / 3 | 0.06 |
+| Cruiser | 0.14 | 6 / 4 | 0.3 |
+| Carrier | 0.07 | 5 / 5 | 0.3 |
+
+Handling numbers are in `Combat/ShipCatalog.cpp`, accelerations in `Ships.cpp`, and each flight family has tuning
+knobs on the settings page. Haulers are heavier when laden (U.SPC-T443).
+
+## 6.3 Tactical cruise
+
+Hold J at 90% throttle or more, nose within 5 degrees of straight. It ramps up to the hull's cruise multiplier. It
+ends on boost, a fight, damage, throttling down or a turn. Guns do not fire.
+
+## 6.4 Cruise drive (US-T127)
+
+- Spool is 2.5 + 1.4 x log10(1 + mass in kt x 10) seconds, between 2.5 and 8.
+- Speed runs from 300 km/s to 300,000,000 km/s (about 1,000 c), rising over about a second.
+- It is bound for the world, station or locked hull on the nose, and slows to drop out short of it.
+- It refuses in a fight, on a lane, between the stars, deep in a gravity well, powered down, with dry tanks or with
+  drives knocked out. A hit on hull or shields, a hull in the path, or Shift+J drops it.
+- It flies in real seconds. AI crews never use it.
+
+## 6.5 Hyperlanes
+
+- Fly through a ramp's ring gate (1,500 km radius) to join. Rings are strung about every 2 million km, 6 to 240 per
+  lane (U.SPC-T379).
+- Ride time is `min(2 x length / 12,000 km/s, 5 days)`, eased in and out. The clock is set so the ride takes about
+  45 real seconds.
+- Steer in the tube with A D Q E at 750 km/s. Past the wall the hull is off the lane and bleeds speed for 1.2 to 4.5 s.
+- Number keys choose the off-ramp's exit. A route plotted on the system map chooses it for you (US-T258).
+- Surge (Shift) rides at 2.5x, once per ride. Drop out (Ctrl). Y rejoins within 100,000 km of where you left.
+- Spurs lead to jump gates; the ramp is 200 km short of the gate. AI crews do not ride spurs unless following a
+  plotted course.
+- Lanes bend away from the Sun, keeping 0.3 AU. Heavy lanes carry up to 150 M t at 600 km/s (U.SPC-T483).
+- Tolls are in chapter 4. The piloted hull pays none.
+
+### Lane upkeep (U.SPC-T481)
+
+Lanes wear and tenders mend them. A worn lane is slower; a failed lane's ring gates go dark and routes avoid it. AI
+rides can stall on a worn lane.
+
+| Setting (Settings > Simulation) | Default | Range |
+|---|---|---|
+| `lanes.decayPerDay` | 0.02 | 0 .. 0.2 |
+| `lanes.tendPerDay` | 0.1 | 0 .. 1 |
+| `lanes.failAt` | 0.25 | 0.05 .. 0.6 |
+| `lanes.slowestSpeed` | 0.4 | 0.1 .. 1 |
+| `lanes.worstReliability` | 0.6 | 0 .. 1 |
+| `lanes.stallDays` | 0.3 | 0 .. 3 |
+| `lanes.tendersPerLane` | 1 | 0 .. 4 |
+
+## 6.6 Jump gates
+
+- A gate opens within 300 km. The player presses Y and crosses at once. AI ships spend 0.25 + ly/12 days inside.
+- Gates link at most 7 ly, two neighbours each. Void Bases relay.
+- A gate is shut to the owner's enemies and, under blockade, to all but the owner. A blockade after raiders lasts 30
+  days. A gate below 50% integrity does not work. Gates have two forts.
+- The game autosaves before the crossing. Arrival is inset 150 km at the far gate.
+- The galaxy map plots a course gate by gate (U.SPC-T516). Fly it or hand it to the crew.
+- AI factions build new gates: 2 constructors, 30 days of planning, 2 years or more (U.SPC-T97).
+
+## 6.7 FTL
+
+### Who can jump (U.SPC-T472)
+
+| Access | Hulls |
+|---|---|
+| Own drive | Carrier, explorer, gate breaker |
+| If the drive facility is fitted | Battleship, command cruiser |
+| By gates, or clamped to a carrier | Cruiser, destroyer, frigate, others |
+| In a hangar | Fighters, bombers, recon, assault shuttles |
+| Never leaves its system | Corvette |
+
+A yard docks a jump ring on a small hull of at most 3,000 t for 150,000 cr (half refunded). A carrier's four clamps
+hold 2 destroyers or 4 frigates (U.SPC-T473).
+
+### Drives
+
+| Drive | Ly/day | Jump ly | Spool | Cooldown | Fuel: tanks per charge + per ly |
+|---|---|---|---|---|---|
+| Capital | 1 | 7 | 6 h | 12 h | 2% + 0.2% |
+| Survey | 2 | 9 | 2.4 h | 6 h | 1% + 0.1% |
+| Jump ring | 1 | 5 | 12 h | 24 h | 3% + 0.4% |
+
+### Rules
+
+- Jump only from beyond the system's outer rim, clear of planet and moon wells and projector fields, out of a fight,
+  and only to another star or beacon (U.SPC-T455).
+- Nose within 3 degrees to start; the charge is lost past 8 degrees. The clock compresses the spool to about 8 real
+  seconds.
+- A longer way is flown as several jumps with void stops (US-T86). A well or projector on the line pulls the hull out;
+  it crosses at `ftl.crossingSpeedKmS` and spools again.
+- The hull keeps its velocity.
+- The autopilot (End) flies out to the rim, aligns, spools and engages. A fight lets go of it (U.SPC-T420).
+
+| Setting (Settings > FTL) | Default | Range |
+|---|---|---|
+| `ftl.cruiseSpeedScale` | 1 | 0.25 .. 50 |
+| `ftl.wellLimitAu` | 2 | 0.25 .. 20 |
+| `ftl.wellGravity` | 1.5 | 0.1 .. 20 |
+| `ftl.spoolScale`, `ftl.cooldownScale`, `ftl.fuelScale` | 1 | 0 .. 4 |
+| `ftl.crossingSpeedKmS` | 3,000 | 100 .. 30,000 |
+| `ftl.tripRealSeconds` | 45 | 10 .. 600 |
+
+## 6.8 Time warp
+
+| Level | Sim time per real second |
+|---|---|
+| 1 to 5 | 1 s, 10 s, 1 min, 10 min, 1 h |
+| 6 to 10 | 6 h, 1 day, 1 week, 1 month, 1 year |
+
+Slow motion runs below real time: 1/2, 1/4, 1/10, 1/30 (US-T166).
+
+- A helm in a battle is held at real time. A hunted hull and other fights entered also drop to real time.
+- Hand flight and the cruise drive move in real seconds. Lanes and FTL set the warp and restore it.
+- A lane interdiction warning slows the clock to give 10 real seconds.
+
+## 6.9 Interdiction and drop-outs
+
+| Cause | Result |
+|---|---|
+| Field pulse on a lane | out of the lane, into a fight; fight clear, then Y to rejoin |
+| Pirate EMP | drives and cruise down 7 s (chapter 5) |
+| Hit, or a hull in the path | cruise drive drops |
+| Well or projector on an FTL line | pulled out; cross it and spool again |
+| Failed lane | ring gates dark |
+
+Capital ships that break off a battle spool an escape jump; damage to the drive cancels it (US-T98).
+
+## 6.10 Docking and berths (US-T266, US-T435)
+
+- Shift+M near a port asks for a berth. No approach is flown: the hull is moored at the berth.
+- A station has four piers with a berth every 0.75 km. Lengths: habitat 9 km, gateway 10, shipyard 8, depot 6,
+  factory 4.5. Full piers mean a holding line.
+- Flying off undocks.
+- AI merchants and couriers land through docking rings over cities. The queue spacing is 25 km and the approach at
+  least 12 minutes.
+
+## 6.11 Tractor beam (US-T95)
+
+Shift+T locks the nearest cargo pod and hauls it in. It moves cargo pods only.
+
+| Hulls | Reach km | Rated load t |
+|---|---|---|
+| Strike craft | 3 | 25 |
+| Courier, explorer, corvette, frigate, picket, tender | 5 | 80 |
+| Freighter, miner | 8 | 400 |
+| Destroyer | 7 | 200 |
+| Capitals | 12 | 600 |
+| Tugs | 15 | 3,000 |
+
+The beam snaps at 1.5 times its reach.
+
+The Ascension Tether on Earth (US-T459) is scenery. Nothing rides it.
+
+## 6.12 How AI ships travel
+
+- Inside a system: flip-and-burn (torch) or coasting transfers (low thrust, U.SPC-T95), and lanes when cheaper.
+- Between systems: gates, or their own drive across open space (U.SPC-T412). Carriers take fighters and clamped
+  frigates.
+
+## 6.13 Travel times
+
+The simulation uses true kilometres. The realistic and gameplay scales (G) change only the drawing, so travel times are
+the same in both.
+
+| Distance | Freighter burn, 0.06 g | Courier burn, 1.2 g | Lane | Cruise drive |
+|---|---|---|---|---|
+| Earth to Moon (384,400 km) | 14 h | 3 h | - | about 20 s |
+| 1 AU | 12 days | 2.6 days | 7 h | about 40 s |
+| 4.2 AU | 24 days | 5 days | 29 h | about 45 s |
+| 29 AU | 63 days | 14 days | 5 days | about 1 min |
+
+Burn times are straight flip-and-burn from rest, ignoring gravity. Lane times ignore the ramps. Cruise times are real
+seconds, with spool, from the drive's speed law.
+
+## Gaps
+
+| Gap | What it should do | Where | Size |
+|---|---|---|---|
+| The cruise drive makes every distance in a system under a minute, free, while AI takes days | Give it a cost and a limit: burn reaction mass by mass and distance, cap speed by hull class, or set time warp so sim time passes | `Combat/SystemCruise`, `UnitySpaceApp.Cruise.cpp` | M |
+| Gate crossing by the player is instant and free | Charge the toll (chapter 4) and advance the clock by `TransitDays` | `UnitySpaceApp::UpdateGateActivation`, `Systems/GateTransit.cpp` | S |
+| Docking is a key press from anywhere near the body | Require the hull within a few km of the station, under a speed limit, with an auto-dock approach | `UnitySpaceApp.Port.cpp` (`PortAlongside`, `MoorAtBerth`) | M |
+| The tractor cannot tow a disabled hull | Lock a derelict or crippled friendly, tow it to a yard at reduced speed by rated load, deliver for salvage or rescue pay | `Combat/CargoPods` (`TractorBeam`), `UnitySpaceApp.Tractor.cpp`, `Combat/Salvage` | M |
+| No travel planner across the whole trip | One route from here to any port over lanes, gates and FTL, with time, fuel and toll, flown by one autopilot | `Systems/TravelCourse`, `UnitySpaceApp.Course.cpp`, `UnitySpaceApp.SystemMap.cpp` | M |
