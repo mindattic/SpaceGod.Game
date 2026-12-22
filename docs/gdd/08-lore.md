@@ -114,6 +114,10 @@ Encyclopedia categories: Controls, Guides, Lore, Astronomy, Commerce, Factions, 
 Pilots, Society. Entries unlock as the player discovers things; knowledge is saved with the galaxy. Every
 faction the game starts with has its founding (`Lore/Canon.cpp`); one founded in play has none.
 
+History (US-T1246): eight era articles and twenty-one event articles beside the people and ships. Each opens when the player
+selects or flies to a world it happened at, or enters its star system. An era's article lists everything in it, so a
+player can see what is still to be found. The texts and their places are `Lore/Canon.cpp`.
+
 Manual: chapters cover play and end with "History" (US-T862), a nine-century summary.
 
 Scan tabs: Star, World, Station, Settlement, Ship, Warship, Pilot. A tab with nothing says "No record on file."
@@ -162,4 +166,3 @@ Status: built (pipeline), not built (content).
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | No approved lore ships | Owner approves the Prose drafts; pull and commit descriptions for every faction, settlement, system, hull and named body, books for ships and settlements, encounter and social bark pools | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |
-| History is one manual chapter | Encyclopedia Lore articles per era and per key event, unlocked by visiting its place | `Lore/Encyclopedia.cpp` | M |

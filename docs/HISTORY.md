@@ -456,6 +456,8 @@ Sparrows).
 
 ## Rules for new canon
 
+- The Encyclopedia has an article for each era and for its main events (US-T1246), in `Lore/Canon.cpp`. They shorten what
+  this file says and add no facts of their own; change both together.
 - Dates in game text come from this file. A founding year, a war, a first flight: look here first, and add here when
   something new needs a date.
 - Before 2100 is real history and needs no canon here. Real astronomy (stars, exoplanets, their discovery years) is

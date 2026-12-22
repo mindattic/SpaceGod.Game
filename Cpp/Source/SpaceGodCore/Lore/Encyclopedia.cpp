@@ -277,7 +277,7 @@ namespace SpaceGod::Core
 		{
 			case EncyclopediaCategory::Controls: return "Every key and button, as they are bound now.";
 			case EncyclopediaCategory::Guides: return "The manual, chapter by chapter.";
-			case EncyclopediaCategory::Lore: return "The people and ships of history, opened by going to the places that remember them (select or fly to a world, enter a system), ship logs and station records you recover, the Bio Mass, Void Raider strikes and signs of the Watcher you come across, and what Prose has written of the universe they belong to.";
+			case EncyclopediaCategory::Lore: return "The eras, events, people and ships of history, opened by going to the places that remember them (select or fly to a world, enter a system), ship logs and station records you recover, the Bio Mass, Void Raider strikes and signs of the Watcher you come across, and what Prose has written of the universe they belong to.";
 			case EncyclopediaCategory::Astronomy: return "A body is written in when you open it on the scan card (select it) or bring a helm in close; a star when you visit its system; a void sight when you stop at it.";
 			case EncyclopediaCategory::Commerce: return "Goods and industries are learned in the markets of the settlements you find; the markets themselves as you visit them.";
 			case EncyclopediaCategory::Factions: return "A faction is learned when you visit a system it holds settlements or ships in, or meet one of its pilots.";
@@ -602,13 +602,22 @@ namespace SpaceGod::Core
 			a->Id = LoreId(a->LoreKey);
 			a->Category = EncyclopediaCategory::Lore;
 			a->Title = c.Title;
-			a->Subtitle = cs::Cat(c.Line, ". ", Canon::Eras()[c.Era]);
-			a->AddKeywords(c.Kind == CanonKind::Person ? "history person people figure" : "history famous ship ships wreck");
+			a->Subtitle = c.Kind == CanonKind::Era ? cs::String(c.Line) : cs::Cat(c.Line, ". ", Canon::Eras()[c.Era]);
+			a->AddKeywords(c.Kind == CanonKind::Person ? "history person people figure" : c.Kind == CanonKind::Ship ? "history famous ship ships wreck"
+				: c.Kind == CanonKind::Era ? "history era age" : "history event");
 			a->AddKeywords(Canon::Eras()[c.Era]);
 			a->AddSection("", lore.Long(a->LoreKey, c.Text));
 			for (const auto& f : Canon::Fields())
 				for (const auto& [hulk, cls] : f.Hulks)
 					if (cs::String(hulk) == c.Title) a->AddSection("Where she lies", cs::Cat(f.Name, ", in the ", f.Root, " system."));
+			if (c.Kind == CanonKind::Era)
+			{
+				// The era's index: every event, person and ship of it, read or still to be found.
+				cs::String known;
+				for (const auto& o : Canon::Articles())
+					if (o.Era == c.Era && o.Kind != CanonKind::Era) known = cs::Cat(known, known.empty() ? "" : "\n", o.Title, " (", o.Line, ")");
+				a->AddSection("In this era", known);
+			}
 			Add(a);
 		}
 	}

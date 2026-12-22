@@ -1,6 +1,6 @@
 #pragma once
 // US-T1244: the canon of docs/HISTORY.md as the game reads it: who the powers are, when they were founded and where they
-// sit, and (US-T1245) the people and ships of each era, each with the places that tell of it. HISTORY.md is the authority; this file repeats it for the Encyclopedia and the universe export, and the two change
+// sit, and (US-T1245, US-T1246) the eras, the events, the people and the ships, each with the places that tell of it. HISTORY.md is the authority; this file repeats it for the Encyclopedia and the universe export, and the two change
 // together. Text only: no simulation code reads it.
 
 #include "Cs/Cs.h"
@@ -29,16 +29,19 @@ namespace SpaceGod::Core
 	{
 		Person,
 		Ship,
+		/// <summary>US-T1246: an era of the history, and a thing that happened in one.</summary>
+		Era,
+		Event,
 	};
 
-	/// <summary>A person or ship of history with an Encyclopedia article of its own (US-T1245).</summary>
+	/// <summary>An era, event, person or ship of history with an Encyclopedia article of its own (US-T1245).</summary>
 	struct CanonArticle
 	{
 		CanonKind Kind;
 		/// <summary>The era it belongs to (<see cref="Canon.Eras"/>).</summary>
 		int Era;
 		const char* Title;
-		/// <summary>What they were and when.</summary>
+		/// <summary>What it was and when.</summary>
 		const char* Line;
 		const char* Text;
 		/// <summary>The discovery log ids (<see cref="DiscoveryEntry.Id"/>) that open it, any one of them; a star must have been visited.</summary>

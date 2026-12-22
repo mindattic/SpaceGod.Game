@@ -219,7 +219,7 @@ namespace SpaceGod::Core
 		void AddControlCard();
 		/// <summary>The manual's chapters (GameManual), one guide each, with the keys each prints.</summary>
 		void AddGuides();
-		/// <summary>US-T1245: the people and ships of history (Canon::Articles).</summary>
+		/// <summary>US-T1245, US-T1246: the eras, events, people and ships of history (Canon::Articles).</summary>
 		void AddHistory(const LoreLibrary& lore);
 		/// <summary>The Prose books recovered and the texts about the universe as a whole.</summary>
 		void AddLore(const LoreLibrary& lore, const cs::List<cs::String>& recoveredBooks);
