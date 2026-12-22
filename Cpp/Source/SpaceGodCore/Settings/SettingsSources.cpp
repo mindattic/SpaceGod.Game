@@ -55,6 +55,7 @@
 #include "Combat/SystemCruise.h"
 #include "Combat/TachyonLances.h"
 #include "Combat/Towing.h"
+#include "Systems/TripPlan.h"
 #include "Combat/WeakPatches.h"
 #include "Economy/Economy.h"
 #include "Economy/Holdings.h"
@@ -149,6 +150,7 @@ namespace SpaceGod::Core
 		Berths::DockRange(); Berths::DockSpeed(); Berths::ApproachPace(); Berths::BerthingSpeed(); found++; // US-T1212 (not a C# source)
 		Economy::ServiceAllowance(); Galaxy::OpeningPurse(); found++;       // US-T1205 (not a C# source)
 		SystemCruise::TopSpeed(); SystemCruise::BurnPerAu(); found++;       // US-T1210 (not a C# source)
+		TripPlan::ClimbS(); TripPlan::Tries(); found++; // US-T1215 (not a C# source)
 		Towing::RatingMultiple(); Towing::GapKm(); Towing::SettleS(); Towing::HandoverKm(); Towing::SalvageShare(); Towing::RescueShare(); found++; // US-T1214 (not a C# source)
 		Propulsion::HandBurn(); Propulsion::BoostBurn(); found++;           // US-T1211 (not a C# source)
 		// ---- Core/Law/

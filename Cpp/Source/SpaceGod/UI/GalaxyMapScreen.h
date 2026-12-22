@@ -325,6 +325,10 @@ namespace SpaceGod::UI
 		float diplomacyHeight = 600;
 
 		cs::Ref<GUIStyle> title, text, small, label, labelDim, button, buttonOn;
+
+		/// <summary>US-T1215: the system the trip rows are for, and which of its ports (-1: the nearest open one).</summary>
+		cs::Ref<Core::StarSystem> tripSystem;
+		int tripPick = -1;
 		cs::Ref<Texture2D> panelTex, buttonTex, buttonOnTex, glow;
 
 		/// The shared palette's accent and caption colours (US-T199, UiStyle.h).

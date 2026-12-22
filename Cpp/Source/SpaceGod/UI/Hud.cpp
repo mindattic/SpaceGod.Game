@@ -270,6 +270,11 @@ namespace SpaceGod::UI
 			auto courseLine = app->CourseLine();
 			if (!courseLine.empty()) DrawBanner(courseLine);
 			if (app->ShowHud) DrawDockPrompt(); // US-T266: alongside a port, Shift+M to dock
+			if (app->TripActive())
+			{
+				auto stop = layout.Take(HudRegion::TopCentre, 240.0f, 26.0f);
+				if (GUI::Button(stop, "TAKE THE HELM BACK", button)) app->CancelTrip(); // US-T1215
+			}
 			if (app->CourseAutopilotOffered())
 			{
 				auto autopilot = layout.Take(HudRegion::TopCentre, 240.0f, 26.0f);

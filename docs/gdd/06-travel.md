@@ -101,6 +101,13 @@ rides can stall on a worn lane.
   days. A gate below 50% integrity does not work. Gates have two forts.
 - The game autosaves before the crossing. Arrival is inset 150 km at the far gate.
 - The galaxy map plots a course gate by gate (U.SPC-T516). Fly it or hand it to the crew.
+- **The trip planner (US-T1215, `Systems/TripPlan`)** covers the whole way to a port. The system map lists it for a port here, the
+  galaxy map for a port in another system (or the nearest open one, where the ports are not known). Each way has its time,
+  propellant and tolls: cruise and gates, lanes and gates, or the hull's own FTL. A way that cannot be flown says why.
+- One autopilot flies it: up clear of the world (`trip.climb`), cruise to a ramp or gate, the ride, the gate, the FTL run, the
+  cruise in and the docking approach. The estimate takes the cruise drive for systems nobody runs yet.
+- A leg broken off is taken up again, 4 times at most (`trip.tries`). A fight, a flight key in cruise, Shift+J or TAKE THE HELM BACK
+  ends the trip. A trip is not saved: a load gives the helm back where the hull is.
 - AI factions build new gates: 2 constructors, 30 days of planning, 2 years or more (U.SPC-T97).
 
 ## 6.7 FTL
@@ -243,4 +250,3 @@ seconds, with spool, from the drive's speed law.
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| No travel planner across the whole trip | One route from here to any port over lanes, gates and FTL, with time, fuel and toll, flown by one autopilot | `Systems/TravelCourse`, `UnitySpaceApp.Course.cpp`, `UnitySpaceApp.SystemMap.cpp` | M |

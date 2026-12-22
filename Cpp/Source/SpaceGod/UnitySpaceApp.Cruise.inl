@@ -59,6 +59,12 @@ private:
 	/// <summary>Bound for: the world, station or hull picked (<see cref="cruiseTargetPicked"/>), else what the nose was put on.</summary>
 	Target cruiseTarget = Target::None();
 	bool cruiseTargetPicked = false;
+	/// <summary>US-T1215: bound for a jump gate or a lane's ramp instead (the trip autopilot), <see cref="cruiseTarget"/> none.</summary>
+	cs::Ref<Core::JumpGate> cruiseGate;
+	cs::Nullable<Core::LaneHop> cruiseRamp;
+	bool CruiseBound() const { return !cruiseTarget.IsNone() || cruiseGate != nullptr || cruiseRamp.has_value(); }
+	void CruiseToGate(const cs::Ref<Core::JumpGate>& gate);
+	void CruiseToRamp(const Core::LaneHop& hop);
 
 	/// <summary>The menu's Cruise to turns the nose onto the target itself, until the stick is touched.</summary>
 	bool cruiseAlign = false;

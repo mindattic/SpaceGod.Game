@@ -689,6 +689,8 @@ namespace SpaceGod
 		else if (verb == "cruise") CruiseTo(CruiseTargetFromWire(args));
 		else if (verb == "laneplot") PlotLaneRoute(Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1)), joinFrom(2));
 		else if (verb == "laneclear") ClearLaneRoute();
+		else if (verb == "trip") TripFromWire(args);
+		else if (verb == "tripend") CancelTrip();
 		else if (verb == "autopilot") EngageCourseAutopilot();
 		else if (verb == "crew")
 		{

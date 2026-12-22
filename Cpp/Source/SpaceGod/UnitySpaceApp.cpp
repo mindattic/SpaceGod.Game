@@ -1263,6 +1263,7 @@ namespace SpaceGod
 		StopFtl();
 		EndSalvage(cs::String());
 		ReleaseTow(cs::String());
+		if (!InFtlCruise()) tripTo = nullptr; // US-T1215
 		SalvageApproach = cs::String();
 		TankerDueS = -1;
 		propellantWarning = 0;
@@ -1623,6 +1624,7 @@ namespace SpaceGod
 		Fleet()->ReportHeld(ship, Ephemeris()->HelioAt(pilotFrameBody, Clock->Jd) + pilotOffsetKm(), pilot().Vel + FrameVelocityKmS(pilotFrameBody, Clock->Jd), Clock->Jd);
 		UpdateSystemCruise(ship, dt); // US-T127: Shift+J, and the cruise drive's leg this frame (past the swept collision test)
 		UpdateDockApproach(ship, dt); // US-T1212
+		UpdateTrip(ship, dt); // US-T1215: the trip autopilot's next leg
 		UpdatePropellant(ship, dt);
 
 		UpdatePilotBattle(ship, dt);

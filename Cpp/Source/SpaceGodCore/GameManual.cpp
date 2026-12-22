@@ -239,6 +239,12 @@ namespace SpaceGod::Core
 				  "capital ships 12, the tugs 15 and hardest; heavy pods come in slower. Pirates who win a fight tractor in "
 				  "their share of the dead hulls' pods. The dev menu's Spawn > Cargo-laden wreck (or console sg.Tractor wreck) "
 				  "blows a laden freighter apart just ahead of you."),
+				T("Planning a trip", // US-T1215
+				  "At a helm, pick a port on the system map, or a system on the galaxy map and a port in it. Each way there is "
+				  "listed with its time, propellant and tolls: by the cruise drive, by the hyperlanes, or under your own FTL drive "
+				  "if you carry one. Pick one and the autopilot flies the whole of it, gates and docking included. Touch the flight "
+				  "keys in cruise, press Shift+J or use the button at the top to take the helm back. A fight ends the trip, and so does "
+				  "a leg that keeps being broken off."),
 				T("Towing a hull", // US-T1214
 				  "The beam also takes a whole hull: a derelict, or a friendly ship out of propellant or too badly hit to fly. "
 				  "Shift+T takes the one you have locked, or the nearest in reach, and it trails behind you. The heavier it is "

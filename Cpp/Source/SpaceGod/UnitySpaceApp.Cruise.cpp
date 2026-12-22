@@ -17,10 +17,12 @@
 #include "Embodiment/HelmFlight.h"
 #include "Ephemeris.h"
 #include "Fleet.h"
+#include "Hyperlanes.h"
 #include "Infrastructure/Infrastructure.h"
 #include "ScaleModel.h"
 #include "Sensors/SensorPosture.h"
 #include "Ships.h"
+#include "Systems/JumpGate.h"
 #include "SimClock.h"
 #include "PlayerOptions.h" // US-T252
 #include "UI/CheatMenu.h"
@@ -231,7 +233,7 @@ namespace SpaceGod
 		DVec3 at;
 		double standoff;
 		cs::String name;
-		bool bound = !cruiseTarget.IsNone() && CruiseTargetAt(cruiseTarget, at, standoff, name);
+		bool bound = CruiseBound() && CruiseTargetAt(cruiseTarget, at, standoff, name);
 		ShowToast(cs::Cat("CRUISE DRIVE SPOOLING, ", cs::Fmt(systemCruise.SpoolS, "0.0"), " s", bound ? cs::Cat(": bound for ", name, ", ", CruiseDistanceText((at - helio).Length()), CruiseBurnText(ship, (at - helio).Length())) : cs::String(": no target, put the nose on a world"),
 			"  (Shift+J drops out; the mouse steers)"));
 	}
@@ -244,6 +246,8 @@ namespace SpaceGod
 			ShowToast("No cruise: take a helm first (Helm > Pilot the nearest ship)");
 			return;
 		}
+		cruiseGate = nullptr;
+		cruiseRamp = std::nullopt;
 		cruiseTarget = target;
 		cruiseTargetPicked = true;
 		cruiseAlign = true;
@@ -255,6 +259,26 @@ namespace SpaceGod
 			cs::String name;
 			if (CruiseTargetAt(target, at, standoff, name)) ShowToast(cs::Cat("Cruise: now bound for ", name));
 		}
+	}
+
+	void UnitySpaceApp::CruiseToGate(const cs::Ref<JumpGate>& gate) // US-T1215
+	{
+		if (SystemCruiseActive()) DropSystemCruise(cs::String());
+		cruiseTarget = Target::None();
+		cruiseGate = gate;
+		cruiseRamp = std::nullopt;
+		cruiseTargetPicked = cruiseAlign = true;
+		ToggleSystemCruise();
+	}
+
+	void UnitySpaceApp::CruiseToRamp(const LaneHop& hop) // US-T1215
+	{
+		if (SystemCruiseActive()) DropSystemCruise(cs::String());
+		cruiseTarget = Target::None();
+		cruiseGate = nullptr;
+		cruiseRamp = hop;
+		cruiseTargetPicked = cruiseAlign = true;
+		ToggleSystemCruise();
 	}
 
 	cs::String UnitySpaceApp::CruiseTargetWire(const Target& t) // US-T258
@@ -287,6 +311,8 @@ namespace SpaceGod
 		systemCruise.Drop();
 		cruiseTargetPicked = cruiseAlign = false;
 		cruiseTarget = Target::None();
+		cruiseGate = nullptr;
+		cruiseRamp = std::nullopt;
 		cruiseTargetKm = cruiseToDropKm = cs::Double::PositiveInfinity;
 		cruiseBlockedBy = cs::String();
 		cruiseCleared.Clear();
@@ -309,7 +335,8 @@ namespace SpaceGod
 		if (cruiseAlign)
 		{
 			// The menu's Cruise to swings the nose onto the target, until the player takes the stick.
-			bool touched = Input.MouseDelta.sqrMagnitude() > 4 || Mathf::Abs(Input.Move.x) > 0.1f || Mathf::Abs(Input.Move.y) > 0.1f || Mathf::Abs(Input.Roll) > 0.1f;
+			// The trip autopilot (US-T1215) is not shaken off by the mouse, only by the keys.
+			bool touched = (tripTo == nullptr && Input.MouseDelta.sqrMagnitude() > 4) || Mathf::Abs(Input.Move.x) > 0.1f || Mathf::Abs(Input.Move.y) > 0.1f || Mathf::Abs(Input.Roll) > 0.1f;
 			DVec3 at;
 			double standoff;
 			cs::String name;
@@ -339,6 +366,8 @@ namespace SpaceGod
 			cruiseShip = nullptr;
 			cruiseTargetPicked = cruiseAlign = false;
 			cruiseTarget = Target::None();
+			cruiseGate = nullptr;
+			cruiseRamp = std::nullopt;
 		}
 		// US-T197: the regime as it stood going into this frame, and the cue its change gave (the look reads it).
 		driveRegime.Update(PilotDriveRegime(), dt);
@@ -372,6 +401,8 @@ namespace SpaceGod
 		// The target: the one picked while it stays ahead, else what the nose is put on.
 		if (!cruiseTargetPicked)
 		{
+			cruiseGate = nullptr;
+			cruiseRamp = std::nullopt;
 			auto onNose = CruiseNoseTarget(helio, forward, 6);
 			if (!onNose.IsNone()) cruiseTarget = onNose;
 		}
@@ -380,7 +411,7 @@ namespace SpaceGod
 		DVec3 at;
 		double standoff = 0;
 		cs::String name;
-		if (!cruiseTarget.IsNone() && CruiseTargetAt(cruiseTarget, at, standoff, name))
+		if (CruiseBound() && CruiseTargetAt(cruiseTarget, at, standoff, name))
 		{
 			auto to = at - helio;
 			double km = to.Length();
@@ -399,8 +430,10 @@ namespace SpaceGod
 				cruiseToDropKm = cs::Math::Max(0.0, km - standoff);
 			}
 		}
-		else if (!cruiseTarget.IsNone())
+		else if (CruiseBound())
 		{
+			cruiseGate = nullptr;
+			cruiseRamp = std::nullopt;
 			cruiseTarget = Target::None();
 			cruiseTargetPicked = false;
 		}
@@ -472,6 +505,20 @@ namespace SpaceGod
 	bool UnitySpaceApp::CruiseTargetAt(const Target& t, DVec3& helio, double& standoffKm, cs::String& name)
 	{
 		double jd = Clock->Jd;
+		if (t.IsNone() && cruiseGate != nullptr)
+		{
+			helio = cruiseGate->PositionKm;
+			standoffKm = 0.5 * JumpGate::ActivationRangeKm;
+			name = cruiseGate->Name;
+			return true;
+		}
+		if (t.IsNone() && cruiseRamp.has_value() && Fleet()->Lanes != nullptr)
+		{
+			helio = Fleet()->Lanes->RampHelio(cruiseRamp->Lane, cruiseRamp->From, jd);
+			standoffKm = 0.5 * Fleet()->Lanes->RampRadiusKm(cruiseRamp->From);
+			name = cs::Cat("the ", cruiseRamp->Lane->Name, " ramp");
+			return true;
+		}
 		if (t.IsBody())
 		{
 			if (t.Body < 0 || t.Body >= Catalog()->Count()) return false;

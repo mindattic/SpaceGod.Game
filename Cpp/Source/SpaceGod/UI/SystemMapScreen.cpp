@@ -8,6 +8,7 @@
 #include "PlayerOptions.h" // US-T252
 #include "UI/Icons.h"
 #include "UI/UiStyle.h"
+#include "UI/TripPanel.h"
 
 #include "Astro.h"
 #include "BodyCatalog.h"
@@ -898,6 +899,22 @@ namespace SpaceGod::UI
 						app->ShowSystemMap = false;
 					}
 					y += 28;
+				}
+			}
+			// US-T1215: the whole trip to a port here, docking included.
+			if (helm && it->Kind != ItemKind::You)
+			{
+				cs::Ref<Settlement> port;
+				for (const auto& s : TripPorts(*app, app->ActiveSystem))
+					if (it->What.IsStructure() ? it->What.Structure->Settlement == s : it->What.IsBody() && it->What.Body == s->Body)
+					{
+						port = s;
+						break;
+					}
+				if (port != nullptr)
+				{
+					Text(y, x, w, cs::Cat("Trip to ", port->Name, ", flown and docked for you:"), UiStyle::Dim);
+					if (DrawTripRows(*app, y, x, w, app->ActiveSystem, port, button, small)) app->ShowSystemMap = false;
 				}
 			}
 			if (helm && (it->Gate != nullptr || (it->Body >= 0 && it->Kind != ItemKind::Ramp && it->Kind != ItemKind::Ship && it->Kind != ItemKind::You)))

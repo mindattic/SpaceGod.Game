@@ -1293,6 +1293,8 @@ namespace SpaceGod
 		else if (verb == "cruise") CruiseTo(CruiseTargetFromWire(args)); // US-T258: the system map's (and the navigator's) cruise
 		else if (verb == "laneplot") PlotLaneRoute(Wire::ParseI(a.at(0)), Wire::ParseI(a.at(1)), JoinFrom(a, 2)); // US-T258
 		else if (verb == "laneclear") ClearLaneRoute(); // US-T258
+		else if (verb == "trip") TripFromWire(args); // US-T1215
+		else if (verb == "tripend") CancelTrip();
 		else if (verb == "autopilot") EngageCourseAutopilot();
 		else if (verb == "crew")
 		{

@@ -10,4 +10,7 @@ namespace SpaceGod::Core
 	class Ship;
 	class StarSystem;
 	class JumpGate;
+	class Settlement;
+	enum class TripWay : int;
+	struct TripReckoning;
 }

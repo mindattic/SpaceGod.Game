@@ -5,6 +5,7 @@
 #include "PlayerOptions.h"
 #include "UI/Hud.h"
 #include "UI/Icons.h"
+#include "UI/TripPanel.h"
 
 #include "Astro.h"
 #include "BodyCatalog.h"
@@ -791,6 +792,21 @@ namespace SpaceGod::UI
 			Line(y, x, w, !news.empty() ? news : cs::String("no news"), Dim);
 			if (GUI::Button(Rect(x, y + 2, w, 28), app->IsPiloting() ? "PLOT A COURSE HERE THROUGH THE GATES" : "TRAVEL HERE THROUGH THE GATES", buttonOn)) Travel(s);
 			y += 36;
+			if (app->IsPiloting() && app->Piloted.Ship != nullptr && !app->RidingLane())
+			{
+				// US-T1215: the whole trip, to a port picked there or the first that will have the hull.
+				Heading(y, x, w, "TRIP");
+				auto ports = TripPorts(*app, s);
+				if (tripSystem != s) { tripSystem = s; tripPick = -1; }
+				if (tripPick >= ports.Count()) tripPick = -1;
+				auto port = tripPick >= 0 ? ports[tripPick] : nullptr;
+				if (ports.Count() == 0) Line(y, x, w, "Its ports are not known from here: the trip ends at the nearest that will have you", Dim);
+				else if (GUI::Button(Rect(x, y + 2, w, 24), port != nullptr ? cs::Cat("PORT: ", cs::Strings::ToUpperInvariant(port->Name)) : cs::String("PORT: THE NEAREST OPEN ONE"), button))
+					tripPick = tripPick + 1 < ports.Count() ? tripPick + 1 : -1;
+				if (ports.Count() > 0) y += 30;
+				if (DrawTripRows(*app, y, x, w, s, port, button, small)) app->ShowGalaxyMap = false;
+				y += 4;
+			}
 			DrawFtlSection(y, x, w, FtlTarget::OfStar(s));
 		}
 		y += 4;
