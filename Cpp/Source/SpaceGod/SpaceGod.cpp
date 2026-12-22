@@ -1,5 +1,6 @@
 #include "Modules/ModuleManager.h"
 #include "CaptureFixedStep.h"
+#include "CrashReport.h"
 #include "SpaceGodLog.h"
 #include "VehicleExport.h"
 
@@ -17,6 +18,8 @@ namespace
 			SpaceGod::VehicleExport::FindData();
 			// US-T944: -capture-fixed steps the game 1/fps per rendered frame for a tape that never falls behind.
 			SpaceGod::CaptureFixedStep::Install();
+			// US-T1203: a run that never closed properly leaves a report, found here at the next start.
+			SpaceGod::CrashReport::Install();
 		}
 	};
 }

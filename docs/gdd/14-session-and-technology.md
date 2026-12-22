@@ -131,7 +131,10 @@ Also `stat SpaceGodRadio`, `SpaceGod.ShipLineup <dir>`.
 | Rewind within 512 MB | built |
 | No hitch on load of skies and assets | threaded; second-long hitches still measured in fights |
 
-No crash reporting or telemetry is configured in the repo.
+**After a crash** (US-T1203, `CrashReport.*`). A marker file stands while the game runs and a clean exit removes it. When
+a start finds one left behind, it gathers that run's error and call stack, its log and the engine's dump into
+`Saved/CrashReports/<date>` (the newest 5 are kept). The main menu says the game did not close properly, names the folder
+and opens it. A shipped build has no log file. Nothing is sent anywhere, and there is no telemetry.
 
 ## 14.10 Release sequence
 
@@ -151,4 +154,3 @@ stories, soak and audit loops.
 |---|---|---|---|
 | Plays as a normal game | Title and loading screen, shader cache, clean first start of the package (US-T993) | `Config/`, `Game/`, `tools/package.ps1` | M |
 | Co-op proofs | Run and fix the co-op smokes and the three-fight rewind proof before 1.1 | `Coop/CoopSmoke*`, `tools/play.ps1` | M |
-| Crash and hang reports | Write a crash dump and last log to the profile and tell the player on next start | `Game/`, `Config/DefaultGame.ini` | S |

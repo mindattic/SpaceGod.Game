@@ -159,6 +159,8 @@ namespace SpaceGod::UI
 		static Rect Centred(float w, float h);
 
 		void DrawMain();
+		/// US-T1203: the last run did not close properly: where its report is, across the foot of the first page.
+		void DrawCrashReport();
 		void DrawLoad();
 		void DrawProfiles();
 		void DrawHost(); // US-T248

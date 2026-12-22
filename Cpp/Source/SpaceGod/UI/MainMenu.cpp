@@ -1,4 +1,5 @@
 #include "UI/MainMenu.h"
+#include "CrashReport.h" // US-T1203
 #include "UI/UiMotion.h" // US-T255
 
 #include "Engine/Engine.h"
@@ -510,6 +511,18 @@ namespace SpaceGod::UI
 		if (KeyButton(Rect(r.x + 20, y + 288, bw, 38), "Extras", button, 8)) Open(Page::Extras);
 		if (KeyButton(Rect(r.x + 20, y + 336, bw, 38), "Exit Game", button, 9)) Quit();
 		DrawKeyHint(Rect(r.x + 20, y + 384, bw, 18)); // US-T314
+		if (!CrashReport::Folder().IsEmpty()) DrawCrashReport(); // US-T1203
+	}
+
+	void MainMenu::DrawCrashReport()
+	{
+		const float w = Mathf::Min(720.0f, Screen::width - 32.0f), h = 62;
+		auto r = Rect((Screen::width - w) * 0.5f, 12, w, h);
+		GUI::Box(r, GUIContent::none(), panel);
+		GUI::Label(Rect(r.x + 14, r.y + 8, w - 240, 20), "The game did not close properly last time.", text);
+		GUI::Label(Rect(r.x + 14, r.y + 30, w - 240, 28), cs::Cat("Its report: ", cs::String(TCHAR_TO_UTF8(*CrashReport::Folder()))), small);
+		if (GUI::Button(Rect(r.xMax() - 214, r.y + 16, 112, 28), "Open folder", button)) CrashReport::Show();
+		if (GUI::Button(Rect(r.xMax() - 94, r.y + 16, 80, 28), "Close", button)) CrashReport::Dismiss();
 	}
 
 	void MainMenu::DrawCoop()
