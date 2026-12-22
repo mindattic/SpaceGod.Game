@@ -65,6 +65,8 @@ namespace SpaceGod
 
 		// US-T700: the post-process rows, as last put into effect (written by their Applying callbacks only).
 		int dofLevel = 0;   // 0 off, then the aperture's index (+1) in DofFstops
+		int photoDof = -1;  // US-T1224: photo mode's, in its place while it is on
+		float photoFocusCm = 0;
 		double grain = 0;   // percent
 		double fringe = 0;  // percent
 		int flareLevel = 0; // 0 off, then the index (+1) in FlareIntensities
@@ -84,9 +86,11 @@ namespace SpaceGod
 		TWeakObjectPtr<APostProcessVolume> volume;
 		FTSTicker::FDelegateHandle ticker;
 
+		int Dof() { return photoDof >= 0 ? photoDof : dofLevel; }
+
 		bool PostActive()
 		{
-			return !PlayerOptions::ScriptedRun() && (dofLevel > 0 || grain > 0 || fringe > 0 || flareLevel > 0);
+			return !PlayerOptions::ScriptedRun() && (Dof() > 0 || grain > 0 || fringe > 0 || flareLevel > 0);
 		}
 
 		/// Drops every override the volume holds, so it adds nothing to the look.
@@ -138,11 +142,11 @@ namespace SpaceGod
 				volume = v;
 			}
 			FPostProcessSettings& s = v->Settings;
-			float focus = dofLevel > 0 ? FocusDistance(world) : 0.0f;
+			float focus = Dof() <= 0 ? 0.0f : photoDof >= 0 && photoFocusCm > 0 ? photoFocusCm : FocusDistance(world);
 			s.bOverride_DepthOfFieldFocalDistance = focus > 0;
 			s.DepthOfFieldFocalDistance = focus;
 			s.bOverride_DepthOfFieldFstop = focus > 0;
-			if (dofLevel > 0) s.DepthOfFieldFstop = DofFstops[dofLevel - 1];
+			if (Dof() > 0) s.DepthOfFieldFstop = DofFstops[Dof() - 1];
 			s.bOverride_FilmGrainIntensity = grain > 0;
 			s.FilmGrainIntensity = static_cast<float>(grain / 100.0 * GrainAtFull);
 			s.bOverride_SceneFringeIntensity = fringe > 0;
@@ -163,6 +167,14 @@ namespace SpaceGod
 			// ApplyPost forgot the handle; outside the ticker's own call it is still registered, so take it off here.
 			else if (had.IsValid()) FTSTicker::GetCoreTicker().RemoveTicker(had);
 		}
+	}
+
+	void GraphicsEffects::SetPhotoFocus(int level, float focusCm)
+	{
+		photoFocusCm = focusCm; // the ticker reads it each frame
+		if (level == photoDof) return;
+		photoDof = level;
+		PostChanged();
 	}
 
 	const cs::Ref<ChoiceSetting>& GraphicsEffects::MotionBlur()

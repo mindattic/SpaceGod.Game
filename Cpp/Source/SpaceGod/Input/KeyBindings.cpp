@@ -298,6 +298,7 @@ namespace SpaceGod::Input
 				{ KeyAction::RadioTuner, "radioTuner", "Screen: radio tuner", Both, EdgeKind, { InputBinding(Key::C, S) }, "The radio tuner: the dial, this system's channels with their activity, tune, monitor or mute each, presets 1-8 and a scan." }, // US-T677
 				{ KeyAction::WingComms, "wingComms", "Combat: wing comms menu", Controls, EdgeKind, { InputBinding(Key::Z, S) }, "In a fighter seat: the wing's orders, picked with a number key (1 attack, 2 disable, 3 ignore, 4 cover me, 5 form up, 6 engage at will, 7 return to carrier, 0 close)." }, // US-T834
 				{ KeyAction::Missions, "missions", "Screen: missions", Both, EdgeKind, { InputBinding(Key::F7, S) }, "The Missions board: the fights and lanes asking for a pilot, your rank and medals, and the last debriefing." }, // US-T1189
+				{ KeyAction::PhotoMode, "photoMode", "Screen: photo mode", Both, EdgeKind, { InputBinding(Key::P, C | S) }, "Stops the world and frees the camera with the HUD away: turn, tilt, zoom and blur, and take a picture into the Photos folder. Not in co-op." }, // US-T1224
 			};
 			return actions;
 		}

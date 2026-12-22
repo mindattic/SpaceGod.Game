@@ -509,6 +509,7 @@ namespace SpaceGod
 		bool overUi = IsPointerOverUi();
 		Input.Poll(overUi, ModelViewer::CapturesInput());
 		CaptureEvents::Hotkeys(Input); // US-T72: Alt+F9/F10/F11 while capture runs, on this machine only
+		if (UpdatePhotoMode(dt)) return; // US-T1224: before the rewind logs the frame, as nothing in it steps
 		RewindFastForward(); // US-T486: a seek's logged frames replayed headless, as many as fit the frame's budget
 		if (RewindFrameStart(dt)) Input.Handover(); // US-T99: the frame for the rewind log; while a seek replays, the logged frame has it
 		// The galaxy map turns with its own drag: the camera behind it does not look about meanwhile.
@@ -734,6 +735,7 @@ namespace SpaceGod
 		// The model viewer has the screen: the game's HUD would paint over the model and its buttons
 		// (travel, Now, Focus...) would still act on the hidden game.
 		if (ModelViewer::CapturesInput()) return;
+		if (DrawPhotoMode()) return; // US-T1224
 		// Under the pause menu the HUD is shown but cannot be clicked.
 		bool menu = pauseMenu->IsOpen;
 		if (menu) GUI::enabled = false;

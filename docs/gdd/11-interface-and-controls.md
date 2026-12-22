@@ -158,6 +158,7 @@ ability slot, Alt for a fire group, Alt+Shift for its fire mode.
 | Screen: bounty board | F4 | `bounties` |
 | Screen: contracts | F7 | `contracts` |
 | Screen: missions | Shift+F7 | `missions` |
+| Screen: photo mode | Ctrl+Shift+P | `photoMode` |
 | Screen: fleet | F10 | `fleet` |
 | Screen: trade desk | Backslash | `trade` |
 | Screen: envoy (hail polity) | F12 | `hail` |
@@ -290,9 +291,18 @@ light, guns, law, missiles, flight).
 | Audio | chapter 12 |
 | Developer | chapter 14 |
 
-## 11.8 Not present
+## 11.8 Photo mode
 
-No photo mode. No localisation: all text is English literals in code. No loading screen.
+Ctrl+Shift+P stops the world, takes the HUD away and frees the camera (`UnitySpaceApp.Photo.cpp`, US-T1224). W A S D, Q
+and E move, the mouse turns, the wheel or Up / Down zooms the lens (5 to 110 degrees), Left / Right tilts, and B steps the
+blur of what is out of focus (off, light, medium, strong), focused on what the middle of the picture meets. A click or
+Enter takes a picture into `Saved/Photos`, without the strip of keys; O opens the folder. On a pad: the sticks, the d-pad,
+A to take, X blur, Y the strip, B back. Esc or the key again puts the camera back and time runs on. It is refused in co-op
+(time is everyone's) and between the stars.
+
+## 11.9 Not present
+
+No localisation: all text is English literals in code. No loading screen.
 
 ## Gaps
 
@@ -300,4 +310,3 @@ No photo mode. No localisation: all text is English literals in code. No loading
 |---|---|---|---|
 | Loading screen and title screen | A screen over start-up, New Game, load and shader warm-up, so no hitch or black frame shows (US-T993) | `Game/`, `Config/DefaultEngine.ini` | M |
 | Localisation | Move UI and help strings to string tables; a language setting | `UI/`, `SpaceGodCore/GameManual.cpp` | L |
-| Photo mode | Free camera with the HUD off, time frozen, FOV, roll, depth of field, a screenshot key that needs no `-capture` | new `UI/PhotoMode`, `Camera/` | M |

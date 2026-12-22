@@ -152,7 +152,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1221 | The satellite seat has a job | [2](gdd/02-pilot-mode.md) | M | A satellite can sweep for contacts, relay or jam |
 | US-T1222 | A pilot sees only what the seat senses | [1](gdd/01-god-mode.md) | M | Weapon fire, wrecks, craft and mechs outside the seat's contacts are not drawn |
 | US-T1223 | Joystick buttons and hats (built) | [11](gdd/11-interface-and-controls.md) | M | Buttons and hats can be bound in any slot |
-| US-T1224 | Photo mode | [11](gdd/11-interface-and-controls.md) | M | A free camera with time stopped, the HUD off, lens and roll, and a picture key |
+| US-T1224 | Photo mode (built) | [11](gdd/11-interface-and-controls.md) | M | A free camera with time stopped, the HUD off, lens and roll, and a picture key |
 | US-T1225 | Docking talk on the radio | [12](gdd/12-audio-and-radio.md) | M | Arrivals and departures are heard asking for and getting clearance |
 | US-T1226 | Sound for the mech, the repair robot and possession | [12](gdd/12-audio-and-radio.md) | M | Footfalls, jump jets, the torch and the crossing are heard |
 | US-T1227 | Achievements | [10](gdd/10-missions-and-career.md) | M | A list on the profile fed by the tally, medals, discoveries and contracts |

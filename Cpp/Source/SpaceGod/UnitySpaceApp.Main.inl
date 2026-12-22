@@ -297,6 +297,34 @@ public:
 	bool ShowMissions = false;
 
 	/// <summary>US-T1199: the pad or joystick in use unplugged opens the pause menu, and back in closes it.</summary>
+	/// US-T1224: photo mode (UnitySpaceApp.Photo.cpp): the world stopped, the HUD away and a camera of its own.
+	struct PhotoState
+	{
+		bool On = false;
+		/// The strip of keys along the bottom (never in a picture), and a line over it for a moment after one is taken.
+		bool Strip = true;
+		cs::String Note;
+		float NoteLeft = 0;
+		Core::DVec3 Position;
+		Vector3 Velocity;
+		/// Degrees about the camera's level frame; the lens is the vertical field of view.
+		float Yaw = 0, Pitch = 0, Tilt = 0, Lens = 60;
+		/// 0 off .. 3 strong: what is not at the middle's distance is blurred.
+		int Blur = 0;
+		Core::DVec3 CameraWas;
+		Quaternion RotationWas;
+		float TiltWas = 0, LensWas = 60, TimeScaleWas = 1, FrozenAt = 0;
+	};
+	PhotoState photo;
+	cs::Ref<UnityCompat::GUIStyle> photoStyle;
+	/// The photo key and, while on, the whole frame: true when nothing else may run.
+	bool UpdatePhotoMode(float dt);
+	void LeavePhotoMode();
+	/// How far off what the middle of the picture meets is, Unreal cm; 0 for nothing.
+	float PhotoFocusCm();
+	/// The photo strip; true while the HUD stands aside for it.
+	bool DrawPhotoMode();
+
 	void UpdateControllerLoss();
 	bool controllerLossShown = false;
 

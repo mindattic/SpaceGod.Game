@@ -47,6 +47,10 @@ namespace SpaceGod
 		static const cs::Ref<Core::RangeSetting>& SpaceDust();
 		static double DustDensity();
 
+		/// US-T1224: photo mode's depth of field in the setting's place: <paramref name="level"/> 0 off .. 3 the shallowest,
+		/// focused <paramref name="focusCm"/> away (0: on what the middle of the view meets); -1 gives the setting back.
+		static void SetPhotoFocus(int level, float focusCm);
+
 		/// Builds every row in menu order (the settings source GameSettingsHost adds).
 		static void Declare();
 	};

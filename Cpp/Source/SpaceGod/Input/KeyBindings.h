@@ -72,6 +72,7 @@ namespace SpaceGod::Input
 		RadioTuner,
 		WingComms /* US-T834 */,
 		Missions /* US-T1189 */,
+		PhotoMode /* US-T1224 */,
 		Count,
 	};
 

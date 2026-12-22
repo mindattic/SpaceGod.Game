@@ -128,6 +128,7 @@ namespace SpaceGod::Core
 				L("\\", "trade desk: runs from your price intelligence, brokers, trade news, charters, insurance, warehouses, the back door"),
 				L("Shift+F7", "missions board: the fights and lanes asking for a pilot, with a briefing each, your rank and medals and the last debriefing; a MISSIONS badge at the screen's edge says a new offer came in"), // US-T1189
 				L("F7", "contracts board of the port in view: freight, passengers, colonists, escorts, patrols, surveys, bounties"),
+				L("Ctrl+Shift+P", "photo mode: the world stops and the camera is free; W A S D move, the mouse turns, the wheel zooms, Left / Right tilt, B blurs, a click takes the picture, O opens the folder, Esc goes back"), // US-T1224
 				L("Home  (at a gas giant)", "at a helm by a giant's gas works: take its protection contract -- guard a skimmer platform for some orbits and beat off the raiders that come; pay and standing to the hull you hold and its pilot"), // US-T146
 				L("Shift+Home  (by a skimmer)", "raid the nearest gas skimmer's tanks: its helium-3 and volatiles come aboard as stolen crates, and its owner's fuel supply is cut (piracy)"), // US-T146
 				L("F2", "outfitting at a shipyard (or Outfit on the market): guns, shields and drives on the hardpoints; plate, racks, scanners, a brig in the internal space"),
