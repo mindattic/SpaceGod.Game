@@ -88,6 +88,7 @@ namespace SpaceGod::Views
 		{
 			for (const auto& u : b->Units)
 			{
+				if (!app->PerceivesUnit(b, u)) continue; // US-T1222: as if it were not there
 				if (u->Kind == UnitKind::Ship && u->Present()) DrawDecks(b, u, ppu);
 				// A craft down on a flight deck is drawn on it, inside its hull (U.SPC-T518).
 				bool onDeck = FlightDecks::OnDeck(u) && !u->Fighter->Deck->Deck->Carrier->Dead && u->Fighter->Deck->Deck->Carrier->Present();

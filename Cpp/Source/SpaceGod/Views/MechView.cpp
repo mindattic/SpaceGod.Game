@@ -261,7 +261,7 @@ namespace SpaceGod::Views
 				Anim a = anims.count(m.get()) ? anims[m.get()] : Anim{ 0, 1, m->GaitPhase };
 				DVec3 scene, up, forward;
 				double height = 0;
-				if (app->MechPose(m, scene, up, forward, height))
+				if (app->MechPose(m, scene, up, forward, height) && (m == app->Seat() || app->PerceivesInBattle(m->Battle, m->Pos, MechWalker::HeightKm))) // US-T1222
 				{
 					auto& root = rigs[i].Root;
 					float h = static_cast<float>(height);

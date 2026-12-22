@@ -6,6 +6,7 @@
 #include "Rendering/Materials.h"
 
 #include "BodyCatalog.h"
+#include "Ephemeris.h"
 #include "Infrastructure/Infrastructure.h"
 #include "ScaleModel.h"
 #include "SimClock.h"
@@ -99,7 +100,8 @@ namespace SpaceGod::Views
 			double reach = scale->LocalDistance(body, 42164 * 1.2);
 			// Only worth drawing within a few times the belt's reach, and dimmed past it.
 			float alpha = Mathf::Clamp01(2.2f - static_cast<float>(camera / (reach * 6)));
-			cl->Renderer->enabled = visible && alpha > 0.02f;
+			// US-T1222: a pilot's sensors hold them only once it is near their world.
+			cl->Renderer->enabled = visible && alpha > 0.02f && app->PerceivesAt(app->Ephemeris()->Helio(cl->C->Body), 0);
 			if (!cl->Renderer->enabled) continue;
 			cl->C->Offsets(body, jd, cl->Offsets);
 			for (int i = 0; i < cl->Offsets.Count(); i++)

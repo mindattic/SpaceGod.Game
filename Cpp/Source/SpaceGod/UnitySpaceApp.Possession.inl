@@ -32,6 +32,16 @@ public:
 	/// what the picture holds live, the hull held, and anything close enough to see by eye (VisualRangeKm).</summary>
 	bool PerceivesShipModel(int index);
 
+	/// <summary>US-T1222: whether the possessed view draws a thing <paramref name="lengthKm"/> long at
+	/// <paramref name="helioKm"/>: near enough to see by eye, or within the seat's reach to something that small and quiet (a
+	/// share of its reach to a ship). Always in the god's view.</summary>
+	bool PerceivesAt(Core::DVec3 helioKm, double lengthKm);
+
+	/// <summary>US-T1222: the same for what is out in a fight, at <paramref name="km"/> in its frame; and for a unit of it (a
+	/// ship's as its model is).</summary>
+	bool PerceivesInBattle(const cs::Ref<Core::Battle>& b, Core::DVec3 km, double lengthKm);
+	bool PerceivesUnit(const cs::Ref<Core::Battle>& b, const cs::Ref<Core::BattleUnit>& u);
+
 	/// <summary>Where a contact is drawn from where it is now: back along its course by the light's delay (scene units).</summary>
 	Core::DVec3 PerceivedLagOffset(const cs::Ref<Core::Ship>& ship, double lagSeconds);
 

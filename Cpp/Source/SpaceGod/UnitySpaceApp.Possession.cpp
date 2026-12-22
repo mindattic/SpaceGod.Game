@@ -5,6 +5,7 @@
 #include "UnitySpaceApp.h"
 
 #include "Camera/SpaceCamera.h"
+#include "DevScene/DevScene.h"
 #include "Coop/CoopPeer.h" // US-T855: the clock is slowed solo only
 #include "PlayerOptions.h"
 #include "UI/UiMotion.h"
@@ -256,6 +257,24 @@ namespace SpaceGod
 		// Close enough to see with the eye, whatever the scanners hold.
 		DVec3 vel;
 		return (PerceivedHelioOf(i, vel) - perceiverHelio).Length() <= VisualRangeKm(ship->LengthKm());
+	}
+
+	bool UnitySpaceApp::PerceivesAt(DVec3 helioKm, double lengthKm)
+	{
+		if (PerceivedPicture() == nullptr || DevScene::DevScene::Active()) return true; // the Developer Scene shows everything it stages
+		return (helioKm - perceiverHelio).Length() <= cs::Math::Max(VisualRangeKm(lengthKm), perceivedReachKm * Tune::SmallCraftShare);
+	}
+
+	bool UnitySpaceApp::PerceivesInBattle(const cs::Ref<Battle>& b, DVec3 km, double lengthKm)
+	{
+		return PerceivesAt(Ephemeris()->Helio(b->Body) + b->Anchor + km, lengthKm);
+	}
+
+	bool UnitySpaceApp::PerceivesUnit(const cs::Ref<Battle>& b, const cs::Ref<BattleUnit>& u)
+	{
+		if (u->Ship != nullptr) return PerceivesShipModel(u->Ship->Id);
+		if (possessedSeat != nullptr && possessedSeat->Subject().Unit == u) return true;
+		return PerceivesInBattle(b, u->Pos, u->LengthKm);
 	}
 
 	DVec3 UnitySpaceApp::PerceivedLagOffset(const cs::Ref<Ship>& ship, double lagSeconds)

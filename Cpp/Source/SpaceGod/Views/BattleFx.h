@@ -88,6 +88,10 @@ namespace SpaceGod::Views
 		static int MaxEffects();
 		static constexpr int MaxNewPerBattlePerFrame = 160;
 
+		/// <summary>US-T1222: from a seat, fire and blasts are seen from as far as a hull this long (km) is; a missile, a round or
+		/// a mine from as far as one this long.</summary>
+		static constexpr double FireSeenKm = 1.0, ShotSeenKm = 0.02;
+
 	public:
 		BattleFx(UnitySpaceApp* app, const cs::Ref<Transform>& parent);
 

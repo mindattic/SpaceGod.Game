@@ -299,7 +299,7 @@ namespace SpaceGod::Views
 	void BattleFx::HandToWorld(const cs::Ref<Battle>& b, const CombatFx& fx)
 	{
 		auto* world = app->Effects();
-		if (world == nullptr || world->Rewinding()) return;
+		if (world == nullptr || world->Rewinding() || !app->PerceivesInBattle(b, fx.A, FireSeenKm)) return; // US-T1222
 		auto at = app->BattleScene(b, fx.A);
 		// A direction in the battle's km, as a unit vector in scene axes.
 		auto toScene = [&](DVec3 dirKm)
@@ -337,6 +337,7 @@ namespace SpaceGod::Views
 	{
 		float age = now - e.Born;
 		if (age < 0 || age > e.Life) return; // US-T421: a hold rewind has gone back to before it (or not yet into it)
+		if (!app->PerceivesInBattle(e.Battle, e.A, FireSeenKm) && !app->PerceivesInBattle(e.Battle, e.B, FireSeenKm)) return; // US-T1222
 		float t = age / e.Life;
 		float fade = 1 - t;
 		switch (e.Kind)
@@ -759,7 +760,7 @@ namespace SpaceGod::Views
 	{
 		for (const auto& m : b->Missiles)
 		{
-			if (m->Gone) continue;
+			if (m->Gone || !app->PerceivesInBattle(b, m->Pos, ShotSeenKm)) continue; // US-T1222
 			auto p = Point(b, m->Pos);
 			auto side = m->Side >= 0 && m->Side < 2 ? b->SideLeaders[m->Side] : nullptr;
 			auto c = side != nullptr ? Color::Lerp(Color(side->Color.R, side->Color.G, side->Color.B), Color::white(), 0.6f) : Color::white();
@@ -845,7 +846,7 @@ namespace SpaceGod::Views
 	{
 		for (const auto& r : b->Rounds)
 		{
-			if (r->Gone) continue;
+			if (r->Gone || !app->PerceivesInBattle(b, r->Pos, ShotSeenKm)) continue; // US-T1222
 			auto p = Point(b, r->Pos);
 			auto side = r->Side >= 0 && r->Side < 2 ? b->SideLeaders[r->Side] : nullptr;
 			auto faction = side != nullptr ? Color(side->Color.R, side->Color.G, side->Color.B) : Color::white();
@@ -871,7 +872,7 @@ namespace SpaceGod::Views
 		float now = Time::unscaledTime;
 		for (const auto& m : b->Mines)
 		{
-			if (m->Gone) continue;
+			if (m->Gone || !app->PerceivesInBattle(b, m->Pos, ShotSeenKm)) continue; // US-T1222
 			auto p = Point(b, m->Pos);
 			auto c = SideColour(b, m->Side, Color(1.0f, 0.35f, 0.25f));
 			float blink = m->Armed() ? (Mathf::Sin(now * 9.0f) > 0 ? 1.3f : 0.35f) : 0.4f;

@@ -122,7 +122,7 @@ namespace SpaceGod
 			// US-T1200: every ship's own cruise drive is seen biting as it goes onto a hyperlane, and letting go as it comes
 			// off (the helm's is below). Only a ship big enough on screen, so a busy lane costs nothing from afar.
 			bool onLane = live && ship->Phase == ShipPhase::Lane;
-			if (live && seen.Live && onLane != seen.OnLane && !rewinding && ship != World()->PilotedShip
+			if (live && seen.Live && onLane != seen.OnLane && !rewinding && ship != World()->PilotedShip && PerceivesShipModel(i) // US-T1222
 				&& shipLength[i] * ppu / cs::Math::Max((shipScene[i] - SpaceCamera->ScenePosition).Length(), 1e-9) > Tune::DriveFlashMinPx)
 			{
 				auto fwd = shipRotation[i] * Vector3::forward();
@@ -193,7 +193,7 @@ namespace SpaceGod
 			for (const auto& b : war->Battles)
 				for (const auto& u : b->Units)
 				{
-					if (u->Kind != UnitKind::Fighter || !u->Present() || u->Ship != nullptr) continue;
+					if (u->Kind != UnitKind::Fighter || !u->Present() || u->Ship != nullptr || !PerceivesUnit(b, u)) continue; // US-T1222
 					auto scene = BattleScene(b, u->Pos);
 					auto rel = Relative(scene);
 					float len = static_cast<float>(Scale()->ShipLength(u->LengthKm));

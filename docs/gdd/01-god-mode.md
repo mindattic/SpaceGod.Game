@@ -159,8 +159,9 @@ Transition (US-T855): `gameplay.seatTransition` 2.4 s by default (0 is instant, 
 the first 30 percent and recovers from 65 percent. `Esc` or a click skips it. Never used in co-op. On letting go the
 view drifts back to where the god was, at the god's warp.
 
-The possessed view shows only what the seat's sensors hold (`docs/Possession.md`). Weapon fire, wrecks, launched
-craft, mechs and satellites are not filtered by it.
+The possessed view shows only what the seat's sensors hold (`docs/Possession.md`). Weapon fire, wrecks, launched craft,
+mechs and satellites are drawn when near enough to see by eye, or within a tenth of the seat's sensor reach (US-T1222).
+Fire is bright, so it is seen from as far as a hull 1 km long.
 
 Status: built.
 
@@ -273,4 +274,3 @@ Status: built.
 |---|---|---|---|
 | Player-facing battle staging | Pick hulls, sides and places, start and replay a fight, not only spawn beside the camera | New screen over `UnitySpaceApp.Spawn.cpp`; `War` battle start | M |
 | Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |
-| Possessed view leaks | Filter weapon fire, wrecks, craft, mechs and satellites by the seat's contacts | `SpaceGod/Views/BattleFx.cpp`, `FighterViews.cpp`, `MechView.cpp` | M |

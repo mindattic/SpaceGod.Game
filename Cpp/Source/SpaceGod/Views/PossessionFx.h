@@ -61,6 +61,8 @@ namespace SpaceGod::Views
 		static constexpr double SatelliteRangeKm = 2e5, SatelliteResolution = 1.5;
 		/// <summary>Eyes alone: seen within visual range (one arcminute), its class within this share of it, who it is within this.</summary>
 		static constexpr double EyeClassShare = 0.33, EyeIdentifyShare = 0.08;
+		/// <summary>US-T1222: how far a launched craft, a mech, a cold wreck or a satellite is held, as a share of the seat's reach.</summary>
+		static constexpr double SmallCraftShare = 0.1;
 
 		// ---- the perceived view's character on screen (alphas at full)
 		static constexpr float BracketAlpha = 0.26f, BracketInset = 26.0f, BracketArm = 54.0f;

@@ -2056,6 +2056,11 @@ namespace SpaceGod
 			return;
 		}
 		if (wreckStart[i] < 0) wreckStart[i] = Time::unscaledTime;
+		if (!PerceivesAt(World()->WreckHelio(wreck, Clock->Jd), Core::ScaleModel::DrawnLengthKm(ship))) // US-T1222
+		{
+			shipViews[i]->SetVisible(false);
+			return;
+		}
 		auto rel = Relative(WreckScene(wreck));
 		float length = static_cast<float>(Scale()->ShipLength(Core::ScaleModel::DrawnLengthKm(ship)));
 		// A wreck has no icon: below a pixel it is not drawn at all (U.SPC-T415).
