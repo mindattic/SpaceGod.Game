@@ -38,6 +38,7 @@
 #include "Economy/Settlement.h"
 #include "Economy/TradeDesk.h"
 #include "Combat/BioMass.h"
+#include "Combat/Exclusion.h"
 #include "Economy/GasHarvest.h"
 #include "Events/EventDirector.h"
 #include "Events/EventSources.h"
@@ -148,6 +149,7 @@ namespace SpaceGod::Core
 		Companies->Update(jd);
 		War->Update(jd);
 		EnsureBioMass(jd)->Update(jd);
+		Exclusion::Run(shared_from_this(), jd); // US-T1236
 		if (LaneUpkeep) LaneUpkeep->Update(jd);
 		if (Sensors) Sensors->Update(jd);
 		if (Infrastructure)

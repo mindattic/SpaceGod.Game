@@ -29,6 +29,8 @@
 #include "Combat/CarrierWings.h"
 #include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
+#include "Combat/Exclusion.h"
+#include "Settings/GameSetting.h"
 #include "Combat/FlightModels.h"
 #include "Combat/PilotTuning.h"
 #include "Combat/War.h"
@@ -967,6 +969,13 @@ namespace SpaceGod::UI
 				lines.Add(SelectionLine{ "Held by", cs::Strings::Join(", ", holders) });
 			}
 			else lines.Add(SelectionLine{ "Settled", "No known settlement" });
+			if (auto exclusion = app->World()->Exclusion; exclusion != nullptr && b->Name == "Earth") // US-T1236
+			{
+				auto keepers = Exclusion::KeepersPort(app->World());
+				lines.Add(SelectionLine{ "The Exclusion", cs::Cat("burn line ", cs::Fmt(exclusion->Line * 100, "0"), "%",
+					keepers != nullptr ? cs::Cat(", kept by the ", keepers->Owner->Name, " for ", cs::Fmt(Exclusion::UpkeepPerDay()->Value, "N0"), " cr a day") : cs::String(", kept by nobody"),
+					exclusion->Loose.Count() > 0 ? cs::Cat(";  BREACH, ", exclusion->Loose.Count(), " loose") : cs::String()) });
+			}
 			TagLines(lines, industry, "industry");
 			if (subtab > 0)
 			{

@@ -485,7 +485,19 @@ Rules (`Combat/BioMass.h`, US-T125, T192):
 Defence: stars carry 6 guns, planets 4, moons 2 and gates 3; body guns reach 40000 km plus 2 radii at 180 DPS; gate guns
 reach 30000 km; ships engage at 5000 km.
 
-Earth's Exclusion zone is a view only (US-T461, `sg.EarthBiomass`).
+Earth's Exclusion (US-T461 for the view, US-T1236 for the rules, `Combat/Exclusion.h`). Whoever holds most of Earth's
+people keeps the burn line. The setting is `biomass.exclusion` (on). The Earth panel shows the line's strength and keeper.
+
+| Burn line | Value |
+|---|---|
+| Upkeep (`biomass.burnLineUpkeep`) | 200000 cr a day |
+| Paid: mends / unpaid: fails | 0.02 / 0.01 a day |
+| Chance of a breach each month | 1%, plus 60% x what is missing of the line |
+| A breach throws up | 3 globules of 1.2e6 t and 6 blooms, off Earth |
+| Pay for a globule burned by another power's hull | 250000 cr |
+| Unrest on Earth | +0.08 |
+
+News tells when the line falls under 75, 50 and 25%, when a breach starts and when it is over.
 
 Terraforming: Not built. No code changes a world's environment.
 
@@ -530,4 +542,3 @@ Status: built.
 |---|---|---|---|
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
 | No terraforming | A long project on a world (stages, goods, cost, years) that raises habitability, population ceiling and farm output, with a changed globe | new module beside `Economy/Colonisation.h`; planet view in `Shared/Plugins/SpaceGodRender` | L |
-| Exclusion on Earth has no gameplay | Burn-line upkeep cost and news; a breach event the god or navy can fight | `Combat/BioMass.h`, `World.cpp` | S |

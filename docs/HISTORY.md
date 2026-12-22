@@ -462,7 +462,9 @@ them a voice. Only what the metal shows is told, as three chains of readings (US
 - It is never explained. It came from the dark between the stars in 2734 and keeps coming. Do not give it an origin, a
   mind or a plan in canon text. People may speculate in barks and news; canon does not answer.
 - On Earth it is the Exclusion: one fenced, burning, breathing zone in the old south-east United States since 2751.
-  Contained, watched, and a tourist sight from orbit.
+  Contained, watched, and a tourist sight from orbit. The burn line has never been moved, but it costs money every day,
+  and when its keepers let it slip some of the Biomass throws itself over and off the planet (US-T1236). That is burned in
+  the sky above Earth. The ground inside the line is never taken back and the line is never lost.
 - Its only behaviours are the game's. A **globule** drifts, eats wrecks and hulls, grows, buds, and creeps toward gates.
   A **bloom** is the small fast kind: it comes in clusters, chases what moves, clings to it, and is dead in a day or two.
   A **tumor** roots on an asteroid or in open space, swells, and sheds globules until somebody burns it out.

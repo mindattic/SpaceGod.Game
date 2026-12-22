@@ -169,7 +169,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1233 | More than one war at a time (built) | [7](gdd/07-expansion-and-civilisation.md) | S | Powers not already fighting can go to war while another war runs, up to a set number |
 | US-T1234 | War opinion moves the war (built) | [7](gdd/07-expansion-and-civilisation.md) | S | War news moves WarHawk, and WarHawk moves the odds of war and recruiting |
 | US-T1235 | Faith in the god counts (built) | [7](gdd/07-expansion-and-civilisation.md) | M | Devoted worlds grow Influence and doubting worlds resist the god's hand |
-| US-T1236 | The Earth Exclusion has upkeep and breaches | [7](gdd/07-expansion-and-civilisation.md) | S | The burn line costs its keepers, and a breach is an event to fight |
+| US-T1236 | The Earth Exclusion has upkeep and breaches (built) | [7](gdd/07-expansion-and-civilisation.md) | S | The burn line costs its keepers, and a breach is an event to fight |
 | US-T1237 | A technology tree | [7](gdd/07-expansion-and-civilisation.md) | L | Named technologies with prerequisites, each changing a real number |
 | US-T1238 | Terraforming | [7](gdd/07-expansion-and-civilisation.md) | L | A long project that makes a world more livable, and shows it |
 | US-T1239 | Moons beyond Sol (built) | [9](gdd/09-galaxy-and-frontier.md) | M | Planets of other systems have moons with real orbits |

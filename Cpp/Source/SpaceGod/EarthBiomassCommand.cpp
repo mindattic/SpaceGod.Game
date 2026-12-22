@@ -1,10 +1,12 @@
 // US-T461: sg.EarthBiomass, the Biomass on Earth seen and screenshotted. In Sol, moves the clock to the next daylight hour over
 // the Exclusion, holds the free camera over the patch from orbit (wide, then close), shoots, toggles the scale and shoots again.
 //   sg.EarthBiomass [shot <dir>] [quit]
+//   sg.EarthBiomass breach   (US-T1236: Biomass over the burn line, now; single-player)
 
 #include "UnitySpaceApp.h"
 
 #include "Camera/SpaceCamera.h"
+#include "Coop/CoopPeer.h"
 #include "GameLaunch.h"
 #include "SimClock.h"
 #include "SpaceGodLog.h"
@@ -14,8 +16,10 @@
 #include "BodyCatalog.h"
 #include "BodyDefinition.h"
 #include "BodyOrientation.h"
+#include "Combat/Exclusion.h"
 #include "Ephemeris.h"
 #include "ScaleModel.h"
+#include "World.h"
 
 #include "Containers/Ticker.h"
 #include "Engine/Engine.h"
@@ -152,6 +156,17 @@ namespace SpaceGodEarthBiomassCommand
 
 	void Start(const TArray<FString>& args)
 	{
+		if (args.Num() > 0 && args[0].Equals(TEXT("breach"), ESearchCase::IgnoreCase))
+		{
+			auto* app = App();
+			if (app == nullptr || app->World() == nullptr || app->World()->Exclusion == nullptr || SpaceGod::Coop::CoopPeer::Current() != nullptr)
+			{
+				UE_LOG(LogSpaceGod, Warning, TEXT("sg.EarthBiomass breach: only in Sol, in a single-player game with the Exclusion on"));
+				return;
+			}
+			app->World()->Exclusion->Breach(app->World(), app->Clock->Jd);
+			return;
+		}
 		auto run = std::make_shared<Run>();
 		for (int i = 0; i < args.Num(); i++)
 		{
@@ -164,6 +179,6 @@ namespace SpaceGodEarthBiomassCommand
 	FAutoConsoleCommand GBiomassCommand(
 		TEXT("sg.EarthBiomass"),
 		TEXT("US-T461: sg.EarthBiomass [shot <dir>] [quit] moves the clock to daylight over the Biomass (the old south-east US), "
-			"holds the camera over it from orbit, wide and close, screenshotting both, then toggles the scale and shoots both again."),
+			"holds the camera over it from orbit, wide and close, screenshotting both, then toggles the scale and shoots both again. sg.EarthBiomass breach throws Biomass off the Earth (US-T1236)."),
 		FConsoleCommandWithArgsDelegate::CreateLambda([](const TArray<FString>& args) { Start(args); }));
 }
