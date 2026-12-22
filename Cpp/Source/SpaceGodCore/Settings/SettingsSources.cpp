@@ -68,6 +68,7 @@
 #include "Systems/GalaxyStreaming.h"
 #include "Systems/GateTransit.h"
 #include "Systems/InterstellarTraffic.h"
+#include "Systems/Civilization/Populace.h"
 #include "Systems/InterstellarWars.h"
 #include "Systems/LaneUpkeep.h"
 #include "Systems/StarDiscovery.h"
@@ -160,7 +161,7 @@ namespace SpaceGod::Core
 		LaneUpkeep::DwellDays(); found++;                                   // Systems/LaneUpkeep.cs
 		StarDiscovery::Range(); found++;
 		Statecraft::AiDiplomacy(); Statecraft::OpinionPace(); Statecraft::TradePactIncome(); Statecraft::VassalLevy(); found++;
-		StrategicCommand::ResearchPace(); StrategicCommand::NavyTiers(); StrategicCommand::AiPlans(); InterstellarWars::MostWars(); found++;
+		StrategicCommand::ResearchPace(); StrategicCommand::NavyTiers(); StrategicCommand::AiPlans(); InterstellarWars::MostWars(); Populace::WarMoods(); Populace::HawkPull(); found++;
 		// ---- outside Core (C#: the other loaded assemblies that reference Core, after it)
 		auto extra = ExtraSources().ToArray();
 		for (const auto& touch : extra)

@@ -17,7 +17,9 @@
 #include "Systems/Civilization/CivHash.h"
 #include "Systems/Civilization/Civilization.h"
 #include "Systems/Galaxy.h"
+#include "Systems/Polities.h"
 #include "Systems/Society.h"
+#include "Systems/StrategicCommand.h"
 
 #include <algorithm>
 #include <cstring>
@@ -480,6 +482,43 @@ namespace SpaceGod::Core
 	{
 		auto civ = Civilization::Find(galaxy);
 		return civ != nullptr && civ->Populace != nullptr ? civ->Populace->Mood(s, topic) : 0;
+	}
+
+	double Populace::MoodOf(const Galaxy& galaxy, const cs::Ref<Faction>& f, Topic topic)
+	{
+		auto civ = Civilization::Find(galaxy);
+		if (civ == nullptr || civ->Populace == nullptr) return 0;
+		double sum = 0, people = 0;
+		for (const auto& s : civ->Populace->Groups)
+		{
+			if (s == nullptr || s->Owner != f || s->Fallen || s->Population <= 0) continue;
+			sum += civ->Populace->Mood(s, topic) * s->Population;
+			people += s->Population;
+		}
+		return people > 0 ? sum / people : 0;
+	}
+
+	const cs::Ref<ToggleSetting>& Populace::WarMoods()
+	{
+		static const cs::Ref<ToggleSetting> s = cs::New<ToggleSetting>("civ.warMoods", SettingGroups::Civilizations,
+			"Peoples have a say in war", true,
+			"News of war, losses and occupied worlds moves how much a people wants to fight, and that moves how likely its state is to start a war and how many it recruits.",
+			"war hawk dove opinion recruit declare people");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Populace::HawkPull()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("light", "hawkPull", "War appetite pull", 0.8, 0, 1, 0.05, "",
+			TuningScope::Simulation, "How far a people wholly for war raises, or wholly against it lowers, the odds of its state starting a war (and half that, its recruiting).");
+		return s;
+	}
+
+	double Populace::WarZeal(const Galaxy& galaxy, const cs::Ref<Faction>& f)
+	{
+		auto command = galaxy.Polities != nullptr ? galaxy.Polities->Command : nullptr;
+		if (command == nullptr || !command->Acts(WarMoods())) return 1;
+		return cs::Math::Max(0.0, 1 + HawkPull()->Value * MoodOf(galaxy, f, Topic::WarHawk));
 	}
 
 	int Populace::GroupOf(const cs::Ref<Settlement>& s) const

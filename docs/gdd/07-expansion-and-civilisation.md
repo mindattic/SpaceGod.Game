@@ -398,7 +398,19 @@ Rules (`LightSociety/`, `Systems/Civilization/Populace*.cpp`):
 Feedback: approval and unrest shift; a monthly poll is published; band events OpinionShift, Panic, TrustCrisis and Revival
 (enter 0.5, leave 0.3); TradeTrust books 0.004 x mood and trip dropping uses -0.5 x mood.
 
-Nothing currently pushes WarHawk. GodFaith drives the Revival event and nothing else.
+War news also moves WarHawk, the appetite for war, but only on the worlds of the powers in it (US-T1234, setting
+`civ.warMoods`, on):
+
+| News | WarHawk |
+|---|---|
+| War declared, on both sides | +0.5 |
+| Battle fought, on both sides | -(0.1 + 0.05 a hull lost), at most -0.6 |
+| A world taken: the loser's people / the taker's | +0.5 / +0.3 |
+| A world devastated, everywhere it is heard | -0.6 |
+| Peace, on both sides | -0.3 |
+
+A state's own chance of starting a war is multiplied by 1 + 0.8 (`light.hawkPull`) x its people's mean WarHawk
+(`Populace::WarZeal`), and its daily recruiting moves half as far. GodFaith drives the Revival event and nothing else.
 
 | Setting (`tune.light.*`) | Default |
 |---|---|
@@ -407,7 +419,7 @@ Nothing currently pushes WarHawk. GodFaith drives the Revival event and nothing 
 | `light.distillDays` | 30 |
 | `light.feedbackGain` / `light.feedbackCap` | 0.02 / 0.01 |
 
-Status: partly built (WarHawk).
+Status: built.
 
 ## 7.15 What the god can do to a civilisation
 
@@ -510,7 +522,6 @@ Status: built.
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
-| WarHawk opinion has no cause and no effect | Push it from war news, occupations and losses; let it raise or lower the AI declare-war chance and recruiting | `Systems/Civilization/Populace.Perceive.cpp`, `Populace.Feedback.cpp` | S |
 | GodFaith changes nothing the god feels | Devoted worlds grant influence XP over time and doubting worlds resist hands; show it on the Opinion map | `Systems/Civilization/Populace.Feedback.cpp`, `Embodiment/Influence.cpp` | M |
 | No terraforming | A long project on a world (stages, goods, cost, years) that raises habitability, population ceiling and farm output, with a changed globe | new module beside `Economy/Colonisation.h`; planet view in `Shared/Plugins/SpaceGodRender` | L |
 | Exclusion on Earth has no gameplay | Burn-line upkeep cost and news; a breach event the god or navy can fight | `Combat/BioMass.h`, `World.cpp` | S |

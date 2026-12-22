@@ -22,7 +22,9 @@ namespace SpaceGod::Core
 	class Civilization;
 	class Galaxy;
 	class Outlaw;
+	class Faction;
 	class RangeSetting;
+	class ToggleSetting;
 	class Settlement;
 
 	/// <summary>What the populace holds opinions on (US-T974): a stance in -1..1 per world.</summary>
@@ -90,6 +92,15 @@ namespace SpaceGod::Core
 		double Mood(const cs::Ref<Settlement>& s, Topic topic) const;
 		/// <summary>The galaxy's populace's <see cref="Mood"/>, or neutral when the galaxy has none (the Bench).</summary>
 		static double MoodOf(const Galaxy& galaxy, const cs::Ref<Settlement>& s, Topic topic);
+		/// <summary>US-T1234: how the people of <paramref name="f"/>'s worlds stand on a topic, each world by its people; 0 with no society.</summary>
+		static double MoodOf(const Galaxy& galaxy, const cs::Ref<Faction>& f, Topic topic);
+		/// <summary>US-T1234: war news moves the people's appetite for war, and that moves the odds of war and the recruiting.</summary>
+		static const cs::Ref<ToggleSetting>& WarMoods();
+		/// <summary>US-T1234: how far a wholly hawkish people raises (and a wholly dovish one lowers) those odds and that intake, as a share.</summary>
+		static const cs::Ref<RangeSetting>& HawkPull();
+		/// <summary>US-T1234: what <paramref name="f"/>'s people's appetite for war multiplies its odds of going to war and its recruiting
+		/// by; 1 when the setting is off, there is no society or the powers do not act (the Bench).</summary>
+		static double WarZeal(const Galaxy& galaxy, const cs::Ref<Faction>& f);
 		/// <summary>US-T978: a world's opinion on a topic as last read: its mean stance, the shares of supporters, neutrals
 		/// and sceptics, and the share whose side changed since the reading before.</summary>
 		struct Reading

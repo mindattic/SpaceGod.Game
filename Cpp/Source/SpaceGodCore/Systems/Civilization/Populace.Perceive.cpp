@@ -11,7 +11,9 @@
 #include "Systems/Civilization/Civilization.h"
 #include "Systems/Galaxy.h"
 #include "Systems/InterstellarTraffic.h"
+#include "Systems/Polities.h"
 #include "Systems/Society.h"
+#include "Systems/StrategicCommand.h"
 #include "World.h"
 
 #include <cstdint>
@@ -68,6 +70,41 @@ namespace SpaceGod::Core
 			}
 		}
 
+		/// <summary>US-T1234: how war news moves the appetite for war of <paramref name="f"/>'s people: a war rallies both sides, hulls
+		/// lost and peace cool them, ground lost to an enemy calls for it back and the taker's people want more.</summary>
+		int WarPushOf(const SocialEvent& e, const cs::Ref<Faction>& f, Push& out)
+		{
+			if (f == nullptr) return 0;
+			bool ours = f == e.Faction || f == e.Rival;
+			switch (e.Kind)
+			{
+			case SocialKind::WarDeclared:
+				if (!ours) return 0;
+				out = {Topic::WarHawk, 1, 0.5f};
+				return 1;
+			case SocialKind::BattleFought:
+				if (!ours) return 0;
+				out = {Topic::WarHawk, -1, static_cast<float>(cs::Math::Min(0.6, 0.1 + 0.05 * e.Amount))};
+				return 1;
+			case SocialKind::WorldConquered:
+				if (f == e.Rival) out = {Topic::WarHawk, 1, 0.5f};
+				else if (e.Where != nullptr && f == e.Where->Owner) out = {Topic::WarHawk, 1, 0.3f};
+				else return 0;
+				return 1;
+			case SocialKind::WorldDevastated:
+				out = {Topic::WarHawk, -1, 0.6f};
+				return 1;
+			case SocialKind::PeaceMade:
+			case SocialKind::PeaceSummit:
+			case SocialKind::PeaceForced:
+				if (!ours) return 0;
+				out = {Topic::WarHawk, -1, 0.3f};
+				return 1;
+			default:
+				return 0;
+			}
+		}
+
 		/// <summary>Populace's own publications (the poll and every kind appended after the Witness's): never heard back.</summary>
 		bool Echo(SocialKind kind) { return kind == SocialKind::PollPublished || static_cast<int>(kind) > static_cast<int>(SocialKind::Embargo); }
 	}
@@ -106,22 +143,25 @@ namespace SpaceGod::Core
 		};
 
 		// One happening in a system, heard by every group whose relays reach it.
-		auto hear = [&](const cs::Ref<StarSystem>& from, double when, uint16_t kind, uint32_t source, const Push* pushes, int n) {
-			if (from == nullptr || n == 0) return;
+		auto hear = [&](const cs::Ref<StarSystem>& from, double when, uint16_t kind, uint32_t source, const Push* pushes, int n, const SocialEvent* war = nullptr) {
+			if (from == nullptr || (n == 0 && war == nullptr)) return;
 			const std::vector<double>& row = lagsFrom(from);
 			for (int g = 0; g < Groups.Count(); g++)
 			{
 				const int s = systemOf[static_cast<size_t>(g)];
 				if (s < 0 || cs::Double::IsInfinity(row[static_cast<size_t>(s)])) continue;
 				const bool local = row[static_cast<size_t>(s)] == 0 && systems[static_cast<size_t>(s)] == from;
-				for (int k = 0; k < n; k++)
+				Push own;
+				const bool stirred = war != nullptr && WarPushOf(*war, Groups[g] != nullptr ? Groups[g]->Owner : nullptr, own) > 0;
+				for (int k = 0; k < n + (stirred ? 1 : 0); k++)
 				{
+					const Push& p = k < n ? pushes[k] : own;
 					LS::EnvEvent e;
 					e.time = cs::Math::Max(when, OriginJd) + row[static_cast<size_t>(s)] - OriginJd;
 					e.kind = kind;
-					e.topic = static_cast<uint8_t>(pushes[k].topic);
-					e.push = pushes[k].push;
-					e.magnitude = local ? pushes[k].magnitude : pushes[k].magnitude * RemoteShare;
+					e.topic = static_cast<uint8_t>(p.topic);
+					e.push = p.push;
+					e.magnitude = local ? p.magnitude : p.magnitude * RemoteShare;
 					e.scope = LS::Scope::Group;
 					e.target = static_cast<uint32_t>(g);
 					e.source = source;
@@ -132,6 +172,7 @@ namespace SpaceGod::Core
 
 		// The civilization's events since the last look, in the order they were published.
 		int seen = SeenEventId;
+		const bool warMoods = galaxy.Polities != nullptr && galaxy.Polities->Command != nullptr && galaxy.Polities->Command->Acts(WarMoods());
 		for (const auto& e : civ.Events)
 		{
 			if (e->Id <= SeenEventId) continue;
@@ -141,7 +182,7 @@ namespace SpaceGod::Core
 			int n = PushesOf(e->Kind, pushes);
 			if (e->Steered) pushes[n++] = {Topic::GodFaith, 1, 0.5f};
 			auto from = e->System != nullptr ? e->System : Civilization::SystemOf(galaxy, e->Where);
-			hear(from, e->Jd, static_cast<uint16_t>(e->Kind), static_cast<uint32_t>(e->Id), pushes, n);
+			hear(from, e->Jd, static_cast<uint16_t>(e->Kind), static_cast<uint32_t>(e->Id), pushes, n, warMoods ? e.get() : nullptr);
 		}
 		SeenEventId = seen;
 

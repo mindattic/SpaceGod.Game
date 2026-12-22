@@ -21,6 +21,7 @@
 #include "Ships.h"
 #include "Systems/DeepSpace.h"
 #include "Systems/FleetDoctrine.h"
+#include "Systems/Civilization/Populace.h"
 #include "Systems/Galaxy.h"
 #include "Systems/GateNetwork.h"
 #include "Systems/InterstellarTraffic.h"
@@ -1296,8 +1297,9 @@ namespace SpaceGod::Core
 
 	void InterstellarWars::Ambitions(double jd)
 	{
+		double roll = 0;
 		int most = Polities()->Command != nullptr && Polities()->Command->PowersAct ? MostWars()->IntValue() : 1;
-		if (wars.Count() >= most || galaxy->Network == nullptr || rng.NextDouble() > DeclareChancePerMonth) return;
+		if (wars.Count() >= most || galaxy->Network == nullptr || (roll = rng.NextDouble()) > DeclareChancePerMonth * 2) return;
 		struct Option
 		{
 			cs::Ref<Faction> f, g;
@@ -1307,6 +1309,8 @@ namespace SpaceGod::Core
 		for (const auto& f : Polities()->Factions())
 		{
 			if (!Warlike(f) || Polities()->AtWar(f) || Polities()->Statecraft->OverlordOf(f) != nullptr) continue;
+			// A people with no stomach for it holds its state back, one that wants it pushes it on (US-T1234).
+			if (roll > DeclareChancePerMonth * Populace::WarZeal(*galaxy, f)) continue;
 			double mine = NavyStrength(f);
 			if (mine <= 0) continue;
 			for (const auto& home : Polities()->SystemsWithHoldings(f))

@@ -338,7 +338,8 @@ namespace SpaceGod::Core
 		for (const auto& f : factions) f->Manpower = ReserveFor(f, settlements);
 	}
 
-	void Crews::Recruit(const cs::List<cs::Ref<Faction>>& factions, const cs::List<cs::Ref<Settlement>>& settlements, double days)
+	void Crews::Recruit(const cs::List<cs::Ref<Faction>>& factions, const cs::List<cs::Ref<Settlement>>& settlements, double days,
+		cs::Func<double, cs::Ref<Faction>> zeal)
 	{
 		if (days <= 0) return;
 		for (const auto& f : factions)
@@ -359,6 +360,7 @@ namespace SpaceGod::Core
 				for (const auto& s : settlements)
 					if (s->Owner == f && !s->Fallen) people += s->Population;
 				intake = people * RecruitPerPersonPerDay * days;
+				if (zeal) intake *= zeal(f);
 			}
 			if (f->Manpower < cap) f->Manpower = cs::Math::Min(cap, f->Manpower + intake);
 		}

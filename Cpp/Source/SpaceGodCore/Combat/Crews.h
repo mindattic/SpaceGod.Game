@@ -229,7 +229,8 @@ namespace SpaceGod::Core
 		/// <paramref name="days"/> of recruiting (each faction from its own settlements' people, the pirates from
 		/// whoever will sign, while a haven stands), up to its reserve; and morale recovering toward its baseline.
 		/// </summary>
-		static void Recruit(const cs::List<cs::Ref<Faction>>& factions, const cs::List<cs::Ref<Settlement>>& settlements, double days);
+		static void Recruit(const cs::List<cs::Ref<Faction>>& factions, const cs::List<cs::Ref<Settlement>>& settlements, double days,
+			cs::Func<double, cs::Ref<Faction>> zeal = nullptr);
 		SG_SERIALIZABLE(Crews); // ObjectGraph registration (Persistence/Registrations)
 	};
 

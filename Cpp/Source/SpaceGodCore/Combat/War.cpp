@@ -55,6 +55,7 @@
 #include "Law/Outlaws.h"
 #include "Sensors/Sensors.h"
 #include "Settings/GameSetting.h"
+#include "Systems/Civilization/Populace.h"
 #include "Systems/Galaxy.h"
 #include "Systems/InterstellarTraffic.h"
 #include "Systems/JumpGate.h"
@@ -3273,7 +3274,13 @@ namespace SpaceGod::Core
 		Crews->Daily(Diplomacy(), jd);
 		// A polity recruits once a day from every settlement it holds in any system, by the world that keeps its books.
 		auto polities = world->Polities;
-		Core::Crews::Recruit(polities->KeptBy(world, Fleet()->Factions()), polities->Worlds().Count() > 1 ? polities->Settlements() : Economy()->Settlements, 1);
+		Core::Crews::Recruit(polities->KeptBy(world, Fleet()->Factions()), polities->Worlds().Count() > 1 ? polities->Settlements() : Economy()->Settlements, 1,
+			[&](cs::Ref<Faction> f) -> double
+			{
+				// How much its people want to fight fills or empties the recruiting halls, half as far as it moves the odds of war (US-T1234).
+				auto galaxy = polities->Command != nullptr ? polities->Command->Galaxy : nullptr;
+				return galaxy != nullptr ? (1 + Populace::WarZeal(*galaxy, f)) / 2 : 1;
+			});
 		if (Fleet()->Lanes != nullptr)
 			for (const auto& lane : Fleet()->Lanes->Danger.Keys()) Fleet()->Lanes->SetDanger(lane, Fleet()->Lanes->Danger.At(lane) * 0.85);
 		MergeGroups(jd);

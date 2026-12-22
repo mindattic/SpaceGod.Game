@@ -8,6 +8,7 @@
 #include "Economy/Settlement.h"
 #include "Settings/GameSetting.h"
 #include "Ships.h"
+#include "Systems/Civilization/Populace.h"
 #include "Systems/Galaxy.h"
 #include "Systems/InterstellarWars.h"
 #include "Systems/Polities.h"
@@ -992,7 +993,7 @@ namespace SpaceGod::Core
 	{
 		if (by == Player() || !AutoDiplomacy || !AiDiplomacy()->Value || !(Galaxy && Galaxy->Wars) || !Galaxy->Wars->AutoDeclare) return;
 		if (Polities->AtWar(by) || BoundToPeace(by, refuser) || OverlordOf(by) != nullptr) return;
-		if (Ratio(by, refuser) < 2.5 || rng.NextDouble() > 0.5) return;
+		if (Ratio(by, refuser) < 2.5 || rng.NextDouble() > 0.5 * Populace::WarZeal(*Galaxy, by)) return; // US-T1234
 		DeclareWar(by, refuser, jd);
 	}
 
