@@ -1,6 +1,7 @@
 // Port of Unity.SpaceGod Assets/UnitySpace/Core/Combat/War.cs (see docs/MIGRATION.md).
 
 #include "Combat/War.h"
+#include "Law/PirateCareer.h" // US-T1208
 
 #include "Assembly/ShipDesigns.h"
 #include "Astro.h"
@@ -371,7 +372,7 @@ namespace SpaceGod::Core
 	bool War::Targets(const cs::Ref<Ship>& lurker, const cs::Ref<Ship>& rider)
 	{
 		if (lurker == nullptr || rider == nullptr || rider->Faction == nullptr || lurker->Faction == nullptr) return false;
-		if (lurker->Faction->IsPirate) return !rider->Faction->IsPirate;
+		if (lurker->Faction->IsPirate) return !rider->Faction->IsPirate && !PirateCareer::Sworn(rider, lurker->Faction); // US-T1208
 		if (rider->Faction == lurker->Faction) return false;
 		if (Diplomacy() != nullptr && Diplomacy()->Hostile(lurker->Faction, rider->Faction)) return true;
 		if (rider != world->PilotedShip || world->Law == nullptr) return false;
@@ -1110,10 +1111,23 @@ namespace SpaceGod::Core
 		if (b != nullptr && (offsetFromBodyKm - b->Anchor).Length() > Battle::EscapeKm() * 0.8) return nullptr;
 		// Already left this one: not back in until it is over.
 		if (b != nullptr && b->UnitOf(ship) != nullptr) return nullptr;
+		// US-T1208: near its own clan a hull starts no general fight, which would take the clan for an enemy: it turns on
+		// them only by firing on one of them.
+		auto oath = PirateCareer::Of(ship);
+		auto clan = oath != nullptr ? oath->Clan : nullptr;
+		if (b == nullptr && clan != nullptr)
+		{
+			for (const auto& s : PresentGroups(body, cs::Nullable<DVec3>(), jd))
+				if (s->Faction == clan) return nullptr;
+			for (const auto& st : Economy()->At(body))
+				if (st->Owner == clan && !st->Fallen) return nullptr;
+		}
 		if (!b) b = TryStartBattle(body, ship->Faction, jd, cs::Nullable<DVec3>(offsetFromBodyKm), true);
 		if (b == nullptr) return nullptr;
 		bool h0 = Diplomacy()->Hostile(ship->Faction, b->SideLeaders[0]);
 		bool h1 = Diplomacy()->Hostile(ship->Faction, b->SideLeaders[1]);
+		if (clan != nullptr && b->SideLeaders[0] == clan) { h0 = false; h1 = true; }
+		if (clan != nullptr && b->SideLeaders[1] == clan) { h0 = true; h1 = false; }
 		int side = h0 && !h1 ? 1 : h1 && !h0 ? 0 : -1;
 		if (side < 0) return nullptr;
 		auto unit = b->AddShip(ship, side, offsetFromBodyKm - b->Anchor, forward);
@@ -2857,6 +2871,8 @@ namespace SpaceGod::Core
 			if (!home) home = FirstLiveHaven();
 		}
 		int haven = home != nullptr ? home->Body : -1;
+		// US-T1208: a member of the clan is waiting to see it in.
+		if (int called = PirateCareer::CalledHome(world, leader); called >= 0) return Order(OrderKind::Repair, called);
 		if (withdrawing || GroupDamage(leader) > 0.3 || MissilesLow(leader) || !leader->Combat->Armed())
 			return Order(OrderKind::Repair, haven >= 0 ? haven : here);
 
@@ -3113,7 +3129,7 @@ namespace SpaceGod::Core
 	bool War::CanAssault(const cs::Ref<Settlement>& st, const cs::Ref<Ship>& ship)
 	{
 		return st != nullptr && ship != nullptr && !ship->Destroyed && st->Kind == SettlementKind::Haven && !st->Fallen && st->Platforms.Count() == 0 &&
-			BattleAt(st->Body) == nullptr && !PiratesAt(st->Body) && Diplomacy()->Hostile(ship->Faction, st->Owner);
+			BattleAt(st->Body) == nullptr && !PiratesAt(st->Body) && Diplomacy()->Hostile(ship->Faction, st->Owner) && !PirateCareer::Sworn(ship, st->Owner); // US-T1208
 	}
 
 	bool War::AssaultHaven(const cs::Ref<Settlement>& st, const cs::Ref<Ship>& ship, bool capture, double jd)

@@ -22,6 +22,10 @@ private:
 	/// with Abandon (which costs standing with the patron). See <see cref="Contracts"/>.
 	/// </summary>
 	void DrawContracts();
+	/// <summary>US-T1208: the contracts board at a haven: the clan, the player's place in it, and its jobs.</summary>
+	void DrawClanBoard(const cs::Ref<Core::Settlement>& haven);
+	/// <summary>One of the board's buttons: "join", "leave", "pardon", "take" or "abandon" (with the job's number).</summary>
+	void ClanAct(const cs::String& what, const cs::Ref<Core::Settlement>& haven, int job);
 
 	// ---------------------------------------------------------------- the player's fleet (U.SPC-T102)
 

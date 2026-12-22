@@ -1,6 +1,7 @@
 // Port of Unity.SpaceGod Assets/UnitySpace/Core/Economy/Economy.cs (US-T18).
 
 #include "Economy/Economy.h"
+#include "Law/PirateCareer.h" // US-T1208
 
 #include "Combat/BulkFreighters.h"
 #include "Combat/Diplomacy.h"
@@ -438,7 +439,8 @@ namespace SpaceGod::Core
 
 	bool Economy::CanTrade(const cs::Ref<Ship>& ship, const cs::Ref<Settlement>& s) const
 	{
-		return !s->Fallen && Diplomacy->CanDockAt(ship->Faction, s) && (DockAllowed == nullptr || DockAllowed(ship, s));
+		// US-T1208: a clan's havens are open to those who sail with it, whatever flag their hull flies.
+		return !s->Fallen && (Diplomacy->CanDockAt(ship->Faction, s) || PirateCareer::Sworn(ship, s->Owner)) && (DockAllowed == nullptr || DockAllowed(ship, s));
 	}
 
 	bool Economy::LawRefuses(const cs::Ref<Ship>& ship, const cs::Ref<Settlement>& s) const

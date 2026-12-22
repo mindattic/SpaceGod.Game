@@ -1,4 +1,5 @@
 #include "Combat/Pursuit.h"
+#include "Law/PirateCareer.h" // US-T1208
 #include "Combat/CombatState.h"
 #include "Combat/Diplomacy.h"
 #include "Combat/War.h"
@@ -69,7 +70,8 @@ namespace SpaceGod::Core
 			if (d > NoticeKm) continue;
 			auto suite = sensors != nullptr ? sensors->GroupSuite(s) : SensorSuite::Military;
 			if (Sensors::Resolve(suite, signature, d, transponder) < ContactLevel::Class) continue;
-			if (rng.NextDouble() > ChaseChance(s)) continue;
+			// US-T1208: a clan never lets a traitor go by.
+			if (rng.NextDouble() > (PirateCareer::Hunted(pilot, s->Faction) ? 1.0 : ChaseChance(s))) continue;
 			auto g = Begin(s, pilotOffset + (d > 1e-6 ? to / d : DVec3::UnitX) * ContactKm, pilotVel, jd);
 			found.Add(g);
 		}
@@ -95,6 +97,7 @@ namespace SpaceGod::Core
 	{
 		if (s == pilot || s->Destroyed || s->IsEscort() || s->Derelict || s->Battle != nullptr || s->Planetside() || s->GateDeparted) return false;
 		if (s->Voyage != nullptr || s->Phase == ShipPhase::Lane || Of(s) != nullptr) return false;
+		if (PirateCareer::Sworn(pilot, s->Faction)) return false; // US-T1208
 		if (!(s->Faction->IsPirate || s->Spec->IsMilitary) || !world->Diplomacy()->Hostile(s->Faction, pilot->Faction)) return false;
 		if (!s->Combat->Armed() || s->Combat->HullFraction() < 0.5) return false;
 		if (world->War != nullptr && !world->War->Commanded(s, body)) return false;

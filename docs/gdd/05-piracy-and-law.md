@@ -4,7 +4,7 @@ status: living
 ---
 # 5. Piracy and law
 
-Status: built. A pirate career for the player is partly built. The gaps are listed at the end.
+Status: built.
 
 The player can rob, smuggle and be hunted, or hunt the people who do. Crimes count only when someone sees them.
 
@@ -26,6 +26,7 @@ Code: `Cpp/Source/SpaceGodCore/Law/`, `Systems/PirateClans.cpp`, `Combat/` (raid
 | Take a bounty, deliver or ransom prisoners | F7, F4 |
 | Answer a pirate's demand | 1 hand over, 2 refuse |
 | Take a haven with its defences down | 1 board and take, 2 destroy |
+| Join a clan, take its jobs, leave it or pay off its price | the contracts board (F7) at one of its havens |
 
 ## 5.2 Law
 
@@ -137,7 +138,34 @@ stays posted, but that power's patrols leave the captain be for 15 days.
   haven. A navy gets 80% of base value. A prize hull pays 25% of hull price.
 - Turning on your own side (US-T959): a pirate hull that fights its clan becomes "Renegades". A lawful hull that fights
   its faction records Assault or Piracy.
-- Partly built: havens post no contracts, and there is no way to join a clan.
+
+### Sailing with a clan (US-T1208)
+
+A haven's contracts board (F7) is the clan's. The bond is the player's own: it holds in any ship they fly and in any system.
+
+- Joining costs `clan.stake` (100,000 cr), or nothing at notoriety 20 or more. One clan at a time. Leaving on good terms
+  is free, with no jobs in hand and standing not below 0.
+- A member docks and trades at the clan's havens under any flag. Its raiders do not chase them, pull them from a lane or
+  start a fight with them, and answer hails as friends. The law is not told.
+- The board holds one job of each kind and posts when the player is near. A member holds up to three at once.
+
+| Job | Done when | Pay cr, times `clan.jobPay` |
+|---|---|---|
+| Raid | 1 to 3 merchants robbed, taken or destroyed at a named world | 90,000 each |
+| Smuggle | 1 to 4 crates of the haven's stolen goods brought to a lawless station, or a back door if there is none | 40,000 and 40% of their worth |
+| Ambush | one laden merchant robbed, taken or destroyed | 100,000 and 5% of its cargo's worth |
+| Escort | the player is at the haven within a day of a band coming home; taking the job calls it home | 120,000 |
+
+- Standing: a job done +8, a merchant robbed +0.5, a job failed -8, given up -5, a smuggling run lost -15 and the goods paid
+  for. Ranks are Hand, Raider (25), Mate (50), Captain (75) and Right hand (100).
+- Share: of all the clan robs in the system the player is in, a member is owed a fifth of `clan.topShare` (5%) per rank,
+  the whole of it at the top. It is paid on flying up to a haven of the clan.
+- At standing -20 the clan casts the member out.
+- Robbing or fighting the clan is treason. The member is cast out, and the clan puts `clan.traitorPrice` (250,000 cr) on
+  them, as much again for each rank held. Bounty hunters take it up, and the clan's raiders always give chase. It lapses
+  after 180 days, or is paid off at a haven of the clan. A member turns on the clan only by firing on one of its ships.
+
+Source: `Law/PirateCareer.cpp`, `UI/Hud.Boards.cpp` (`DrawClanBoard`).
 
 ## 5.4 Pirate clans and havens
 
@@ -219,6 +247,4 @@ Raids cut stock and move prices (chapter 4). Lane danger changes AI routes and i
 
 ## Gaps
 
-| Gap | What it should do | Where | Size |
-|---|---|---|---|
-| No pirate career beyond robbing | Join a clan at a haven; haven board with jobs (raid a route, run smuggled goods, ambush, escort); clan standing, ranks, a share of plunder, expulsion and a price on a traitor | `Contracts.cpp` (excludes havens), `Systems/PirateClans.cpp`, `Comms/Pilots.cpp`, port screen | L |
+None.

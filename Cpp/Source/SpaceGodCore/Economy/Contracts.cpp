@@ -1,6 +1,7 @@
 // Port of Unity.SpaceGod Assets/UnitySpace/Core/Economy/Contracts.cs (US-T18).
 
 #include "Economy/Contracts.h"
+#include "Law/PirateCareer.h" // US-T1208
 #include "Difficulty.h" // US-T253
 
 #include "Astro.h"
@@ -755,6 +756,7 @@ namespace SpaceGod::Core
 		pilotJd = jd;
 		if (!PlayerNear(ship, body, jd)) return;
 		Visited[body] = jd;
+		PirateCareer::UpdatePilot(world, ship, body, jd); // US-T1208: the haven boards
 		auto snapshot = cs::List<cs::Ref<Contract>>(All);
 		for (const auto& c : snapshot)
 		{

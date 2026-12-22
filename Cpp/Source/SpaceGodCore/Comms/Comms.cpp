@@ -1,6 +1,7 @@
 // US-T137: comms (see Comms/Comms.h).
 
 #include "Comms/Comms.h"
+#include "Law/PirateCareer.h" // US-T1208
 
 #include "Combat/Battle.h"
 #include "Combat/CombatState.h"
@@ -319,7 +320,7 @@ namespace SpaceGod::Core
 		auto them = to.Faction();
 		auto us = c.SpeakerFaction;
 		if (c.World == nullptr || them == nullptr) return CommsStance::Neutral;
-		if (them == us) return CommsStance::Friendly;
+		if (them == us || PirateCareer::Sworn(c.Speaker, them)) return CommsStance::Friendly; // US-T1208: its clan
 		if (HostileTo(c.World, them, us)) return CommsStance::Hostile;
 		int score = 0;
 		// The law: a hull its faction has a bounty on, by the speaker's own pilot's record.
@@ -983,6 +984,7 @@ namespace SpaceGod::Core
 				}
 				chars->AddGrievance(victim->Faction, c.SpeakerFaction, tonnes * GoodInfo::Of(good)->BasePrice);
 				BookPiracy(c, victim, cs::Cat(cs::Fmt(tonnes, "N0"), " t of ", gname, " taken from the ", victim->Name, " at gunpoint"));
+				PirateCareer::OnRobbed(c.World, c.Speaker, victim, c.FrameBody, c.Jd); // US-T1208
 				c.World->Log(c.Jd, cs::Cat("The ", victim->Name, " jettisons ", cs::Fmt(tonnes, "N0"), " t of ", gname, " under threat from ",
 					anonymous ? cs::String("an unidentified ship") : cs::Cat("the ", c.Speaker->Name)), WorldEventKind::Law, c.FrameBody);
 				r.Toast = cs::Cat("The ", victim->Name, " dumps ", cs::Fmt(tonnes, "N0"), " t of ", gname, " to you. Piracy: the ", c.Speaker->Name, "'s pilot answers for it");

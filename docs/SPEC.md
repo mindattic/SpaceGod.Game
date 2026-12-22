@@ -314,6 +314,7 @@ so that nothing is left to invent before it is published.
 - **Cruise and FTL effects on every ship** — US-T1200 ([Effects.md](Effects.md)).
 - **A port flies the hull into its berth, and a save keeps it there** — US-T1212, US-T1213 ([gdd/06](gdd/06-travel.md)).
 - **A pilot flies a ship into its berth, or down to a pad on the ground, by hand** — US-T1229, US-T1230 ([gdd/02](gdd/02-pilot-mode.md)).
+- **A pirate career: a clan to join, its jobs, ranks, a share of plunder and a price on a traitor** — US-T1208 ([gdd/05](gdd/05-piracy-and-law.md)).
 - **The tractor tows a derelict or crippled hull to a yard for pay** — US-T1214 ([gdd/06](gdd/06-travel.md)).
 - **One autopilot flies a whole trip to a port, by cruise, lanes or FTL** — US-T1215 ([gdd/06](gdd/06-travel.md)).
 - **Spanish, French and German menus and HUD labels, from `Data/Languages`** — US-T1248 ([gdd/11](gdd/11-interface-and-controls.md)).

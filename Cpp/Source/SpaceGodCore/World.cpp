@@ -40,6 +40,7 @@
 #include "Combat/BioMass.h"
 #include "Combat/Exclusion.h"
 #include "Economy/Terraforming.h"
+#include "Law/PirateCareer.h" // US-T1208
 #include "Economy/GasHarvest.h"
 #include "Events/EventDirector.h"
 #include "Events/EventSources.h"
@@ -153,6 +154,7 @@ namespace SpaceGod::Core
 		EnsureBioMass(jd)->Update(jd);
 		Exclusion::Run(shared_from_this(), jd); // US-T1236
 		if (Terraforming) Terraforming->Update(shared_from_this(), jd); // US-T1238
+		PirateCareer::Update(shared_from_this(), jd); // US-T1208
 		if (LaneUpkeep) LaneUpkeep->Update(jd);
 		if (Sensors) Sensors->Update(jd);
 		if (Infrastructure)
@@ -475,6 +477,8 @@ namespace SpaceGod::Core
 			auto contracts = Contracts;
 			war->BattleEnded += [contracts](cs::Ref<Battle> b, double jd) { contracts->OnBattleEnded(b, jd); };
 		}
+		war->BattleEnded += [this](cs::Ref<Battle> b, double jd) { PirateCareer::OnBattleEnded(shared_from_this(), b, jd); }; // US-T1208
+		war->Plundered += [this](cs::Ref<Faction> clan, double value, double) { PirateCareer::OnPlundered(shared_from_this(), clan, value); };
 		// Each subsystem its own offset: two on one seed would draw the very same "random" numbers in step.
 		Holdings = cs::New<HoldingsT>(shared_from_this(), seed + 23);
 		Trade = TradeDesk::Make(shared_from_this(), seed + 41);

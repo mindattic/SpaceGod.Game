@@ -50,6 +50,7 @@
 #include "Events/Opportunity.h"
 #include "Law/Law.h"
 #include "Law/Outlaws.h"
+#include "Law/PirateCareer.h" // US-T1208
 #include "Systems/DeepSpace.h"
 #include "Systems/Galaxy.h"
 #include "Systems/InterstellarColonisation.h"
@@ -202,6 +203,8 @@ namespace SpaceGod::Core
 			auto contracts = Contracts;
 			war->BattleEnded += [contracts](cs::Ref<Battle> b, double jd) { contracts->OnBattleEnded(b, jd); };
 		}
+		war->BattleEnded += [this](cs::Ref<Battle> b, double jd) { PirateCareer::OnBattleEnded(shared_from_this(), b, jd); }; // US-T1208
+		war->Plundered += [this](cs::Ref<Faction> clan, double value, double) { PirateCareer::OnPlundered(shared_from_this(), clan, value); };
 		if (Trade) Graph::Access<1>::Trade(*Trade);
 		// ---- World::WireMining
 		if (auto m = Mining)

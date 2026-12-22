@@ -73,6 +73,7 @@
 #include "Systems/Galaxy.h"
 #include "Systems/GalaxyStreaming.h"
 #include "Combat/Exclusion.h"
+#include "Law/PirateCareer.h" // US-T1208
 #include "Infrastructure/BerthGuide.h" // US-T1229
 #include "Infrastructure/LandingPorts.h" // US-T1230
 #include "Combat/StationDefence.h" // US-T1228
@@ -187,6 +188,7 @@ namespace SpaceGod::Core
 		StationDefence::RebuildDays(); StationDefence::Price(); StationDefence::HeldPay(); StationDefence::RetakeDays(); found++; // US-T1228
 		BerthGuide::GuideKm(); BerthGuide::SpeedLimit(); found++; // US-T1229
 		LandingPorts::GuideKm(); LandingPorts::SpeedLimit(); found++; // US-T1230
+		PirateCareer::Stake(); PirateCareer::PayScale(); PirateCareer::TopShare(); PirateCareer::TraitorPrice(); found++; // US-T1208
 		Exclusion::Enabled(); Exclusion::UpkeepPerDay(); Terraforming::Years(); Terraforming::AiTerraforms(); found++;
 		PilotCareer::MissionPay(); found++; // US-T1206
 		PilotCampaign::Reward(); found++; // US-T1207

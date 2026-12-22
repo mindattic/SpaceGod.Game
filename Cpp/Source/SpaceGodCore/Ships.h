@@ -26,6 +26,7 @@ namespace SpaceGod::Core
 	class Voyage;
 	class JumpGate;
 	class ShipCombat;
+	class ClanOath;
 	class WingCraft;
 	class DockingRing;
 	class Battle;
@@ -277,6 +278,9 @@ namespace SpaceGod::Core
 
 		/// <summary>The player's house account: its ships never spend more than it holds (U.SPC-T539).</summary>
 		bool IsHouse = false;
+
+		/// <summary>US-T1208: the player's bond with a pirate clan (their house's alone); null until they join one.</summary>
+		cs::Ref<ClanOath> Oath;
 
 		/// <summary>Goods its law bans: a patrol scan that finds them in a hold confiscates them as contraband
 		/// (stolen goods always are; see <see cref="Law.ContrabandIn"/>).</summary>

@@ -264,6 +264,7 @@ namespace SpaceGod::UI
 			if (c != nullptr && contracts->Abandon(c, jd)) app->ShowToast(cs::Cat("Contract abandoned: ", c->Title()));
 			return true;
 		}
+		if (verb == "clan") { ClanAct(a.at(0), Port(a.at(1)), Wire::ParseI(a.at(2))); return true; } // US-T1208
 		// ---- the player's fleet
 		if (verb == "buyout") { BuyOutHull(); return true; } // US-T1196
 		if (verb == "steal") { StealHull(); return true; }

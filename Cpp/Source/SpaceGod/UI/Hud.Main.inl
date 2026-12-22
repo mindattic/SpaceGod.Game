@@ -120,6 +120,7 @@ private:
 	/// US-T392: the bounty board's, the contracts board's and YOUR CONTRACTS' scroll positions (UI state only).
 	Vector2 bountiesScroll;
 	Vector2 contractsScroll;
+	Vector2 clanScroll; // US-T1208
 	Vector2 ownContractsScroll;
 
 	/// The save the player has asked to delete, waiting for the second click that confirms it (empty: none).

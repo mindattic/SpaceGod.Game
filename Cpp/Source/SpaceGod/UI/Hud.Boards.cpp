@@ -51,6 +51,7 @@
 #include "Embodiment/ShipHelm.h"
 #include "Information/LightSpeed.h"
 #include "Information/News.h"
+#include "Law/PirateCareer.h" // US-T1208
 #include "Law/Law.h"
 #include "Law/Outlaws.h"
 #include "Settings/GameSetting.h"
@@ -171,11 +172,14 @@ namespace SpaceGod::UI
 		if (port == nullptr && app->IsPiloting())
 			for (const auto& s : app->Economy()->Settlements)
 				if (s->Discovered() && app->NearPort(s)) { port = s; break; }
+		if (port != nullptr && port->Kind == SettlementKind::Haven && !port->Fallen) { DrawClanBoard(port); return; } // US-T1208
 		auto board = port != nullptr ? contracts->BoardAt(port) : cs::List<cs::Ref<Contract>>();
+		auto clanJobs = PirateCareer::Mine(app->World()); // US-T1208: the clan's, listed here away from its haven
 		auto mine = contracts->PlayerActive();
 		constexpr float w = 860, rowH = 20;
 		int rows = Mathf::Min(board.Count(), 12), ownRows = Mathf::Min(mine.Count(), 6); // US-T392: the rows shown at once; the rest scroll
-		float h = 54 + Mathf::Max(1, rows) * rowH + (ownRows > 0 ? 24 + ownRows * rowH : 0);
+		float clanH = clanJobs.Count() > 0 ? 24 + clanJobs.Count() * rowH : 0;
+		float h = 54 + Mathf::Max(1, rows) * rowH + (ownRows > 0 ? 24 + ownRows * rowH : 0) + clanH;
 		auto r = Place(w, h); // US-T440: the contracts board's drawer (floating, centred)
 		GUI::Label(Rect(r.x + 12, r.y + 6, w - 24, 22),
 			cs::Cat("CONTRACTS", board.Count() > 0 ? cs::Cat(" (", board.Count(), ")") : cs::String(), "  ·  ", // US-T392: the count
@@ -232,7 +236,123 @@ namespace SpaceGod::UI
 			}
 			GUI::EndScrollView();
 		}
+		if (clanH > 0)
+		{
+			float y0 = r.y + h - clanH - 4;
+			GUI::contentColor = Dim;
+			GUI::Label(Rect(r.x + 12, y0, w - 24, 18), cs::Cat("CLAN JOBS (", clanJobs.Count(), ")  (given up at the haven, or by asking here)"), small);
+			for (int i = 0; i < clanJobs.Count(); i++)
+			{
+				float y = y0 + 22 + i * rowH;
+				GUI::contentColor = Color(1.0f, 0.8f, 0.55f);
+				GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(clanJobs[i], jd), small);
+				if (GUI::Button(Rect(r.xMax() - 90, y, 78, rowH - 2), "Give up", button) && !CoopSends("clan", "abandon", -1, i)) ClanAct("abandon", nullptr, i);
+			}
+		}
 		GUI::contentColor = old;
+	}
+
+	void Hud::DrawClanBoard(const cs::Ref<Settlement>& haven)
+	{
+		auto world = app->World();
+		double jd = app->Clock->Jd;
+		auto clan = haven->Owner;
+		auto ship = world->PilotedShip;
+		auto oath = world->Holdings != nullptr && world->Holdings->House != nullptr ? world->Holdings->House->Oath : nullptr;
+		bool sworn = oath != nullptr && oath->Clan == clan;
+		bool hunted = oath != nullptr && oath->Betrayed == clan && oath->Price > 0;
+		bool alongside = app->IsPiloting() && ship != nullptr && app->NearPort(haven);
+		auto board = PirateCareer::OpenAt(world, haven);
+		auto mine = PirateCareer::Mine(world);
+		constexpr float w = 860, rowH = 20;
+		int rows = Mathf::Max(1, board.Count());
+		float h = 92 + rows * rowH + (mine.Count() > 0 ? 24 + mine.Count() * rowH : 0);
+		auto r = Place(w, h);
+		GUI::Label(Rect(r.x + 12, r.y + 6, w - 24, 22), cs::Cat("HAVEN BOARD  \xC2\xB7  ", haven->Name, "  \xC2\xB7  ", clan->Name), title);
+		auto old = GUI::contentColor;
+
+		// The player's place in the clan, and what they can do about it.
+		int rank = sworn ? PirateCareer::RankOf(oath->Standing) : 0;
+		cs::String place = sworn ? cs::Cat(PirateCareer::RankName(rank), "  \xC2\xB7  standing ", cs::Fmt(oath->Standing, "0"),
+				rank < PirateCareer::TopRank ? cs::Cat(" of ", cs::Fmt((rank + 1) * PirateCareer::RankStep, "0"), " to ", PirateCareer::RankName(rank + 1)) : cs::String(),
+				"  \xC2\xB7  share of plunder ", cs::Fmt(PirateCareer::ShareOf(rank) * 100, "0.#"), "%, owed ", Credits(oath->ShareOwed), ", paid ", Credits(oath->SharePaid))
+			: hunted ? cs::Cat("You betrayed them: ", Credits(oath->Price), " on your head for ", cs::Fmt(cs::Math::Max(0.0, oath->PriceUntilJd - jd), "0"), " days more")
+			: oath != nullptr && oath->Clan != nullptr ? cs::Cat("You sail with ", oath->Clan->Name)
+			: cs::String("You are nobody here. Members dock, trade and take jobs, and share the plunder.");
+		GUI::contentColor = hunted ? UiStyle::Danger : sworn ? Color(1.0f, 0.8f, 0.55f) : Color::white();
+		GUI::Label(Rect(r.x + 12, r.y + 32, w - 230, 18), place, small);
+		GUI::contentColor = Color::white();
+		if (alongside)
+		{
+			auto spot = Rect(r.xMax() - 212, r.y + 30, 200, 20);
+			double stake = PirateCareer::StakeFor(world);
+			if (sworn) { if (GUI::Button(spot, "Leave the clan", button) && !CoopSends("clan", "leave", K(haven), 0)) ClanAct("leave", haven, 0); }
+			else if (hunted) { if (GUI::Button(spot, cs::Cat("Pay them off  ", Credits(oath->Price)), button) && !CoopSends("clan", "pardon", K(haven), 0)) ClanAct("pardon", haven, 0); }
+			else if (oath == nullptr || oath->Clan == nullptr)
+			{
+				if (GUI::Button(spot, stake > 0 ? cs::Cat("Join  ", Credits(stake)) : cs::String("Join"), button) && !CoopSends("clan", "join", K(haven), 0)) ClanAct("join", haven, 0);
+			}
+		}
+		GUI::contentColor = Dim;
+		cs::String closing = CloseHint(::SpaceGod::Input::KeyAction::Contracts);
+		GUI::Label(Rect(r.x + 12, r.y + 54, w - 24, 18), cs::Cat(!alongside ? "Fly up to the haven to see its jobs.   "
+			: board.Count() == 0 ? "No jobs going today.   "
+			: sworn ? "What you rob pays you as well. Goods lost on a run come out of your account.   "
+			: "The jobs are for members.   ", closing), small);
+		float y = r.y + 76;
+		for (int i = 0; i < board.Count(); i++, y += rowH)
+		{
+			GUI::contentColor = Color::white();
+			GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(board[i], jd), small);
+			if (alongside && sworn && GUI::Button(Rect(r.xMax() - 90, y, 78, rowH - 2), "Take", button) && !CoopSends("clan", "take", K(haven), i)) ClanAct("take", haven, i);
+		}
+		if (mine.Count() > 0)
+		{
+			y = r.y + 80 + rows * rowH;
+			GUI::contentColor = Dim;
+			GUI::Label(Rect(r.x + 12, y, w - 24, 18), cs::Cat("YOUR JOBS (", mine.Count(), ")  (giving one up costs standing)"), small);
+			y += 22;
+			for (int i = 0; i < mine.Count(); i++, y += rowH)
+			{
+				GUI::contentColor = mine[i]->DueJd - jd < 1 ? UiStyle::Danger : Color(1.0f, 0.8f, 0.55f);
+				GUI::Label(Rect(r.x + 12, y, w - 122, rowH), PirateCareer::Describe(mine[i], jd), small);
+				if (GUI::Button(Rect(r.xMax() - 90, y, 78, rowH - 2), "Give up", button) && !CoopSends("clan", "abandon", K(haven), i)) ClanAct("abandon", haven, i);
+			}
+		}
+		GUI::contentColor = old;
+	}
+
+	void Hud::ClanAct(const cs::String& what, const cs::Ref<Settlement>& haven, int job)
+	{
+		auto world = app->World();
+		double jd = app->Clock->Jd;
+		cs::String why, done;
+		if (what == "abandon")
+		{
+			auto mine = PirateCareer::Mine(world);
+			if (job < 0 || job >= mine.Count()) return;
+			auto j = mine[job];
+			why = PirateCareer::Abandon(world, j, jd);
+			done = cs::Cat("Job given up: ", j->Title());
+		}
+		else
+		{
+			// (A peer's order is unchecked: only alongside.)
+			if (haven == nullptr || haven->Owner == nullptr || world->PilotedShip == nullptr || !app->NearPort(haven)) return;
+			if (what == "join") { why = PirateCareer::Join(world, haven, jd); done = cs::Cat("You sail with ", haven->Owner->Name, " now"); }
+			else if (what == "leave") { why = PirateCareer::Leave(world, jd); done = cs::Cat("You leave ", haven->Owner->Name, " on good terms"); }
+			else if (what == "pardon") { why = PirateCareer::BuyPardon(world, haven, jd); done = cs::Cat(haven->Owner->Name, " takes its price off you"); }
+			else if (what == "take")
+			{
+				auto board = PirateCareer::OpenAt(world, haven);
+				if (job < 0 || job >= board.Count()) return;
+				auto j = board[job];
+				why = PirateCareer::Take(world, j, jd);
+				done = cs::Cat("Job taken: ", j->Title(), ", due in ", cs::Fmt(j->DeadlineDays, "0"), " d");
+			}
+			else return;
+		}
+		app->ShowToast(why.empty() ? done : why);
 	}
 
 	// ---------------------------------------------------------------- the player's fleet (U.SPC-T102)
