@@ -170,6 +170,12 @@ namespace SpaceGod
 		if (notices.Count() > 0) ShowToast(cs::Strings::Join("   ·   ", notices));
 	}
 
+	cs::String UnitySpaceApp::LaneTollText(const cs::Ref<Core::Ship>& ship)
+	{
+		double toll = World()->LaneTollOf(ship);
+		return toll > 0 ? cs::Cat(", toll ", cs::Fmt(toll, "N0"), " cr") : cs::String();
+	}
+
 	void UnitySpaceApp::UpdateLaneEntry(const cs::Ref<Core::Ship>& ship)
 	{
 		// The speed carried out of a lane, still bleeding off (US-T196).
@@ -193,7 +199,7 @@ namespace SpaceGod
 		SalvageApproach = cs::String();
 		BeginRide(ship, true);
 		auto lane = hop->Lane;
-		ShowToast(cs::Cat("Into the ", lane->Name, (lane->IsGateSpur() ? " spur" : " lane"), ", bound for ", lanes->EndName(lane, hop->To),
+		ShowToast(cs::Cat("Into the ", lane->Name, (lane->IsGateSpur() ? " spur" : " lane"), ", bound for ", lanes->EndName(lane, hop->To), LaneTollText(ship),
 			(lane->IsGateSpur() && hop->To == lane->B ? "  (A/D Q/E steer in the tube, Y at the gate to jump, P hands the ride to the crew)"
 				: "  (A/D Q/E steer in the tube, past its wall to leave; number keys pick the off-ramp's exit, P hands the ride to the crew)")));
 	}
@@ -411,7 +417,7 @@ namespace SpaceGod
 			Core::LaneHop onward = *next;
 			BeginRide(ship, false);
 			ShowToast(cs::Cat("On along the ", onward.Lane->Name, (onward.Lane->IsGateSpur() ? " spur" : " lane"), ", bound for ",
-				Fleet()->Lanes->EndName(onward.Lane, onward.To)));
+				Fleet()->Lanes->EndName(onward.Lane, onward.To), LaneTollText(ship)));
 			return;
 		}
 		EndRide();

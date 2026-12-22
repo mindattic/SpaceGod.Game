@@ -271,14 +271,25 @@ namespace SpaceGod::Core
 			s->Role != ShipRole::Tender && s->Role != ShipRole::Tug && s->Role != ShipRole::Hauler;
 	}
 
-	void World::PayToll(cs::Ref<Ship> ship, LaneHop hop, double /*jd*/)
+	double World::LaneTollOf(const cs::Ref<Ship>& ship) const
 	{
 		// An ore tug on its works' heavy lanes rides at its works' charge, like a tender at its upkeep (U.SPC-T498).
-		if (ship->Spec->IsMilitary || ship->PatrolWing || ship->Faction->IsPirate || ship == PilotedShip || ship->Role == ShipRole::Tender || ship->Role == ShipRole::Tug ||
-			ship->Role == ShipRole::Hauler) return;
-		double toll = EconomyT::LaneToll(ship->Spec->Class, ship->MassTonnes());
-		ship->Faction->Treasury -= toll;
-		ship->Credits -= toll;
+		if (ship->Spec->IsMilitary || ship->PatrolWing || ship->Faction->IsPirate || ship->Role == ShipRole::Tender || ship->Role == ShipRole::Tug ||
+			ship->Role == ShipRole::Hauler) return 0;
+		return EconomyT::LaneToll(ship->Spec->Class, ship->MassTonnes());
+	}
+
+	void World::PayToll(cs::Ref<Ship> ship, LaneHop hop, double /*jd*/)
+	{
+		double toll = LaneTollOf(ship);
+		if (toll <= 0) return;
+		// The player's own rides pay as any other's do (US-T1193); nobody is stopped for want of the money, it is owed.
+		if (ship == PilotedShip) PayPlayer(ship, -toll);
+		else
+		{
+			ship->Faction->Treasury -= toll;
+			ship->Credits -= toll;
+		}
 		auto keeper = LaneKeeper(hop.From);
 		if (keeper != nullptr) keeper->Treasury += toll;
 	}

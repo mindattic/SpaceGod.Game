@@ -70,7 +70,7 @@ ends on boost, a fight, damage, throttling down or a turn. Guns do not fire.
 - Spurs lead to jump gates; the ramp is 200 km short of the gate. AI crews do not ride spurs unless following a
   plotted course.
 - Lanes bend away from the Sun, keeping 0.3 AU. Heavy lanes carry up to 150 M t at 600 km/s (U.SPC-T483).
-- Tolls are in chapter 4. The piloted hull pays none.
+- Tolls are in chapter 4. The piloted hull pays them on each lane it joins (US-T1193).
 
 ### Lane upkeep (U.SPC-T481)
 
@@ -89,7 +89,8 @@ rides can stall on a worn lane.
 
 ## 6.6 Jump gates
 
-- A gate opens within 300 km. The player presses Y and crosses at once. AI ships spend 0.25 + ly/12 days inside.
+- A gate opens within 300 km. The player presses Y and comes out the far side 0.25 + ly/12 days later, the days AI ships
+  spend inside, with the clock moved on by them. The prompt names the hours and the toll (chapter 4, US-T1193).
 - Gates link at most 7 ly, two neighbours each. Void Bases relay.
 - A gate is shut to the owner's enemies and, under blockade, to all but the owner. A blockade after raiders lasts 30
   days. A gate below 50% integrity does not work. Gates have two forts.
@@ -217,7 +218,6 @@ seconds, with spool, from the drive's speed law.
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | The cruise drive makes every distance in a system under a minute, free, while AI takes days | Give it a cost and a limit: burn reaction mass by mass and distance, cap speed by hull class, or set time warp so sim time passes | `Combat/SystemCruise`, `UnitySpaceApp.Cruise.cpp` | M |
-| Gate crossing by the player is instant and free | Charge the toll (chapter 4) and advance the clock by `TransitDays` | `UnitySpaceApp::UpdateGateActivation`, `Systems/GateTransit.cpp` | S |
 | Docking is a key press from anywhere near the body | Require the hull within a few km of the station, under a speed limit, with an auto-dock approach | `UnitySpaceApp.Port.cpp` (`PortAlongside`, `MoorAtBerth`) | M |
 | The tractor cannot tow a disabled hull | Lock a derelict or crippled friendly, tow it to a yard at reduced speed by rated load, deliver for salvage or rescue pay | `Combat/CargoPods` (`TractorBeam`), `UnitySpaceApp.Tractor.cpp`, `Combat/Salvage` | M |
 | No travel planner across the whole trip | One route from here to any port over lanes, gates and FTL, with time, fuel and toll, flown by one autopilot | `Systems/TravelCourse`, `UnitySpaceApp.Course.cpp`, `UnitySpaceApp.SystemMap.cpp` | M |

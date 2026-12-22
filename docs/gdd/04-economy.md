@@ -206,8 +206,12 @@ Generated systems scale these. Income: port tax, wage tax, corporate tax, lane t
 (Sol). Sinks: warship upkeep, refits, hull building, losses.
 
 Lane toll is 5,000 cr + 0.5 cr per tonne of mass, paid to the lane keeper (the biggest lawful settlement owner at the
-ramp). Bulk freighters pay a share (`economy.freighterLaneToll`). Warships, patrols, pirates, tenders, tugs, haulers
-and the player's piloted hull pay nothing.
+ramp). Bulk freighters pay a share (`economy.freighterLaneToll`). Warships, patrols, pirates, tenders, tugs and haulers
+pay nothing. The player's hull pays as any other does, on every lane it joins (US-T1193).
+
+A jump gate charges the player's hull `economy.gateToll` (0.5, 0 to 5) of a lane toll for each light-year, plus the 3% per
+light-year on bulk cargo that traders pay. Half goes to the owner of each end. Warships cross free. A toll the purse
+cannot cover is owed: the purse goes below zero and the ship goes on.
 
 ### The player's money
 
@@ -314,7 +318,6 @@ A freighter's grid is 6 cells wide with rows for each pod.
 |---|---|---|---|
 | Player spends their hull's whole faction treasury, and can move it into the house account 10 M at a time | One player wallet. Market, repair, fines and refuel spend it. A navy or company hull uses a service allowance. Remove Deposit from a foreign purse, or gate it on ownership | `Economy.cpp`, `Economy/Holdings.cpp`, `Combat/PortRepairs.cpp`, `Combat/Outfitting.cpp`, `Law/Law.cpp` (`PayFine`), `UI/Hud.Boards.cpp` | L |
 | "Take into fleet" gives any lawful hull for free | Allow it only for bought hulls and lawful prizes. Otherwise charge `HullPrice`, or record theft as a crime with a bounty | `Holdings::Enlist`, `Law.cpp` | M |
-| The piloted hull pays no lane toll and no gate toll | Charge `Economy::LaneToll` on joining a lane and a mass-based toll on a gate crossing, paid to the keeper or gate owner; warships exempt | `World::PayToll`, `UnitySpaceApp.Lanes.cpp` (`BeginRide`), `UnitySpaceApp.Main2.cpp` (`UpdateGateActivation`) | S |
 | Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
 | The house cannot sell or scrap a hull | Sell at a yard for `HullPrice` x 0.55 less damage; scrap for 0.15; same for plants and warehouses | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
 | Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |

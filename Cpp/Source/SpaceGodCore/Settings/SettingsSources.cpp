@@ -60,6 +60,7 @@
 #include "Systems/FtlNavigation.h"
 #include "Systems/FtlRules.h"
 #include "Systems/GalaxyStreaming.h"
+#include "Systems/GateTransit.h"
 #include "Systems/InterstellarTraffic.h"
 #include "Systems/LaneUpkeep.h"
 #include "Systems/StarDiscovery.h"
@@ -137,6 +138,7 @@ namespace SpaceGod::Core
 		FtlRules::WellGravity(); FtlRules::SpoolScale(); FtlRules::CooldownScale(); FtlRules::FuelScale(); FtlRules::CrossingSpeedKmS(); found++;
 		GalaxyStreaming::ChartRadius(); GalaxyStreaming::SystemRadius(); GalaxyStreaming::MaxCharted(); found++;
 		InterstellarTraffic::TradersPerRoute(); found++;
+		GateTransit::TollPerLy(); found++;                                  // US-T1193 (not a C# source)
 		LaneCondition::DecayPerDay(); LaneCondition::TendPerDay(); LaneCondition::FailAt(); LaneCondition::SlowestSpeed(); LaneCondition::WorstReliability();
 		LaneCondition::StallDays(); found++;                                // Systems/LaneUpkeep.cs
 		LaneUpkeep::TendersPerLane(); LaneUpkeep::TenderValue(); LaneUpkeep::TenderFocus(); LaneUpkeep::HuntDays(); LaneUpkeep::RaiderHuntChance();

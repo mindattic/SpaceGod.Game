@@ -11,9 +11,39 @@
 #include "Combat/War.h"
 #include "Combat/GatePickets.h"
 #include "Economy/Economy.h"
+#include "Settings/GameSetting.h"
+#include "Systems/GateNetwork.h"
+#include "Systems/InterstellarTraffic.h"
 
 namespace SpaceGod::Core
 {
+	const cs::Ref<RangeSetting>& GateTransit::TollPerLy()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.gateToll", SettingGroups::Economy,
+			"Jump gate toll", 0.5, 0, 5, 0.1,
+			"What a jump gate charges your hull for each light-year it is carried, as a share of a hyperlane's toll on a hull of its mass. Warships cross free.",
+			cs::Func<cs::String, double>([](double v) { return cs::Fmt(v, "0.0") + "x"; }), "gate toll jump crossing mass");
+		return s;
+	}
+
+	double GateTransit::Toll(const cs::Ref<JumpGate>& gate, const cs::Ref<Ship>& ship)
+	{
+		if (gate == nullptr || gate->Link == nullptr || ship == nullptr || ship->Spec->IsMilitary) return 0;
+		double toll = Economy::LaneToll(ship->Spec->Class, ship->MassTonnes()) * TollPerLy()->Value * gate->Link->Ly;
+		if (ship->HasCargo) toll += cs::Math::Max(0.0, ship->CargoCost) * InterstellarTraffic::MarkupPerLy * gate->Link->Ly;
+		return toll;
+	}
+
+	double GateTransit::PayToll(const cs::Ref<JumpGate>& gate, const cs::Ref<Ship>& ship, const cs::Ref<World>& origin)
+	{
+		double toll = Toll(gate, ship);
+		if (toll <= 0 || origin == nullptr) return 0;
+		origin->PayPlayer(ship, -toll);
+		if (gate->Owner != nullptr) gate->Owner->Treasury += toll * 0.5;
+		if (gate->Partner->Owner != nullptr) gate->Partner->Owner->Treasury += toll * 0.5;
+		return toll;
+	}
+
 	bool GateTransit::TryPerform(const cs::Ref<JumpGate>& gate, DVec3 shipHelioKm, const cs::Ref<Ship>& ship, const cs::Ref<World>& origin, double jd, cs::Ref<Ship>& arrived)
 	{
 		arrived = nullptr;

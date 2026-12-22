@@ -7,6 +7,7 @@
 namespace SpaceGod::Core
 {
 	class JumpGate;
+	class RangeSetting;
 	class Ship;
 	class World;
 
@@ -35,5 +36,15 @@ namespace SpaceGod::Core
 		/// system's fleet. Returns false (no-op, <paramref name="arrived"/> null) otherwise.
 		/// </summary>
 		static bool TryPerform(const cs::Ref<JumpGate>& gate, DVec3 shipHelioKm, const cs::Ref<Ship>& ship, const cs::Ref<World>& origin, double jd, cs::Ref<Ship>& arrived);
+
+		/// <summary>What a gate charges the player's hull per light-year, as a share of a lane's toll on its mass (US-T1193).</summary>
+		static const cs::Ref<RangeSetting>& TollPerLy();
+
+		/// <summary>The toll for <paramref name="ship"/> through <paramref name="gate"/> with the player at the helm, credits (US-T1193):
+		/// by its mass and the light-years, and on freight aboard the markup any trader pays. A warship crosses free.</summary>
+		static double Toll(const cs::Ref<JumpGate>& gate, const cs::Ref<Ship>& ship);
+
+		/// <summary>Takes the toll from the player, half to the owner of each end (US-T1193); returns what was charged.</summary>
+		static double PayToll(const cs::Ref<JumpGate>& gate, const cs::Ref<Ship>& ship, const cs::Ref<World>& origin);
 	};
 }

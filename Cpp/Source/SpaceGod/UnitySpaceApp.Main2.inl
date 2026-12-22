@@ -49,6 +49,8 @@ private:
 	/// activation key and re-seeds the pilot session onto the arriving hull in its new system,
 	/// exactly as <see cref="TogglePiloting"/> seeds one at the start.
 	/// </summary>
+	/// <summary>The gate prompt's hours in the crossing and toll (US-T1193).</summary>
+	static cs::String GatePrice(const cs::Ref<Core::JumpGate>& gate, const cs::Ref<Core::Ship>& ship);
 	bool UpdateGateActivation(const cs::Ref<Core::Ship>& ship);
 
 	/// <summary>Starts (or joins) a fight the instant piloting brings the ship within range of a

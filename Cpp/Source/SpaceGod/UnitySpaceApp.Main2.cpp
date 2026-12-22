@@ -298,6 +298,12 @@ namespace SpaceGod
 			cs::Fmt(Core::Propulsion::TankerFee(Core::Propulsion::TankerLoad(ship)), "N0"), " cr to fill the tanks"));
 	}
 
+	cs::String UnitySpaceApp::GatePrice(const cs::Ref<Core::JumpGate>& gate, const cs::Ref<Core::Ship>& ship)
+	{
+		double toll = Core::GateTransit::Toll(gate, ship);
+		return cs::Cat(" (Y to cross: ", cs::Fmt(gate->Link->TransitDays() * 24, "0"), " h", toll > 0 ? cs::Cat(", toll ", cs::Fmt(toll, "N0"), " cr") : cs::String(), ")");
+	}
+
 	bool UnitySpaceApp::UpdateGateActivation(const cs::Ref<Core::Ship>& ship)
 	{
 		if (ActiveSystem->Gates().Count() == 0 || ship->Battle != nullptr) { nearGate = nullptr; return false; }
@@ -306,7 +312,7 @@ namespace SpaceGod
 		auto gate = nearGate = ActiveSystem->GateInRange(shipHelioKm);
 		if (gate != nullptr && gate != wasNear)
 			ShowToast(cs::Cat("In range of ", cs::Strings::ToUpperInvariant(gate->Name), " to ", cs::Strings::ToUpperInvariant(gate->Destination()->Name),
-				(gate->Admits(ship->Faction, Clock->Jd) && gate->Partner->Admits(ship->Faction, Clock->Jd) ? " (Y to activate)" : " (shut: under blockade)")));
+				(gate->Admits(ship->Faction, Clock->Jd) && gate->Partner->Admits(ship->Faction, Clock->Jd) ? GatePrice(gate, ship) : cs::String(" (shut: under blockade)"))));
 		if (gate == nullptr || !Input.ActivateGate) return false;
 		// A blockaded gate (or one whose far end is) will not open for the pilot either.
 		if (!gate->Link->Open(ActiveSystem, ship->Faction, Clock->Jd)) { ShowToast(cs::Cat(cs::Strings::ToUpperInvariant(gate->Name), " is shut to ", ship->Faction->Name)); return false; }
@@ -314,7 +320,11 @@ namespace SpaceGod
 		auto destination = gate->Destination();
 		cs::Ref<Core::Ship> arrived;
 		AutosaveBeforeJump(); // US-T653
-		if (!Core::GateTransit::TryPerform(gate, shipHelioKm, ship, World(), Clock->Jd, arrived)) return false;
+		// It comes out the far side after the days any ship spends in the gate, having paid its toll (US-T1193).
+		double days = gate->Link->TransitDays();
+		if (!Core::GateTransit::TryPerform(gate, shipHelioKm, ship, World(), Clock->Jd + days, arrived)) return false;
+		double toll = Core::GateTransit::PayToll(gate, arrived, World());
+		Clock->SetJd(Clock->Jd + days);
 		CaptureEvents::GateDeparture(ship->Name, gate->Name, ActiveSystem->Name, destination->Name); // US-T72
 		AdvanceCourse(gate, arrived);
 		// A charge is lost going through a gate (U.SPC-T417).
@@ -351,7 +361,8 @@ namespace SpaceGod
 
 		Select(Piloted);
 		if (CoopHelmMine()) SpaceCamera->EnterPilotChase(Piloted, 6); // US-T44 (US-T43): the holder's view only
-		ShowToast(cs::Cat("Jumped to ", cs::Strings::ToUpperInvariant(destination->Name), " through the gate"));
+		ShowToast(cs::Cat("Jumped to ", cs::Strings::ToUpperInvariant(destination->Name), " through the gate: ", cs::Fmt(days * 24, "0"), " h in the crossing",
+			toll > 0 ? cs::Cat(", toll ", cs::Fmt(toll, "N0"), " cr") : cs::String()));
 		return true;
 	}
 

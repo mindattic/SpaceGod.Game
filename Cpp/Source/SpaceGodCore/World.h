@@ -322,11 +322,14 @@ namespace SpaceGod::Core
 		/// </summary>
 		bool BurnsPropellant(cs::Ref<Ship> s) const;
 
+		/// <summary>What <paramref name="ship"/> pays to join a lane, credits (0 for one that rides free: US-T1193).</summary>
+		double LaneTollOf(const cs::Ref<Ship>& ship) const;
+
 	private:
 		/// <summary>
 		/// A ship joins a hyperlane: civilian traffic pays the ride's toll (<see cref="Economy.LaneToll"/>, by its
 		/// all-up mass) to whoever keeps the system's ramps, the owner of its biggest settlement. Navies and
-		/// raiders ride free; so does the player's ship (the helm is local flight, never a lane), and a lane tender at its work.
+		/// raiders ride free, and so does a lane tender at its work; the player's own ship pays as any other (US-T1193).
 		/// </summary>
 		void PayToll(cs::Ref<Ship> ship, LaneHop hop, double jd);
 

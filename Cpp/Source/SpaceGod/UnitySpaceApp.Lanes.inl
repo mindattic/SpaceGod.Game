@@ -112,6 +112,8 @@ private:
 	void ShowWarNotices();
 
 	/// <summary>Flying in through an on-ramp's ring gate, out of any fight or salvage, starts a ride.</summary>
+	/// <summary>", toll 9,000 cr" for a hull that pays to ride, else nothing (US-T1193).</summary>
+	cs::String LaneTollText(const cs::Ref<Core::Ship>& ship);
 	void UpdateLaneEntry(const cs::Ref<Core::Ship>& ship);
 
 	/// <summary>Sets the helm up for a ride the hull has just joined (flying in, carrying on at a junction, or taken mid-ride).</summary>
