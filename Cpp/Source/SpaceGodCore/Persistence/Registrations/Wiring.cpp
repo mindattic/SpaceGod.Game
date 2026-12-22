@@ -166,6 +166,8 @@ namespace SpaceGod::Core
 
 	void World::RewireAfterLoad()
 	{
+		// An older save's helm: the player's own account pays from here (US-T1205).
+		if (PilotedShip != nullptr && PilotedShip->Account == nullptr && Holdings != nullptr) PilotedShip->Account = Holdings->House;
 		// ---- World::Construct
 		Adventures->Spawned += [this](cs::Ref<Opportunity> op)
 		{

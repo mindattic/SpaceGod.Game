@@ -235,6 +235,7 @@ namespace SpaceGod::Core
 		SG_F(StrandedInFlight), SG_F(Tow), SG_F(TripsCompleted), SG_F(Voyage), SG_F(WaitingForPropellant),
 		SG_F(Wander), SG_F(personalHold), SG_F(propellant),
 		SG_OPT(JumpRing), // US-T86: a small craft docked to a jump ring, absent from older saves
+		SG_OPT(Account), SG_OPT(ServiceUsed), // US-T1205: the player's purse at the helm, absent from older saves
 		SG_OPT(Dread), SG_OPT(DreadJd), // US-T178: the crew's dread of the void, absent from older saves
 		SG_FN("Design", DesignRecord).Optional()) // US-T869: the design a warship was built to, absent from older saves
 

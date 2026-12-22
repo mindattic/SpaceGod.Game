@@ -12,6 +12,7 @@
 #include "Combat/War.h"
 #include "Economy/CargoHold.h"
 #include "Economy/Economy.h"
+#include "Economy/Holdings.h"
 #include "Economy/Goods.h"
 #include "Economy/People.h"
 #include "Economy/Settlement.h"
@@ -1020,7 +1021,8 @@ namespace SpaceGod::Core
 				c->Patron->Treasury -= c->Pay;
 				if (c->Taker != nullptr)
 				{
-					c->Taker->Faction->Treasury += paid;
+					// The player's own, even if they have let go of the hull since (US-T1205).
+					(c->ByPlayer && world->Holdings != nullptr ? world->Holdings->House : c->Taker->Faction)->Treasury += paid;
 					if (!c->ByPlayer) c->Taker->Credits += c->Pay;
 				}
 			}

@@ -20,6 +20,7 @@ namespace SpaceGod::Core
 	class SystemSpec;
 	class DebrisDisc;
 	class Faction;
+	class RangeSetting;
 	class Polities;
 	class GateNetwork;
 	class DeepSpace;
@@ -296,6 +297,22 @@ namespace SpaceGod::Core
 		/// <see cref="CoarseStepDays"/> rather than every frame. Null runs every system at full detail.
 		/// </summary>
 		cs::Ref<StarSystem> Focus;
+
+		/// <summary>US-T1205: the system whose books hold the player's one account just now, or null before there is one. Each
+		/// system's fleet, warehouses and plants spend it as that system is stepped, and it is with the player in between.</summary>
+		cs::Ref<StarSystem> AccountAt;
+
+		/// <summary>US-T1205: whether the player has had their opening purse.</summary>
+		bool AccountOpened = false;
+
+		/// <summary>US-T1205: the credits a player starts with who has none and owns nothing.</summary>
+		static const cs::Ref<RangeSetting>& OpeningPurse();
+
+		/// <summary>Moves the player's account to <paramref name="to"/>'s books (US-T1205).</summary>
+		void CarryAccount(const cs::Ref<StarSystem>& to);
+
+		/// <summary>The first helm of a game (US-T1205): a player with nothing to their name gets <see cref="OpeningPurse"/>.</summary>
+		void OpenAccount(const cs::Ref<World>& world, double jd);
 
 		/// <summary>How often (days) a system at coarse detail is stepped: every six hours, on the hour.</summary>
 		double CoarseStepDays = 0.25;

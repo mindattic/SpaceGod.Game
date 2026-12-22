@@ -373,12 +373,12 @@ namespace SpaceGod::Audio::InterfaceSounds
 				k == WorldEventKind::Diplomacy;
 		}
 
-		/// The player's purse: the treasury of the piloted ship's house (the player's own holdings), else none.
+		/// The player's purse, while they fly something (US-T1205), else none.
 		bool Purse(UnitySpaceApp* app, const Ship*& ship, const Faction*& faction, double& credits)
 		{
 			const auto& world = app->World();
 			ship = world->PilotedShip.get();
-			faction = ship != nullptr ? ship->Faction.get() : nullptr;
+			faction = ship != nullptr ? ship->Purse().get() : nullptr;
 			if (faction == nullptr || world->Holdings == nullptr || world->Holdings->House.get() != faction) return false;
 			credits = faction->Treasury;
 			return true;

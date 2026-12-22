@@ -12,6 +12,7 @@
 #include "Economy/People.h"
 #include "Economy/Propulsion.h"
 #include "Economy/Settlement.h"
+#include "Settings/GameSetting.h"
 #include "Ships.h"
 
 namespace SpaceGod::Core
@@ -337,6 +338,41 @@ namespace SpaceGod::Core
 	}
 
 	double Economy::HullPrice(ShipClass c) { return HullCost(c) * 1200; }
+
+	const cs::Ref<RangeSetting>& Economy::ServiceAllowance()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.serviceAllowance", SettingGroups::Economy,
+			"Service allowance", 0.05, 0, 1, 0.01,
+			"What a power pays each month for the fuel, repairs and ammunition of a ship of its own that you fly, as a share of the ship's price. You pay anything past it.",
+			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v * 100, "0"), "%"); }), "navy service allowance fuel repair rearm purse wallet");
+		return s;
+	}
+
+	double Economy::ServiceLeft(const cs::Ref<Ship>& ship)
+	{
+		if (ship == nullptr || ship->Account == nullptr || ship->Account == ship->Faction || ship->Faction == nullptr || ship->Faction->IsHouse) return 0;
+		return cs::Math::Max(0.0, HullPrice(ship->Spec->Class) * ServiceAllowance()->Value - ship->ServiceUsed);
+	}
+
+	double Economy::ServicePurse(const cs::Ref<Ship>& ship) { return ServiceLeft(ship) + (ship->Account != nullptr ? cs::Math::Max(0.0, ship->Account->Treasury) : ship->Faction->Treasury); }
+
+	void Economy::ChargeService(const cs::Ref<Ship>& ship, double cost)
+	{
+		double allowed = cs::Math::Min(cost, ServiceLeft(ship));
+		if (allowed > 0)
+		{
+			ship->ServiceUsed += allowed;
+			ship->Faction->Treasury -= allowed;
+		}
+		ship->Purse()->Treasury -= cost - cs::Math::Max(0.0, allowed);
+	}
+
+	void Economy::RestoreService(const cs::Ref<Ship>& ship, double days)
+	{
+		if (ship == nullptr || ship->ServiceUsed <= 0 || !(days > 0)) return;
+		constexpr double MonthDays = 30;
+		ship->ServiceUsed = cs::Math::Max(0.0, ship->ServiceUsed - HullPrice(ship->Spec->Class) * ServiceAllowance()->Value * days / MonthDays);
+	}
 
 	// ---------------------------------------------------------------- trade
 
@@ -906,7 +942,7 @@ namespace SpaceGod::Core
 		double got = 0;
 		auto order = cs::List<Good>(Propulsion::ReactionMass());
 		order.Sort([&s](Good a, Good b) { return cs::CompareTo(s->Price[static_cast<int>(a)], s->Price[static_cast<int>(b)]); });
-		auto payer = ship->Faction;
+		const double purse = ServicePurse(ship);
 		for (auto g : order)
 		{
 			double t = cs::Math::Min(tonnes - got, s->Available(g));
@@ -914,9 +950,9 @@ namespace SpaceGod::Core
 			// Each tonne also takes its helium-3, where there is any, so price the pair together.
 			double heRatio = s->Available(Good::HeliumThree) > 0 ? Propulsion::HeliumThreePerTonne : 0;
 			double total = (s->PurchaseCost(g, t) + s->PurchaseCost(Good::HeliumThree, t * heRatio)) * (1 + PortTax);
-			if (mustAfford && total > payer->Treasury - cost)
+			if (mustAfford && total > purse - cost)
 			{
-				double afford = cs::Math::Max(0.0, payer->Treasury - cost);
+				double afford = cs::Math::Max(0.0, purse - cost);
 				if (afford <= 0 || total <= 0) break;
 				t *= afford / total * 0.99;
 				if (t < 0.01) break;
@@ -928,8 +964,8 @@ namespace SpaceGod::Core
 		}
 		if (got <= 0) return 0;
 		ship->SetPropellant(ship->Propellant() + got);
-		payer->Treasury -= cost;
-		ship->Credits -= cost;
+		ChargeService(ship, cost);
+		if (ship->Purse() == ship->Faction) ship->Credits -= cost;
 		s->RefreshPrices();
 		return got;
 	}
@@ -983,7 +1019,7 @@ namespace SpaceGod::Core
 			if (s->Available(good) < unitTonnes) { stopped = TradeOutcome::NoStock; break; }
 			double cost = s->PurchaseCost(good, unitTonnes) * factor;
 			double total = cost * (1 + PortTax);
-			if (ship->Faction->Treasury < total) { stopped = TradeOutcome::CantAfford; break; }
+			if (ship->Purse()->Treasury < total) { stopped = TradeOutcome::CantAfford; break; }
 			auto crate = ship->PersonalHold()->AddFirstFit(good);
 			if (crate == nullptr) { stopped = TradeOutcome::NoRoom; break; }
 			// What a haven sells is plunder: stolen goods, contraband to any lawful patrol.
@@ -992,7 +1028,7 @@ namespace SpaceGod::Core
 			s->Stock[static_cast<int>(good)] = cs::Math::Max(0.0, s->Stock[static_cast<int>(good)] - unitTonnes);
 			s->Owner->Treasury += cost * PortTax;
 			s->TradeVolumeCredits += cost;
-			ship->Faction->Treasury -= total;
+			ship->Purse()->Treasury -= total;
 			bought++;
 		}
 		// Prices follow the stock that changed, however the run of crates ended.
@@ -1038,7 +1074,7 @@ namespace SpaceGod::Core
 			if (black) s->Owner->Treasury -= value;
 			else s->Owner->Treasury += tax;
 			s->TradeVolumeCredits += value;
-			ship->Faction->Treasury += value - tax;
+			ship->Purse()->Treasury += value - tax;
 			sold++;
 		}
 		// Prices follow the stock that changed, however the run of crates ended.

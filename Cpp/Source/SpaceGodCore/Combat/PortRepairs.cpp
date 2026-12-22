@@ -188,7 +188,7 @@ namespace SpaceGod::Core
 		}
 		// The port's owner takes its tax on the parts and the yard's labour (and what the player's standing adds).
 		port->Owner->Treasury += parts * Economy::PortTax + cs::Math::Max(0.0, cost - parts * (1 + Economy::PortTax));
-		ship->Faction->Treasury -= cost;
+		Economy::ChargeService(ship, cost);
 		port->RefreshPrices();
 	}
 
@@ -215,7 +215,7 @@ namespace SpaceGod::Core
 		}
 		double share = item.InStock;
 		if (share <= 1e-6) return RepairOutcome::NoStock;
-		double purse = ship->Faction->Treasury;
+		double purse = Economy::ServicePurse(ship);
 		if (item.Cost > 0 && purse < item.Cost * share) share = cs::Math::Max(0.0, purse / item.Cost);
 		if (share <= 1e-6) return RepairOutcome::CantAfford;
 		bool whole = share >= 1 - 1e-9;

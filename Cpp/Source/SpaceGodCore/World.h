@@ -300,6 +300,10 @@ namespace SpaceGod::Core
 		/// <summary>The purse the player's work in <paramref name="ship"/> is paid into, the one a port takes payment from (US-T1192).</summary>
 		cs::Ref<Faction> PlayerPurse(const cs::Ref<Ship>& ship) const;
 
+		/// <summary>The player takes the helm of <paramref name="ship"/> here (US-T1205): their account pays its way from now on, and
+		/// one of their own hulls come from another system joins the fleet they keep here.</summary>
+		void TakeHelm(const cs::Ref<Ship>& ship);
+
 		/// <summary>Pays the player for work done in <paramref name="ship"/> (or takes it, below nothing): into
 		/// <see cref="PlayerPurse"/>, and onto the hull's own running profit where that purse is its flag's (US-T1192).</summary>
 		void PayPlayer(const cs::Ref<Ship>& ship, double credits);

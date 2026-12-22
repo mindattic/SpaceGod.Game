@@ -280,8 +280,8 @@ namespace SpaceGod::UI
 		else
 		{
 			GUI::contentColor = Dim;
-			GUI::Label(Rect(x, y + 2, w - 24, 18), flown != nullptr ? cs::Cat("Flying your own ", flown->Name, ": its purse is the house account.")
-				: cs::String("Pilot a ship (P) to move money between its purse and the house account."), small);
+			GUI::Label(Rect(x, y + 2, w - 24, 18), flown != nullptr ? cs::Cat("Flying your own ", flown->Name, ".")
+				: cs::String("One account pays for everything you do, at any helm and in any system."), small);
 		}
 
 		// Buying at the port in view, and staking a claim on the selected world.
@@ -690,7 +690,7 @@ namespace SpaceGod::UI
 		{
 			GUI::contentColor = Color::white();
 			auto pilotShip = app->World()->PilotedShip;
-			GUI::Label(Rect(r.x + 12, top, 200, 18), cs::Cat("Your credits: ", Credits(pilotShip->Faction->Treasury)), small);
+			GUI::Label(Rect(r.x + 12, top, 200, 18), cs::Cat("Your credits: ", Credits(pilotShip->Purse()->Treasury)), small);
 			// Fill the tanks here: water or hydrocarbons and their helium-3, at this market's price.
 			GUI::Label(Rect(r.x + 215, top, 110, 18), cs::Cat("Tanks ", Percent(pilotShip->PropellantFraction())), small);
 			cs::String refuel = cs::Cat("Refuel  ~", Credits(Economy::PropellantPrice(market) * (pilotShip->PropellantCapacity() - pilotShip->Propellant())));
@@ -984,7 +984,7 @@ namespace SpaceGod::UI
 				"  ·  armour ", cs::Fmt(spec->Armor, "0"), "  ·  dry mass ", Tonnes(spec->DryMassTonnes),
 				"  ·  delta-v ", cs::Fmt(ship->DeltaVBudgetKmS(), "N0"), " km/s  ·  scan ", cs::Fmt(Outfitting::ScanRangeKm(ship) / 1e6, "0.#"), " M km"), small);
 		GUI::contentColor = Color::white();
-		GUI::Label(Rect(r.x + 12, r.y + 46, 220, 18), cs::Cat("Credits: ", Credits(ship->Faction->Treasury)), small);
+		GUI::Label(Rect(r.x + 12, r.y + 46, 220, 18), cs::Cat("Credits: ", Credits(ship->Purse()->Treasury)), small);
 		double brig = Outfitting::BrigCapacity(ship);
 		if (brig > 0 || ship->Prisoners > 0)
 		{
@@ -1010,14 +1010,14 @@ namespace SpaceGod::UI
 				if (ship->JumpRing)
 				{
 					ship->JumpRing = false;
-					ship->Faction->Treasury += CruiseDrives::JumpRingPrice / 2;
+					ship->Purse()->Treasury += CruiseDrives::JumpRingPrice / 2;
 					app->ShowToast(cs::Cat("Jump ring let go at ", yard->Name, ": the ", ship->Name, " goes by the gates again"));
 				}
-				else if (ship->Faction->Treasury < CruiseDrives::JumpRingPrice)
+				else if (ship->Purse()->Treasury < CruiseDrives::JumpRingPrice)
 					app->ShowToast(cs::Cat("Not enough credits for a jump ring: ", Credits(CruiseDrives::JumpRingPrice)));
 				else
 				{
-					ship->Faction->Treasury -= CruiseDrives::JumpRingPrice;
+					ship->Purse()->Treasury -= CruiseDrives::JumpRingPrice;
 					ship->JumpRing = true;
 					auto ring = CruiseDrives::JumpRing();
 					app->ShowToast(cs::Cat("JUMP RING docked at ", yard->Name, ": fly beyond the rim, nose on a star, Enter to spool (", cs::Fmt(ring->MaxJumpLy, "0"),

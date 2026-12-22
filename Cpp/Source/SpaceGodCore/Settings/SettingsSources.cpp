@@ -50,6 +50,7 @@
 #include "Combat/SpinalMounts.h"
 #include "Combat/TachyonLances.h"
 #include "Combat/WeakPatches.h"
+#include "Economy/Economy.h"
 #include "Economy/Holdings.h"
 #include "Economy/TradeDesk.h"
 #include "Law/Law.h"
@@ -60,6 +61,7 @@
 #include "Systems/FleetDoctrine.h"
 #include "Systems/FtlNavigation.h"
 #include "Systems/FtlRules.h"
+#include "Systems/Galaxy.h"
 #include "Systems/GalaxyStreaming.h"
 #include "Systems/GateTransit.h"
 #include "Systems/InterstellarTraffic.h"
@@ -124,6 +126,7 @@ namespace SpaceGod::Core
 		// ---- Core/Economy/
 		TradeRules::RunClassConstructor(); found++;                         // Economy/TradeDesk.cs
 		Holdings::WarshipStanding(); Holdings::CapitalStanding(); found++;  // US-T1195 (not a C# source)
+		Economy::ServiceAllowance(); Galaxy::OpeningPurse(); found++;       // US-T1205 (not a C# source)
 		// ---- Core/Law/
 		Law::PirateKillPayShare(); Law::PirateKillStanding(); found++;      // US-T958 (not a C# source)
 		Law::ArmsLicence(); Law::WarBanWeight(); found++;                   // US-T1197 (not a C# source)

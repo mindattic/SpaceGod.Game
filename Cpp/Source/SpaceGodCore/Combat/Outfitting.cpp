@@ -818,7 +818,7 @@ namespace SpaceGod::Core
 		const cs::Ref<IPartSpec>& remove, double health, const OutfitQuote& quote)
 	{
 		if (!quote.InStock) return OutfitOutcome::NoStock;
-		if (quote.Net() > 0 && ship->Faction->Treasury < quote.Net()) return OutfitOutcome::CantAfford;
+		if (quote.Net() > 0 && ship->Purse()->Treasury < quote.Net()) return OutfitOutcome::CantAfford;
 		if (add != nullptr)
 			for (int i = 0; i < add->PartBill().Count(); i++)
 			{
@@ -840,7 +840,7 @@ namespace SpaceGod::Core
 				yard->Owner->Treasury += value * Economy::PortTax;
 			}
 		yard->Owner->Treasury += quote.Labour;
-		ship->Faction->Treasury -= quote.Net();
+		ship->Purse()->Treasury -= quote.Net();
 		yard->RefreshPrices();
 		return OutfitOutcome::Ok;
 	}
@@ -1018,7 +1018,7 @@ namespace SpaceGod::Core
 		if (ship == nullptr || port == nullptr || ship->Prisoners <= 0 || port->Fallen) return 0;
 		if (economy != nullptr && !economy->CanTrade(ship, port)) return 0;
 		double paid = ship->PrisonerBounty;
-		ship->Faction->Treasury += paid;
+		ship->Purse()->Treasury += paid;
 		ship->Prisoners = 0;
 		ship->PrisonerBounty = 0;
 		return paid;

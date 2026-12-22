@@ -113,7 +113,7 @@ namespace SpaceGod::Core
 
 	SG_SERIALIZE(Opportunity, "Unity.SpaceGod.Core.Opportunity",
 		SG_F(Battle), SG_F(Body), SG_F(Captain), SG_F(DryTanks), SG_F(Engaged), SG_F(EngagedBy),
-		SG_F(EngagedFaction), SG_F(ExpiresJd), SG_F(HelioKm), SG_F(Hook), SG_F(Id), SG_F(Kind), SG_F(Lane),
+		SG_F(EngagedFaction), SG_OPT(EngagedPurse) /* US-T1205, absent from older saves */, SG_F(ExpiresJd), SG_F(HelioKm), SG_F(Hook), SG_F(Id), SG_F(Kind), SG_F(Lane),
 		SG_F(OffsetKm), SG_F(Outcome), SG_F(Patron), SG_F(Pod), SG_F(ResolvedJd), SG_F(Reward), SG_F(Ship),
 		SG_F(SourceKey), SG_F(SpawnJd), SG_F(State), SG_F(Title), SG_F(UnderAttack), SG_F(Wreck),
 		SG_OPT(Bait), SG_OPT(Caller), SG_OPT(Place), SG_OPT(Sprung)) // US-T139: lures and the caller's words, absent from older saves

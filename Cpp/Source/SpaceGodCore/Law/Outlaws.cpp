@@ -607,7 +607,7 @@ namespace SpaceGod::Core
 			if (Guild() != nullptr) Guild()->Treasury += total;
 			if ((hunter->Contract ? hunter->Contract->Target : nullptr) == rec) hunter->Contract = nullptr;
 		}
-		else if ((payee ? payee->Faction : nullptr) != nullptr) payee->Faction->Treasury += total;
+		else if (payee != nullptr && payee->Purse() != nullptr) payee->Purse()->Treasury += total;
 		return total;
 	}
 
@@ -642,7 +642,7 @@ namespace SpaceGod::Core
 		double ransom = RansomFor(o);
 		if (haven->Owner->Treasury < ransom || holder->Faction == nullptr) return 0;
 		haven->Owner->Treasury -= ransom;
-		holder->Faction->Treasury += ransom;
+		holder->Purse()->Treasury += ransom;
 		Free(o, jd, cs::Cat("is ransomed back to the ", haven->Owner->Name, " at ", haven->Name, " by the ", holder->Name, " for ", Cr(ransom), " cr"));
 		return ransom;
 	}

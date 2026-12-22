@@ -76,13 +76,13 @@ namespace SpaceGod::UI
 		double jd = app->Clock->Jd;
 		auto port = TradePortInView();
 		auto flown = world->PilotedShip;
-		auto purse = flown != nullptr ? flown->Faction : h->House;
+		auto purse = h->House; // the player's one purse (US-T1205)
 
 		constexpr float w = 860, rowH = 20, listH = 300;
 		bool backDoor = flown != nullptr && port != nullptr && app->NearPort(port) && Smuggling::HasBackDoor(port) && HasBackDoorCargo(desk, flown, port);
 		float h0 = 112 + listH + (backDoor ? 26 + 3 * rowH : 0);
 		auto r = Place(w, h0); // US-T440: the trade desk's drawer (floating, centred)
-		double worth = desk->NetWorth(purse != h->House ? purse : nullptr);
+		double worth = desk->NetWorth(nullptr);
 		cs::String next = cs::Double::IsNaN(desk->NextRankWorth()) ? cs::String() : cs::Cat("  ·  next rank at ", Credits(desk->NextRankWorth()));
 		GUI::Label(Rect(r.x + 12, r.y + 6, w - 60, 22),
 			cs::Cat("TRADE DESK  ·  ", cs::Strings::ToUpperInvariant(TradeDesk::RankName(desk->Rank)), "  ·  worth ", Credits(worth), next), title);
@@ -100,7 +100,7 @@ namespace SpaceGod::UI
 		}
 		GUI::contentColor = Dim;
 		GUI::Label(Rect(x + 8, y + 2, r.xMax() - x - 20, 18),
-			cs::Cat("account ", Credits(h->Balance()), purse != h->House ? cs::Cat("  ·  purse ", Credits(purse->Treasury)) : cs::String(), "   Tab pages  ·  ", ::SpaceGod::Input::KeyBindings::Keys(::SpaceGod::Input::KeyAction::Trade), " to close"), small); // US-T390: was F12, the envoy's key
+			cs::Cat("account ", Credits(h->Balance()), "   Tab pages  ·  ", ::SpaceGod::Input::KeyBindings::Keys(::SpaceGod::Input::KeyAction::Trade), " to close"), small); // US-T390: was F12, the envoy's key
 
 		y += 28;
 		auto view = Rect(r.x + 8, y, w - 16, listH);

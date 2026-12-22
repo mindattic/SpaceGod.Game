@@ -84,7 +84,7 @@ namespace SpaceGod::Core
 
 	void ShipHelm::TakeCharge()
 	{
-		world->PilotedShip = Ship;
+		world->TakeHelm(Ship);
 		if (Ship->IsEscort()) Ship->Leader = nullptr;
 		else if (world->War) world->War->HandOverCommand(Ship);
 		auto unit = Unit();
@@ -298,6 +298,7 @@ namespace SpaceGod::Core
 		// Nor does a crew sit dark (US-T93): it brings the hull straight back up as it takes it.
 		if (Ship != nullptr) SensorPosture::Reset(Ship->Combat);
 		if (world->PilotedShip == Ship) world->PilotedShip = nullptr;
+		if (Ship != nullptr) Ship->Account = nullptr; // its flag pays its way again (US-T1205)
 		if (Ship->Destroyed) return;
 		auto unit = Unit();
 		if (unit != nullptr)

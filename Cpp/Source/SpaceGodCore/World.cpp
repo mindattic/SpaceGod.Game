@@ -140,6 +140,7 @@ namespace SpaceGod::Core
 
 	void World::Update(double jd)
 	{
+		if (PilotedShip != nullptr) ::SpaceGod::Core::Economy::RestoreService(PilotedShip, jd - Jd); // US-T1205
 		Jd = jd;
 		Fleet->Update(jd);
 		Economy->AdvanceTo(jd);
@@ -244,7 +245,15 @@ namespace SpaceGod::Core
 
 	void World::NotifyAdded(cs::Ref<Ship> ship) { ShipAdded.Invoke(ship); }
 
-	cs::Ref<Faction> World::PlayerPurse(const cs::Ref<Ship>& ship) const { return ship != nullptr ? ship->Faction : nullptr; }
+	cs::Ref<Faction> World::PlayerPurse(const cs::Ref<Ship>& ship) const { return ship != nullptr ? ship->Purse() : nullptr; }
+
+	void World::TakeHelm(const cs::Ref<Ship>& ship)
+	{
+		PilotedShip = ship;
+		if (ship == nullptr || Holdings == nullptr) return;
+		ship->Account = Holdings->House;
+		if (ship->Faction != nullptr && ship->Faction->IsHouse && ship->Faction != Holdings->House) Holdings->Enlist(ship, Jd);
+	}
 
 	void World::PayPlayer(const cs::Ref<Ship>& ship, double credits)
 	{

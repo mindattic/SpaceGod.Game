@@ -246,6 +246,7 @@ namespace SpaceGod::Core
 		SG_OPT(DiscoveryLog), // US-T259: the discovery log, absent from older saves (made on the game's first sweep)
 		SG_OPT(Knowledge), // US-T271: the Encyclopedia's unlocks, absent from older saves (made on the game's first sweep)
 		SG_OPT(DifficultyRecord), // US-T253: the difficulty, absent from older saves (the setting then stands)
+		SG_OPT(AccountAt), SG_OPT(AccountOpened), // US-T1205: the player's one account, absent from older saves
 		SG_OPT(SetupRecord), // US-T247: how the game began (New Game setup), absent from older saves
 		b.Loaded(&::SpaceGod::Core::Registrations::RewireGalaxy))
 

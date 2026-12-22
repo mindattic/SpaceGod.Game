@@ -149,7 +149,7 @@ namespace SpaceGod::Core
 		credits = PriceFor(s, g, reason) * tonnes;
 		s->Stock[static_cast<int>(g)] += tonnes;
 		s->RefreshPrices();
-		ship->Faction->Treasury += credits;
+		ship->Purse()->Treasury += credits;
 		sold = lot.Count();
 		desk->Smuggled++;
 		desk->SmugglingTakings += credits;

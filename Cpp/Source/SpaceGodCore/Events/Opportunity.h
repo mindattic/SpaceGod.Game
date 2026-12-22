@@ -149,8 +149,11 @@ namespace SpaceGod::Core
 		/// the helm (or lost the ship) by the time the situation resolves.</summary>
 		cs::Ref<SpaceGod::Core::Ship> EngagedBy;
 
-		/// <summary>That ship's faction when it came (the player's purse), kept in case the ship later changes hands.</summary>
+		/// <summary>That ship's faction when it came, kept in case the ship later changes hands.</summary>
 		cs::Ref<Faction> EngagedFaction;
+
+		/// <summary>US-T1205: whose purse the reward goes into: the player's account, whatever they flew. Null in an older save: the faction's.</summary>
+		cs::Ref<Faction> EngagedPurse;
 
 		/// <summary>A distress call from a ship actually in a fight (rather than one drifting after interdiction).</summary>
 		bool UnderAttack = false;

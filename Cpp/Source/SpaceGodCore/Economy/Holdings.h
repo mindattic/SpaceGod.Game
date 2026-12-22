@@ -363,11 +363,9 @@ namespace SpaceGod::Core
 
 		// ---------------------------------------------------------------- the account
 
-		/// <summary>Moves credits from <paramref name="from"/>'s treasury (the purse of whatever the player flies) into the house account.</summary>
-		bool Deposit(const cs::Ref<Faction>& from, double amount, double jd);
-
-		/// <summary>Moves credits out of the house account to <paramref name="to"/>'s treasury.</summary>
-		bool Withdraw(const cs::Ref<Faction>& to, double amount, double jd);
+		/// <summary>Moves the whole account into the books kept in another system: the player has one account, held where
+		/// it is being spent (US-T1205, see <see cref="Galaxy.CarryAccount"/>). Nothing is earned or spent by it.</summary>
+		void HandAccount(const cs::Ref<Holdings>& to);
 
 		/// <summary>
 		/// Credits paid into (+) or out of (-) the house account by the house's other business (charter hire, insurance

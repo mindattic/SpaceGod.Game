@@ -49,6 +49,7 @@ namespace SpaceGod::Core
 				op->Engaged = true;
 				op->EngagedBy = playerShip;
 				op->EngagedFaction = playerShip->Faction;
+				op->EngagedPurse = playerShip->Purse();
 				// US-T139: whoever answers a lure finds the raiders, not a stranded ship.
 				if (op->Bait && !op->Sprung) Spring(op, jd, src);
 			}
@@ -694,6 +695,7 @@ namespace SpaceGod::Core
 		op->Engaged = true;
 		op->EngagedBy = player;
 		op->EngagedFaction = player->Faction;
+		op->EngagedPurse = player->Purse();
 		// Whoever the hull belonged to when the clamps took hold (a claimed one has changed hands since).
 		auto owners = session->Owners;
 		if (session->SurvivorsRescued >= 0.5 && owners != nullptr && !owners->IsPirate && owners != player->Faction)
@@ -747,7 +749,7 @@ namespace SpaceGod::Core
 		}
 		// Scaled by the difficulty as a contract's pay is (US-T1191): the patron still pays what it offered.
 		if (r.Credits > 0) r.Credits = op->Reward.Credits = Difficulty::PayFor(true, r.Credits);
-		if (purse != nullptr) purse->Treasury += r.Credits;
+		if (auto paid = op->EngagedPurse ? op->EngagedPurse : purse) paid->Treasury += r.Credits;
 		// Cargo into the hold of the ship that came, while it still exists and is still theirs; else
 		// into the ship they fly now, if it is their own.
 		cs::Ref<Ship> hold = op->EngagedBy != nullptr && !op->EngagedBy->Destroyed && op->EngagedBy->Faction == purse ? op->EngagedBy

@@ -183,7 +183,7 @@ namespace SpaceGod::UI
 		GUI::Label(Rect(r.x + 12, r.y + 46, w - 24, 18),
 			cs::Cat("Crew ", cs::Fmt(spec->Crew, "N0"), "  ·  side thrust ", cs::Fmt(spec->LateralThrustMN, "0.##"), " MN  ·  ",
 				hardpoints, " hardpoints on ", parts.Count(), " components  ·  utility ", ShipComponents::Fitted(loadout),
-				" of ", sockets, " sockets  ·  credits ", Credits(ship->Faction->Treasury)), small);
+				" of ", sockets, " sockets  ·  credits ", Credits(ship->Purse()->Treasury)), small);
 		GUI::Label(Rect(r.x + 12, r.y + 64, w - 24, 18), yard != nullptr
 			? cs::Cat("Pick a hardpoint or a utility socket (Up / Down), then what to fit (Left / Right, Enter).   E energy · B ballistic · M missile · SP spinal · SH shield · EN engine · U utility.   ",
 				::SpaceGod::Input::KeyBindings::Keys(::SpaceGod::Input::KeyAction::Outfit), " to close")

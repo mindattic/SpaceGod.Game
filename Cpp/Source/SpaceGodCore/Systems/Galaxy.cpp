@@ -28,6 +28,8 @@
 #include "Systems/VoidSites.h"
 #include "Combat/GatePickets.h"
 #include "Economy/Economy.h"
+#include "Economy/Holdings.h"
+#include "Settings/GameSetting.h"
 #include "Economy/Settlement.h"
 #include "Economy/Colonisation.h"
 #include "Astro.h"
@@ -225,10 +227,12 @@ namespace SpaceGod::Core
 	{
 		// The galaxy charted and built about the pilot as it moves (U.SPC-T413).
 		ExploreIfMoved(jd);
+		auto home = AccountAt != nullptr ? AccountAt : Focus;
 		for (const auto& s : Systems)
 		{
 			if (AtFullDetail(s))
 			{
+				if (home != nullptr) CarryAccount(s);
 				s->Update(jd);
 				s->World->SetCoarse(false);
 			}
@@ -236,9 +240,14 @@ namespace SpaceGod::Core
 			{
 				s->World->SetCoarse(true);
 				double mark = CoarseMark(jd);
-				if (!(mark <= s->World->Jd)) s->Update(mark);
+				if (!(mark <= s->World->Jd))
+				{
+					if (home != nullptr) CarryAccount(s);
+					s->Update(mark);
+				}
 			}
 		}
+		if (home != nullptr) CarryAccount(home);
 		if (Traffic) Traffic->Update(jd);
 		// Between the stars: groups under their own drives fly on, meet, find wrecks and drop out at their stars.
 		DeepSpace->Update(jd);
@@ -278,10 +287,35 @@ namespace SpaceGod::Core
 		SystemAdded.Invoke(system, jd);
 	}
 
+	const cs::Ref<RangeSetting>& Galaxy::OpeningPurse()
+	{
+		static const cs::Ref<RangeSetting> s = cs::New<RangeSetting>("economy.openingPurse", SettingGroups::Economy,
+			"Opening purse", 250000, 0, 10000000, 50000,
+			"The credits you have when you first take a helm, if you own nothing yet.",
+			cs::Func<cs::String, double>([](double v) { return cs::Cat(cs::Fmt(v, "N0"), " cr"); }), "starting money credits purse wallet new game");
+		return s;
+	}
+
+	void Galaxy::CarryAccount(const cs::Ref<StarSystem>& to)
+	{
+		if (to == nullptr || to == AccountAt || to->World == nullptr || to->World->Holdings == nullptr) return;
+		if (AccountAt != nullptr) AccountAt->World->Holdings->HandAccount(to->World->Holdings);
+		AccountAt = to;
+	}
+
+	void Galaxy::OpenAccount(const cs::Ref<World>& world, double jd)
+	{
+		if (AccountOpened || world == nullptr || world->Holdings == nullptr) return;
+		AccountOpened = true;
+		if (world->Holdings->Balance() <= 0 && world->Holdings->Ships.Count() == 0 && OpeningPurse()->Value > 0)
+			world->Holdings->Transact(OpeningPurse()->Value, "Opening purse", jd);
+	}
+
 	void Galaxy::Promote(const cs::Ref<StarSystem>& system, double jd)
 	{
 		Focus = system;
 		if (system == nullptr) return;
+		CarryAccount(system);
 		if (!(jd <= system->World->Jd)) system->Update(jd);
 		system->World->SetCoarse(false);
 	}

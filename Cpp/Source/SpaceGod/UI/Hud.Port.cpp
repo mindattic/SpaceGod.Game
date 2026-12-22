@@ -133,7 +133,8 @@ namespace SpaceGod::UI
 		}
 		auto old = GUI::contentColor;
 		GUI::contentColor = Dim;
-		GUI::Label(Rect(r.x + 12, r.y + 58, w - 24, 18), cs::Cat("Credits ", Credits(ship->Faction->Treasury), standing,
+		GUI::Label(Rect(r.x + 12, r.y + 58, w - 24, 18), cs::Cat("Credits ", Credits(ship->Purse()->Treasury),
+			Economy::ServiceLeft(ship) > 0 ? cs::Cat("   ·   the ", ship->Faction->Name, " pays ", Credits(Economy::ServiceLeft(ship)), " of its fuel and repairs") : cs::String(), standing,
 			"   ·   1-9, 0 pick a tab   ·   Shift+M closes, Esc too; flying off undocks"), small); // US-T335
 		float y = r.y + 80;
 		switch (app->PortTabOpen)
@@ -189,7 +190,7 @@ namespace SpaceGod::UI
 			if (!item.Blocked.empty()) parts = item.Blocked;
 			GUI::contentColor = item.InStock < 1 - 1e-9 ? UiStyle::Warning : item.Blocked.empty() ? Dim : Dim;
 			GUI::Label(Rect(area.x + 350, y, 238, rowH), parts, small);
-			GUI::contentColor = item.Cost > ship->Faction->Treasury ? UiStyle::Danger : Color::white();
+			GUI::contentColor = item.Cost > Economy::ServicePurse(ship) ? UiStyle::Danger : Color::white();
 			GUI::Label(Rect(area.x + 590, y, 110, rowH), Credits(item.Cost), small);
 			GUI::contentColor = Color::white();
 			bool was = GUI::enabled;

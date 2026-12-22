@@ -221,7 +221,7 @@ namespace SpaceGod::Core
 		int i = Held.IndexOf(artefact);
 		if (i < 0) return 0;
 		double paid = cs::Math::Round(artefact->Value);
-		if (artefact->Hull != nullptr && artefact->Hull->Faction != nullptr) artefact->Hull->Faction->Treasury += paid;
+		if (artefact->Hull != nullptr && artefact->Hull->Purse() != nullptr) artefact->Hull->Purse()->Treasury += paid;
 		Held.RemoveAt(i);
 		Sold++;
 		Earned += paid;
@@ -239,7 +239,7 @@ namespace SpaceGod::Core
 		double share = port->Kind == SettlementKind::Haven ? BlackMarket::HavenShare : BlackMarket::StationShare;
 		double paid = cs::Math::Round(artefact->Value * share);
 		if (port->Owner != nullptr) port->Owner->Treasury -= paid;
-		if (artefact->Hull != nullptr && artefact->Hull->Faction != nullptr) artefact->Hull->Faction->Treasury += paid;
+		if (artefact->Hull != nullptr && artefact->Hull->Purse() != nullptr) artefact->Hull->Purse()->Treasury += paid;
 		Held.RemoveAt(i);
 		Sold++;
 		Earned += paid;

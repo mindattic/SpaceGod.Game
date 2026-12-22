@@ -350,13 +350,13 @@ namespace SpaceGod::Core
 		// The pilot of the hull that pays (US-T148): the bounty is on them, not on the SpaceGod.
 		auto rec = FindRecord(ship);
 		paid = rec != nullptr ? rec->BountyBy(f) : 0;
-		if ((ship ? ship->Faction : nullptr) == nullptr || paid <= 0 || ship->Faction->Treasury < paid)
+		if ((ship ? ship->Faction : nullptr) == nullptr || paid <= 0 || ship->Purse()->Treasury < paid)
 		{
 			paid = 0;
 			return false;
 		}
-		ship->Faction->Treasury -= paid;
-		if (f != ship->Faction) f->Treasury += paid; // a fine to one's own faction is burned as court costs (U.SPC-T389)
+		ship->Purse()->Treasury -= paid;
+		if (f != ship->Purse()) f->Treasury += paid; // a fine to one's own faction is burned as court costs (U.SPC-T389)
 		ClearBounty(rec, f);
 		if (rec->StandingWith(f) < DockMinStanding) (*rec->Standing)[f] = DockMinStanding;
 		if (Hail != nullptr && Hail->By == f) Hail = nullptr;

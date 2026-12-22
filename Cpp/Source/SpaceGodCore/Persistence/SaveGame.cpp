@@ -221,7 +221,7 @@ namespace SpaceGod::Core
 		h->SimJd = data->Clock ? data->Clock->Jd : 0;
 		h->ActiveSystem = data->Session ? data->Session->ActiveSystem : cs::String();
 		h->PilotedShip = piloted ? piloted->Name : cs::String();
-		h->Credits = piloted && piloted->Faction ? piloted->Faction->Treasury : 0;
+		h->Credits = piloted && piloted->Purse() ? piloted->Purse()->Treasury : 0;
 		if (data->Galaxy) h->Setup = NewGameSetup::Summary(data->Galaxy->SetupRecord, data->Galaxy->Seed, data->Galaxy->DifficultyRecord); // US-T247
 		return h;
 	}

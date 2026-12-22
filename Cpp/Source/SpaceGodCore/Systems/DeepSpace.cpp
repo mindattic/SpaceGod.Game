@@ -740,8 +740,8 @@ namespace SpaceGod::Core
 				if (o->SinceJd >= toJd) continue;
 				double closest = DeepSpace::ClosestKm(c, o->Position, fromJd, toJd);
 				if (closest > RangeKm || closest > space.SensorRangeKm(o->Position, RangeKm)) continue;
-				leader->Credits += o->SalvageCredits;
-				leader->Faction->Treasury += o->SalvageCredits;
+				if (leader->Purse() == leader->Faction) leader->Credits += o->SalvageCredits;
+				leader->Purse()->Treasury += o->SalvageCredits;
 				space.Remove(o);
 				space.Log(toJd, cs::Cat(leader->Name, " of ", leader->Faction->Name, " drops out to strip ", o->Name, ": ",
 					cs::Fmt(o->SalvageCredits, "N0"), " cr of salvage"), o->Position);

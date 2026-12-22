@@ -454,8 +454,8 @@ namespace SpaceGod::Core
 				if (DeepSpace::ClosestKm(c, o->Position, fromJd, toJd) - o->RadiusKm > RangeKm) continue;
 				auto leader = c->Leader();
 				o->SurveyedBy = leader->Faction;
-				leader->Credits += o->SurveyCredits;
-				leader->Faction->Treasury += o->SurveyCredits;
+				if (leader->Purse() == leader->Faction) leader->Credits += o->SurveyCredits;
+				leader->Purse()->Treasury += o->SurveyCredits;
 				space.SurveyFindsMade++;
 				auto spec = DeepSpaceFeatures::Of(o->Kind);
 				cs::String noun = spec != nullptr && !spec->Noun.empty() ? spec->Noun : cs::String("find");
@@ -577,8 +577,8 @@ namespace SpaceGod::Core
 			if (leader->Spec->IsMilitary && !leader->Faction->IsPirate && strength > LureStrength)
 			{
 				double bounty = 2 * o->SalvageCredits;
-				leader->Credits += bounty;
-				leader->Faction->Treasury += bounty;
+				if (leader->Purse() == leader->Faction) leader->Credits += bounty;
+				leader->Purse()->Treasury += bounty;
 				space.Log(jd, cs::Cat(leader->Name, " of ", leader->Faction->Name, " answers ", o->Name, " and finds a ", o->LureBy->Name, " lure; it beats the raiders off ",
 					"and takes ", cs::Fmt(bounty, "N0"), " cr in bounty"), o->Position);
 			}
@@ -609,16 +609,16 @@ namespace SpaceGod::Core
 		}
 		if (leader->Faction->IsPirate)
 		{
-			leader->Credits += o->SalvageCredits;
-			leader->Faction->Treasury += o->SalvageCredits;
+			if (leader->Purse() == leader->Faction) leader->Credits += o->SalvageCredits;
+			leader->Purse()->Treasury += o->SalvageCredits;
 			space.Log(jd, cs::Cat(leader->Name, " of ", leader->Faction->Name, " answers ", o->Name, " and strips it, ",
 				cs::Fmt(o->SalvageCredits, "N0"), " cr of plunder; its ", o->Survivors, " are left to the dark"), o->Position);
 			space.DropOut(c, jd, WreckSalvage::SalvageDays);
 			return;
 		}
 		double reward = BountyPerSoul * o->Survivors;
-		leader->Credits += reward;
-		leader->Faction->Treasury += reward;
+		if (leader->Purse() == leader->Faction) leader->Credits += reward;
+		leader->Purse()->Treasury += reward;
 		space.Rescued += o->Survivors;
 		space.Log(jd, cs::Cat(leader->Name, " of ", leader->Faction->Name, " answers the distress call of ", o->Name, " and takes off its ", o->Survivors, " survivors ",
 			"(", cs::Fmt(reward, "N0"), " cr rescue bounty)"), o->Position);

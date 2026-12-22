@@ -71,8 +71,8 @@ namespace SpaceGod::Core
 			tonnes += t;
 		}
 		ship->Plunder = cs::List<double>();
-		ship->Credits += value;
-		if (ship->Faction != nullptr) ship->Faction->Treasury += value;
+		if (ship->Purse() == ship->Faction) ship->Credits += value;
+		if (ship->Purse() != nullptr) ship->Purse()->Treasury += value;
 		return value;
 	}
 

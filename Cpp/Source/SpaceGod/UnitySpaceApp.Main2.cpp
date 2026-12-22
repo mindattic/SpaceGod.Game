@@ -276,7 +276,7 @@ namespace SpaceGod
 				double tonnes = Core::Propulsion::TankerLoad(ship);
 				double fee = Core::Propulsion::TankerFee(tonnes);
 				ship->SetPropellant(ship->Propellant() + tonnes);
-				ship->Faction->Treasury -= fee;
+				Core::Economy::ChargeService(ship, fee);
 				ShowToast(cs::Cat("A tanker comes alongside: ", cs::Fmt(tonnes, "N0"), " t of reaction mass for ",
 					cs::Fmt(fee, "N0"), " cr"));
 			}
@@ -346,7 +346,7 @@ namespace SpaceGod
 		// The far side streams in behind the gate's own flare and fold (U.SPC-T414).
 		BeginHelmGateCover();
 		Piloted = Target::OfShip(arrived);
-		World()->PilotedShip = arrived;
+		World()->TakeHelm(arrived);
 		pilotFrameBody = arrived->Orbit->Body;
 		SeedPilot(arrived->Orbit->Center, Core::DVec3::Zero, arrived->Orbit->V);
 		pilotBattleCheckTimer = 0;

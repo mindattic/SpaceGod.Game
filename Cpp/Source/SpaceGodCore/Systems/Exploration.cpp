@@ -217,7 +217,7 @@ namespace SpaceGod::Core
 		}
 		if (reports == 0) return 0;
 		paid = cs::Math::Round(paid);
-		if (hull->Faction != nullptr) hull->Faction->Treasury += paid;
+		if (hull->Purse() != nullptr) hull->Purse()->Treasury += paid;
 		Sold += reports;
 		Earned += paid;
 		if (world != nullptr)

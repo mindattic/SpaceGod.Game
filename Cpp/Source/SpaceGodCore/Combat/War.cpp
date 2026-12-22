@@ -582,6 +582,7 @@ namespace SpaceGod::Core
 			if (u->Ship != nullptr && u->Ship == world->PilotedShip)
 			{
 				world->PilotedShip = nullptr;
+				u->Ship->Account = nullptr;
 				u->SetPlayerControlled(false);
 			}
 			// Allies who boarded together take it together (U.SPC-T392): the log names them all.

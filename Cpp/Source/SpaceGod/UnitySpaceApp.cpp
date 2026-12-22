@@ -1081,6 +1081,7 @@ namespace SpaceGod
 		// The helm is the player's (U.SPC-T18): the fleet lets go, an escort is cut loose from its formation (the war's
 		// command handed over otherwise), and a hull already fighting has its own battle unit handed over.
 		Embodiables::HelmOf(World(), ship)->TakeCharge();
+		Galaxy->OpenAccount(World(), Clock->Jd); // US-T1205
 		if (ship->Battle != nullptr)
 		{
 			auto unit = ship->Battle->UnitOf(ship);

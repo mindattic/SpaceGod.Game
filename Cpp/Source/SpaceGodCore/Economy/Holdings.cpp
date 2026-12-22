@@ -192,22 +192,14 @@ namespace SpaceGod::Core
 
 	// ---------------------------------------------------------------- the account
 
-	bool Holdings::Deposit(const cs::Ref<Faction>& from, double amount, double jd)
+	void Holdings::HandAccount(const cs::Ref<Holdings>& to)
 	{
-		if (from == nullptr || from == House || amount <= 0 || from->Treasury < amount) return false;
-		from->Treasury -= amount;
-		House->Treasury += amount;
-		Book(jd, cs::Cat("Deposited from the ", from->Name, "'s purse"), amount, /*earned:*/ false);
-		return true;
-	}
-
-	bool Holdings::Withdraw(const cs::Ref<Faction>& to, double amount, double jd)
-	{
-		if (to == nullptr || to == House || amount <= 0 || House->Treasury < amount) return false;
-		House->Treasury -= amount;
-		to->Treasury += amount;
-		Book(jd, cs::Cat("Withdrawn to the ", to->Name, "'s purse"), -amount, /*earned:*/ false);
-		return true;
+		if (to == nullptr || to.get() == this) return;
+		double all = House->Treasury;
+		House->Treasury = 0;
+		BookBalance -= all;
+		to->House->Treasury += all;
+		to->BookBalance += all;
 	}
 
 	bool Holdings::Transact(double amount, const cs::String& text, double jd, bool overdraw)
@@ -1070,7 +1062,7 @@ namespace SpaceGod::Core
 
 	void Holdings::Update(double jd)
 	{
-		// The Developer screen's infinite credits (US-T530): the account and the pilot's purse never run below a billion,
+		// The Developer screen's infinite credits (US-T530): the account never runs below a billion,
 		// the account's top-up booked as a deposit so the books still agree.
 		if (DevFlags::InfiniteCredits()->Value)
 		{
@@ -1081,8 +1073,6 @@ namespace SpaceGod::Core
 				House->Treasury = floor;
 				Book(jd, "Developer credits", top, /*earned:*/ false);
 			}
-			auto pilot = world->PilotedShip;
-			if (pilot != nullptr && pilot->Faction != nullptr && pilot->Faction->Treasury < floor) pilot->Faction->Treasury = floor;
 		}
 		if (cs::Double::IsNaN(nextTickJd)) return;
 		for (int guard = 0; guard < 4000 && nextTickJd <= jd; guard++)
@@ -1183,13 +1173,14 @@ namespace SpaceGod::Core
 		cs::String how = s->GateDeparted ? cs::String("left the system through a jump gate")
 			: s->Destroyed ? cs::String("was destroyed")
 			: s->Derelict ? cs::String("was boarded and cast adrift")
+			: s->Faction != House && s->Faction->IsHouse ? cs::String("joined your fleet in another system") // US-T1205
 			: s->Faction != House ? cs::Cat("was taken by the ", s->Faction->Name)
 			: cs::String();
 		if (how.empty()) return false;
 		o->Lost = true;
 		o->LostJd = jd;
 		o->LostHow = how;
-		if (!s->GateDeparted)
+		if (!s->GateDeparted && !(s->Faction != House && s->Faction->IsHouse && !s->Destroyed && !s->Derelict))
 		{
 			double value = Economy::HullPrice(s->Spec->Class) * cs::Math::Max(0.1, 1 - (s->Combat ? s->Combat->Damage() : 0)) + (s->HasCargo ? s->CargoCost : 0);
 			Book(jd, cs::Cat("The ", o->Name(), " ", how), -value, true, /*cash:*/ false);

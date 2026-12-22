@@ -222,9 +222,14 @@ cannot cover is owed: the purse goes below zero and the ship goes on.
 
 ### The player's money
 
-- At a port, purchases, repairs and fines spend the treasury of the flown hull's faction. The screen calls it
-  "Credits". Flying a navy hull spends the navy's treasury.
-- "Your fleet" (F10) has its own house account. No money moves between it and a power's treasury (US-T1196).
+- The player has one account, the house's (US-T1205). Purchases, repairs, refits, fuel, tolls and fines spend it, and
+  every sale, contract, bounty and event pays into it, whatever hull they fly. Screens call it "Credits" or "account".
+- The account goes with the player from system to system. Ships and property left behind spend and earn in it too.
+- Flying another power's hull never touches that power's treasury, but for its service allowance: the power pays for the
+  hull's fuel, repairs and ammunition up to `economy.serviceAllowance` (5% of the hull's price) in 30 days. The player
+  pays the rest. New equipment is always the player's to pay for. The port screen shows what is left.
+- Prize money and plunder taken in battle still go to the flag the hull flies.
+- A player who takes a first helm with no money and no ships gets `economy.openingPurse` (250,000 cr), once.
 - Every reward goes into the purse the port takes payment from (`World::PayPlayer`, US-T1192): pirate kill pay, survey,
   derelict and wreck pay, and harvest contracts. A trade over the comms is paid from it too. Each hull also keeps a
   running profit (`Ship::Credits`), which is only its books.
@@ -322,7 +327,7 @@ A freighter's grid is 6 cells wide with rows for each pod.
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Player spends their hull's whole faction treasury, and can move it into the house account 10 M at a time | One player wallet. Market, repair, fines and refuel spend it. A navy or company hull uses a service allowance. Remove Deposit from a foreign purse, or gate it on ownership | `Economy.cpp`, `Economy/Holdings.cpp`, `Combat/PortRepairs.cpp`, `Combat/Outfitting.cpp`, `Law/Law.cpp` (`PayFine`), `UI/Hud.Boards.cpp` | L |
+| Prize money goes to the flag the player flies | A prize court pays the player a share of a hull or cargo taken for another power | `Combat/War.cpp` | S |
 | Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
 | The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
 | Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |

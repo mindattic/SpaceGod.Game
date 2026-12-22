@@ -564,6 +564,15 @@ namespace SpaceGod::Core
 		/// <summary>Running trade profit, credits.</summary>
 		double Credits = 0;
 
+		/// <summary>US-T1205: the player's account while they fly it, whoever's hull it is; null for a hull its own flag pays for.</summary>
+		cs::Ref<SpaceGod::Core::Faction> Account;
+
+		/// <summary>US-T1205: how much of its power's service allowance the player has used up, credits (see <see cref="Economy.ServiceLeft"/>).</summary>
+		double ServiceUsed = 0;
+
+		/// <summary>Whose money it spends and earns: the player's at the helm, else its flag's (US-T1205).</summary>
+		const cs::Ref<SpaceGod::Core::Faction>& Purse() const { return Account != nullptr ? Account : Faction; }
+
 		/// <summary>The trading company that owns this hull (U.SPC-T99), or null for one its faction runs itself.</summary>
 		cs::Ref<SpaceGod::Core::Company> Company;
 

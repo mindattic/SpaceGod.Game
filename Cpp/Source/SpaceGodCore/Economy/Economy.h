@@ -10,6 +10,7 @@
 namespace SpaceGod::Core
 {
 	class Settlement;
+	class RangeSetting;
 	class Diplomacy;
 	class Ship;
 	class Faction;
@@ -167,6 +168,23 @@ namespace SpaceGod::Core
 
 		/// <summary>Credits the owner pays the yard (crew, weapons, fit-out) on top of the materials.</summary>
 		static double HullPrice(ShipClass c);
+
+		/// <summary>US-T1205: what a power pays a month to keep a hull of its own running while the player flies it, as a share of the
+		/// hull's price.</summary>
+		static const cs::Ref<RangeSetting>& ServiceAllowance();
+
+		/// <summary>How much of that allowance is left on <paramref name="ship"/>: none on a hull of the player's own, or one nobody
+		/// but its flag pays for (US-T1205).</summary>
+		static double ServiceLeft(const cs::Ref<Ship>& ship);
+
+		/// <summary>What there is to pay for the ship's fuel, repairs and ammunition: its allowance, then its purse (US-T1205).</summary>
+		static double ServicePurse(const cs::Ref<Ship>& ship);
+
+		/// <summary>Pays <paramref name="cost"/> for the ship's fuel, repairs or ammunition, out of its allowance first (US-T1205).</summary>
+		static void ChargeService(const cs::Ref<Ship>& ship, double cost);
+
+		/// <summary>Fills the allowance again over <paramref name="days"/> served (US-T1205).</summary>
+		static void RestoreService(const cs::Ref<Ship>& ship, double days);
 
 		// ---------------------------------------------------------------- trade
 
