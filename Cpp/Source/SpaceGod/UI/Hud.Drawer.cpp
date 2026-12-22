@@ -222,6 +222,11 @@ namespace SpaceGod::UI
 			layoutTyping = false;
 			layoutNameMode = 0;
 		}
+		if (callsignTyping) // US-T1190: and the Missions board's callsign field
+		{
+			if (app->ShowMissions && drawers.Visible(DrawerMissionsId)) return true;
+			callsignTyping = callsignEditing = false;
+		}
 		// The keys are the drawer's while the one opened by its key shows.
 		if (drawerKeys && !drawers.Visible(DrawerTabId(drawerTab))) drawerKeys = false;
 		if (!keysFree || !available) return false;

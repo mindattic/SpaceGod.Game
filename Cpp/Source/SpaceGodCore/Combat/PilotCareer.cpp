@@ -107,6 +107,16 @@ namespace SpaceGod::Core
 		return CareerRankNames[cs::Math::Max(0, cs::Math::Min(RankCount - 1, rank))];
 	}
 
+	cs::String PilotCareer::CleanCallsign(const cs::String& name)
+	{
+		cs::String out;
+		for (char c : cs::Strings::Trim(name))
+			if (static_cast<unsigned char>(c) >= 0x20) out += c;
+		size_t n = std::min(out.size(), static_cast<size_t>(MaxCallsign));
+		while (n > 0 && n < out.size() && (static_cast<unsigned char>(out[n]) & 0xC0) == 0x80) n--; // never half a letter
+		return cs::Strings::Trim(cs::String(out.substr(0, n)));
+	}
+
 	int PilotCareer::RankAt(double merit)
 	{
 		int rank = 0;

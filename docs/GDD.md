@@ -113,7 +113,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 |---|---|---|---|---|
 | US-T1188 | Key names in the help match the bindings (built) | [11](gdd/11-interface-and-controls.md) | S | The role panels, tutorial, manual, drift help and HUD-mode text name roll, match speed and drift as they are bound now, read from the live bindings where they can be |
 | US-T1189 | A key and a badge for the Missions board (built) | [10](gdd/10-missions-and-career.md) | S | One key opens the Missions board, and the quiet HUD shows a badge when an offer arrives |
-| US-T1190 | Set the callsign in the game | [10](gdd/10-missions-and-career.md) | S | A text field on the Missions board's pilot line sets the callsign |
+| US-T1190 | Set the callsign in the game (built) | [10](gdd/10-missions-and-career.md) | S | A text field on the Missions board's pilot line sets the callsign |
 | US-T1191 | Opportunity pay follows the difficulty (built) | [10](gdd/10-missions-and-career.md) | S | Event director payments go through Difficulty::PayFor, as contracts do |
 | US-T1192 | Every reward is money the player can spend (built) | [4](gdd/04-economy.md) | S | Pirate kill, survey, derelict and harvest pay reaches the purse a port takes payment from |
 | US-T1193 | The player pays lane and gate tolls (built) | [4](gdd/04-economy.md) | S | Joining a lane and crossing a gate charge the hull the toll the AI pays, and a crossing takes its days on the clock |

@@ -122,6 +122,13 @@ namespace SpaceGod::Core
 	public:
 		cs::String Callsign = "Alpha One";
 
+		/// <summary>US-T1190: the longest callsign, letters.</summary>
+		static constexpr int MaxCallsign = 24;
+
+		/// <summary>US-T1190: a typed callsign as it is kept: trimmed, no control letters, at most <see cref="MaxCallsign"/>
+		/// long. Empty when nothing is left.</summary>
+		static cs::String CleanCallsign(const cs::String& name);
+
 		/// <summary>Index into <see cref="RankName"/>, earned by <see cref="Merit"/> (<see cref="RankAt"/>).</summary>
 		int Rank = 0;
 		double Merit = 0;

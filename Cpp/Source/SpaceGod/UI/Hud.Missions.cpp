@@ -26,6 +26,42 @@ namespace SpaceGod::UI
 		return fresh;
 	}
 
+	void Hud::DrawCallsign(const cs::Ref<Core::PilotCareer>& career, Rect r)
+	{
+		constexpr const char* Name = "MissionsCallsign";
+		constexpr float setW = 48;
+		if (layoutField == nullptr)
+		{
+			layoutFieldTexture = UiStyle::FieldTexture();
+			layoutField = UiStyle::FieldStyle(UiStyle::Type::Label, layoutFieldTexture);
+		}
+		if (!callsignEditing) callsignDraft = career->Callsign;
+		cs::String before = callsignDraft;
+		GUI::SetNextControlName(Name);
+		callsignDraft = GUI::TextField(Rect(r.x, r.y, r.width - setW - 4, r.height), callsignDraft, Core::PilotCareer::MaxCallsign, layoutField);
+		if (callsignDraft != before) callsignEditing = true;
+		callsignTyping = GUI::GetNameOfFocusedControl() == Name;
+		bool enter = false;
+		auto& e = Event::current();
+		if (callsignTyping && e.type == EventType::KeyDown)
+		{
+			if (e.keyCode == KeyCode::Return || e.keyCode == KeyCode::KeypadEnter) enter = true;
+			if (e.keyCode == KeyCode::Escape)
+			{
+				GUIUtility::keyboardControl = 0;
+				callsignTyping = callsignEditing = false;
+				e.Use();
+			}
+		}
+		if (GUI::Button(Rect(r.xMax() - setW, r.y, setW, r.height), "SET", callsignEditing ? buttonActive : button) || enter)
+		{
+			if (callsignEditing) app->SetCallsign(callsignDraft);
+			GUIUtility::keyboardControl = 0;
+			callsignTyping = callsignEditing = false;
+			if (enter) e.Use();
+		}
+	}
+
 	void Hud::DrawMissions()
 	{
 		auto career = Core::PilotCareer::Find(app->World());
@@ -54,8 +90,8 @@ namespace SpaceGod::UI
 		}
 		career->DebriefPending = false;
 
-		GUI::Label(Rect(r.x + 12, r.y + 6, w - 24, 22),
-			cs::Cat("MISSIONS  ·  ", Core::PilotCareer::RankName(career->Rank), " \"", career->Callsign, "\""), title);
+		GUI::Label(Rect(r.x + 12, r.y + 6, 268, 22), cs::Cat("MISSIONS  ·  ", Core::PilotCareer::RankName(career->Rank)), title);
+		DrawCallsign(career, Rect(r.x + 284, r.y + 6, 280, 22)); // US-T1190
 		GUI::contentColor = Dim;
 		cs::String medals;
 		for (const auto& m : career->Medals) medals += cs::Cat(medals.empty() ? "" : ", ", m->Name);

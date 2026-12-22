@@ -55,6 +55,25 @@ namespace SpaceGod
 		}
 		ShowToast(cs::Cat(m->Title, " accepted: fly to ", m->Ship != nullptr ? m->Ship->Name : cs::String("the marker"), " (its marker is on the HUD)"));
 	}
+
+	void UnitySpaceApp::SetCallsign(const cs::String& typed)
+	{
+		cs::String name = Core::PilotCareer::CleanCallsign(typed);
+		if (name.empty())
+		{
+			ShowToast("A callsign needs a letter or two");
+			return;
+		}
+		if (Coop::CoopPeer::Current() != nullptr)
+		{
+			CoopSends("callsign", name);
+			return;
+		}
+		auto career = Core::PilotCareer::Of(World());
+		if (career == nullptr) return;
+		career->Callsign = name;
+		ShowToast(cs::Cat("Callsign: ", name));
+	}
 }
 
 namespace
@@ -111,17 +130,8 @@ namespace
 		}
 		if (args.Num() >= 2 && args[0].Equals(TEXT("callsign"), ESearchCase::IgnoreCase))
 		{
-			if (Coop::CoopPeer::Current() != nullptr)
-			{
-				FString name = FString::Join(TArray<FString>(args.GetData() + 1, args.Num() - 1), TEXT(" "));
-				app->CoopSends("callsign", cs::String(TCHAR_TO_UTF8(*name)));
-				return;
-			}
-			auto c = Core::PilotCareer::Of(app->World());
-			if (c == nullptr) return;
 			FString name = FString::Join(TArray<FString>(args.GetData() + 1, args.Num() - 1), TEXT(" "));
-			c->Callsign = cs::String(TCHAR_TO_UTF8(*name));
-			app->ShowToast(cs::Cat("Callsign: ", c->Callsign));
+			app->SetCallsign(cs::String(TCHAR_TO_UTF8(*name)));
 			return;
 		}
 		UE_LOG(LogSpaceGod, Warning, TEXT("sg.Missions: usage: sg.Missions [show | accept <n> | callsign <name>]"));

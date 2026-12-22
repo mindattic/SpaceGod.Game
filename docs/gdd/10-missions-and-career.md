@@ -58,10 +58,10 @@ ship's helm, and sets warp 0. Losing the player craft returns to command (US-T90
 
 ## 10.3 Pilot career
 
-**For the player.** A record that says who they are and how they did. Status: built, except naming.
+**For the player.** A record that says who they are and how they did. Status: built.
 
-- **Callsign.** Default "Alpha One". The board shows it. It changes only by `sg.Missions callsign <name>`: no screen
-  edits it.
+- **Callsign.** Default "Alpha One". The field on the board's pilot line sets it (24 letters at most; Enter or SET keeps
+  it, Esc leaves it), as does `sg.Missions callsign <name>`. In co-op it is everyone's (US-T1190).
 - **Rank** by merit. Merit also grows from `BattleContribution` standing for any fight, so an unflown fight that earns
   something still gets a "Sortie:" debrief.
 
@@ -240,5 +240,4 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 |---|---|---|---|
 | No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
 | Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
-| No way to set the callsign in game | A text field on the pilot line of the board and on New Game | `UI/Hud.Missions.cpp`, New Game page in `UI/MainMenu.cpp` | S |
 | No achievements | A per-profile list fed by the tally, medals, discoveries and contracts, shown under Extras | new `Persistence/Achievements`; `UI/MainMenu.cpp` | M |

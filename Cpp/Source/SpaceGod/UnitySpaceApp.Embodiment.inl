@@ -192,6 +192,9 @@ public:
 	/// every peer at its frame, and only the asker flies into it.</summary>
 	void AcceptMission(int id);
 
+	/// <summary>US-T1190: the pilot's callsign, from the Missions board or sg.Missions callsign: every peer's alike in co-op.</summary>
+	void SetCallsign(const cs::String& typed);
+
 private:
 	/// <summary>US-T806: the free fighter of <paramref name="side"/> (-1 any) in <paramref name="battle"/> nearest
 	/// <paramref name="nearKm"/> (battle-local): flying, not held by anyone (US-T1135: any co-op seat, session-wide, not

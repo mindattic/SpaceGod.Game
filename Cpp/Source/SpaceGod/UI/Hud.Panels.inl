@@ -101,6 +101,12 @@ private:
 	std::weak_ptr<Core::PilotCareer> missionsSeenOf;
 	int missionsSeen = 0;
 
+	/// <summary>US-T1190: the callsign field on the board's pilot line: what is typed, from the first letter changed until it
+	/// is set (Enter or SET) or left (Esc), and whether the field has the keys.</summary>
+	void DrawCallsign(const cs::Ref<Core::PilotCareer>& career, Rect r);
+	cs::String callsignDraft;
+	bool callsignEditing = false, callsignTyping = false;
+
 	/// <summary>The mission whose briefing is shown (0: the newest debriefing).</summary>
 	int missionShown = 0;
 	/// <summary>US-T906: the debriefing on the board came in at the controls: closing the board returns to command.</summary>
