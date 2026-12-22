@@ -15,6 +15,7 @@
 #include "Input/KeyBindings.h"
 #include "Persistence/Profiles.h"
 #include "Settings/GameSetting.h"
+#include "DevScene/DevScene.h"
 #include "Tour/ShowcaseTour.h"
 #include "UI/Hud.h"
 #include "UI/Icons.h"
@@ -34,7 +35,7 @@ namespace SpaceGod
 		/// nothing and shows no hints: its pictures stay the game's, and the profile is not written. As UiMotion's rule.
 		bool ScriptedTutorialRun()
 		{
-			if (FMindAtticHeadless::IsActive()) return true;
+			if (FMindAtticHeadless::IsActive() || DevScene::DevScene::Active()) return true; // US-T1186: nor the Developer Scene
 			const TCHAR* cursor = FCommandLine::Get();
 			FString token;
 			while (FParse::Token(cursor, token, false))

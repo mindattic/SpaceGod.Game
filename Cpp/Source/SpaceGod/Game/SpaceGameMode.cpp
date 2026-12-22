@@ -97,6 +97,20 @@ void ASpaceGameMode::StartPlay()
 		}
 	}
 
+	// US-T1186: -DevScene=<asset id> opens the Developer Scene on that asset (SpaceGod.Studio's Launch button), in every
+	// build, once.
+	static bool bDevSceneLaunched = false;
+	if (!bDevSceneLaunched && GetNetMode() == NM_Standalone && GEngine)
+	{
+		bDevSceneLaunched = true;
+		FString Asset;
+		if (FParse::Value(FCommandLine::Get(), TEXT("-DevScene="), Asset) || FParse::Param(FCommandLine::Get(), TEXT("DevScene")))
+		{
+			Asset.ReplaceInline(TEXT("\""), TEXT(""));
+			GEngine->Exec(GetWorld(), *FString::Printf(TEXT("sg.DevScene %s launched"), Asset.IsEmpty() ? TEXT("-") : *Asset));
+		}
+	}
+
 	// SceneManager.LoadScene: reopen this (empty) map for the other scene; a listen server keeps listening, and takes
 	// its co-op clients along (ServerTravel) when it has any (US-T44).
 	TWeakObjectPtr<UWorld> WeakWorld = GetWorld();

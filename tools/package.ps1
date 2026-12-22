@@ -112,6 +112,15 @@ if (Test-Path -LiteralPath $vehiclesFile) {
   Copy-Item -LiteralPath $vehiclesFile -Destination $vehiclesOut -Force
 }
 
+# 6b. The asset catalogue (US-T1186; docs/DeveloperScene.md): Data/Assets/Assets.json beside Engine/, where DevCatalog looks
+#     first, so -DevScene=<asset id> works in the package.
+$assetsFile = Join-Path $repo 'Data\Assets\Assets.json'
+if (Test-Path -LiteralPath $assetsFile) {
+  $assetsOut = Join-Path $archive 'Assets'
+  New-Item -ItemType Directory -Force $assetsOut | Out-Null
+  Copy-Item -LiteralPath $assetsFile -Destination $assetsOut -Force
+}
+
 # 7. Piper and its voice (US-T586; Vendor/README.md): Vendor/Piper's piper/ and voices/ into <archive>/Piper/, beside
 #    the package's Engine/ folder. Fetched by tools/fetch-piper.ps1; without it the game speaks through Windows SAPI.
 $piperRoot = Join-Path $repo 'Vendor\Piper'

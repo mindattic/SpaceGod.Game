@@ -1,4 +1,5 @@
 #include "UnitySpaceAppActor.h"
+#include "DevScene/DevScene.h"
 #include "Audio/AmbientSounds.h" // US-T448
 #include "Audio/CombatSounds.h" // US-T241
 #include "Audio/FlightSounds.h" // US-T242
@@ -145,6 +146,7 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 {
 	if (!App && !bSceneHost) return;
 	const double raceT0 = Race::Probe::Now(); // US-T46: the whole Unity frame, for the race (docs/RACE.md)
+	RealDelta = SpaceGod::DevScene::DevScene::FrameSeconds(RealDelta); // US-T1186: slowed or frozen there, real everywhere else
 	RefreshUnityStatics(RealDelta);
 	SpaceGod::Voice::TtsService::Tick(); // US-T587: finished spoken lines to their callbacks (never waits on the worker)
 	{

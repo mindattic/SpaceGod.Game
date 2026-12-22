@@ -26,6 +26,7 @@
 #include "UI/PauseMenu.h"
 #include "UI/UiInput.h"
 #include "Smoke/SpaceGodRace.h"
+#include "DevScene/DevScene.h"
 #include "Tour/ShowcaseTour.h" // US-T147
 #include "UnityCompat/UnityGui.h"
 #include "Views/AsteroidBelt.h"
@@ -496,6 +497,8 @@ namespace SpaceGod
 		cheatMenu->DestroyOwnedTextures(); // US-T126
 		DestroyTutorialTextures(); // US-T254
 		Tour::ShowcaseTour::Abandon(); // US-T147: a tour ends with its game
+		DevScene::DevScene::Abandon(*this); // US-T1186
+		DevScene::DevScene::DestroyOwnedTextures();
 		Tour::ShowcaseTour::DestroyOwnedTextures();
 	}
 
@@ -512,7 +515,7 @@ namespace SpaceGod
 		// US-T555: Pause when the window loses focus, single-player only (a co-op session runs on for the others). US-T1178:
 		// never while the film plays: its keys are scripted, so nothing could close the menu again but Esc, which quits.
 		if (!pauseMenu->IsOpen && PlayerOptions::PausesOnFocusLoss() && Coop::CoopPeer::Current() == nullptr && !FApp::HasFocus()
-			&& !Tour::ShowcaseTour::Filming())
+			&& !Tour::ShowcaseTour::Filming() && !DevScene::DevScene::Active())
 			pauseMenu->Open();
 		// The pause menu has the frame: nothing else moves, and the stick and trigger do nothing, until it closes.
 		if (pauseMenu->IsOpen)
@@ -534,6 +537,7 @@ namespace SpaceGod
 		if (UpdatePortKeys(!cheatMenu->IsOpen && !commsOpen)) Input.Handover(); // US-T335: the port screen's 1-9 / 0 tabs, on the frame pressed
 		UpdateInfluence(); // US-T140: the embody gate's world, this frame
 		if (Tour::ShowcaseTour::Update(*this, !cheatMenu->IsOpen)) Input.Handover(); // US-T147: the showcase tour has the keys while it runs
+		if (DevScene::DevScene::Update(*this, !cheatMenu->IsOpen)) Input.Handover(); // US-T1186: so does the Developer Scene
 		if (UpdateEncyclopediaKeys()) Input.Handover(); // US-T271: the Encyclopedia's search has the keys while typed in
 		if (UpdateSocietyKeys()) Input.Handover(); // US-T298: so does the Society screen's
 		if (UpdateDiscoveriesKeys()) Input.Handover(); // US-T301: so does the discoveries screen's
@@ -742,6 +746,7 @@ namespace SpaceGod
 		DrawRideAlongHud(); // US-T954: the ride's caption
 		DrawInfluence(); // US-T140: the embody gate's refusals (an alert)
 		Tour::ShowcaseTour::Draw(*this); // US-T147: the showcase tour's strip
+		DevScene::DevScene::Draw(*this); // US-T1186: the asset shown and its keys
 		DrawTutorial(); // US-T254: the welcome offer, and the outline round what a step points at
 		DrawHoldRewind(); // US-T409: a hold under way, the hull's or the fight's end held back, co-op's wait (alerts, centred)
 		cheatMenu->Draw(*this); // US-T126: the dev menu, or the HUD's hint for its key

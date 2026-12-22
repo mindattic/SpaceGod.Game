@@ -3,6 +3,7 @@
 // A C# null string is the empty string here (SalvageApproach, EndSalvage's toast).
 
 #include "UnitySpaceApp.h"
+#include "DevScene/DevScene.h"
 #include "SpaceGodLog.h" // US-T940: AUDIT STEP marks in ResetToNow
 #include "CaptureEvents.h" // US-T72
 #include "GraphicsSettings.h" // US-T251: the flown field of view
@@ -1390,7 +1391,7 @@ namespace SpaceGod
 			{
 				auto current = DrawnScene(i);
 				shipBlendFrom[i] = current - bodyScene[body];
-				shipBlendT[i] = flown && HoldRewindActive() ? 1.0f : 0.0f;
+				shipBlendT[i] = (flown && HoldRewindActive()) || DevScene::DevScene::Active() ? 1.0f : 0.0f; // US-T1186: staged hulls are there at once
 				shipLastBattle[i] = battle;
 			}
 			if (battle != nullptr)
@@ -1695,6 +1696,7 @@ namespace SpaceGod
 		// Going through a gate, the ring passes close by, nearer than anything else.
 		// US-T442: ClipDistance, which stays sane inside a body or a hull, where the god camera can go.
 		double nearest = cs::Math::Min(ClipDistance(SpaceCamera->ScenePosition), Travel->GateClearance());
+		if (const double eye = DevScene::DevScene::EyeDistance(); eye > 0) nearest = cs::Math::Min(nearest, eye * 0.4); // US-T1186
 		// US-T716: 1 UU = 1 true cm round the camera, eased as the seat zoom is; in a seat the near plane is a few true cm.
 		UnrealSpace::SetRenderScale(Scale()->ShipLength(1.0));
 		double nearPlane = cs::Math::Max(1e-6, cs::Math::Min(nearest * 0.25, 20.0));

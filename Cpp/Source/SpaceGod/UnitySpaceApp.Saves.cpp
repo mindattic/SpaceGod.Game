@@ -4,6 +4,7 @@
 // ToString: type, message and stack) logs e.what(), and e.Message is e.what().
 
 #include "UnitySpaceApp.h"
+#include "DevScene/DevScene.h"
 #include "Audio/InterfaceSounds.h" // US-T244
 #include "CaptureEvents.h" // US-T72
 #include "UI/UiMotion.h" // US-T255
@@ -44,7 +45,8 @@ namespace SpaceGod
 	{
 		Saves = cs::New<SaveSlots>(ActiveProfile::Current()->SavesFolder());
 		// US-T1178: nor a showcase run launched with -tour (the gate's autosave before a jump, the one on quit).
-		autosaveEnabled = !Bootstrap::HasCommandLineFlag("-demo") && !Bootstrap::HasCommandLineFlag("-capture") && !Tour::ShowcaseTour::LaunchFlag();
+		autosaveEnabled = !Bootstrap::HasCommandLineFlag("-demo") && !Bootstrap::HasCommandLineFlag("-capture") && !Tour::ShowcaseTour::LaunchFlag()
+			&& !DevScene::DevScene::Active(); // US-T1186: nor the Developer Scene's staged world
 		// Started from the main menu: the save it picked (or, for a new game, none).
 		cs::String picked = GameLaunch::TakeLoadSlot();
 		if (!picked.empty())
