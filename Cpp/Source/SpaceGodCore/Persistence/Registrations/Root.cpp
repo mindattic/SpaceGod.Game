@@ -186,7 +186,8 @@ namespace SpaceGod::Core
 	SG_SERIALIZE(Faction, "Unity.SpaceGod.Core.Faction",
 		SG_P(Capital), SG_P(Color), SG_P(IsHouse), SG_P(IsMilitary), SG_P(IsPirate), SG_P(Kind), SG_P(MarineQuality),
 		SG_P(Name), b.String("<Prefix>k__BackingField", &Self::Prefix), SG_F(Contraband), SG_F(CrewLost), SG_F(CrewMorale), SG_F(CrewRescued),
-		SG_F(Manpower), SG_F(Treasury))
+		SG_F(Manpower), SG_F(Treasury),
+		SG_OPT(SensorReach), SG_OPT(FtlSpool), SG_OPT(GatePace), SG_OPT(TerraformPace), SG_OPT(YardEdge)) // US-T1237, absent from older saves
 
 	SG_SERIALIZE(Fleet, "Unity.SpaceGod.Core.Fleet",
 		SG_F(Arrived), SG_F(AvoidCollisions), SG_F(BeforeEvent), SG_F(BurnsPropellant), SG_F(CanRefuelAt),

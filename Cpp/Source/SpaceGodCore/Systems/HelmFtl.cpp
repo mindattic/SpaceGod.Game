@@ -194,7 +194,7 @@ namespace SpaceGod::Core
 		Drive = CruiseDrives::Of(ship);
 		Stage = FtlStage::Spooling;
 		SpoolStartJd = jd;
-		ChargedJd = DevFlags::InstantFtlSpool()->Value ? jd : jd + Drive->SpoolDays();
+		ChargedJd = DevFlags::InstantFtlSpool()->Value ? jd : jd + Drive->SpoolDays() * (ship->Faction != nullptr ? ship->Faction->FtlSpool : 1); // US-T1237
 		return true;
 	}
 

@@ -60,6 +60,18 @@ namespace SpaceGod::Core
 
 	double Cruise::LyToGo(double jd) const { return Target.DistanceLy(PositionAt(jd)); }
 
+	namespace
+	{
+		/// <summary>US-T1237: what the group's technologies make of its drives' spool: its slowest hull's.</summary>
+		double SpoolOf(const cs::List<cs::Ref<Ship>>& ships)
+		{
+			double slowest = 0;
+			for (const auto& s : ships)
+				if (s != nullptr && s->Faction != nullptr) slowest = cs::Math::Max(slowest, s->Faction->FtlSpool);
+			return slowest > 0 ? slowest : 1;
+		}
+	}
+
 	void Cruise::SetLeg(GalacticPosition from, double jd, bool charged)
 	{
 		Holding = false;
@@ -91,7 +103,7 @@ namespace SpaceGod::Core
 		if (Piloted && DevFlags::InstantFtlSpool()->Value) charged = true;
 		ChargeJd = charged ? jd : jd + cs::Math::Max(0.0, cool);
 		Profile = charged ? CruiseProfile(ly, Drive->LyPerDay(), Drive->RampDays, 0)
-			: CruiseProfile(ly, Drive->LyPerDay(), Drive->RampDays, Drive->SpoolDays() + cs::Math::Max(0.0, cool));
+			: CruiseProfile(ly, Drive->LyPerDay(), Drive->RampDays, Drive->SpoolDays() * SpoolOf(Ships) + cs::Math::Max(0.0, cool));
 	}
 
 	bool Cruise::AtVoidStop(double jd) const

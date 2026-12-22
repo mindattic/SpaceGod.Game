@@ -146,7 +146,7 @@ namespace SpaceGod::Core
 		double taken = cs::Math::Min(TonnesPerDay, cs::Math::Max(0.0, stock * 0.1));
 		stock -= taken;
 		p->Supply = BarePace + (1 - BarePace) * taken / TonnesPerDay;
-		p->Progress = cs::Math::Min(1.0, p->Progress + p->Supply / (cs::Math::Max(1.0, Years()->Value) * 365.25));
+		p->Progress = cs::Math::Min(1.0, p->Progress + p->Supply * port->Owner->TerraformPace / (cs::Math::Max(1.0, Years()->Value) * 365.25));
 		if (!p->Done() && p->Stage() == stage) return;
 
 		for (const auto& s : world->Economy->Settlements)

@@ -47,7 +47,8 @@ namespace SpaceGod::Core
 		c->Ly = arrive.DistanceLy(start);
 
 		// The jump, leg by leg: each star's well or projector on the line pulls it out to cross under the ordinary drive.
-		c->SpoolDays = instant ? 0 : drive->SpoolDays();
+		const double spool = drive->SpoolDays() * (ship->Faction != nullptr ? ship->Faction->FtlSpool : 1); // US-T1237
+		c->SpoolDays = instant ? 0 : spool;
 		auto probe = cs::New<Cruise>();
 		probe->Drive = drive; probe->From = here; probe->To = target->System; probe->ToName = target->Name; probe->Target = arrive; probe->Plan = true;
 		probe->Ships.Add(ship);
@@ -74,7 +75,7 @@ namespace SpaceGod::Core
 				if (jumps <= 1) break;
 				// A void stop: the drive cools from the jump and spools again for the next.
 				c->Stops++;
-				if (!instant) c->StopDays += drive->CooldownDays() + drive->SpoolDays();
+				if (!instant) c->StopDays += drive->CooldownDays() + spool;
 				at = hop;
 				if (leg > 4096) break;
 				continue;
@@ -90,7 +91,7 @@ namespace SpaceGod::Core
 			c->Interdictions.Add(field.Name);
 			if (exit.DistanceKm(arrive) <= 1) break;
 			// Spooled again on the far side, once the drive has cooled from being pulled out.
-			if (!instant) c->FtlDays += drive->SpoolDays() + cs::Math::Max(0.0, drive->CooldownDays() - crossDays);
+			if (!instant) c->FtlDays += spool + cs::Math::Max(0.0, drive->CooldownDays() - crossDays);
 			at = exit;
 		}
 

@@ -205,7 +205,7 @@ namespace SpaceGod::Core
 
 	struct ResearchTrack::Statics
 	{
-		cs::Ref<ResearchTrack> Marines, Shipyards, Industry;
+		cs::Ref<ResearchTrack> Marines, Shipyards, Industry, Automation;
 	};
 
 	cs::List<cs::Ref<ResearchTrack>>& ResearchTrack::all()
@@ -222,7 +222,39 @@ namespace SpaceGod::Core
 				[](cs::Ref<Faction> f, int /*level*/) { f->MarineQuality += MarinesPerLevel; }),
 			Add("Shipyards", "A bigger navy for the same yards", 3000, 5, nullptr),
 			Add("Industry", "The favoured industries grow faster", 2500, 5, nullptr),
+			Add("Automated works", "Every industry grows a little faster, favoured or not", 24000, 1, nullptr),
 		};
+		// US-T1237: the technologies, hung from the lines above and from each other. New ones go on the end: a save names them by place.
+		static const bool grown = []
+		{
+			auto tech = [](cs::String name, cs::String description, double cost, cs::List<Need> needs, cs::Action<cs::Ref<Faction>, int> learned)
+			{
+				auto t = Add(name, description, cost, 1, learned);
+				t->Needs = needs;
+				return t;
+			};
+			s.Automation->Needs = { { s.Industry, 2 } };
+			auto arrays = tech("Deep-field arrays", "Every hull's sensors reach 15% farther", 12000, { { s.Industry, 1 } },
+				[](cs::Ref<Faction> f, int) { f->SensorReach *= 1.15; });
+			tech("Coherent sensing", "Hulls and ports work their arrays as one: 20% more reach again", 36000, { { arrays, 1 }, { s.Marines, 2 } },
+				[](cs::Ref<Faction> f, int) { f->SensorReach *= 1.2; });
+			auto charge = tech("Fast charge", "FTL drives spool in three quarters of the time", 18000, { { s.Shipyards, 1 } },
+				[](cs::Ref<Faction> f, int) { f->FtlSpool *= 0.75; });
+			tech("Standing charge", "Drives are kept half charged: the spool is cut by a third again", 48000, { { charge, 1 }, { s.Automation, 1 } },
+				[](cs::Ref<Faction> f, int) { f->FtlSpool *= 0.67; });
+			auto gates = tech("Prefabricated gates", "Gates ship out in finished sections: a quarter less time to build one", 30000, { { s.Industry, 2 } },
+				[](cs::Ref<Faction> f, int) { f->GatePace *= 0.75; });
+			tech("Ring foundries", "Gate rings are cast on the site: a quarter less time again", 72000, { { gates, 1 }, { charge, 1 } },
+				[](cs::Ref<Faction> f, int) { f->GatePace *= 0.75; });
+			auto keels = tech("Composite keels", "Yards open each warship class 0.03 sooner on the Kardashev scale", 24000, { { s.Shipyards, 2 } },
+				[](cs::Ref<Faction> f, int) { f->YardEdge += 0.03; });
+			tech("Self-building yards", "Yards open each warship class another 0.05 sooner", 60000, { { keels, 1 }, { s.Automation, 1 } },
+				[](cs::Ref<Faction> f, int) { f->YardEdge += 0.05; });
+			tech("Planetary ecology", "Terraforming goes half as fast again", 36000, { { s.Industry, 3 } },
+				[](cs::Ref<Faction> f, int) { f->TerraformPace *= 1.5; });
+			return true;
+		}();
+		(void)grown;
 		return s;
 	}
 
@@ -259,6 +291,7 @@ namespace SpaceGod::Core
 	const cs::Ref<ResearchTrack>& ResearchTrack::Marines() { return statics().Marines; }
 	const cs::Ref<ResearchTrack>& ResearchTrack::Shipyards() { return statics().Shipyards; }
 	const cs::Ref<ResearchTrack>& ResearchTrack::Industry() { return statics().Industry; }
+	const cs::Ref<ResearchTrack>& ResearchTrack::Automation() { return statics().Automation; }
 
 	// ==================================================================== PolityDirectives
 
@@ -266,6 +299,18 @@ namespace SpaceGod::Core
 	{
 		int n = 0;
 		return t != nullptr && Levels.TryGetValue(t, n) ? n : 0;
+	}
+
+	bool PolityDirectives::Open(const cs::Ref<ResearchTrack>& t) const { return t != nullptr && Level(t) < t->MaxLevel && Missing(t).empty(); }
+
+	cs::String PolityDirectives::Missing(const cs::Ref<ResearchTrack>& t) const
+	{
+		cs::String missing;
+		if (t == nullptr) return missing;
+		for (const auto& n : t->Needs)
+			if (Level(n.Track) < n.Level)
+				missing = cs::Cat(missing, missing.empty() ? "" : ", ", n.Track->Name, n.Track->IsTechnology() ? cs::String() : cs::Cat(" ", n.Level));
+		return missing;
 	}
 
 	// ==================================================================== StrategicCommand
@@ -307,9 +352,11 @@ namespace SpaceGod::Core
 		if (track == nullptr || d->Level(track) >= track->MaxLevel || d->ResearchPoints < 0.2 * track->CostOf(d->Level(track)))
 		{
 			auto first = war ? ResearchTrack::Shipyards() : poor ? ResearchTrack::Industry() : ResearchTrack::Marines();
-			track = d->Level(first) < first->MaxLevel ? first : nullptr;
-			for (const auto& t : ResearchTrack::All())
-				if (track == nullptr && d->Level(t) < t->MaxLevel) track = t;
+			// Two levels of what the times ask for, then whatever is open and nearest done (US-T1237): so it works its way up the tree.
+			track = d->Level(first) < 2 ? first : nullptr;
+			if (track == nullptr)
+				for (const auto& t : ResearchTrack::All())
+					if (d->Open(t) && (track == nullptr || t->CostOf(d->Level(t)) < track->CostOf(d->Level(track)))) track = t;
 		}
 		bool changed = d->Build != plan || d->Research != track;
 		SetProduction(f, focus);
@@ -323,7 +370,7 @@ namespace SpaceGod::Core
 	ShipClass StrategicCommand::NavyClass(const cs::Ref<Faction>& f, const cs::Ref<BuildPlan>& plan, ShipClass want) const
 	{
 		if (!Acts(NavyTiers())) return want;
-		double index = Kardashev::Of(*polities, f).Index;
+		double index = Kardashev::Of(*polities, f).Index + f->YardEdge;
 		if (index >= Kardashev::NavyIndex(want)) return want;
 		auto best = ShipClass::Frigate;
 		for (auto c : plan->Cycle)
@@ -369,7 +416,7 @@ namespace SpaceGod::Core
 	void StrategicCommand::SetResearch(const cs::Ref<Faction>& f, const cs::Ref<ResearchTrack>& track)
 	{
 		auto d = Of(f);
-		if (d->Research == track) return;
+		if (d->Research == track || (track != nullptr && !d->Missing(track).empty())) return;
 		d->Research = track;
 		d->ResearchPoints = 0;
 	}
@@ -395,8 +442,10 @@ namespace SpaceGod::Core
 	StrategicCommand::PriorityResult StrategicCommand::Priority(const cs::Ref<Faction>& owner, IndustryKind kind) const
 	{
 		auto d = Find(owner);
-		if (d == nullptr || !d->Production->Favours(kind)) return { false, 0 };
-		return { true, ResearchTrack::IndustryPerLevel * d->Level(ResearchTrack::Industry()) };
+		if (d == nullptr) return { false, 0 };
+		double automation = ResearchTrack::AutomationGrowth * d->Level(ResearchTrack::Automation());
+		if (!d->Production->Favours(kind)) return { false, automation };
+		return { true, automation + ResearchTrack::IndustryPerLevel * d->Level(ResearchTrack::Industry()) };
 	}
 
 	// ---------------------------------------------------------------- objectives
@@ -699,7 +748,8 @@ namespace SpaceGod::Core
 		if (track->OnLevel) track->OnLevel(d->Faction, level + 1);
 		auto home = polities->CapitalSystemOf(d->Faction);
 		if (!home) home = polities->HomeOf(d->Faction);
-		if (home) home->Log(jd, cs::Cat("The ", d->Faction->Name, " reaches ", cs::Strings::ToLowerInvariant(track->Name), " level ", level + 1, ": ", cs::Strings::ToLowerInvariant(track->Description)), WorldEventKind::Info);
+		if (home) home->Log(jd, track->IsTechnology() ? cs::Cat("The ", d->Faction->Name, " masters a technology, ", cs::Strings::ToLowerInvariant(track->Name), ": ", track->Description)
+			: cs::Cat("The ", d->Faction->Name, " reaches ", cs::Strings::ToLowerInvariant(track->Name), " level ", level + 1, ": ", cs::Strings::ToLowerInvariant(track->Description)), WorldEventKind::Info);
 		if (level + 1 >= track->MaxLevel) d->ResearchPoints = 0;
 	}
 

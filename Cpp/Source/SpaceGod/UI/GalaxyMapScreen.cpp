@@ -942,26 +942,60 @@ namespace SpaceGod::UI
 			for (auto c : d->Build->Cycle)
 			{
 				cs::String name = cs::Strings::ToLowerInvariant(ShipClassSpec::Of(c)->DisplayName);
-				if (report->Energy.Index < Core::Kardashev::NavyIndex(c) && !locked.Contains(name)) locked.Add(name);
+				if (report->Energy.Index + commanded->YardEdge < Core::Kardashev::NavyIndex(c) && !locked.Contains(name)) locked.Add(name);
 			}
 			if (locked.Count() > 0) Line(y, x, w, cs::Cat("Not until the Kardashev index rises: ", cs::Strings::Join(", ", locked)), FrontColor);
 		}
 		cs::String research = d->Research == nullptr ? cs::String("nothing")
-			: cs::Cat(d->Research->Name, " ", (d->Level(d->Research) + 1), "  (", cs::Fmt(d->ResearchPoints, "0"), " of ", cs::Fmt(d->Research->CostOf(d->Level(d->Research)), "0"), ")");
-		if (d->Research != nullptr && d->Level(d->Research) >= d->Research->MaxLevel) research = cs::Cat(d->Research->Name, ": every level reached");
+			: cs::Cat(d->Research->Name, d->Research->IsTechnology() ? cs::String() : cs::Cat(" ", (d->Level(d->Research) + 1)), "  (", cs::Fmt(d->ResearchPoints, "0"), " of ", cs::Fmt(d->Research->CostOf(d->Level(d->Research)), "0"), ")");
+		if (d->Research != nullptr && d->Level(d->Research) >= d->Research->MaxLevel) research = cs::Cat(d->Research->Name, d->Research->IsTechnology() ? ": known" : ": every level reached");
 		if (GUI::Button(Rect(x, y, w, 22), cs::Cat("Research: ", research), button))
 		{
 			cs::List<cs::Ref<ResearchTrack>> tracks;
 			tracks.Add(nullptr);
-			for (const auto& t : ResearchTrack::All()) tracks.Add(t);
+			for (const auto& t : ResearchTrack::All())
+				if (d->Open(t) || t == d->Research) tracks.Add(t);
 			if (!CoopSendsResearch(tracks[(tracks.IndexOf(d->Research) + 1) % tracks.Count()])) // US-T47
 			command->SetResearch(commanded, tracks[(tracks.IndexOf(d->Research) + 1) % tracks.Count()]);
 		}
 		y += 24;
 		cs::List<cs::String> levels;
-		for (const auto& t : ResearchTrack::All()) levels.Add(cs::Cat(t->Name, " ", d->Level(t)));
+		for (const auto& t : ResearchTrack::All())
+			if (!t->IsTechnology()) levels.Add(cs::Cat(t->Name, " ", d->Level(t)));
 		Line(y, x, w, cs::Strings::Join("   ·   ", levels), Dim);
 		y += 4;
+
+		// US-T1237: the technology tree, folded away until asked for: each with what it does, and its cost or what it waits for;
+		// a click on an open one puts the state's people to it.
+		cs::List<cs::Ref<ResearchTrack>> techs;
+		int known = 0;
+		for (const auto& t : ResearchTrack::All())
+		{
+			if (!t->IsTechnology()) continue;
+			techs.Add(t);
+			if (d->Level(t) > 0) known++;
+		}
+		if (GUI::Button(Rect(x, y, w, 22), cs::Cat("Technology: ", known, " of ", techs.Count(), " known", techsOpen ? "  (hide)" : "  (show)"), techsOpen ? buttonOn : button)) techsOpen = !techsOpen;
+		y += 26;
+		if (techsOpen)
+		{
+			constexpr float techH = 34;
+			techScroll = GUI::BeginScrollView(Rect(x - 4, y, w + 8, techH * 4), techScroll, Rect(0, 0, w - 12, techs.Count() * techH));
+			for (int i = 0; i < techs.Count(); i++)
+			{
+				const auto& t = techs[i];
+				bool has = d->Level(t) > 0, open = d->Open(t);
+				if (GUI::Button(Rect(0, i * techH, w - 12, techH - 2), GUIContent::none(), d->Research == t ? buttonOn : button) && open && d->Research != t && !CoopSendsResearch(t))
+					command->SetResearch(commanded, t);
+				GUI::Label(Rect(6, i * techH + 1, w - 24, 16), cs::Cat(t->Name, has ? cs::String("   known") : open ? cs::Cat("   ", cs::Fmt(t->CostOf(0), "N0"), " points") : cs::Cat("   needs ", d->Missing(t))), labelDim);
+				auto c = GUI::contentColor;
+				GUI::contentColor = has || open ? Accent : Dim;
+				GUI::Label(Rect(6, i * techH + 16, w - 24, 16), t->Description, small);
+				GUI::contentColor = c;
+			}
+			GUI::EndScrollView();
+			y += techH * 4 + 4;
+		}
 
 		auto target = selected != nullptr ? selected : app->ActiveSystem;
 		// US-T1238: the worlds the state holds in the system picked that can be changed, or are being.

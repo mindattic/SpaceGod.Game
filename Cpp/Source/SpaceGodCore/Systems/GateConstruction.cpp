@@ -391,7 +391,7 @@ namespace SpaceGod::Core
 		double ly = ((to != nullptr ? to->PositionLy : frontier->PositionLy()) - from->PositionLy).Length();
 		auto p = cs::New<GateProject>();
 		p->Work = GateJob::NewLink; p->Stage = GateStage::Survey; p->Builder = builder; p->From = from; p->To = to; p->Frontier = to == nullptr ? frontier : nullptr;
-		p->TargetName = to != nullptr ? to->Name : frontier->Name; p->Ly = ly; p->StartJd = jd; p->SurveyDays = SurveyDays(ly); p->WorkDays = BuildDays(ly);
+		p->TargetName = to != nullptr ? to->Name : frontier->Name; p->Ly = ly; p->StartJd = jd; p->SurveyDays = SurveyDays(ly); p->WorkDays = BuildDays(ly) * builder->GatePace;
 		auto cost = Cost(ly);
 		for (int i = 0; i < p->Need.Count(); i++) p->Need[i] = cost[i]; // Array.Copy(Cost(ly), p.Need, p.Need.Length)
 		projects.Add(p);

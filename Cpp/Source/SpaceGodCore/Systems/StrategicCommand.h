@@ -205,6 +205,17 @@ namespace SpaceGod::Core
 
 		int MaxLevel = 0;
 
+		/// <summary>What must be reached first, and to what level (US-T1237): a technology hangs from others; the three old lines from nothing.</summary>
+		struct Need
+		{
+			cs::Ref<ResearchTrack> Track;
+			int Level = 1;
+		};
+		cs::List<Need> Needs = cs::List<Need>();
+
+		/// <summary>US-T1237: a named technology, learned once, rather than a line worked up level by level.</summary>
+		bool IsTechnology() const { return MaxLevel == 1; }
+
 		/// <summary>What reaching a level does to the polity at once (null: its effect is read where it applies).</summary>
 		cs::Action<cs::Ref<Faction>, int> OnLevel;
 
@@ -229,6 +240,10 @@ namespace SpaceGod::Core
 		static const cs::Ref<ResearchTrack>& Shipyards();
 
 		static const cs::Ref<ResearchTrack>& Industry();
+
+		/// <summary>US-T1237: works that run themselves, growing every industry a little faster (<see cref="StrategicCommand.Priority"/>).</summary>
+		static const cs::Ref<ResearchTrack>& Automation();
+		static constexpr double AutomationGrowth = 0.005;
 
 		cs::String ToString() const { return Name; }
 
@@ -263,6 +278,12 @@ namespace SpaceGod::Core
 		explicit PolityDirectives(cs::Ref<::SpaceGod::Core::Faction> faction) { Faction = faction; }
 
 		int Level(const cs::Ref<ResearchTrack>& t) const;
+
+		/// <summary>US-T1237: whether it can work on <paramref name="t"/>: everything it hangs from is known and it is not finished.</summary>
+		bool Open(const cs::Ref<ResearchTrack>& t) const;
+
+		/// <summary>US-T1237: what <paramref name="t"/> still waits for, in words ("Fast charge, Industry 2"); empty when nothing.</summary>
+		cs::String Missing(const cs::Ref<ResearchTrack>& t) const;
 	private:
 		PolityDirectives() = default; // ObjectGraph loads (docs/PERSISTENCE.md): no side effects
 		SG_SERIALIZABLE(PolityDirectives); // ObjectGraph registration (Persistence/Registrations)
@@ -392,7 +413,7 @@ namespace SpaceGod::Core
 
 		void SetBuild(const cs::Ref<Faction>& f, const cs::Ref<BuildPlan>& plan);
 
-		/// <summary>Puts <paramref name="f"/>'s people to <paramref name="track"/> (null: nothing). Points toward another track's next level are lost.</summary>
+		/// <summary>Puts <paramref name="f"/>'s people to <paramref name="track"/> (null: nothing; one not open yet, US-T1237, is refused). Points toward another track's next level are lost.</summary>
 		void SetResearch(const cs::Ref<Faction>& f, const cs::Ref<ResearchTrack>& track);
 
 		/// <summary>The level <paramref name="f"/> has reached in <paramref name="track"/>.</summary>

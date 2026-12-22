@@ -293,12 +293,26 @@ Every 90 days (`ReviewDays`) each military state looks at its wars and its treas
 | At peace, poor | Industry | Screens | Extraction |
 | At peace | Marine training | Balanced fleet | Balanced |
 
-It finishes a level that is a fifth done before it changes track, and moves on when a track is full. A change of plan is
-news in its home system.
+It takes the track of the table to level 2, then whatever is open and costs least, and so works up the technology tree.
+It finishes a level that is a fifth done before it changes. A change of plan is news in its home system.
 
-There is no technology tree.
+The technology tree (US-T1237, `ResearchTrack::Needs`). A technology is learned once. It opens when what it needs is
+known. COMMAND shows all ten behind its Technology button with what each does, its cost or what it waits for, and a click starts it.
 
-Status: partly built.
+| Technology | Needs | Points | What it changes |
+|---|---|---|---|
+| Automated works | Industry 2 | 24000 | +0.005 growth for every industry |
+| Deep-field arrays | Industry 1 | 12000 | Sensor reach x 1.15 (`Faction::SensorReach`) |
+| Coherent sensing | Deep-field arrays, Marine training 2 | 36000 | Sensor reach x 1.2 |
+| Fast charge | Shipyards 1 | 18000 | FTL spool x 0.75 (`Faction::FtlSpool`) |
+| Standing charge | Fast charge, Automated works | 48000 | FTL spool x 0.67 |
+| Prefabricated gates | Industry 2 | 30000 | New gate build time x 0.75 (`Faction::GatePace`) |
+| Ring foundries | Prefabricated gates, Fast charge | 72000 | New gate build time x 0.75 |
+| Composite keels | Shipyards 2 | 24000 | Warship classes open 0.03 sooner (`Faction::YardEdge`) |
+| Self-building yards | Composite keels, Automated works | 60000 | Warship classes open 0.05 sooner |
+| Planetary ecology | Industry 3 | 36000 | Terraforming x 1.5 (`Faction::TerraformPace`) |
+
+Status: built.
 
 ## 7.11 Kardashev tiers
 
@@ -552,4 +566,3 @@ Status: built.
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |

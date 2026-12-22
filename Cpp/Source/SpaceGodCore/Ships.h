@@ -265,6 +265,13 @@ namespace SpaceGod::Core
 		/// <summary>How good its marines are, man for man (1 = average). Upgrades raise it.</summary>
 		double MarineQuality = 1;
 
+		/// <summary>What its technologies have changed (US-T1237, <see cref="ResearchTrack"/>), each a plain factor on the number it
+		/// names: its hulls' sensor reach, their FTL spool, the days a gate takes it, and its terraforming's pace.</summary>
+		double SensorReach = 1, FtlSpool = 1, GatePace = 1, TerraformPace = 1;
+
+		/// <summary>US-T1237: how much sooner on the Kardashev scale its yards open a hull class.</summary>
+		double YardEdge = 0;
+
 		/// <summary>Credits from port taxes and its own ships' trade, spent on hulls, repairs and munitions.</summary>
 		double Treasury = 0;
 

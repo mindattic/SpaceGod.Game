@@ -313,6 +313,8 @@ namespace SpaceGod::UI
 		cs::Ref<Core::Ship> commandGroup;
 		Core::CommandScope commandScope = Core::CommandScope::Group;
 		Vector2 groupScroll;
+		Vector2 techScroll; // US-T1237
+		bool techsOpen = false;
 		cs::Ref<Core::PolityReport> report;
 		float reportAt = -10.0f;
 

@@ -173,7 +173,7 @@ namespace SpaceGod::Core
 		double n = (s->Loadout ? s->Loadout->Count(ModuleKind::Scanner) : 0) + ArrayScanners()->Value * FleetCoordination::Count(s, FacilityKinds::SensorArray)
 		           + ElectronicWarfare::SensorScanners * ElectronicWarfare::ReconAboard(s);
 		double relic = Relics::Carries(s, static_cast<int>(RelicPart::Sensor)) ? 1 + Relics::SensorShare : 1; // US-T1242
-		return SensorSuite(b.RangeKm * (1 + ScannerRangeShare()->Value * n) * relic, b.Resolution + ScannerResolution * n);
+		return SensorSuite(b.RangeKm * (1 + ScannerRangeShare()->Value * n) * relic * (s->Faction != nullptr ? s->Faction->SensorReach : 1), b.Resolution + ScannerResolution * n);
 	}
 
 	// ---------------------------------------------------------------- ContactSighting / Contact
