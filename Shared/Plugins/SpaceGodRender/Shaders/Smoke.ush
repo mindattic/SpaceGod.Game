@@ -12,9 +12,11 @@
 
 float SG_SmokeHash(float2 p)
 {
-    p = frac(p * float2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return frac(p.x * p.y);
+    // US-T1187: whole-number arithmetic: the usual fractional hash rounds differently in neighbouring cells and shows seams.
+    uint2 q = uint2(int2(round(p)));
+    uint h = q.x * 374761393u + q.y * 668265263u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    return float((h ^ (h >> 16)) & 65535u) / 65535.0;
 }
 
 float SG_SmokeNoise(float2 p)
@@ -56,7 +58,7 @@ float4 SG_Smoke(float2 uvUE, float2 packed, float4 vertexColor, float3 positionC
     float r = length(p);
     float edge = r + (n - 0.5) * 0.7 + (n2 - 0.5) * 0.25;
     float dens = saturate((1.0 - edge) * 1.7);
-    dens = dens * dens * (3.0 - 2.0 * dens);
+    dens = dens * dens * (3.0 - 2.0 * dens) * smoothstep(1.0, 0.72, r); // US-T1187: gone before the quad's edge
 
     // Shaded as the ball it stands for, its lumps darker in their folds.
     float3 right = normalize(viewRight), up = normalize(viewUp), fwd = normalize(viewForward);
@@ -65,7 +67,7 @@ float4 SG_Smoke(float2 uvUE, float2 packed, float4 vertexColor, float3 positionC
     float3 l = normalize(sunRel - positionCR);
     float3 v = normalize(-positionCR);
     float wrap = saturate(dot(nrm, l) * 0.6 + 0.4);
-    float folds = 0.7 + 0.6 * (n - 0.5) + 0.3 * (n2 - 0.5);
+    float folds = saturate(0.55 + 1.3 * (n - 0.5) + 0.8 * (n2 - 0.5));
     // Backlit, the thin fringe glows with the star behind it.
     float scatter = pow(saturate(dot(-v, l)), 5.0) * (1.0 - dens) * 1.2;
     float3 albedo = lerp(float3(0.55, 0.56, 0.58), vertexColor.rgb, 0.4) * (0.15 + 0.85 * albedoLevel);

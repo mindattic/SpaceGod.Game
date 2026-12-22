@@ -196,6 +196,7 @@ namespace SpaceGod::DevScene
 			{ TEXT("Telescope"), { StructureKind::Telescope, 0.05 } }, { TEXT("Probe"), { StructureKind::Probe, 0.02 } },
 			{ TEXT("Depot"), { StructureKind::Depot, 1.0 } }, { TEXT("Relay"), { StructureKind::Relay, 0.4 } },
 			{ TEXT("Gateway"), { StructureKind::Gateway, 1.0 } },
+			{ TEXT("JWST"), { StructureKind::Telescope, 0.021 } }, { TEXT("Tiangong"), { StructureKind::CrewedStation, 0.055 } },
 		};
 
 		const Named<FxKind> Effects[] = {
@@ -267,6 +268,13 @@ namespace SpaceGod::DevScene
 			s.battle = nullptr;
 			s.subjectUnit = nullptr;
 			s.targetUnit = nullptr;
+			if (s.station != nullptr)
+			{
+				// Its view lives as long as the world does: off the books, and too small and far to be drawn.
+				app.World()->Infrastructure->Structures.Remove(s.station);
+				s.station->LengthKm = 1e-6;
+				s.station->Orbit->Center = DVec3(0, 0, 60 * Astro::AuKm);
+			}
 			s.station = nullptr;
 			s.flying.clear();
 			s.queue.clear();
@@ -344,7 +352,8 @@ namespace SpaceGod::DevScene
 				orbit->EpochJd = jd;
 				orbit->Fixed = true;
 				auto st = cs::New<OrbitalStructure>();
-				st->Name = cs::Cat("Dev ", C(stage.Subject));
+				// US-T1250: these two are told apart by name.
+				st->Name = stage.Subject == TEXT("JWST") || stage.Subject == TEXT("Tiangong") ? C(stage.Subject) : cs::Cat("Dev ", C(stage.Subject));
 				st->Kind = kind->Kind;
 				st->Body = root;
 				st->Orbit = orbit;
@@ -709,7 +718,7 @@ namespace SpaceGod::DevScene
 					auto at = PlaceOn(victim, c);
 					for (const auto& m : b->Mines)
 						if (*kind == FxKind::MineBlast && !m->Gone) { at = m->Pos; m->Gone = true; break; }
-					b->Emit(*kind, at, at, c.Size > 0 ? c.Size : 0.5, shooter->Side, nullptr, -1);
+					b->Emit(*kind, *kind == FxKind::Pulse ? victim->Pos : at, at, c.Size > 0 ? c.Size : 0.5, shooter->Side, *kind == FxKind::Pulse ? victim : cs::Ref<BattleUnit>(), -1);
 					break;
 				}
 			}
@@ -787,16 +796,16 @@ namespace SpaceGod::DevScene
 					}
 					else if (stage.Frame == TEXT("round"))
 					{
-						// Riding beside the first projectile still flying; where it struck once it has.
+						// Riding beside the first projectile still flying; the hull it struck once it has.
 						if (!s.flying.empty())
 						{
 							const auto& f = s.flying.front();
 							s.follow = f.Round ? f.Round->Pos : f.Slug->Pos;
 							s.hasFollow = true;
 						}
-						const DVec3 p = s.hasFollow ? s.follow : s.subjectUnit->Pos;
-						centre = app.BattleScene(s.battle, p);
-						radius = app.Scale()->ShipLength(0.16);
+						const bool struck = s.flying.empty() && s.hasFollow;
+						centre = struck ? b : app.BattleScene(s.battle, s.hasFollow ? s.follow : s.subjectUnit->Pos);
+						radius = struck ? theirs * 1.3 : app.Scale()->ShipLength(0.16);
 					}
 				}
 			}

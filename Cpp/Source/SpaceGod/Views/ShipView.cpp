@@ -1,5 +1,6 @@
 // Port of Unity.SpaceGod Runtime/Views/ShipView.cs (US-T30).
 #include "Views/ShipView.h"
+#include "Views/EffectsTune.h"
 #include "Rendering/HullMaterial.h"
 #include "Rendering/Materials.h"
 #include "Rendering/MeshFactory.h"
@@ -443,9 +444,15 @@ namespace SpaceGod::Views
 			for (const auto& gen : shieldGenerators)
 				if (!gen->Destroyed()) charge += gen->ShieldFraction();
 			float strength = Mathf::Clamp01(static_cast<float>(charge / shieldGenerators.Count()));
-			if (Mathf::Abs(strength - shieldShown) < 0.01f) return;
-			shieldShown = strength;
-			Rendering::HullMaterial::SetShield(shieldBlock, strength, ShieldColor(strength));
+			// US-T1187: a faint sheen while it holds, so the paint shows; charge knocked off it flares and dies away.
+			float now = Time::unscaledTime;
+			if (shieldHeld >= 0 && strength < shieldHeld - 0.001f) shieldHitAt = now;
+			shieldHeld = strength;
+			float flare = Mathf::Clamp01(1.0f - (now - shieldHitAt) / EffectsTune::HullShieldFlareS);
+			float drawn = strength * Mathf::Lerp(EffectsTune::HullShieldRest, EffectsTune::HullShieldFlare, flare * flare);
+			if (Mathf::Abs(drawn - shieldShown) < 0.005f) return;
+			shieldShown = drawn;
+			Rendering::HullMaterial::SetShield(shieldBlock, drawn, ShieldColor(strength));
 			for (const auto& shell : hullShields) shell->SetPropertyBlock(shieldBlock);
 			return;
 		}

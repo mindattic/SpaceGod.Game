@@ -15,7 +15,7 @@ namespace SpaceGod::Views
 		/// standard budget (WorldFx::EffectsBudget scales these and MaxCloudsPerEmitter).</summary>
 		static constexpr int MaxClouds = 5000, MaxSparks = 3000, MaxFlashes = 400;
 		/// <summary>The most clouds one hull may keep alive at once (so one capital cannot take the whole budget).</summary>
-		static constexpr int MaxCloudsPerEmitter = 260;
+		static constexpr int MaxCloudsPerEmitter = 320;
 		/// <summary>A hull smaller than this on screen (px of its length) throws no clouds; at FullPx it throws its full rate.</summary>
 		static constexpr float EmitMinPx = 7.0f, EmitFullPx = 220.0f;
 		/// <summary>Below this share of the full rate the clouds are fewer but bigger (a far hull's trail stays a trail).</summary>
@@ -27,19 +27,19 @@ namespace SpaceGod::Views
 
 		// ---- exhaust clouds (main engines), in hull lengths and real seconds. Light = a fighter, heavy = a freighter or a capital.
 		/// <summary>Clouds per second per nozzle at full throttle, light and heavy.</summary>
-		static constexpr float ExhaustRateLight = 26.0f, ExhaustRateHeavy = 16.0f;
+		static constexpr float ExhaustRateLight = 62.0f, ExhaustRateHeavy = 34.0f;
 		/// <summary>How long a cloud lives, light and heavy.</summary>
-		static constexpr float ExhaustLifeLight = 0.9f, ExhaustLifeHeavy = 3.0f;
+		static constexpr float ExhaustLifeLight = 0.8f, ExhaustLifeHeavy = 2.0f;
 		/// <summary>A cloud's size at birth, a share of its nozzle's width, and how many times that it grows to.</summary>
-		static constexpr float ExhaustStartWidths = 0.85f, ExhaustGrowLight = 2.6f, ExhaustGrowHeavy = 3.6f;
+		static constexpr float ExhaustStartWidths = 1.35f, ExhaustGrowLight = 2.4f, ExhaustGrowHeavy = 3.0f;
 		/// <summary>How fast a cloud leaves its nozzle (hull lengths a second), light and heavy, and how fast it slows (1/s).</summary>
 		static constexpr float ExhaustSpeedLight = 4.0f, ExhaustSpeedHeavy = 1.7f, ExhaustDrag = 0.9f;
 		/// <summary>How much of the hull's own motion a cloud keeps (the rest is left behind: the trail).</summary>
 		static constexpr float ExhaustInherit = 0.12f;
 		/// <summary>Sideways scatter at birth, a share of the exhaust speed (the billow).</summary>
-		static constexpr float ExhaustScatter = 0.12f;
+		static constexpr float ExhaustScatter = 0.05f;
 		/// <summary>How dense a cloud is at birth, light and heavy (opacity 0..1).</summary>
-		static constexpr float ExhaustOpacityLight = 0.16f, ExhaustOpacityHeavy = 0.3f;
+		static constexpr float ExhaustOpacityLight = 0.075f, ExhaustOpacityHeavy = 0.15f;
 		/// <summary>How hot a cloud is at birth (the drive's colour glowing out of it) and how fast it cools (1/s).</summary>
 		static constexpr float ExhaustHeat = 2.4f, ExhaustCoolPerS = 2.2f;
 		/// <summary>How bright the cloud's own body is (0..1 albedo): pale vapour.</summary>
@@ -50,7 +50,7 @@ namespace SpaceGod::Views
 
 		// ---- boost / afterburner: the burn opened up past cruise
 		/// <summary>The exhaust's rate, size, heat and speed while boosting, times the plain burn's.</summary>
-		static constexpr float BoostRate = 2.0f, BoostSize = 1.35f, BoostHeat = 1.9f, BoostSpeed = 1.6f;
+		static constexpr float BoostRate = 1.8f, BoostSize = 1.15f, BoostHeat = 1.25f, BoostSpeed = 2.1f;
 		/// <summary>The kick as the boost opens: a ring of puffs round the nozzles and a flash.</summary>
 		static constexpr int BoostRingPuffs = 10;
 		static constexpr float BoostFlashLengths = 0.3f, BoostFlashS = 0.3f;
@@ -74,7 +74,7 @@ namespace SpaceGod::Views
 
 		// ---- a fight: a hit on the hull, a part shot out, a hull lost
 		/// <summary>Sparks off a hit: how many (a heavier hit more), how fast (hull lengths a second), how long.</summary>
-		static constexpr int ImpactSparksMin = 5, ImpactSparksMax = 14;
+		static constexpr int ImpactSparksMin = 8, ImpactSparksMax = 30;
 		static constexpr float ImpactSparkSpeed = 0.9f, ImpactSparkLife = 0.55f, ImpactSparkDrag = 2.5f;
 		/// <summary>Bits of plating knocked off a hit, tumbling clear (dim specks).</summary>
 		static constexpr int ImpactDebris = 4;
@@ -84,12 +84,15 @@ namespace SpaceGod::Views
 		static constexpr Color SparkColor{1.0f, 0.78f, 0.42f, 1.0f};
 
 		/// <summary>A hull blown apart: its shockwave, sparks, glowing embers and the debris cloud left hanging.</summary>
-		static constexpr float ShockLengths = 3.0f, ShockS = 0.75f, ShockSecondS = 1.4f;
-		static constexpr int BlastSparks = 34, BlastEmbers = 28, BlastClouds = 14;
+		static constexpr float ShockLengths = 3.0f, ShockS = 0.75f;
+		static constexpr int BlastSparks = 90, BlastEmbers = 60, BlastClouds = 18;
 		static constexpr float BlastSparkSpeed = 1.6f, BlastSparkLife = 1.3f;
 		static constexpr float EmberSpeed = 0.35f, EmberLife = 6.5f, EmberDrag = 0.35f;
-		static constexpr float BlastCloudLengths = 0.45f, BlastCloudGrow = 4.2f, BlastCloudLife = 8.0f, BlastCloudSpeed = 0.28f;
-		static constexpr float BlastCloudHeat = 2.2f, BlastCloudCoolPerS = 0.55f, BlastCloudAlbedo = 0.3f, BlastCloudOpacity = 0.6f;
+		static constexpr float BlastCloudLengths = 0.3f, BlastCloudGrow = 3.8f, BlastCloudLife = 8.0f, BlastCloudSpeed = 0.42f;
+		static constexpr float BlastCloudHeat = 1.4f, BlastCloudCoolPerS = 1.3f, BlastCloudAlbedo = 0.16f, BlastCloudOpacity = 0.42f;
+		/// <summary>US-T1187: the fire: how many fireballs, how big (hull lengths) and how long; and the flare as it goes.</summary>
+		static constexpr float Fireballs = 11.0f, FireballLengths = 0.62f, FireballS = 1.7f;
+		static constexpr float BlastFlareLengths = 2.4f, BlastFlareS = 0.32f;
 		static constexpr Color BlastColor{1.0f, 0.6f, 0.25f, 1.0f};
 		static constexpr Color ShockColor{1.0f, 0.86f, 0.62f, 1.0f};
 		/// <summary>A part shot out: a smaller blast (shares of the hull's).</summary>
@@ -106,8 +109,14 @@ namespace SpaceGod::Views
 		static constexpr Color GateCore{0.9f, 0.92f, 1.0f, 1.0f};
 		/// <summary>A hull coming through a gate is read from where it first shows: within this many gate diameters of one.</summary>
 		static constexpr double GateArrivalDiameters = 3.0;
+		/// <summary>US-T1200: a ship's cruise and FTL flashes are drawn once its hull is this many pixels long.</summary>
+		static constexpr float DriveFlashMinPx = 3.0f;
+		/// <summary>US-T1187: a fighting hull's shield shell: how strongly it shows at rest and just hit, and how long a hit's flare lasts.</summary>
+		static constexpr float HullShieldRest = 0.12f, HullShieldFlare = 0.75f, HullShieldFlareS = 0.7f;
 		/// <summary>A gate transit is drawn at least this share of the gate's own size (a hull is small against its ring).</summary>
 		static constexpr float GateScaleShare = 0.45f;
+		/// <summary>US-T1187: the light in a gate's ring: its radius (shares of the gate's width) and brightness, idle and ready.</summary>
+		static constexpr float PortalShare = 0.36f, PortalIdle = 0.75f, PortalReady = 1.5f;
 		/// <summary>The cruise drive engaging: a shock ring off the stern and a burst of exhaust.</summary>
 		static constexpr float CruiseRingLengths = 2.2f, CruiseRingS = 0.7f;
 		static constexpr Color CruiseColor{0.6f, 0.85f, 1.0f, 1.0f};

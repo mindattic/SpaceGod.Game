@@ -72,6 +72,18 @@ namespace SpaceGod
 		// A transit is drawn against the gate's ring, not only the hull (small against it).
 		float gateScale = static_cast<float>(Scale()->ShipLength(Views::GateView::DiameterKm)) * Tune::GateScaleShare;
 
+		// US-T1187: the light held in every working gate's ring, brighter in the one the helm can take.
+		if (ActiveSystem != nullptr)
+			for (const auto& gate : ActiveSystem->Gates())
+			{
+				auto at = Scale()->MapNear(Ephemeris(), BodyScenes(), Catalog()->Root()->Index, gate->PositionKm);
+				float r = static_cast<float>(Scale()->ShipLength(Views::GateView::DiameterKm)) * Tune::PortalShare;
+				if (r * ppu / cs::Math::Max((at - SpaceCamera->ScenePosition).Length(), 1e-9) < 4) continue;
+				auto way = gate->PositionKm.Normalized().SwapYZ();
+				float bright = gate == nearGate ? Tune::PortalReady : Tune::PortalIdle;
+				worldFx->Portal(at, Vector3(static_cast<float>(way.X), static_cast<float>(way.Y), static_cast<float>(way.Z)), r, Tune::GateColor * bright);
+			}
+
 		Views::FxHull h;
 		cs::List<Views::HullThrusters::JetView> mains, others;
 		cs::List<Vector3> vents;

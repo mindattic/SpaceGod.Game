@@ -156,11 +156,19 @@ namespace SpaceGod::Views
 
 		void Sprite(Vector3 c, float radius, Color color, Shape shape);
 
-		void Ribbon(Vector3 a, Vector3 b, float pixels, Color color);
+		/// <summary>US-T1187: at least <paramref name="width"/> scene units wide, however close the eye comes; <paramref name="shape"/> the shader's.</summary>
+		void Ribbon(Vector3 a, Vector3 b, float pixels, ::SpaceGod::Color color, float width = 0, float shape = 1);
+		/// <summary>Km as a hull is drawn, in scene units.</summary>
+		float HullKm(float km);
+		void Energy(Vector3 a, Vector3 b, float pixels, float km, ::SpaceGod::Color color, float age);
+		void Flare(Vector3 c, float pixels, float km, ::SpaceGod::Color color, float turn, float radius = 0);
+		void Fireball(Vector3 c, float radius, ::SpaceGod::Color color, int seed, float age);
+		void Trail(const cs::Ref<Core::Battle>& b, Core::DVec3 at, Core::DVec3 vel, double seconds, float big, ::SpaceGod::Color color);
+		void SpriteAt(Vector3 c, float radius, ::SpaceGod::Color color, float shape);
 
 		void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color color, Shape shape);
 
-		void AddCorners(Color color, Shape shape);
+		void AddCorners(::SpaceGod::Color color, float shape);
 
 		void Indices(int i);
 	};

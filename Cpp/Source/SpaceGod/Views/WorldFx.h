@@ -119,7 +119,22 @@ namespace SpaceGod::Views
 		int Flashes() const { return static_cast<int>(flashes.size()); }
 		int CloudsDrawn = 0;
 
+		/// <summary>US-T1187: the light in a jump gate's ring this frame: its middle, the way through it, its inner radius (scene
+		/// units) and how bright (a shut gate's is dark). Call every frame, before <see cref="Draw"/>.</summary>
+		void Portal(Core::DVec3 at, Vector3 axis, float radius, Color tint);
+
 	private:
+		struct Gateway
+		{
+			Core::DVec3 At;
+			Vector3 U, V;
+			float R = 0;
+			Color Tint;
+		};
+		std::vector<Gateway> gateways;
+		/// <summary>The two axes of a plane square to a direction.</summary>
+		static void Plane(Vector3 n, Vector3& u, Vector3& v);
+
 		struct Cloud
 		{
 			Core::DVec3 P0;
@@ -149,6 +164,9 @@ namespace SpaceGod::Views
 			/// <summary>0 radial, -1 a thin ring (M_Fx's shapes), 10 a streak from At to At + Dir * R1.</summary>
 			int Shape = 0;
 			Vector3 Dir;
+			/// <summary>US-T1187: the plane it lies in (unit axes; zero: facing the eye), and a fireball's or a flare's seed.</summary>
+			Vector3 U, V;
+			float Seed = 0;
 		};
 		struct Emitter
 		{
@@ -199,7 +217,7 @@ namespace SpaceGod::Views
 
 		void DrawClouds(Vector3 right, Vector3 up);
 		void DrawGlows(Vector3 right, Vector3 up);
-		void GlowQuad(Vector3 c, Vector3 right, Vector3 up, float r, Color color, int shape);
+		void GlowQuad(Vector3 c, Vector3 right, Vector3 up, float r, Color color, float z);
 		void GlowRibbon(Vector3 a, Vector3 b, float px, Color color);
 	};
 }

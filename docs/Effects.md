@@ -107,3 +107,26 @@ vapour; the FTL jump is a flash, a thin ring and a streak; the gate transit a vi
 in the fight, small craft lay curving cloud trails through their turns, a hit leaves sparks and a puff of smoke, a hull
 lost throws two thin shock rings, sparks and embers and leaves an orange-lit cloud hanging; a damaged hull vents from
 its breach. The fight adds about 100 to 300 sparks and embers and 100 to 200 clouds at its busiest.
+
+## Effects that sell (US-T1187)
+
+The second pass, judged one at a time in the [Developer Scene](DeveloperScene.md). Still drawing only.
+
+- **Beams** have a width in the world, a white core inside their colour and energy running down them, so they thicken as
+  the camera nears instead of staying a line. They light the muzzle and the place they burn with a flare.
+- **Rounds, missiles and pods** leave a trail that tapers and fades.
+- **Fireballs** are drawn as fire (`Fx.ush`, shape 10 and up: seed and age): bright gas that churns, breaks up and cools
+  through orange to dark. A lost hull gets several, staggered along it.
+- **Shock rings** lie in a plane of their own, turned at random for a blast and square to the way through for a gate, a
+  jump and a cruise kick, so they read as rings in space. They are thin.
+- **EMP, ion and spool-up** are a shell of charge with arcs jumping over it (shape 7).
+- **A gate** holds a turning light in its ring (shape 8), brighter in the one the ship can take
+  (`EffectsTune::PortalIdle`, `PortalReady`, `PortalShare`).
+- **A lost hull's blast** is sized by the hull as it is drawn, so a true-scale fighter's is a fighter's.
+- **Shields** are a faint shell at rest that flares on a hit and settles (`HullShieldRest`, `HullShieldFlare`,
+  `HullShieldFlareS`).
+- **Every ship's drives show** (US-T1200): a lane or cruise kick on and off, and an FTL departure away from a gate, flash
+  for AI hulls as they do for the hull at the helm, once the hull is at least `DriveFlashMinPx` on screen.
+- **Exhaust** is a run of smaller, thinner, closer puffs, so it reads as a plume.
+
+The sizes, lives and brightnesses are in `EffectsTune.h` with the rest.

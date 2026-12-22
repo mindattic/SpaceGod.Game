@@ -108,7 +108,7 @@ namespace SpaceGod::Views
 		/// generators' mean charge moves.</summary>
 		cs::List<cs::Ref<MeshRenderer>> hullShields;
 		MaterialPropertyBlock shieldBlock;
-		float shieldShown = -1;
+		float shieldShown = -1, shieldHeld = -1, shieldHitAt = -100;
 
 		/// <summary>US-T442: the god view from inside the hull: its decks, compartments and structural modules as a
 		/// wireframe (built the first time the camera goes in), and its hull renderers drawn in a see-through skin, their own

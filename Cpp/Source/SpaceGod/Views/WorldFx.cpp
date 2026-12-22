@@ -23,7 +23,7 @@ namespace SpaceGod::Views
 	namespace
 	{
 		/// <summary>M_Fx's shapes (Fx.ush): a radial glow, a beam across a ribbon, a thin ring.</summary>
-		constexpr int ShapeRadial = 0, ShapeBeam = 1, ShapeRing = -1, ShapeStreak = 10; // ShapeRing: Fx.ush's thin ring (US-T447)
+		constexpr int ShapeRadial = 0, ShapeBeam = 1, ShapeRing = -1, ShapeStreak = 10, ShapeFlare = 5, ShapeFireball = 6; // ShapeRing: Fx.ush's thin ring (US-T447)
 
 		float EaseOut(float t)
 		{
@@ -229,7 +229,7 @@ namespace SpaceGod::Views
 					c.Size0 = width * 1.4f * sizeBoost;
 					c.Size1 = c.Size0 * 4.0f;
 					c.Tint = Tune::BoostColor;
-					c.Opacity = Mathf::Lerp(0.25f, 0.45f, heft);
+					c.Opacity = Mathf::Lerp(0.09f, 0.2f, heft);
 					c.Albedo = 0.85f;
 					c.Heat = 2.2f;
 					c.Cool = 4.0f;
@@ -411,7 +411,7 @@ namespace SpaceGod::Views
 		float sparkShare = (Calm() ? Tune::CalmSparkShare : 1.0f) * Mathf::Lerp(0.4f, 1.0f, share);
 		if (!Calm())
 		{
-			// The shockwave: a thin ring racing out, and a slower, fainter one behind it.
+			// The shockwave: a thin ring racing out.
 			Flash f;
 			f.At = at;
 			f.Born = now;
@@ -421,11 +421,41 @@ namespace SpaceGod::Views
 			f.MinPx = 8;
 			f.Tint = Scaled(Tune::ShockColor, 0.9f * Mathf::Max(Flashes01(), 0.4f));
 			f.Shape = ShapeRing;
+			// US-T1187: it lies in a plane of its own, tilted to the eye.
+			Plane(RandDir(), f.U, f.V);
+			f.R1 *= 1.25f;
 			AddFlash(f);
-			f.Life = Tune::ShockSecondS;
-			f.R1 = len * Tune::ShockLengths * 0.6f;
-			f.Tint = Scaled(Tune::BlastColor, 0.45f * Mathf::Max(Flashes01(), 0.4f));
+		}
+		{
+			// US-T1187: the fire: a flare as it goes, then fireballs bursting through one another, the last ones late (what was
+			// still aboard cooking off).
+			Flash f;
+			f.At = at;
+			f.Born = now;
+			f.Life = Tune::BlastFlareS;
+			f.R0 = f.R1 = len * Tune::BlastFlareLengths;
+			f.MinPx = 14;
+			f.Tint = Scaled(Tune::ShockColor, 1.5f * Flashes01());
+			f.Shape = ShapeFlare;
+			f.Seed = Rand();
 			AddFlash(f);
+			int balls = Mathf::Max(2, Mathf::RoundToInt(Tune::Fireballs * share));
+			for (int k = 0; k < balls; k++)
+			{
+				float late = k < 3 ? 0.0f : Rand(0.08f, 1.0f) * share;
+				float size = k < 3 ? Rand(0.8f, 1.1f) : Rand(0.35f, 0.75f);
+				Flash b;
+				b.At = at + D(RandDir() * (len * (k < 3 ? 0.08f : Rand(0.15f, 0.45f))));
+				b.Born = now + late;
+				b.Life = Tune::FireballS * Mathf::Lerp(0.5f, 1.0f, share) * size * Rand(0.85f, 1.2f);
+				b.R0 = len * Tune::FireballLengths * size * 0.3f;
+				b.R1 = len * Tune::FireballLengths * size;
+				b.MinPx = k < 3 ? 9.0f : 3.0f;
+				b.Tint = Color(1.25f, 1.2f, 1.15f);
+				b.Shape = ShapeFireball;
+				b.Seed = static_cast<float>(static_cast<int>(Rand() * 63.0f));
+				AddFlash(b);
+			}
 		}
 		int sparksN = Mathf::RoundToInt(Tune::BlastSparks * sparkShare);
 		for (int k = 0; k < sparksN; k++)
@@ -502,6 +532,22 @@ namespace SpaceGod::Views
 		}
 	}
 
+	void WorldFx::Plane(Vector3 n, Vector3& u, Vector3& v)
+	{
+		u = Vector3::Cross(n, Mathf::Abs(n.y) < 0.9f ? Vector3::up() : Vector3::right()).normalized();
+		v = Vector3::Cross(n, u);
+	}
+
+	void WorldFx::Portal(DVec3 at, Vector3 axis, float radius, Color tint)
+	{
+		Gateway g;
+		g.At = at;
+		Plane(axis.sqrMagnitude() > 1e-8f ? axis.normalized() : Vector3::forward(), g.U, g.V);
+		g.R = radius;
+		g.Tint = tint;
+		gateways.push_back(g);
+	}
+
 	void WorldFx::GateTransit(DVec3 at, Vector3 forward, float hullLength, bool arriving)
 	{
 		if (rewinding) return;
@@ -513,6 +559,7 @@ namespace SpaceGod::Views
 		ring.Shape = ShapeRing;
 		ring.MinPx = 10;
 		ring.Tint = Scaled(Tune::GateColor, 1.2f);
+		Plane(forward, ring.U, ring.V); // US-T1187: square to the way through
 		Flash core;
 		core.At = at;
 		core.Shape = ShapeRadial;
@@ -592,6 +639,10 @@ namespace SpaceGod::Views
 			ring.MinPx = 10;
 			ring.Tint = Scaled(Tune::CruiseColor, 1.0f);
 			ring.Shape = ShapeRing;
+			Plane(forward, ring.U, ring.V);
+			AddFlash(ring);
+			ring.Born = now + 0.12f;
+			ring.R1 *= 0.6f;
 			AddFlash(ring);
 		}
 		Flash f;
@@ -608,14 +659,14 @@ namespace SpaceGod::Views
 		{
 			Cloud c;
 			c.P0 = stern;
-			c.V0 = Scatter(-forward, 0.5f) * (len * Rand(0.5f, 1.4f));
+			c.V0 = Scatter(-forward, 0.16f) * (len * Rand(0.6f, 3.0f));
 			c.Drag = 1.6f;
 			c.Born = now;
 			c.Life = Rand(1.2f, 2.4f);
-			c.Size0 = len * 0.12f;
-			c.Size1 = len * 0.8f;
+			c.Size0 = len * 0.08f;
+			c.Size1 = len * 0.42f;
 			c.Tint = Tune::CruiseColor;
-			c.Opacity = 0.35f;
+			c.Opacity = 0.14f;
 			c.Albedo = 0.8f;
 			c.Heat = 2.0f;
 			c.Cool = 2.5f;
@@ -636,7 +687,7 @@ namespace SpaceGod::Views
 		f.R0 = len * 0.5f;
 		f.R1 = len * Tune::FtlFlashLengths;
 		f.MinPx = 20;
-		f.Tint = Scaled(Tune::FtlColor, 1.4f * Flashes01());
+		f.Tint = Scaled(Tune::FtlColor, 0.7f * Flashes01());
 		f.Shape = ShapeRadial;
 		AddFlash(f);
 		if (!Calm())
@@ -648,7 +699,21 @@ namespace SpaceGod::Views
 			ring.R1 = len * Tune::FtlFlashLengths * 1.6f;
 			ring.MinPx = 12;
 			ring.Tint = Scaled(Tune::FtlColor, 0.9f);
+			Plane(forward, ring.U, ring.V);
 			AddFlash(ring);
+			// US-T1187: two more behind it, strung along the way it went.
+			for (int k = 1; k <= 2; k++)
+			{
+				ring.At = at + D(forward * (len * 0.9f * k * (arriving ? -1.0f : 1.0f)));
+				ring.Born = now + 0.07f * k;
+				ring.R1 *= 0.7f;
+				AddFlash(ring);
+			}
+			Flash flare = f;
+			flare.Shape = ShapeFlare;
+			flare.R0 = flare.R1 = len * Tune::FtlFlashLengths * 2.4f;
+			flare.Seed = Rand();
+			AddFlash(flare);
 		}
 		Flash streak;
 		streak.Shape = ShapeStreak;
@@ -770,6 +835,8 @@ namespace SpaceGod::Views
 				GlowQuad(head, right, up, Mathf::Max(s.Size, PixelSize(head, s.Px)), Scaled(c, Mathf::Pow(fade, 1.2f) * flick), ShapeRadial);
 			}
 		}
+		for (const auto& g : gateways) GlowQuad(app->Relative(g.At), g.U, g.V, g.R, g.Tint, 8.005f + Mathf::Repeat(now * 0.04f, 0.99f));
+		gateways.clear();
 		for (const auto& f : flashes)
 		{
 			float age = now - f.Born;
@@ -784,8 +851,15 @@ namespace SpaceGod::Views
 			}
 			auto c = app->Relative(f.At);
 			float r = Mathf::Lerp(f.R0, f.R1, EaseOut(t));
+			if (f.Shape == ShapeFireball || f.Shape == ShapeFlare)
+			{
+				bool fire = f.Shape == ShapeFireball;
+				GlowQuad(c, right, up, Mathf::Max(r, PixelSize(c, f.MinPx)), Scaled(f.Tint, fire ? 1.0f : (1 - t) * (1 - t)), fire ? 10.0f + f.Seed + Mathf::Clamp(t, 0.005f, 0.995f) : 5.0f + Mathf::Clamp(f.Seed, 0.005f, 0.99f));
+				continue;
+			}
+			bool tilted = f.U.sqrMagnitude() > 0.5f;
 			float fade = f.Shape == ShapeRing ? (1 - t) : (1 - t) * (1 - t);
-			GlowQuad(c, right, up, Mathf::Max(r, PixelSize(c, f.MinPx * (f.Shape == ShapeRing ? (0.4f + t) : 1.0f))), Scaled(f.Tint, fade), f.Shape);
+			GlowQuad(c, tilted ? f.U : right, tilted ? f.V : up, Mathf::Max(r, PixelSize(c, f.MinPx * (f.Shape == ShapeRing ? (0.4f + t) : 1.0f))), Scaled(f.Tint, fade), static_cast<float>(f.Shape));
 		}
 		glowMesh->Clear();
 		glowMesh->SetVertices(gv);
@@ -795,7 +869,7 @@ namespace SpaceGod::Views
 		glowMesh->SetBounds(Bounds(Vector3::zero(), Vector3::one() * 1e9f));
 	}
 
-	void WorldFx::GlowQuad(Vector3 c, Vector3 right, Vector3 up, float r, Color color, int shape)
+	void WorldFx::GlowQuad(Vector3 c, Vector3 right, Vector3 up, float r, Color color, float z)
 	{
 		int i = gv.Count();
 		auto rr = right * r, uu = up * r;
@@ -803,7 +877,6 @@ namespace SpaceGod::Views
 		gv.Add(c + rr - uu);
 		gv.Add(c + rr + uu);
 		gv.Add(c - rr + uu);
-		float z = static_cast<float>(shape);
 		for (int k = 0; k < 4; k++) gc.Add(color);
 		gu.Add(Vector3(0, 0, z));
 		gu.Add(Vector3(1, 0, z));
