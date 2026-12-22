@@ -4,6 +4,7 @@
 // (UnitySpaceApp, MainMenu) as cs::Ref<PauseMenu>.
 
 #include "Cs/Cs.h"
+#include <unordered_map>
 #include "DisplaySettings.h"
 #include "UnityCompat/UnityTypes.h"
 #include "UnityCompat/UnityGui.h"
@@ -87,6 +88,14 @@ namespace SpaceGod::UI
 		/// US-T437: the top of each shown setting's row in the list (the bindings page puts a group's header above its first
 		/// action, so the rows are not evenly spaced), for the keys' pick to scroll into view; and a group to scroll to.
 		cs::List<float> shownRowTops;
+		/// US-T1252: a setting's row is as tall as its description needs at this width, and never less than SettingRowH.
+		float RowHeight(const cs::Ref<Core::GameSetting>& setting, float width);
+		struct RowMeasure
+		{
+			float Width = 0, Line = 0, Height = 0;
+			size_t Text = 0;
+		};
+		std::unordered_map<cs::String, RowMeasure> rowHeights;
 		cs::String scrollToGroup;
 
 		/// US-T252: Main Menu or Quit picked with Confirm before quitting on: the question shown over the first page.
@@ -108,6 +117,7 @@ namespace SpaceGod::UI
 		cs::List<cs::String> navGroups;
 		bool displayRowShown = false;
 		float settingsViewH = 0;
+		float settingsRowW = 0;
 
 		/// US-T571: the text setting whose field is typed in (null while none is) and what is typed so far (taken only on
 		/// Enter); and the last value refused: the setting's key and the line shown in place of its description.

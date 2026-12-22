@@ -176,8 +176,13 @@ namespace SpaceGod::UI
 
 		auto view = Rect(px, listTop, pw, bottom - listTop);
 		shownRowTops.Clear();
-		for (int i = 0; i < shown.Count(); i++) shownRowTops.Add(i * SettingRowH);
-		auto content = Rect(0, 0, pw - 18, Mathf::Max(shown.Count() * SettingRowH, 1.0f));
+		float contentH = 0;
+		for (const auto& s : shown)
+		{
+			shownRowTops.Add(contentH);
+			contentH += RowHeight(s, pw - 18);
+		}
+		auto content = Rect(0, 0, pw - 18, Mathf::Max(contentH, 1.0f));
 		shownSettings = shown;
 		displayRowShown = false;
 		settingsViewH = view.height;
@@ -188,8 +193,9 @@ namespace SpaceGod::UI
 		for (int i = 0; i < shown.Count(); i++)
 		{
 			float y = shownRowTops[i];
-			if (i == settingsPick) GUI::DrawTexture(Rect(0, y, content.width, SettingRowH - 2), rowSelectedTexture);
-			DrawSetting(shown[i], Rect(0, y, content.width, SettingRowH), searching);
+			const float rowH = RowHeight(shown[i], content.width);
+			if (i == settingsPick) GUI::DrawTexture(Rect(0, y, content.width, rowH - 2), rowSelectedTexture);
+			DrawSetting(shown[i], Rect(0, y, content.width, rowH), searching);
 			const char* mark = !shown[i]->IsDefault() ? "changed" : registry->IsLockedIn(shown[i]->Key) ? "locked in" : nullptr;
 			if (mark != nullptr) GUI::Label(Rect(textW - markW, y + 4, markW, 20), mark, small);
 			if (registry->IsLockedIn(shown[i]->Key) && GUI::Button(Rect(textW - markW - 76, y + 2, 70, 24), "Unlock", button)) // US-T518

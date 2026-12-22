@@ -1,4 +1,6 @@
 #include "UI/PauseMenu.h"
+
+#include "UI/Language.h"
 #include "UI/UiMotion.h" // US-T255
 
 #include "ActiveProfile.h"
@@ -362,7 +364,7 @@ namespace SpaceGod::UI
 			cs::Cat("Changes take effect at once and are kept in profile ", ActiveProfile::Current()->Name, "  ·  Esc to go back"), small);
 
 		// Search, across every group.
-		GUI::Label(Rect(r.xMax() - 320, r.y + 16, 60, 24), "Search", text);
+		GUI::Label(Rect(r.xMax() - 340, r.y + 16, 80, 24), "Search", text);
 		GUI::SetNextControlName("SettingsSearch"); // US-T322: the keys leave it alone while it is typed in
 		cs::String typed = GUI::TextField(Rect(r.xMax() - 260, r.y + 14, 240, 26), search, 48, field);
 		if (typed != search)
@@ -470,7 +472,7 @@ namespace SpaceGod::UI
 					}
 				}
 				shownRowTops.Add(contentH);
-				contentH += SettingRowH;
+				contentH += RowHeight(shown[i], pw - 18);
 			}
 		}
 		if (!scrollToGroup.empty())
@@ -507,9 +509,10 @@ namespace SpaceGod::UI
 		{
 			y = shownRowTops[i];
 			bool isBinding = cs::As<Input::KeyBindingSetting>(shown[i]) != nullptr;
-			if (i == settingsPick) GUI::DrawTexture(Rect(0, y, content.width, SettingRowH - 2), rowSelectedTexture); // US-T322
-			if (isBinding) DrawKeyBinding(shown[i], Rect(0, y, content.width, SettingRowH), searching, i == settingsPick); // US-T437
-			else DrawSetting(shown[i], Rect(0, y, content.width, SettingRowH), searching);
+			const float rowH = RowHeight(shown[i], content.width);
+			if (i == settingsPick) GUI::DrawTexture(Rect(0, y, content.width, rowH - 2), rowSelectedTexture); // US-T322
+			if (isBinding) DrawKeyBinding(shown[i], Rect(0, y, content.width, rowH), searching, i == settingsPick); // US-T437
+			else DrawSetting(shown[i], Rect(0, y, content.width, rowH), searching);
 		}
 		if (rows == 0)
 			GUI::Label(Rect(4, 4, content.width - 8, 40), searching ? "No setting matches that." : "No system has declared a setting yet.", small);
@@ -685,7 +688,11 @@ namespace SpaceGod::UI
 			// The list follows the pick (the Display row, when a search found it, sits above the settings).
 			float rowTop = RowTop(settingsPick); // US-T437: the bindings page's rows sit under their groups' heads
 			if (rowTop < settingsScroll.y) settingsScroll.y = rowTop;
-			else if (rowTop + SettingRowH > settingsScroll.y + settingsViewH) settingsScroll.y = rowTop + SettingRowH - settingsViewH;
+			else
+			{
+				const float rowEnd = rowTop + RowHeight(shownSettings[settingsPick], settingsRowW);
+				if (rowEnd > settingsScroll.y + settingsViewH) settingsScroll.y = rowEnd - settingsViewH;
+			}
 			return;
 		}
 		if (settingsPick < 0 || settingsPick >= count) return;
@@ -781,7 +788,7 @@ namespace SpaceGod::UI
 		float textW = r.width - controlW - resetW - 24;
 		GUI::Label(Rect(r.x + 4, r.y + 4, textW, 20), showGroup ? cs::Cat(GroupTitle(setting->Group), "  ·  ", setting->Label) : setting->Label, label);
 		bool refused = !textRefused.empty() && textRefusedKey == setting->Key; // US-T571
-		GUI::Label(Rect(r.x + 4, r.y + 24, textW, SettingRowH - 26), refused ? textRefused : setting->Description, small);
+		GUI::Label(Rect(r.x + 4, r.y + 24, textW, r.height - 26), refused ? textRefused : setting->Description, small);
 
 		float cx = r.x + textW + 12, cy = r.y + 10;
 		if (auto toggle = cs::As<ToggleSetting>(setting))
@@ -858,7 +865,7 @@ namespace SpaceGod::UI
 				clash = cs::Cat(clash, clash.empty() ? "" : ", ", c.Display(), " is also ", KeyBindings::Name(other));
 		cs::String name = showGroup ? cs::Cat(setting->Group, "  ·  ", setting->Label) : KeyBindings::ShortName(action);
 		GUI::Label(Rect(r.x + 4, r.y + 4, textW, 20), name, label);
-		GUI::Label(Rect(r.x + 4, r.y + 24, textW, SettingRowH - 26), clash.empty() ? setting->Description : cs::Cat("CLASH: ", clash), small);
+		GUI::Label(Rect(r.x + 4, r.y + 24, textW, r.height - 26), clash.empty() ? setting->Description : cs::Cat("CLASH: ", clash), small);
 
 		float cx = r.x + textW + 12;
 		for (int i = 0; i < KeyBindingSetting::Slots; i++)
@@ -947,6 +954,25 @@ namespace SpaceGod::UI
 			if (!busy) captureSwallow = false;
 		}
 		UnityCompat::GuiPadNav::Hold = IsOpen && (captureAction >= 0 || captureSwallow);
+	}
+
+	float PauseMenu::RowHeight(const cs::Ref<GameSetting>& setting, float width)
+	{
+		// DrawSetting's and DrawKeyBinding's text column. Measured again only when the width, the text or its size changes.
+		settingsRowW = width;
+		const bool binding = cs::As<Input::KeyBindingSetting>(setting) != nullptr;
+		if (binding || !small) return SettingRowH;
+		const cs::String& said = Language::Of(setting->Description);
+		RowMeasure& m = rowHeights[setting->Key];
+		const float line = small->lineHeight();
+		if (m.Width != width || m.Line != line || m.Text != said.size())
+		{
+			m.Width = width;
+			m.Line = line;
+			m.Text = said.size();
+			m.Height = Mathf::Max(SettingRowH, 24 + small->CalcHeight(GUIContent(setting->Description), width - 250 - 60 - 24) + 8);
+		}
+		return m.Height;
 	}
 
 	float PauseMenu::RowTop(int i) const
