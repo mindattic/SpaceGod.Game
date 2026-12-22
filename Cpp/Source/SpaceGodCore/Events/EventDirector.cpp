@@ -565,7 +565,9 @@ namespace SpaceGod::Core
 					{
 						// US-T1257: never the rescuer's own way home, half its tanks.
 						double spare = cs::Math::Max(0.0, player->Propellant() - player->PropellantCapacity() * RescuerKeeps);
-						double moved = Propulsion::Transfer(player, s, cs::Math::Min(spare, s->PropellantCapacity() * DryTanksTransfer));
+						// US-T1262: a rescue is a twentieth of their tanks, or for a small hull a quarter of its own, not a drop.
+						double least = cs::Math::Min(s->PropellantCapacity() * 0.05, player->PropellantCapacity() * 0.25);
+						double moved = spare >= least ? Propulsion::Transfer(player, s, cs::Math::Min(spare, s->PropellantCapacity() * DryTanksTransfer)) : 0;
 						if (moved > 0)
 						{
 							// Enough to get going on: it does not wait for the tanker.

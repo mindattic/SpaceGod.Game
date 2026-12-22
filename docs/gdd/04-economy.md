@@ -238,7 +238,7 @@ cannot cover is owed: the purse goes below zero and the ship goes on.
 - Prize money (US-T1254): when the side the player fights on captures a ship, that side pays them `economy.prizeShare` (5%)
   of the hull's worth as it stands and of its cargo. The rest is the captor's. A staged fight pays nothing.
 - A warehouse, plant, share or claim is sold on the fleet board (US-T1254) for `economy.propertyResale` (60%) of what it
-  cost, a share by its worth today. A warehouse's goods go to the port's market with it;
+  cost, a share by its worth today. A warehouse's goods go to the port's market with it (goods the port won't buy are moved out first);
   goods the port has no use for are given up. Its plants are sold first.
 - A player who takes a first helm with no money and no ships gets `economy.openingPurse` (250,000 cr), once.
 - Every reward goes into the purse the port takes payment from (`World::PayPlayer`, US-T1192): pirate kill pay, survey,

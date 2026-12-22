@@ -749,7 +749,7 @@ namespace SpaceGod::Core
 		}
 		else
 		{
-			double worth = Core::Economy::HullPrice(ship->Spec->Class) * hull;
+			double hullWorth = Core::Economy::HullPrice(ship->Spec->Class) * hull, worth = 0;
 			if (ship->HasCargo)
 			{
 				worth += ship->CargoTonnes * GoodInfo::Of(ship->CargoGood)->BasePrice * 0.8;
@@ -759,8 +759,10 @@ namespace SpaceGod::Core
 				ship->CargoDestination = nullptr;
 				ship->Cargo = cs::String();
 			}
-			how = Steal(ship, captor, b, jd) ? cs::String("taken as a prize") : cs::String("scuttled");
-			PayPrizeMoney(ship, captor, b, worth); // US-T1254
+			bool taken = Steal(ship, captor, b, jd);
+			if (taken) worth += hullWorth; // US-T1262: a scuttled hull is worth nothing to anybody
+			how = taken ? cs::String("taken as a prize") : cs::String("scuttled");
+			if (worth > 0) PayPrizeMoney(ship, captor, b, worth); // US-T1254
 		}
 		world->Log(jd, cs::Cat("The ", ship->Name, " is ", how, " by the ", captor->Name) + (prisoners >= 1 ? cs::Cat(", ", cs::Fmt(prisoners, "0"), " of its crew taken prisoner") : cs::String("")), WorldEventKind::Capture, Shown(b));
 	}

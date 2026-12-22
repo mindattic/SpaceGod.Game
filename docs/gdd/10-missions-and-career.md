@@ -135,7 +135,7 @@ treasury, capped by it.
 |---|---|---|---|---|
 | Distress, under attack | 100,000 + 2% of cargo value | 6 | when the battle ends; 0.25 d | 1 |
 | Distress, adrift | 60,000 | 3 | on arrival; 1 d | 1 |
-| Distress, dry tanks | 50,000 | 3 | pumps 30% of the target's capacity, keeping half your own tanks | 1 |
+| Distress, dry tanks | 50,000 | 3 | pumps 30% of the target's capacity, keeping half your own tanks; at least 5%, or a quarter of your own if less | 1 |
 | Distress, lure (bait) | reads as adrift; sprung, an ambush of 300,000 | 8 | 0.5 d | - |
 | Derelict | 180,000 military, 60,000 civil, + 15,000 per survivor | +4 per survivor | working the hulk; min(5 d, derelict life + 25) | 1000 |
 | Wreck | 25,000 | - | 6 d | 1000 |
