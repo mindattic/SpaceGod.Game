@@ -300,9 +300,14 @@ Enter takes a picture into `Saved/Photos`, without the strip of keys; O opens th
 A to take, X blur, Y the strip, B back. Esc or the key again puts the camera back and time runs on. It is refused in co-op
 (time is everyone's) and between the stars.
 
-## 11.9 Not present
+## 11.9 Loading and languages
 
-No loading screen.
+### Loading screen (US-T993)
+
+The game's picture stands on screen while the program starts (`Content/Splash/Splash.bmp`, made by `tools/make_splash.py`).
+While a scene is made (start-up, New Game, Load, back to the menu) the loading screen shows the name, a moving mark and
+"Loading", drawn off the game thread (`UI/LoadingScreen.cpp`). Travel within a game never shows it, nor does a scripted run.
+The game opens on its menu.
 
 ### Other languages (US-T1248)
 
@@ -318,6 +323,4 @@ A setting's row in Options is as tall as its description needs (US-T1252).
 
 ## Gaps
 
-| Gap | What it should do | Where | Size |
-|---|---|---|---|
-| Loading screen and title screen | A screen over start-up, New Game, load and shader warm-up, so no hitch or black frame shows (US-T993) | `Game/`, `Config/DefaultEngine.ini` | M |
+None.

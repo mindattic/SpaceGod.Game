@@ -183,8 +183,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1248 | Other languages (built) | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |
 | US-T1249 | Hangar doors and spinal guns from the kit (built) | [13](gdd/13-art-and-effects.md) | S | Both use kit parts when the pack is present |
 
-Also open, from before this document: loading screen, shader cache and a clean first start (US-T993), and the frame rate
-of the five-carrier fight (US-T896).
+Also open, from before this document: the frame rate of the five-carrier fight (US-T896).
 
 ## Questions only the owner can settle
 
