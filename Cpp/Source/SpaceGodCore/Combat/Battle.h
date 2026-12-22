@@ -17,6 +17,7 @@ namespace SpaceGod::Core
 	class Ship;
 	class Settlement;
 	class JumpGate;
+	class OrbitalStructure; // US-T1228
 	class ShipCombat;
 	class Subsystem;
 	class SubsystemDef;
@@ -92,6 +93,9 @@ namespace SpaceGod::Core
 
 		/// <summary>The gate a fort unit guards (U.SPC-T92); its <see cref="Kind"/> is <see cref="UnitKind.Platform"/>, with no settlement.</summary>
 		cs::Ref<JumpGate> Fort;
+
+		/// <summary>The yard, factory, habitat or depot it is (US-T1228); its <see cref="Kind"/> is <see cref="UnitKind.Platform"/>.</summary>
+		cs::Ref<OrbitalStructure> Structure;
 		cs::Ref<ShipCombat> Combat;
 		double LengthKm = 0;
 
@@ -879,6 +883,9 @@ namespace SpaceGod::Core
 
 		/// <summary>A gate fort joins the fight for its gate's owner (U.SPC-T92).</summary>
 		cs::Ref<BattleUnit> AddFort(const cs::Ref<JumpGate>& gate, const cs::Ref<ShipCombat>& fort, int side, DVec3 pos);
+
+		/// <summary>A port's station stands in the fight, armed (US-T1228).</summary>
+		cs::Ref<BattleUnit> AddStation(const cs::Ref<OrbitalStructure>& station, int side, DVec3 pos, DVec3 forward);
 
 		cs::Ref<BattleUnit> NewUnit(UnitKind kind, int side, const cs::Ref<Faction>& faction, const cs::Ref<ShipCombat>& combat, double lengthKm, DVec3 pos, DVec3 forward);
 

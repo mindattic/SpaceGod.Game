@@ -10,6 +10,7 @@ namespace SpaceGod::Core
 	class World;
 	class Ship;
 	class Faction;
+	class OrbitalStructure; // US-T1228
 	class Settlement;
 	class Battle;
 	class BattleUnit;
@@ -517,6 +518,13 @@ namespace SpaceGod::Core
 		cs::Ref<Battle> TryStartPlayerAttack(const cs::Ref<Ship>& ship, const cs::Ref<Ship>& target, int body, DVec3 offsetFromBodyKm, DVec3 forward, double jd);
 
 		/// <summary>
+		/// The player opens fire on an enemy's yard, factory, habitat or depot (US-T1228): a fight starts at the station, the
+		/// player on one side, and on the other the station, its owner's others in reach, its platforms and its warships here.
+		/// Null if stations do not fight here, it is no enemy's, it is out of reach, or a fight is on here already.
+		/// </summary>
+		cs::Ref<Battle> TryStartStationAttack(const cs::Ref<Ship>& ship, const cs::Ref<OrbitalStructure>& station, int body, DVec3 offsetFromBodyKm, DVec3 forward, double jd);
+
+		/// <summary>
 		/// A raider band that has closed on its mark falls on it (US-T140, <see cref="SquadOrders"/>): a fight where the mark
 		/// is, the band on side 0 (the piloted hull, a captain the SpaceGod holds, stays out of it) and the mark's group on
 		/// side 1. Null if the mark is gone or fighting, none of the band can join, or a battle is already on at that body.
@@ -684,6 +692,14 @@ namespace SpaceGod::Core
 		static DVec3 StationSpot(const cs::Ref<Battle>& b, int side);
 
 		void Join(const cs::Ref<Battle>& b, const cs::Ref<Ship>& ship, int side, bool late);
+
+		/// <summary>US-T1228: the first station at <paramref name="body"/> an aggressor would go for, or null.</summary>
+		cs::Ref<OrbitalStructure> StationMark(int body, const cs::Ref<Faction>& aggressor);
+
+		/// <summary>US-T1228: the stations over the battle's world that it reaches stand in it, each on the side
+		/// <paramref name="sideOf"/> gives its owner (below 0: out of it). <paramref name="mark"/>, the one the fight is
+		/// for, always does.</summary>
+		void JoinStations(const cs::Ref<Battle>& b, const cs::Ref<OrbitalStructure>& mark, double jd, const cs::Func<int, cs::Ref<Faction>>& sideOf);
 
 		void OnUnitDestroyed(const cs::Ref<Battle>& b, const cs::Ref<BattleUnit>& u);
 
@@ -994,10 +1010,10 @@ namespace SpaceGod::Core
 
 		bool EnemiesAt(int body, const cs::Ref<Faction>& f);
 
-	private:
 		/// <summary>Warships of a navy at war with <paramref name="f"/> (not raiders) parked at <paramref name="body"/>.</summary>
 		bool EnemyNavyAt(int body, const cs::Ref<Faction>& f);
 
+	private:
 		bool PiratesAt(int body);
 
 		/// <summary>

@@ -59,7 +59,11 @@ namespace SpaceGod::Core
 
 	double Settlement::Target(Good g) const { return Flow(g) * CoverDays; }
 
-	double Settlement::Capacity(Good g) const { return cs::Math::Max(Flow(g) * StorageDays, 1.0); }
+	double Settlement::Capacity(Good g) const
+	{
+		double full = cs::Math::Max(Flow(g) * StorageDays, 1.0);
+		return g == Good::HeliumThree || g == Good::Hydrocarbons ? full * DepotShare : full; // US-T1228
+	}
 
 	double Settlement::PriceAt(Good g, double stock) const
 	{

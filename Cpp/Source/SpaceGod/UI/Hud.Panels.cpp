@@ -25,6 +25,7 @@
 #include "SimClock.h"
 #include "World.h"
 #include "Combat/Battle.h"
+#include "Combat/StationDefence.h" // US-T1228
 #include "Combat/Boarding.h"
 #include "Combat/CarrierWings.h"
 #include "Combat/CombatSpecs.h"
@@ -1454,6 +1455,7 @@ namespace SpaceGod::UI
 			lines.Add(SelectionLine{ "Speed", cs::Cat(cs::Fmt(s->Orbit->SpeedKmS(), "0.00"), " km/s") });
 		}
 		lines.Add(SelectionLine{ "Size", Km(s->LengthKm) });
+		if (auto state = StationDefence::State(s); !state.empty()) lines.Add(SelectionLine{ "State", state }); // US-T1228
 		if (s->Kind == StructureKind::Shipyard && s->Settlement != nullptr)
 		{
 			auto slip = s->Settlement->OnSlip;

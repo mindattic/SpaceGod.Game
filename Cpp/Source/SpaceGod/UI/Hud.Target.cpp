@@ -14,6 +14,7 @@
 
 #include "Camera/StarTravel.h"
 #include "Combat/Battle.h"
+#include "Combat/StationDefence.h" // US-T1228
 #include "Combat/BroadcastArrays.h"
 #include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
@@ -129,6 +130,7 @@ namespace SpaceGod::UI
 			if (u->Fighter != nullptr) return cs::Strings::ToLowerInvariant(cs::String(ToString(u->Fighter->Role)));
 			if (u->Fort != nullptr) return "gate fort";
 			if (u->Platform != nullptr) return "defence platform";
+			if (u->Structure != nullptr) return StationDefence::Word(u->Structure);
 			return cs::Strings::ToLowerInvariant(cs::String(ToString(u->Kind)));
 		}
 

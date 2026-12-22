@@ -200,6 +200,7 @@ namespace SpaceGod
 	cs::Ref<Transform> UnitySpaceApp::UnitTransform(const cs::Ref<BattleUnit>& u)
 	{
 		if (u->Ship != nullptr) return u->Ship->Id < shipViews.Count() && shipViews[u->Ship->Id] != nullptr ? shipViews[u->Ship->Id]->Root->transform : nullptr;
+		if (u->Structure != nullptr) return Structures != nullptr ? Structures->TransformOf(u->Structure) : nullptr; // US-T1228
 		cs::Ref<GameObject> go;
 		if (u->Kind == UnitKind::Platform && platformViews.TryGetValue(u->Combat, go)) return go->transform;
 		return nullptr;

@@ -22,6 +22,7 @@ namespace SpaceGod::Core
 	class Satellite;
 	class Settlement;
 	class Ship;
+	class ShipCombat;
 
 	enum class StructureKind : int
 	{
@@ -78,6 +79,27 @@ namespace SpaceGod::Core
 		/// and stations with it); its own for a structure with no settlement, such as a real spacecraft.</summary>
 		cs::Ref<Faction> Owner() const;
 		void SetOwner(const cs::Ref<Faction>& value) { owner = value; }
+
+		// ---------------------------------------------------------------- at war (US-T1228, StationDefence)
+
+		/// <summary>Its hull, shields and guns, from its first fight until it is whole again; null before and after.</summary>
+		cs::Ref<ShipCombat> Combat;
+
+		/// <summary>Destroyed: a wreck in its orbit, and how far it is rebuilt, 0..1.</summary>
+		bool Wrecked = false;
+		double Rebuilt = 0;
+
+		/// <summary>The enemy whose marines hold it (its <see cref="Owner"/> while they do), and the days they have had no
+		/// warship over it.</summary>
+		cs::Ref<Faction> Holder;
+		double Unguarded = 0;
+
+		/// <summary>In a fight it holds where the fight is, this far from its body's centre (km), not its orbit.</summary>
+		bool Fighting = false;
+		DVec3 FightKm;
+
+		/// <summary>From its body's centre now, km: its orbit, or its fight. Not for one at a Lagrange point.</summary>
+		DVec3 OffsetAt(double jd) const;
 
 		/// <summary>Real size (km), for drawing at the ship scale.</summary>
 		double LengthKm = 0;

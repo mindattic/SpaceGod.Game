@@ -16,6 +16,9 @@
 #include "Combat/Choreography.h"
 #include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
+#include "Combat/StationDefence.h" // US-T1228
+#include "Infrastructure/Berths.h"
+#include "Infrastructure/Infrastructure.h"
 #include "Combat/CombatTuning.h"
 #include "Combat/Crews.h"
 #include "Combat/Dogfighting.h"
@@ -202,7 +205,7 @@ namespace SpaceGod::Core
 
 	cs::String BattleUnit::Name() const
 	{
-		return Ship != nullptr ? Ship->Name : Platform != nullptr ? cs::Cat(Platform->Name, " defence platform") : Fort != nullptr ? cs::Cat(Fort->Name, " fort") : CraftHull != nullptr ? CraftHull->Name : cs::String("Fighter");
+		return Ship != nullptr ? Ship->Name : Platform != nullptr ? cs::Cat(Platform->Name, " defence platform") : Fort != nullptr ? cs::Cat(Fort->Name, " fort") : Structure != nullptr ? Structure->Name : CraftHull != nullptr ? CraftHull->Name : cs::String("Fighter");
 	}
 
 	void BattleUnit::Basis(DVec3& right, DVec3& up) const
@@ -312,6 +315,15 @@ namespace SpaceGod::Core
 	{
 		auto u = NewUnit(UnitKind::Platform, side, gate->Owner, fort, CombatSpec::PlatformLengthKm, pos, DVec3::UnitX);
 		u->Fort = gate;
+		return u;
+	}
+
+	cs::Ref<BattleUnit> Battle::AddStation(const cs::Ref<OrbitalStructure>& station, int side, DVec3 pos, DVec3 forward)
+	{
+		auto u = NewUnit(UnitKind::Platform, side, station->Owner(), StationDefence::Arm(station), Berths::SolidKm(*station), pos, forward); // its core, inside its piers
+		u->Structure = station;
+		station->Fighting = true;
+		station->FightKm = Anchor + pos;
 		return u;
 	}
 
@@ -659,6 +671,8 @@ namespace SpaceGod::Core
 			// Raiders rob a merchant or civilian hull, they don't destroy it (U.SPC-T374): once it lies dead in space
 			// they hold their fire, and demand its cargo instead (see MaybeDemandCargo).
 			if (o->Combat->Disabled() && Spares(u, o)) continue;
+			// A station shot out of the fight is taken, not broken up, while anyone here can board it (US-T1228).
+			if (o->Structure != nullptr && o->Combat->Disabled() && MayBoard(u, o) && SideCanBoard(u->Side)) continue;
 			double score = (o->Pos - u->Pos).Length();
 			// A disabled hull is a prize, not a threat: shoot it only if nothing else is left.
 			if (o->Combat->Disabled()) score += 40;
@@ -3325,12 +3339,12 @@ namespace SpaceGod::Core
 		double bestD = cs::Double::MaxValue;
 		for (const auto& o : Units)
 		{
-			if (!Hostile(u, o) || o->Captured || o->Kind != UnitKind::Ship) continue;
+			if (!Hostile(u, o) || o->Captured || (o->Kind != UnitKind::Ship && o->Structure == nullptr)) continue;
 			if (!o->Combat->Interior->Admits(u->Faction, u->Side)) continue;
 			if (!MayBoard(u, o) || (o->Surrendering && !o->SurrenderOpenToBoarding)) continue;
 			// A merchant's hold is asked for, not fought through its corridors for (U.SPC-T374): raiders board a hull
 			// with cargo aboard only once it has turned their demand down.
-			if (Spares(u, o) && o->Ship->HasCargo && !o->SurrenderOpenToBoarding) continue;
+			if (o->Ship != nullptr && Spares(u, o) && o->Ship->HasCargo && !o->SurrenderOpenToBoarding) continue;
 			bool open = o->Combat->Disabled() || o->SurrenderOpenToBoarding || o->Stunned > 10;
 			if (!open) continue;
 			if (ThreatNear(u, o->Pos, 6)) continue;

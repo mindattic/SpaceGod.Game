@@ -324,8 +324,24 @@ Balance rules:
 
 Status: built, apart from the items below.
 
+**A port's stations fight and fall (US-T1228).** Shipyards, factories, habitats and depots stand in any fight that reaches
+them, with a hull, shields, point defence, a few laser turrets and a garrison. A navy at an enemy's world with nothing else
+to fight falls on its stations, and the fight is held at the station. At a helm, select an enemy's station and pull the
+trigger within reach.
+
+- Hurt, a station works less. Below 12% hull it stops.
+- Stopped, it can be boarded. The captor holds it: it flies the captor's livery and pays the captor, not its port. It goes
+  home when it is retaken, when peace is made, or after a while with no warship of the captor's over it. Pirates strip it
+  and leave it dead.
+- Destroyed, it is a dark wreck in its orbit until its port has paid to rebuild it.
+- A port loses its yard's hulls, a share of its factory's industry, a share of all industry with a habitat, and part of its
+  propellant storage with a depot. Ships cannot berth at a wreck or a held station.
+
+It is on by default (Settings > Simulation, "Stations fight and fall"), with the shares, prices and days beside it. Only the
+game turns it on: the balance bench runs without it. Gateways, relays, real spacecraft and stations at Lagrange points stay
+out of fights, and a station's own guns cannot be taken over by hand as a defence platform's can.
+
 ## Gaps
 
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
-| Stations as targets | Shipyards, factories, habitats and depots appear in a nearby battle with hull and mounts, can be disabled, destroyed or boarded, and lose output when damaged | `Battle` (`UnitKind::Platform` path), `War.cpp` battle start, `Settlement`, economy | L |

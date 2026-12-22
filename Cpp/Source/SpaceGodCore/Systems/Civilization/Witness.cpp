@@ -12,6 +12,7 @@
 #include "Systems/Civilization/Witness.h"
 
 #include "Combat/Battle.h"
+#include "Infrastructure/Infrastructure.h"
 #include "Combat/Diplomacy.h"
 #include "Combat/War.h"
 #include "Economy/Economy.h"
@@ -150,6 +151,7 @@ namespace SpaceGod::Core
 					if (u->Dead || u->Captured) lost[side]++;
 					if (u->Platform != nullptr) { works = true; port = u->Platform; }
 					if (u->Fort != nullptr) works = true;
+					if (u->Structure != nullptr) { works = true; port = u->Structure->Settlement; } // US-T1228
 					if (u->PlayerFlown) hand = true;
 				}
 				if (hand && !flown.Contains(sys)) flown.Add(sys);

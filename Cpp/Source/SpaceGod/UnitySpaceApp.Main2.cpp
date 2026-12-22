@@ -409,6 +409,13 @@ namespace SpaceGod
 					return;
 				}
 			}
+			// US-T1228: with an enemy's station selected, the trigger opens fire on it.
+			if (locked == nullptr && Selected.IsStructure() && Input.Fire && !pilotCruise().Active() && !ClickPanelOpen()
+				&& World()->War->TryStartStationAttack(ship, Selected.Structure, pilotFrameBody, pilotOffsetKm(), pilotForward(), Clock->Jd) != nullptr)
+			{
+				ShowToast(cs::Cat("Weapons free on ", Selected.Structure->Name));
+				return;
+			}
 			pilotBattleCheckTimer -= dt;
 			if (pilotBattleCheckTimer > 0) return;
 			pilotBattleCheckTimer = PilotBattleCheckIntervalS;
@@ -2088,7 +2095,7 @@ namespace SpaceGod
 		{
 			for (const auto& u : b->Units)
 			{
-				if (u->Kind != Core::UnitKind::Platform || !u->Present()) continue;
+				if (u->Kind != Core::UnitKind::Platform || !u->Present() || u->Structure != nullptr) continue; // US-T1228: a station draws itself
 				live.Add(u->Combat);
 				cs::Ref<GameObject> go;
 				if (!platformViews.TryGetValue(u->Combat, go))

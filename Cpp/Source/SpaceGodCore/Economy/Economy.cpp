@@ -172,7 +172,7 @@ namespace SpaceGod::Core
 			// past its crew: an understaffed facility makes less, and below a minimum crew nothing.
 			bool lifeSupport = f->LifeSupport();
 			// A shock to the facility itself (an accident, a blight) and a strike (which life support works through).
-			double run = (lifeSupport ? 1 : disruption * s->IndustryFactor) * f->Impairment * People::CrewFactor(f->Staffing), efficiency = 1;
+			double run = (lifeSupport ? 1 : disruption * s->IndustryFactor) * f->Impairment * f->OrbitShare * People::CrewFactor(f->Staffing), efficiency = 1;
 			const auto& inputs = f->Recipe->Inputs;
 			for (int k = 0; k < inputs.Count(); k++)
 			{

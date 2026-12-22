@@ -30,6 +30,7 @@
 #include "SimClock.h"
 #include "World.h"
 #include "Combat/Arsenal.h"
+#include "Combat/StationDefence.h" // US-T1228
 #include "Combat/ArmourAngling.h" // US-T382
 #include "Combat/Battle.h"
 #include "Combat/Broadsides.h"
@@ -1096,7 +1097,8 @@ namespace SpaceGod::UI
 			if (px < 6 && t != app->Selected && t != app->Hovered) continue;
 			if (app->Occluded(kv.second)) continue;
 			auto c = kv.first->Owner() != nullptr ? Color(kv.first->Owner()->Color.R, kv.first->Owner()->Color.G, kv.first->Owner()->Color.B) : Color(0.85f, 0.88f, 0.92f);
-			DrawLabel(kv.first->Name, p + Vector2(Mathf::Max(px * 0.5f, 6.0f) + 4, -8), c, true);
+			auto state = StationDefence::State(kv.first); // US-T1228
+			DrawLabel(state.empty() ? kv.first->Name : cs::Cat(kv.first->Name, "  · ", state), p + Vector2(Mathf::Max(px * 0.5f, 6.0f) + 4, -8), c, true);
 		}
 		for (auto kv : views->RingScenes)
 		{

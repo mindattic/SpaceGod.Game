@@ -236,7 +236,7 @@ namespace SpaceGod::Core
 
 	SG_SERIALIZE(Facility, "Unity.SpaceGod.Core.Facility",
 		SG_F(BaseLevel), SG_F(Extracted), SG_F(Impairment), SG_F(Level), SG_F(Recipe), SG_F(Reserve), SG_F(Staffing),
-		SG_F(Utilisation))
+		SG_F(Utilisation), SG_OPT(OrbitShare)) // US-T1228, absent from older saves
 
 	SG_SERIALIZE(ForeignSite, "Unity.SpaceGod.Core.ForeignSite",
 		SG_F(Days), SG_F(Economy), SG_F(Into), SG_F(Site), SG_F(Where), SG_OPT(ByDrive))
@@ -325,7 +325,7 @@ namespace SpaceGod::Core
 		SG_F(Ration), SG_F(RebuildJd), SG_F(RuinedJd), SG_ARRAY(Satisfaction), SG_F(Site), SG_F(Staffing),
 		SG_F(Stage), SG_ARRAY(Stock), SG_F(Strays), SG_ARRAY(Supply), SG_F(TradeVolumeCredits), SG_F(Unrest),
 		SG_F(WageBill), SG_F(WageIndex), SG_F(WageTax), SG_F(Wellbeing),
-		SG_ARRAY(PriceLog).Optional(), SG_OPT(PriceLogDay), SG_OPT(PriceLogDays)) // US-T263: the board's price history, absent from older saves
+		SG_ARRAY(PriceLog).Optional(), SG_OPT(PriceLogDay), SG_OPT(PriceLogDays), SG_OPT(DepotShare) /* US-T1228 */) // US-T263: the board's price history, absent from older saves
 
 	SG_SERIALIZE(Smuggling, "Unity.SpaceGod.Core.Smuggling",
 		SG_F(desk), SG_F(rng))

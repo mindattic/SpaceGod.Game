@@ -103,7 +103,7 @@ namespace SpaceGod::Core
 				}
 			if (w->Infrastructure != nullptr)
 				for (const auto& st : w->Infrastructure->Structures)
-					if (st != nullptr && st->Owner() == f) r.StructuresW += KardashevWattsOf(st->Kind);
+					if (st != nullptr && !st->Wrecked && st->Owner() == f) r.StructuresW += KardashevWattsOf(st->Kind);
 		}
 		r.Index = IndexOf(r.Watts());
 		return r;

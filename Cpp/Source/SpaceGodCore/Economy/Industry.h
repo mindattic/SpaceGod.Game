@@ -78,6 +78,9 @@ namespace SpaceGod::Core
 		/// <summary>Share of capacity a shock leaves working (an accident in a mine, a blight in the farms); 1 normally.</summary>
 		double Impairment = 1;
 
+		/// <summary>US-T1228: share of capacity left by the state of the port's stations (<see cref="StationDefence"/>); 1 with them whole.</summary>
+		double OrbitShare = 1;
+
 		/// <summary>For a mine: tonnes taken from the current seam, and what it held (0 until <see cref="MarketShocks"/> surveys it).</summary>
 		double Extracted = 0, Reserve = 0;
 

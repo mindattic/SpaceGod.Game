@@ -70,6 +70,7 @@
 #include "Systems/Galaxy.h"
 #include "Systems/GalaxyStreaming.h"
 #include "Combat/Exclusion.h"
+#include "Combat/StationDefence.h" // US-T1228
 #include "Economy/Terraforming.h"
 #include "Systems/GateTransit.h"
 #include "Systems/InterstellarTraffic.h"
@@ -172,6 +173,8 @@ namespace SpaceGod::Core
 		StarDiscovery::Range(); found++;
 		Statecraft::AiDiplomacy(); Statecraft::OpinionPace(); Statecraft::TradePactIncome(); Statecraft::VassalLevy(); found++;
 		StrategicCommand::ResearchPace(); StrategicCommand::NavyTiers(); StrategicCommand::AiPlans(); InterstellarWars::MostWars(); InterstellarColonisation::BeyondGates(); InterstellarColonisation::DriveReach(); InterstellarColonisation::MostBeyond(); Populace::WarMoods(); Populace::HawkPull(); Populace::FaithCounts(); Populace::FaithXp(); Populace::DoubtGuard();
+		StationDefence::Enabled(); StationDefence::FactoryShare(); StationDefence::HabitatShare(); StationDefence::DepotShare(); StationDefence::RepairDays();
+		StationDefence::RebuildDays(); StationDefence::Price(); StationDefence::HeldPay(); StationDefence::RetakeDays(); found++; // US-T1228
 		Exclusion::Enabled(); Exclusion::UpkeepPerDay(); Terraforming::Years(); Terraforming::AiTerraforms(); found++;
 		// ---- outside Core (C#: the other loaded assemblies that reference Core, after it)
 		auto extra = ExtraSources().ToArray();

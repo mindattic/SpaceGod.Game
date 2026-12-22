@@ -43,20 +43,23 @@ namespace SpaceGod::Core
 
 	cs::Ref<Faction> OrbitalStructure::Owner() const
 	{
+		if (Holder != nullptr) return Holder; // US-T1228: an enemy's marines have it
 		auto o = Settlement ? Settlement->Owner : nullptr;
 		return o ? o : owner;
 	}
 
+	DVec3 OrbitalStructure::OffsetAt(double jd) const { return Fighting ? FightKm : Orbit->OffsetAt(jd); }
+
 	DVec3 OrbitalStructure::HelioAt(const cs::Ref<Ephemeris>& eph, double jd) const
 	{
 		if (AtLagrange()) return ::SpaceGod::Core::Lagrange::HelioAt(eph, Body, Lagrange, jd);
-		return eph->HelioAt(Body, jd) + Orbit->OffsetAt(jd);
+		return eph->HelioAt(Body, jd) + OffsetAt(jd);
 	}
 
 	DVec3 OrbitalStructure::Helio(const cs::Ref<Ephemeris>& eph) const
 	{
 		if (AtLagrange()) return ::SpaceGod::Core::Lagrange::HelioAt(eph, Body, Lagrange, eph->Jd);
-		return eph->Helio(Body) + Orbit->OffsetAt(eph->Jd);
+		return eph->Helio(Body) + OffsetAt(eph->Jd);
 	}
 
 	double OrbitalStructure::SlipProgress() const
@@ -281,7 +284,8 @@ namespace SpaceGod::Core
 
 	// ---------------------------------------------------------------- berths (US-T435)
 
-	int OrbitalStructure::BerthCount() const { return Berths::Capacity(*this); }
+	// A wreck berths nobody, nor does a station an enemy holds (US-T1228).
+	int OrbitalStructure::BerthCount() const { return Wrecked || Holder != nullptr ? 0 : Berths::Capacity(*this); }
 
 	int OrbitalStructure::BerthsTaken() const
 	{
@@ -370,7 +374,7 @@ namespace SpaceGod::Core
 			cs::Ref<OrbitalStructure> asked;
 			if (requested.TryGetValue(s, asked))
 			{
-				if (asked != nullptr && !Gone(s)) out.push_back(asked.get());
+				if (asked != nullptr && !Gone(s) && asked->BerthCount() > 0) out.push_back(asked.get());
 				return;
 			}
 			if (!CallsWhileParked(s, piloted)) return;

@@ -119,7 +119,8 @@ namespace SpaceGod::Core
 
 	SG_SERIALIZE(OrbitalStructure, "Unity.SpaceGod.Core.OrbitalStructure",
 		SG_F(Berthed), SG_F(Body), SG_F(Holding), SG_F(Industry), SG_F(Kind), SG_F(Lagrange), SG_F(LengthKm), SG_F(Name), SG_F(Note), SG_F(Orbit),
-		SG_F(Real), SG_F(Settlement), SG_F(owner))
+		SG_F(Real), SG_F(Settlement), SG_F(owner),
+		SG_OPT(Combat), SG_OPT(FightKm), SG_OPT(Fighting), SG_OPT(Holder), SG_OPT(Rebuilt), SG_OPT(Unguarded), SG_OPT(Wrecked)) // US-T1228, absent from older saves
 
 	SG_SERIALIZE(Satellite, "Unity.SpaceGod.Core.Satellite",
 		SG_P(Body), SG_P(Constellation), SG_P(Index), SG_P(Jd), SG_P(LastThrustKmS2), SG_P(OnStation), SG_F(Command),

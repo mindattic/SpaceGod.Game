@@ -216,6 +216,7 @@ namespace SpaceGod
 		// Stations, yards and spacecraft in orbit: immovable, as far as a hull is concerned.
 		for (cs::Ref<OrbitalStructure> st : World()->Infrastructure->Structures)
 		{
+			if (battle != nullptr && st->Fighting) continue; // US-T1228: struck above, as the fight's unit
 			DVec3 pos = st->HelioAt(Ephemeris(), jd) - frameHelio;
 			double r = cs::Math::Max(0.01, st->LengthKm * 0.5);
 			if (!Near(pos, r)) continue;

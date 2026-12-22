@@ -84,6 +84,9 @@ namespace SpaceGod::Core
 		/// <summary>Build points banked by a shipyard, spent when a hull is laid down.</summary>
 		double BuildPoints = 0;
 
+		/// <summary>US-T1228: share of its propellant storage left by the state of its depots (<see cref="StationDefence"/>).</summary>
+		double DepotShare = 1;
+
 		/// <summary>The hull the yard is working toward (what it last chose to build), or null.</summary>
 		cs::Nullable<ShipClass> OnSlip;
 

@@ -161,7 +161,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 
 | Ticket | What | Chapter | Size | When it is done |
 |---|---|---|---|---|
-| US-T1228 | Stations fight and fall | [3](gdd/03-combat.md) | L | Yards, factories, habitats and depots join a battle, can be disabled or taken, and lose output when hurt |
+| US-T1228 | Stations fight and fall (built) | [3](gdd/03-combat.md) | L | Yards, factories, habitats and depots join a battle, can be disabled or taken, and lose output when hurt |
 | US-T1229 | Fly a ship into its berth | [2](gdd/02-pilot-mode.md) | L | A helm hull is flown into a berth or a bay with guidance, and the port opens on arrival |
 | US-T1230 | Land on a planet | [2](gdd/02-pilot-mode.md) | L | Approach a surface port, land, trade and lift off, seen from outside |
 | US-T1231 | Kardashev tiers gate the navies (built) | [7](gdd/07-expansion-and-civilisation.md) | M | A power builds a class of warship only once its index unlocks it |

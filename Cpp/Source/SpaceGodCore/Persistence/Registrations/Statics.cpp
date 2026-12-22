@@ -16,6 +16,7 @@
 #include "Combat/Broadsides.h"
 #include "Combat/CarrierWings.h"
 #include "Combat/CombatSpecs.h"
+#include "Combat/StationDefence.h" // US-T1228
 #include "Combat/CombatState.h"
 #include "Combat/Construction.h"
 #include "Combat/Crews.h"
@@ -245,6 +246,11 @@ namespace SpaceGod::Core
 		static decltype(auto) S136() { return (WeaponSpec::Vulcan()); } // Unity.SpaceGod.Core.WeaponSpec::Vulcan
 		static decltype(auto) S137() { return (WeaponSpec::HiveMissile()); } // Unity.SpaceGod.Core.WeaponSpec::HiveMissile
 		static decltype(auto) S138() { return (WeaponSpec::Rockets()); } // Unity.SpaceGod.Core.WeaponSpec::Rockets
+		// The stations' hulls (US-T1228), saved by identity as the defence platform's is.
+		static decltype(auto) S139() { return (StationDefence::Yard()); }
+		static decltype(auto) S140() { return (StationDefence::Factory()); }
+		static decltype(auto) S141() { return (StationDefence::Habitat()); }
+		static decltype(auto) S142() { return (StationDefence::Depot()); }
 	};
 
 	SG_STATIC_OF("Unity.SpaceGod.Core.AlphaCentauri", "Orbit", Graph::Access<0>::S0())
@@ -386,4 +392,8 @@ namespace SpaceGod::Core
 	SG_STATIC_OF("Unity.SpaceGod.Core.WeaponSpec", "Vulcan", Graph::Access<0>::S136())
 	SG_STATIC_OF("Unity.SpaceGod.Core.WeaponSpec", "HiveMissile", Graph::Access<0>::S137())
 	SG_STATIC_OF("Unity.SpaceGod.Core.WeaponSpec", "Rockets", Graph::Access<0>::S138())
+	SG_STATIC_OF("SpaceGod.Core.StationDefence", "Yard", Graph::Access<0>::S139())
+	SG_STATIC_OF("SpaceGod.Core.StationDefence", "Factory", Graph::Access<0>::S140())
+	SG_STATIC_OF("SpaceGod.Core.StationDefence", "Habitat", Graph::Access<0>::S141())
+	SG_STATIC_OF("SpaceGod.Core.StationDefence", "Depot", Graph::Access<0>::S142())
 }

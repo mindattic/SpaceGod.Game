@@ -16,6 +16,8 @@
 #include "Economy/Settlement.h"
 #include "Ephemeris.h"
 #include "Infrastructure/Berths.h"
+#include "Combat/StationDefence.h"
+#include "Astro.h"
 #include "Infrastructure/Infrastructure.h"
 #include "Lagrange.h"
 #include "RenderLod.h"
@@ -195,10 +197,23 @@ namespace SpaceGod::Views
 		for (const auto& v : views)
 		{
 			auto s = v->S;
+			if (!s->AtLagrange())
+			{
+				// US-T1228: into a fight and back to its orbit it glides rather than jumps, unless it is half a world away.
+				if (v->Placed && s->Fighting != v->Fought)
+				{
+					v->ShiftKm = v->DrawnKm - s->OffsetAt(jd);
+					v->ShiftLeft = v->ShiftKm.Length() < (*app->Catalog())[s->Body]->RadiusKm ? ShiftSeconds : 0;
+				}
+				v->Fought = s->Fighting;
+				v->Placed = true;
+				v->ShiftLeft = Mathf::Max(0.0f, v->ShiftLeft - Time::unscaledDeltaTime);
+				v->DrawnKm = DrawnOffset(v, jd);
+			}
 			// A Lagrange point is mapped near the body it sits by: L1 and L2 near the smaller body,
 			// L3 to L5 on the larger one's mapping, so Jupiter's L4 stays on Jupiter's drawn orbit.
 			Scenes[s] = s->AtLagrange() ? scale->MapNear(eph, scene, Lagrange::MappedNear(app->Catalog(), s->Body, s->Lagrange), s->Helio(eph))
-				: scene[s->Body] + scale->LocalOffset((*app->Catalog())[s->Body], s->Orbit->OffsetAt(jd));
+				: scene[s->Body] + scale->LocalOffset((*app->Catalog())[s->Body], v->DrawnKm);
 			Sizes[s] = scale->ShipLength(s->LengthKm);
 		}
 		for (const auto& rv : rings)
@@ -207,6 +222,18 @@ namespace SpaceGod::Views
 			RingScenes[r] = scene[r->Body] + scale->LocalOffset((*app->Catalog())[r->Body], r->RingPoint()->OffsetAt(jd));
 			Sizes[r] = scale->ShipLength(RingDiameterKm);
 		}
+	}
+
+	DVec3 StructureViews::DrawnOffset(const cs::Ref<View>& v, double jd)
+	{
+		auto at = v->S->OffsetAt(jd);
+		return v->ShiftLeft > 0 ? at + v->ShiftKm * Astro::SmoothStep(0, 1, v->ShiftLeft / ShiftSeconds) : at;
+	}
+
+	cs::Ref<Transform> StructureViews::TransformOf(const cs::Ref<OrbitalStructure>& s) const
+	{
+		auto v = ViewOf(s);
+		return v != nullptr ? v->Root->transform : nullptr;
 	}
 
 	void StructureViews::Update(bool visible)
@@ -243,15 +270,17 @@ namespace SpaceGod::Views
 			double framedSize = 0;
 			Quaternion rotation;
 			if (Frame(v, framed, framedSize, rotation)) t->localRotation = rotation;
-			if (s->Kind == StructureKind::Habitat && !s->AtLagrange() && v->Spinner != nullptr)
+			bool broken = StationDefence::Broken(s); // US-T1228: a wreck is dark, burnt and still
+			if (s->Kind == StructureKind::Habitat && !s->AtLagrange() && v->Spinner != nullptr && !broken)
 			{
 				v->Spin = cs::Mod(v->Spin + Time::deltaTime * 12.0f, 360.0f);
 				v->Spinner->localRotation = Quaternion::Euler(0, 0, v->Spin);
 			}
 
-			block.SetFloat(EngineGlowId, 1.4f);
+			float lit = broken ? 0.0f : static_cast<float>(StationDefence::Condition(s));
+			block.SetFloat(EngineGlowId, 1.4f * lit);
 			block.SetColor(EngineColorId, Color(1.0f, 0.85f, 0.6f));
-			block.SetColor(ColorId, Color::white());
+			block.SetColor(ColorId, broken ? Color(0.22f, 0.2f, 0.19f) : Color::Lerp(Color(0.55f, 0.52f, 0.5f), Color::white(), lit));
 			block.SetFloat(HighlightId, app->Selected.Structure == s || app->Hovered.Structure == s ? 1.0f : 0.0f);
 			for (const auto& r : v->Renderers) r->SetPropertyBlock(block);
 			if (v->Slip != nullptr) UpdateSlip(v);
@@ -490,7 +519,7 @@ namespace SpaceGod::Views
 		const auto& bodies = app->BodyScenes();
 		double jd = app->Clock->Jd;
 		scene = s->AtLagrange() ? scale->MapNear(eph, bodies, Lagrange::MappedNear(app->Catalog(), s->Body, s->Lagrange), s->Helio(eph))
-			: bodies[s->Body] + scale->LocalOffset((*app->Catalog())[s->Body], s->Orbit->OffsetAt(jd));
+			: bodies[s->Body] + scale->LocalOffset((*app->Catalog())[s->Body], DrawnOffset(v, jd));
 		size = scale->ShipLength(s->LengthKm);
 		if (s->AtLagrange())
 		{

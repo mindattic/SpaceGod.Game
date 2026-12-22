@@ -44,6 +44,13 @@ namespace SpaceGod::Views
 			/// <summary>The hull's Star Sparrow kit parts (US-T110), shown stern first as the plating goes forward.</summary>
 			cs::List<cs::Ref<Renderer>> HullParts;
 			float Spin = 0;
+			/// <summary>US-T1228: where it was last drawn (km off its body) and whether in a fight, and what is left of the ease
+			/// between its orbit and the fight it holds in (km, seconds).</summary>
+			Core::DVec3 DrawnKm;
+			Core::DVec3 ShiftKm;
+			float ShiftLeft = 0;
+			bool Fought = false;
+			bool Placed = false;
 			cs::Ref<MeshFilter> Model;
 			cs::Ref<Core::Faction> Owner;
 			/// <summary>US-T143: the Space Station Creator station drawn in the procedural model's place, when the pack is there.</summary>
@@ -84,6 +91,10 @@ namespace SpaceGod::Views
 		bool Frame(const cs::Ref<View>& v, Core::DVec3& scene, double& size, Quaternion& rotation) const;
 
 		cs::Ref<View> ViewOf(const cs::Ref<Core::OrbitalStructure>& s) const;
+
+		/// <summary>US-T1228: seconds a station takes to ease between its orbit and a fight.</summary>
+		static constexpr float ShiftSeconds = 3;
+		static Core::DVec3 DrawnOffset(const cs::Ref<View>& v, double jd);
 
 		/// <summary>US-T1202: the station's model as drawn, in the root's unit frame with its wheel unturned.</summary>
 		static Bounds ModelBox(const cs::Ref<View>& v);
@@ -146,6 +157,9 @@ namespace SpaceGod::Views
 		/// <summary>US-T435: where a hull waiting <paramref name="place"/>th in line for a berth at <paramref name="s"/> holds,
 		/// off the station's end, nose towards it.</summary>
 		bool HoldPose(const cs::Ref<Core::OrbitalStructure>& s, int place, double lengthScene, Core::DVec3& scene, Quaternion& rotation) const;
+
+		/// <summary>US-T1228: what draws it, for the fight it is in; null before it is drawn.</summary>
+		cs::Ref<Transform> TransformOf(const cs::Ref<Core::OrbitalStructure>& s) const;
 
 		/// <summary>US-T435: where <paramref name="s"/> is drawn now (scene position, size in scene units, despun rotation).</summary>
 		bool FrameOf(const cs::Ref<Core::OrbitalStructure>& s, Core::DVec3& scene, double& size, Quaternion& rotation) const

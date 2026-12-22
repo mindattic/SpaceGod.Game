@@ -596,7 +596,7 @@ namespace SpaceGod::Core
 							silenced = true;
 							continue;
 						}
-						witness = v->Ship != nullptr ? cs::Cat("the ", v->Ship->Name) : v->Platform != nullptr ? v->Platform->Name : v->Fort != nullptr ? v->Fort->Name : cs::String();
+						witness = v->Ship != nullptr ? cs::Cat("the ", v->Ship->Name) : v->Platform != nullptr ? v->Platform->Name : v->Fort != nullptr ? v->Fort->Name : v->Structure != nullptr ? v->Name() : cs::String();
 						if (!witness.empty()) break;
 					}
 				if (witness.empty()) witness = FindWitness(where, jd, [&inBattle](cs::Ref<Ship> s) { return inBattle.Contains(s); });
@@ -690,7 +690,7 @@ namespace SpaceGod::Core
 		for (const auto& v : kin)
 			if (!v->Dead && !v->Captured && !BroadcastArrays::Silenced(v))
 			{
-				witness = v->Ship != nullptr ? cs::Cat("the ", v->Ship->Name) : v->Platform != nullptr ? v->Platform->Name : v->Fort != nullptr ? v->Fort->Name : cs::String();
+				witness = v->Ship != nullptr ? cs::Cat("the ", v->Ship->Name) : v->Platform != nullptr ? v->Platform->Name : v->Fort != nullptr ? v->Fort->Name : v->Structure != nullptr ? v->Name() : cs::String();
 				if (!witness.empty()) break;
 			}
 		if (witness.empty()) witness = FindWitness(where, jd, [&inBattle](cs::Ref<Ship> s) { return inBattle.Contains(s); });

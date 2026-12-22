@@ -42,6 +42,7 @@
 #include "Combat/RaidDistress.h" // US-T194
 #include "Combat/TacticalWriteBack.h" // US-T809
 #include "Embodiment/ShipHelm.h" // US-T140: ShipHelm::FrameOf, where a mark is
+#include "Combat/StationDefence.h" // US-T1228
 #include "Combat/StrandedWings.h"
 #include "Combat/Wreck.h"
 #include "Combat/CargoPods.h" // US-T95
@@ -675,7 +676,8 @@ namespace SpaceGod::Core
 		auto ship = u->Ship;
 		if (ship == nullptr || ship->Destroyed)
 		{
-			if (u->Kind == UnitKind::Platform) StrikeOff(u);
+			if (u->Structure != nullptr) StationDefence::Take(world, u->Structure, captor, jd); // US-T1228
+			else if (u->Kind == UnitKind::Platform) StrikeOff(u);
 			return;
 		}
 		// Captors with a brig lock up some of its people first, for bounty or ransom in port (U.SPC-T65).
@@ -1169,8 +1171,38 @@ namespace SpaceGod::Core
 				b->AddPlatform(st, st->Platforms[i], 1, StationSpot(b, 1) + DVec3(cs::Math::Cos(a), cs::Math::Sin(a), 0.1) * 6);
 			}
 		}
+		JoinStations(b, nullptr, jd, [&](cs::Ref<Faction> f) { return f == target->Faction ? 1 : -1; }); // US-T1228
 		Battles.Add(b);
 		world->Log(jd, cs::Cat(b->Name, ": the ", ship->Name, " opens fire on the ", target->Faction->Name, " ", cs::Strings::ToLowerInvariant(target->Spec->DisplayName), " ", target->Name), WorldEventKind::Battle, Shown(b));
+		BumpDanger(body, 1);
+		Started(b);
+		return b;
+	}
+
+	cs::Ref<Battle> War::TryStartStationAttack(const cs::Ref<Ship>& ship, const cs::Ref<OrbitalStructure>& station, int body, DVec3 offsetFromBodyKm, DVec3 forward, double jd)
+	{
+		if (!StationDefence::On(world) || !StationDefence::Fights(station) || ship == nullptr || ship->Destroyed || ship->Battle != nullptr) return nullptr;
+		auto owner = station->Owner();
+		if (station->Body != body || BattleAt(body) != nullptr || !Diplomacy()->Hostile(ship->Faction, owner)) return nullptr;
+		if ((station->OffsetAt(jd) - offsetFromBodyKm).Length() > Battle::EscapeKm() * StationDefence::ReachShare) return nullptr;
+		auto present = PresentGroups(body, cs::Nullable<DVec3>(), jd);
+		auto b = NewBattle(body, jd, present, cs::Nullable<DVec3>(station->OffsetAt(jd)));
+		auto unit = b->AddShip(ship, 0, offsetFromBodyKm - b->Anchor, forward);
+		unit->SetPlayerControlled(true);
+		for (const auto& s : present)
+			if (s->Faction == owner && s->Spec->IsMilitary && s->Battle == nullptr && Willing(s->Controller(), jd)) Join(b, s, 1, false);
+		for (const auto& st : Economy()->At(body))
+		{
+			if (st->Owner != owner) continue;
+			for (int i = 0; i < st->Platforms.Count(); i++)
+			{
+				double a = Astro::TwoPi * i / cs::Math::Max(1, st->Platforms.Count());
+				b->AddPlatform(st, st->Platforms[i], 1, StationSpot(b, 1) + DVec3(cs::Math::Cos(a), cs::Math::Sin(a), 0.1) * 6);
+			}
+		}
+		JoinStations(b, station, jd, [&](cs::Ref<Faction> f) { return f == owner ? 1 : -1; });
+		Battles.Add(b);
+		world->Log(jd, cs::Cat(b->Name, ": the ", ship->Name, " opens fire on ", station->Name), WorldEventKind::Battle, Shown(b));
 		BumpDanger(body, 1);
 		Started(b);
 		return b;
@@ -1350,6 +1382,9 @@ namespace SpaceGod::Core
 				hostile.Add(st->Owner);
 				armed = true;
 			}
+		// US-T1228: a navy falls on its enemy's stations with nothing else there to fight.
+		cs::Ref<OrbitalStructure> mark = StationMark(body, aggressor);
+		if (mark != nullptr && !byPlayer && aggressor->IsMilitary) hostile.Add(mark->Owner());
 		if (hostile.Count() == 0 || !armed) return nullptr;
 		// Raiders falling on a port's merchants size them up first (U.SPC-T374): with no guns there to fight, they
 		// spring only on a mark worth the heat (a civilian hull is left alone unless it is worth a great deal).
@@ -1372,7 +1407,9 @@ namespace SpaceGod::Core
 		// Platforms open on a hostile hull come into range, but not again on one that has only just run from them.
 		if (!aggressorArmed && !(platforms && (aggressorFresh || byPlayer)) && !(byPlayer && defenderArmed)) return nullptr;
 
-		auto b = NewBattle(body, jd, present, anchor.has_value() ? anchor : near);
+		// The fight is at the station it is for, unless its place is given.
+		if (anchor.has_value() || near.has_value() || byPlayer || mark == nullptr || !hostile.Contains(mark->Owner())) mark = nullptr;
+		auto b = NewBattle(body, jd, present, mark != nullptr ? cs::Nullable<DVec3>(mark->OffsetAt(jd)) : anchor.has_value() ? anchor : near);
 		for (const auto& s : present)
 		{
 			int side = SideFor(s->Faction, aggressor, hostile);
@@ -1389,6 +1426,7 @@ namespace SpaceGod::Core
 				b->AddPlatform(st, st->Platforms[i], side, pos);
 			}
 		}
+		JoinStations(b, mark, jd, [&](cs::Ref<Faction> f) { return SideFor(f, aggressor, hostile); }); // US-T1228
 		Battles.Add(b);
 		world->Log(jd, cs::Cat(b->Name, ": ", Describe(b, 0), " engage ", Describe(b, 1)), WorldEventKind::Battle, Shown(b));
 		BumpDanger(body, 1.5);
@@ -1679,6 +1717,33 @@ namespace SpaceGod::Core
 	// A station's defences ring where they always did (0.4 of the old 13 km line): the closer opening is the fleets', not theirs.
 	DVec3 War::StationSpot(const cs::Ref<Battle>& b, int side) { return b->ApproachAxis * (side == 0 ? 5.2 : -5.2); }
 
+	cs::Ref<OrbitalStructure> War::StationMark(int body, const cs::Ref<Faction>& aggressor)
+	{
+		if (!StationDefence::On(world)) return nullptr;
+		for (const auto& st : world->Infrastructure->Structures)
+			if (st->Body == body && StationDefence::Fights(st) && Diplomacy()->Hostile(aggressor, st->Owner())) return st;
+		return nullptr;
+	}
+
+	void War::JoinStations(const cs::Ref<Battle>& b, const cs::Ref<OrbitalStructure>& mark, double jd, const cs::Func<int, cs::Ref<Faction>>& sideOf)
+	{
+		if (b->Site != nullptr || !StationDefence::On(world)) return;
+		double reach = Battle::EscapeKm() * StationDefence::ReachShare;
+		for (const auto& st : world->Infrastructure->Structures)
+		{
+			if (st->Body != b->Body || !StationDefence::Fights(st)) continue;
+			auto pos = st->OffsetAt(jd) - b->Anchor;
+			if (pos.Length() > reach)
+			{
+				if (st != mark) continue;
+				// Its fight was lifted clear of a small world (Battle::ClearOfBody): it is brought in with it.
+				pos = pos.Normalized() * (reach * 0.5);
+			}
+			int side = sideOf(st->Owner());
+			if (side >= 0) b->AddStation(st, side, pos, st->Orbit->TangentAt(jd));
+		}
+	}
+
 	void War::Join(const cs::Ref<Battle>& b, const cs::Ref<Ship>& ship, int side, bool late)
 	{
 		// A ship under direct player control enters a fight only through TryStartPlayerBattle.
@@ -1802,6 +1867,7 @@ namespace SpaceGod::Core
 		world->UndoDivert(b);
 		for (const auto& u : b->Units)
 		{
+			if (u->Structure != nullptr) u->Structure->Fighting = false; // US-T1228
 			if (u->Ship == nullptr || u->Ship->Battle != b) continue;
 			u->Ship->Battle = nullptr;
 			// Pulled out of a lane by the ambush's pulse: back in it and on its way (the player's own hull is the helm's).
@@ -1867,6 +1933,7 @@ namespace SpaceGod::Core
 			if (u->Dead && u->Kind != UnitKind::Fighter) lost[u->Side]++;
 			if (u->Fled) fled[u->Side]++;
 			if (u->Kind == UnitKind::Platform && u->Dead) StrikeOff(u);
+			if (u->Structure != nullptr) StationDefence::AfterFight(world, u, jd); // US-T1228
 			// Boarders still fighting aboard anything that wasn't taken (a platform too) are gone with the battle.
 			if (!u->Captured && !left.Contains(u)) u->Combat->Interior->BoardersGone();
 			if (u->Ship == nullptr || left.Contains(u)) continue;
@@ -3291,6 +3358,7 @@ namespace SpaceGod::Core
 		Scans(jd);
 		HavenAssaults(jd);
 		RebuildPlatforms(jd);
+		StationDefence::Daily(world, jd); // US-T1228
 		// The navies' corvettes: reposted when their ports change hands, and replaced when lost (U.SPC-T476).
 		Corvettes::Upkeep(world, CorvettesShortSince, jd);
 		PirateRecruiting(jd);
