@@ -64,6 +64,9 @@ namespace SpaceGod::Core
 		/// <summary>The index <paramref name="cls"/> opens at (0: always open).</summary>
 		static double UnlockIndex(ShipClass cls);
 		static bool Unlocked(ShipClass cls, double index) { return index >= UnlockIndex(cls); }
+		/// <summary>The index a navy's yards need for <paramref name="cls"/> (US-T1231): its milestone, a command cruiser counted
+		/// as a cruiser and a gate breaker as a carrier.</summary>
+		static double NavyIndex(ShipClass cls);
 		/// <summary>The next milestone above <paramref name="index"/>, or null once every one is passed.</summary>
 		static const KardashevMilestone* Next(double index);
 		/// <summary>

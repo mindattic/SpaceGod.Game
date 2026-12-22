@@ -18,7 +18,9 @@
 #include "Ships.h"
 #include "SimClock.h"
 #include "Systems/Galaxy.h"
+#include "Systems/Polities.h"
 #include "Systems/Society.h" // US-T273
+#include "Systems/StrategicCommand.h" // US-T1231
 #include "Systems/Civilization/Civilization.h" // US-T274
 #include "Systems/Civilization/Narrator.h" // US-T275
 #include "GameLore.h"
@@ -89,6 +91,8 @@ namespace SpaceGod
 		if (Galaxy != nullptr) Society::Of(*Galaxy);
 		// US-T274: and the social systems on top of it, worded by Prose (the Narrator reads the game's Data/Lore; display only).
 		if (Galaxy != nullptr) Core::Civilization::Of(*Galaxy);
+		// US-T1231: and its powers act on what they are and feel (the same: the Bench never turns it on).
+		if (Galaxy != nullptr && Galaxy->Polities != nullptr) Galaxy->Polities->Command->PowersAct = true;
 		if (!Narrator::HasSource()) Narrator::SetSource([](const cs::String& key) { return GameLore().Lines(key); });
 	}
 

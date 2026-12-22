@@ -14,6 +14,8 @@
 #include "SimClock.h"
 #include "World.h"
 #include "Combat/Diplomacy.h"
+#include "Systems/Kardashev.h"
+#include "Systems/StrategicCommand.h"
 #include "Information/GalaxyMap.h"
 #include "Information/LightSpeed.h"
 #include "Information/News.h"
@@ -929,6 +931,16 @@ namespace SpaceGod::UI
 		if (GUI::Button(Rect(x, y, w, 22), cs::Cat("Build: ", d->Build->Name), button)) { if (!CoopSendsBuild(Next(BuildPlan::All(), d->Build))) command->SetBuild(commanded, Next(BuildPlan::All(), d->Build)); } // US-T47
 		y += 24;
 		Line(y, x, w, d->Build->Description, Dim);
+		if (command->Acts(StrategicCommand::NavyTiers())) // US-T1231
+		{
+			cs::List<cs::String> locked;
+			for (auto c : d->Build->Cycle)
+			{
+				cs::String name = cs::Strings::ToLowerInvariant(ShipClassSpec::Of(c)->DisplayName);
+				if (report->Energy.Index < Core::Kardashev::NavyIndex(c) && !locked.Contains(name)) locked.Add(name);
+			}
+			if (locked.Count() > 0) Line(y, x, w, cs::Cat("Not until the Kardashev index rises: ", cs::Strings::Join(", ", locked)), FrontColor);
+		}
 		cs::String research = d->Research == nullptr ? cs::String("nothing")
 			: cs::Cat(d->Research->Name, " ", (d->Level(d->Research) + 1), "  (", cs::Fmt(d->ResearchPoints, "0"), " of ", cs::Fmt(d->Research->CostOf(d->Level(d->Research)), "0"), ")");
 		if (d->Research != nullptr && d->Level(d->Research) >= d->Research->MaxLevel) research = cs::Cat(d->Research->Name, ": every level reached");

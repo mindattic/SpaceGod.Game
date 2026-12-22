@@ -5,6 +5,7 @@
 #include "BodyCatalog.h"
 #include "Combat/Corvettes.h"
 #include "Combat/Diplomacy.h"
+#include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
 #include "Combat/Facilities.h"
 #include "Combat/War.h"
@@ -267,6 +268,28 @@ namespace SpaceGod::Core
 	}
 
 	// ==================================================================== StrategicCommand
+
+	bool StrategicCommand::Acts(const cs::Ref<ToggleSetting>& setting) const { return PowersAct && setting->Value; }
+
+	const cs::Ref<ToggleSetting>& StrategicCommand::NavyTiers()
+	{
+		static const cs::Ref<ToggleSetting> s = cs::New<ToggleSetting>("strategy.navyTiers", SettingGroups::Civilizations,
+			"Navies need the energy", true,
+			"A power's yards lay down destroyers, cruisers, carriers and battleships only once its Kardashev index opens them. Off: every navy builds every class.",
+			"kardashev index warship navy shipyard tier unlock");
+		return s;
+	}
+
+	ShipClass StrategicCommand::NavyClass(const cs::Ref<Faction>& f, const cs::Ref<BuildPlan>& plan, ShipClass want) const
+	{
+		if (!Acts(NavyTiers())) return want;
+		double index = Kardashev::Of(*polities, f).Index;
+		if (index >= Kardashev::NavyIndex(want)) return want;
+		auto best = ShipClass::Frigate;
+		for (auto c : plan->Cycle)
+			if (index >= Kardashev::NavyIndex(c) && CombatSpec::Of(c)->Hull > CombatSpec::Of(best)->Hull) best = c;
+		return best;
+	}
 
 	const cs::Ref<RangeSetting>& StrategicCommand::ResearchPace()
 	{

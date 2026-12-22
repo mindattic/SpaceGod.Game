@@ -310,10 +310,16 @@ Rules (`Systems/Kardashev.h` and `.cpp`, US-T815, T879):
 | 0.65 | Heavy carriers |
 | 0.75 | Heavy battleships |
 
-What the tiers gate today: only the `sg.Assemble kardashev=` command (`SpaceGod/AssembleCommand.cpp`). The simulation's
-shipyards do not check them. The index is also shown in command reports and the HUD.
+What the tiers gate: what a navy's yards lay down (US-T1231, `StrategicCommand::NavyClass`, called from
+`War::ChooseWarship`). A class whose index is not reached is swapped for the heaviest open class of the build plan, or a
+frigate. A command cruiser needs a cruiser's index and a gate breaker a carrier's. This holds for every power, the player's
+too. COMMAND lists the classes of the build plan still locked. Hulls already built are kept. The setting is
+`strategy.navyTiers` (on). The `sg.Assemble kardashev=` command checks the tiers too.
 
-Status: partly built.
+The Bench does not run this rule or the others that change what powers do (US-T1231 to T1236): each needs
+`StrategicCommand::PowersAct`, which only the game turns on.
+
+Status: built.
 
 ## 7.12 Society: the god's circle of families and houses
 
@@ -488,7 +494,6 @@ Status: built.
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| Kardashev tiers do not gate simulated shipbuilding | A power launches a warship class only when `Kardashev::Unlocked` allows it from its current index; build plans fall back to the largest unlocked class | `Combat/War.cpp` (warship launch), `Systems/StrategicCommand.cpp` (build plans), `Systems/Kardashev.cpp` | M |
 | AI powers never research or set a build plan | Each strategy review, an AI state with no track picks one (Shipyards at war, Industry when poor, else Marine training) and a build plan to match | `Systems/StrategicCommand.cpp` | S |
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
 | Only one war can start on its own at a time | Allow a second AI war between powers not already fighting, with a cap setting, so distant fronts are possible | `Systems/InterstellarWars.cpp` (`wars.Count() > 0` return) | S |

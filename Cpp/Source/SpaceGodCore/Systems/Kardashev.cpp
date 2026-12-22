@@ -127,6 +127,11 @@ namespace SpaceGod::Core
 		return 0;
 	}
 
+	double Kardashev::NavyIndex(ShipClass cls)
+	{
+		return UnlockIndex(cls == ShipClass::CommandCruiser ? ShipClass::Cruiser : cls == ShipClass::GateBreaker ? ShipClass::Carrier : cls);
+	}
+
 	const KardashevMilestone* Kardashev::Next(double index)
 	{
 		for (const auto& m : KardashevSteps)

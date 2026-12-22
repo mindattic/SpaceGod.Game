@@ -18,6 +18,7 @@ namespace SpaceGod::Core
 	class GroupOrder;
 	class BodyCatalog;
 	class RangeSetting;
+	class ToggleSetting;
 	enum class IndustryKind : int;
 	enum class ShipClass : int;
 
@@ -345,6 +346,21 @@ namespace SpaceGod::Core
 
 		/// <summary>The polity the player commands from the galaxy map, or null.</summary>
 		cs::Ref<Faction> Player;
+
+		/// <summary>Whether the powers act on what they are and feel (US-T1231 on): the game turns it on for its galaxies, new or
+		/// loaded; a Core-only run (the Bench) leaves it off, so its results do not move. Each behaviour has its own setting too
+		/// (<see cref="Acts"/>).</summary>
+		bool PowersAct = false;
+
+		/// <summary>Whether a behaviour of the powers behind <paramref name="setting"/> runs in this galaxy.</summary>
+		bool Acts(const cs::Ref<ToggleSetting>& setting) const;
+
+		/// <summary>Navies build only the classes their Kardashev index has opened (US-T1231).</summary>
+		static const cs::Ref<ToggleSetting>& NavyTiers();
+
+		/// <summary>The hull <paramref name="f"/>'s yards lay down for <paramref name="want"/> under <paramref name="plan"/>: that class
+		/// once the power's index opens it, else the heaviest of the plan's that is open, else a frigate.</summary>
+		ShipClass NavyClass(const cs::Ref<Faction>& f, const cs::Ref<BuildPlan>& plan, ShipClass want) const;
 
 		/// <summary>The settings menu's research pace (Civilizations): 1 is the standard pace, 0 stops research.</summary>
 		static const cs::Ref<RangeSetting>& ResearchPace();

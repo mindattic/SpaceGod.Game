@@ -369,7 +369,8 @@ namespace SpaceGod::Core
 		SG_F(A), SG_F(B), SG_F(Name), SG_F(Orbit), SG_F(Star), SG_F(Summary))
 
 	SG_SERIALIZE(StrategicCommand, "Unity.SpaceGod.Core.StrategicCommand",
-		SG_F(Galaxy), SG_F(Player), SG_F(directives), SG_F(nextDailyJd), SG_F(objectives), SG_F(polities))
+		SG_F(Galaxy), SG_F(Player), SG_F(directives), SG_F(nextDailyJd), SG_F(objectives), SG_F(polities),
+		SG_OPT(PowersAct)) // US-T1231, absent from older saves
 
 	SG_SERIALIZE(SupplyConvoy, "Unity.SpaceGod.Core.SupplyConvoy",
 		SG_F(Base), SG_F(Campaign), SG_F(Colliers), SG_F(Cost), SG_F(DueJd), SG_F(Faction), SG_F(From), SG_F(Hulls),

@@ -3778,9 +3778,10 @@ namespace SpaceGod::Core
 			int breakers = 0;
 			for (const auto& s : Fleet()->Ships())
 				if (!s->Destroyed && s->Faction == f && GateBreakers::IsClass(s->Spec->Class)) breakers++;
-			if (GateBreakers::Wanted(f, AtWar(f), breakers)) return breaker;
+			if (GateBreakers::Wanted(f, AtWar(f), breakers) && (command == nullptr || command->NavyClass(f, plan, breaker) == breaker)) return breaker;
 		}
-		return plan->Cycle[(builtWarships + yard->Id) % plan->Cycle.Count()];
+		auto cls = plan->Cycle[(builtWarships + yard->Id) % plan->Cycle.Count()];
+		return command != nullptr ? command->NavyClass(f, plan, cls) : cls;
 	}
 
 	const cs::List<cs::String>& War::HullNames()

@@ -159,7 +159,7 @@ namespace SpaceGod::Core
 		LaneUpkeep::DwellDays(); found++;                                   // Systems/LaneUpkeep.cs
 		StarDiscovery::Range(); found++;
 		Statecraft::AiDiplomacy(); Statecraft::OpinionPace(); Statecraft::TradePactIncome(); Statecraft::VassalLevy(); found++;
-		StrategicCommand::ResearchPace(); found++;
+		StrategicCommand::ResearchPace(); StrategicCommand::NavyTiers(); found++;
 		// ---- outside Core (C#: the other loaded assemblies that reference Core, after it)
 		auto extra = ExtraSources().ToArray();
 		for (const auto& touch : extra)
