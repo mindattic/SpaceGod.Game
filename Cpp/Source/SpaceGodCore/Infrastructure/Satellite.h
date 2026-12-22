@@ -10,6 +10,15 @@ namespace SpaceGod::Core
 	class BodyDefinition;
 	class Constellation;
 
+	/// <summary>What a held satellite is doing down its beam (US-T1221, <see cref="SatelliteWork"/>).</summary>
+	enum class SatelliteJob : int
+	{
+		None,
+		Sweep,
+		Relay,
+		Jam,
+	};
+
 	/// <summary>The player's hand on a satellite while it is embodied (see <see cref="SatelliteSeat"/>), in world terms.</summary>
 	struct SatelliteCommand
 	{
@@ -18,6 +27,9 @@ namespace SpaceGod::Core
 
 		/// <summary>Thrust along the boresight, to its right and along its roof, each -1..1, and roll about the boresight.</summary>
 		double Throttle = 0, StrafeRight = 0, StrafeUp = 0, Roll = 0;
+
+		/// <summary>US-T1221: the job its trigger asks of it, for as long as it is held.</summary>
+		SatelliteJob Job = SatelliteJob::None;
 	};
 
 	/// <summary>
@@ -95,6 +107,9 @@ namespace SpaceGod::Core
 
 		/// <summary>What the player last asked of it, while <see cref="Held"/>.</summary>
 		SatelliteCommand Command;
+
+		/// <summary>US-T1221: how many ships its relay told of, or its jamming caught, at the last update (not saved).</summary>
+		int Reached = 0;
 
 		/// <summary>The thrust it put out on its last step, km/s².</summary>
 		double LastThrustKmS2 = 0;

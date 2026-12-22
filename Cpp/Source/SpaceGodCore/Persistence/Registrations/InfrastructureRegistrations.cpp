@@ -100,8 +100,11 @@ namespace SpaceGod::Core
 	SG_STRUCT(Constellation::Shell, "Unity.SpaceGod.Core.Constellation+Shell",
 		SG_F(IncDeg), SG_F(PerPlane), SG_F(Planes), SG_F(RadiusKm))
 
+	SG_ENUM(SatelliteJob, "SpaceGod.Core.SatelliteJob") // US-T1221
+
 	SG_STRUCT(SatelliteCommand, "Unity.SpaceGod.Core.SatelliteCommand",
-		SG_F(Aim), SG_F(Roll), SG_F(StrafeRight), SG_F(StrafeUp), SG_F(Throttle))
+		SG_F(Aim), SG_F(Roll), SG_F(StrafeRight), SG_F(StrafeUp), SG_F(Throttle),
+		SG_OPT(Job)) // US-T1221, absent from older saves
 
 	SG_SERIALIZE(Constellation, "Unity.SpaceGod.Core.Constellation",
 		SG_F(Body), SG_F(Color), SG_F(Flying), SG_F(Name), SG_F(Shells))

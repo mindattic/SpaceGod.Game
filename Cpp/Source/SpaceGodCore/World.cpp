@@ -46,6 +46,7 @@
 #include "Events/Opportunity.h"
 #include "Systems/InterstellarTraffic.h"
 #include "Infrastructure/Infrastructure.h"
+#include "Infrastructure/SatelliteWork.h"
 #include "Law/Law.h"
 #include "Law/Outlaws.h"
 #include "Sensors/Sensors.h"
@@ -157,6 +158,7 @@ namespace SpaceGod::Core
 		if (Infrastructure)
 		{
 			Infrastructure->UpdateSatellites(jd);
+			SatelliteWork::Advance(shared_from_this(), jd); // US-T1221: only one the player holds
 			// US-T435: who is berthed at which station (reads the ships, writes only the berths).
 			Infrastructure->UpdateBerths(Fleet->Ships(), Economy, PilotedShip);
 		}

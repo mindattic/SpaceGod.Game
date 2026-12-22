@@ -118,6 +118,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Spawn and pilot grid | V | command | dev menu > Spawn |
 | Stage a battle (US-T1219) | V, then the button | command | - |
 | Practice fighter | Shift+V | command | dev menu > Spawn |
+| Satellite: sweep / jam / relay down its beam (US-T1221) | Left mouse / right mouse / Left Shift, held | satellite | - |
 | Steer | Mouse | controls | - |
 | Thrust / telegraph | W / S | controls | - |
 | Strafe, rise | A D, Q E | controls (capital: turn) | - |

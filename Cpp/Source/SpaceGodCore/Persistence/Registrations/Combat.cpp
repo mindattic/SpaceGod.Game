@@ -211,7 +211,7 @@ namespace SpaceGod::Core
 		SG_F(PlayerFireHeld), SG_F(PlayerHelm), SG_F(PlayerLockTarget), SG_F(PlayerMineRequested),
 		SG_F(PlayerSecondaryHeld), SG_F(PlayerSubTarget), SG_F(PlayerVolleyAim), SG_F(PlayerVolleyRelease),
 		SG_F(Pos), SG_F(Power), SG_F(RetargetIn), SG_F(Roof), SG_F(SeenVel), SG_F(Ship), SG_F(ShuttleLaunchIn),
-		SG_F(Side), SG_F(Slot), SG_F(Strike), SG_F(Stunned), SG_F(SurrenderOpenToBoarding), SG_F(SurrenderOutcome),
+		SG_F(Side), SG_F(Slot), SG_F(Strike), SG_F(Stunned), SG_OPT(JammedUntilS) /* US-T1221 */, SG_F(SurrenderOpenToBoarding), SG_F(SurrenderOutcome),
 		SG_F(SurrenderTimer), SG_F(Surrendering), SG_F(TakenFromSide), SG_F(Target), SG_F(TurnSpin), SG_F(Up),
 		SG_F(Vel), SG_F(VolleyCharge), SG_F(Wander), SG_F(dockSideFor), SG_F(playerControlled),
 		SG_OPT(WingCall), SG_OPT(WingHeld), SG_OPT(WingRecalled), // US-T106: a carrier's wing orders from the helm, absent from older saves

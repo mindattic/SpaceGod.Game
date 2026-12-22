@@ -43,6 +43,7 @@
 #include "Combat/GodOrders.h"
 #include "Combat/StagedFight.h"
 #include "Embodiment/GodActs.h"
+#include "Infrastructure/SatelliteWork.h"
 #include "Combat/LaneInterdictors.h"
 #include "Combat/MarineHabitats.h"
 #include "Combat/NaniteRepairs.h"
@@ -101,6 +102,7 @@ namespace SpaceGod::Core
 		BattleTuning::ExtendKm(); BattleTuning::TailKm(); found++; // US-T540 (not a C# source)
 		GodOrders::GroupsPerLevel(); // US-T1217
 		StagedFight::MaxHulls(); StagedFight::OpenKm(); // US-T1219
+		SatelliteWork::SweepRange(); SatelliteWork::SweepResolution(); SatelliteWork::JamRangeKm(); SatelliteWork::JamAccuracy(); // US-T1221
 		GodActs::PowerPerLevel(); GodActs::RecoverDays(); GodActs::MendCost(); GodActs::ShieldCost(); GodActs::SilenceCost(); GodActs::StrikeCost();
 		GodActs::MendShare(); GodActs::ShieldFactor(); GodActs::SilenceSeconds(); GodActs::SilenceHours(); GodActs::StrikeShare(); // US-T1220
 		BoardingShuttles::TeamSize(); BoardingShuttles::LatchSeconds(); BoardingShuttles::RangeKm(); BoardingShuttles::GateSeizeDays(); found++;

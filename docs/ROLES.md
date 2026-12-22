@@ -57,7 +57,7 @@ frame: the craft's at the controls, the command view's otherwise.
 | Reset time (T) | yes | no: T locks the hull | no | no | no | no | no | no | no |
 | Scale (G) and orbit lines (O), labels (L), lanes (N), satellites (K) | yes | yes (view only) | yes | yes | yes | yes | yes | yes | yes |
 | Focus (F, 1-9, Home, Tab, double-click, drawer, panel rows) | yes (US-T185 occluders) | never: the camera is the craft's | never | never | never | never | never | never | never |
-| HUD | command HUD, selection panel | flight HUD, sights, power, lock | same | helm HUD, broadside, captain's orders | helm, market, cargo | gun reticle, station panel | flight HUD | repair panel, weld bar | satellite panel |
+| HUD | command HUD, selection panel | flight HUD, sights, power, lock | same | helm HUD, broadside, captain's orders | helm, market, cargo | gun reticle, station panel | flight HUD | repair panel, weld bar | satellite panel: sweep, jam, relay (US-T1221) |
 | Bottom drawer (Shift+U, US-T200) | yes | yes, with the helm's own panels (cruise, ...) | same | same | same | yes | yes | yes | yes |
 | Comms (Shift+H hail any ship) | no | yes | yes | yes | yes | yes | yes | yes (host's) | no |
 | Hailing the locked ship (US-T201) | no | yes | yes | yes | yes | n/a | yes | n/a | n/a |

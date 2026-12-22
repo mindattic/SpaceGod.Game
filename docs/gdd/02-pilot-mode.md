@@ -23,7 +23,7 @@ Every seat is an `IEmbodiable` (`SpaceGodCore/Embodiment/Embodiment.h`). Each sh
 | Station (platform, gate fort) | Lays all its guns, launches craft | Chase, 2.5 | Built |
 | Mech | Walks a hull or flies on jets, cannon and missiles | Over the shoulder | Built |
 | Repair robot | Crawls a hull and welds | Over the shoulder | Built |
-| Satellite | Points and nudges itself | Chase, 2.5 | Partly built |
+| Satellite | Points and nudges itself, sweeps, jams, relays | Chase, 2.5 | Built |
 | Rider (`Ctrl+P`) | Watches from a ship that keeps its job | Chase, 6 | Built |
 
 Kinds `Marine` and `EvaPilot` and input profile `Walker` exist in the enums. A marine seat is Not built. SPEC 2.2
@@ -249,9 +249,20 @@ Status: built.
 ## 2.10 Satellite
 
 The player takes a satellite, points it and nudges it; it flies home when handed back
-(`Embodiment/SatelliteSeat.cpp`). It has no faction and no action of its own (no scan, relay or jam).
+(`Embodiment/SatelliteSeat.cpp`). It has no faction. It has three jobs, each for as long as its trigger is held and each
+only on what lies in its beam, 15 degrees either side of where it points and not behind the world (US-T1221,
+`Infrastructure/SatelliteWork.h`):
 
-Status: partly built.
+| Job | Trigger | What it does |
+|---|---|---|
+| Sweep | Left mouse | Its sensors reach 5 times as far and see 3 times as finely, for the player's own picture |
+| Jam | Right mouse | Every ship and craft in a fight within 50,000 km loses 40% of its accuracy, on both sides |
+| Relay | Left Shift | The power that holds the biggest settlement at that world learns of every ship in the beam |
+
+The numbers are settings (`satellites.*`). Jamming does nothing outside a fight. A lone satellite no player holds does
+none of these.
+
+Status: built.
 
 ## 2.11 Rider
 
@@ -307,4 +318,3 @@ Self-destruct fuses: small craft 5 s, light hull 8 s, capital 15 s, station 20 s
 | Docking manoeuvre for helm hulls | Fly into a berth or a carrier or station bay with guidance, as craft do on decks; open the port on arrival | `Combat/FlightDecks.*` (generalise), `SpaceGod/UnitySpaceApp.Port.cpp` | L |
 | Saved docked state | Berth survives save and load; undock places the ship at the berth | `Infrastructure::RequestBerth`, persistence registrations | M |
 | Planetary landing and takeoff | Approach a surface port, land, trade, lift off; view from outside only | `Combat/PilotFlight.*`, `ShipPhase::Landed`, port screen | L |
-| Satellite actions | Give the seat a job: sensor sweep that reveals contacts, relay, or jam | `Embodiment/SatelliteSeat.cpp`, `Sensors/` | M |

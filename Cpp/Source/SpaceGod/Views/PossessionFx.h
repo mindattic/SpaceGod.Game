@@ -55,10 +55,9 @@ namespace SpaceGod::Views
 		/// <summary>How often the seat's view-side picture is swept (real seconds), and how long a cold track is held (sim seconds).</summary>
 		static constexpr float SweepSeconds = 0.5f;
 		static constexpr double HoldSimSeconds = 180;
-		/// <summary>A launched craft's sensors, a mech's and a satellite's (range km at a one-unit signature, resolution).</summary>
+		/// <summary>A launched craft's sensors and a mech's (range km at a one-unit signature, resolution).</summary>
 		static constexpr double CraftRangeKm = 1.5e5, CraftResolution = 1.2;
 		static constexpr double MechRangeKm = 6e4, MechResolution = 1.0;
-		static constexpr double SatelliteRangeKm = 2e5, SatelliteResolution = 1.5;
 		/// <summary>Eyes alone: seen within visual range (one arcminute), its class within this share of it, who it is within this.</summary>
 		static constexpr double EyeClassShare = 0.33, EyeIdentifyShare = 0.08;
 		/// <summary>US-T1222: how far a launched craft, a mech, a cold wreck or a satellite is held, as a share of the seat's reach.</summary>

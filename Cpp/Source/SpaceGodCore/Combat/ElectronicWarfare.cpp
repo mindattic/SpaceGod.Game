@@ -8,6 +8,7 @@
 #include "Combat/CombatState.h"
 #include "Combat/Dogfighting.h"
 #include "Combat/Fighters.h"
+#include "Infrastructure/SatelliteWork.h"
 #include "Settings/GameSetting.h"
 #include "Ships.h"
 
@@ -95,13 +96,16 @@ namespace SpaceGod::Core
 
 	double ElectronicWarfare::JamFactor(const cs::Ref<Battle>& b, const cs::Ref<BattleUnit>& u)
 	{
-		if (b == nullptr || u == nullptr || b->ReconAloft.Count() == 0) return 1;
+		if (b == nullptr || u == nullptr) return 1;
+		// US-T1221: a satellite in the player's hands jams whoever is in its beam (never set in the Bench). The stronger counts.
+		double satellite = b->Seconds < u->JammedUntilS ? 1 - cs::Math::Max(0.0, cs::Math::Min(0.95, SatelliteWork::JamAccuracy()->Value)) : 1;
+		if (b->ReconAloft.Count() == 0) return satellite;
 		double range = JamRangeKm()->Value;
-		if (range <= 0) return 1;
+		if (range <= 0) return satellite;
 		for (const auto& r : b->ReconAloft)
 			if (r->Side != u->Side && Working(r) && (r->Pos - u->Pos).Length() - u->Radius() <= range)
-				return 1 - cs::Math::Max(0.0, cs::Math::Min(0.95, JamAccuracy()->Value));
-		return 1;
+				return cs::Math::Min(satellite, 1 - cs::Math::Max(0.0, cs::Math::Min(0.95, JamAccuracy()->Value)));
+		return satellite;
 	}
 
 	bool ElectronicWarfare::Jammed(const cs::Ref<Battle>& b, const cs::Ref<BattleUnit>& u) { return JamFactor(b, u) < 1; }

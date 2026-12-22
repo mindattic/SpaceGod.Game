@@ -19,6 +19,10 @@
 #include "Embodiment/EvaPilot.h"
 #include "Embodiment/MechWalker.h"
 #include "Embodiment/RepairWorker.h"
+#include "Embodiment/SatelliteSeat.h"
+#include "Infrastructure/Satellite.h"
+#include "Infrastructure/SatelliteWork.h"
+#include "BodyDefinition.h"
 #include "Ephemeris.h"
 #include "Fleet.h"
 #include "ScaleModel.h"
@@ -64,7 +68,7 @@ namespace SpaceGod
 				case EmbodimentKind::Station: return SensorSuite::Station;
 				case EmbodimentKind::Fighter: return sub.Ship != nullptr ? SensorSuite::Of(sub.Ship) : SensorSuite(Tune::CraftRangeKm, Tune::CraftResolution);
 				case EmbodimentKind::Turret: return sub.Ship != nullptr ? SensorSuite::Of(sub.Ship) : SensorSuite::Station; // the hull's fire control, a station's
-				case EmbodimentKind::Satellite: return SensorSuite(Tune::SatelliteRangeKm, Tune::SatelliteResolution);
+				case EmbodimentKind::Satellite: return SatelliteWork::Suite();
 				case EmbodimentKind::Mech: return SensorSuite(Tune::MechRangeKm, Tune::MechResolution);
 				default: return sub.Ship != nullptr ? SensorSuite::Of(sub.Ship) : SensorSuite::Civil;
 			}
@@ -209,6 +213,11 @@ namespace SpaceGod
 		}
 		bool eyes = perceiving == PerceptionKind::Eyes;
 		auto suite = possessedRide != nullptr ? SensorSuite::Of(possessedRide) : SuiteOf(possessedSeat);
+		// US-T1221: a satellite's sweep, seen far and fine down its beam only.
+		cs::Ref<Satellite> sweeping;
+		if (auto dish = possessedSeat != nullptr ? cs::As<SatelliteSeat>(possessedSeat) : nullptr) sweeping = dish->Satellite();
+		if (sweeping != nullptr && sweeping->Command.Job != SatelliteJob::Sweep) sweeping = nullptr;
+		auto beamFrom = sweeping != nullptr ? Ephemeris()->Helio(sweeping->Body->Index) : DVec3::Zero;
 		auto mine = possessedRide != nullptr ? possessedRide->Faction : possessedSeat->Faction();
 		int n = cs::Math::Min(ships.Count(), shipStates.Count());
 		for (int i = 0; i < n; i++)
@@ -229,7 +238,8 @@ namespace SpaceGod
 			{
 				// Sensors: its signature (its burn, its fire), resolved by the suite; its own side squawks to it (IFF).
 				sig = Signatures::Of(s, shipStates[i].Burning);
-				auto scanned = Sensors::Resolve(suite, sig, km, Signatures::Transponder(s) || (mine != nullptr && s->Faction == mine));
+				bool swept = sweeping != nullptr && sweeping->Covers(helio - beamFrom);
+				auto scanned = Sensors::Resolve(swept ? SatelliteWork::SweepSuite() : suite, sig, km, Signatures::Transponder(s) || (mine != nullptr && s->Faction == mine));
 				if (scanned > level) level = scanned;
 			}
 			if (level == ContactLevel::None)

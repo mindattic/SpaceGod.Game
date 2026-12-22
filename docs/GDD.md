@@ -149,7 +149,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1218 | Select several ships (built) | [1](gdd/01-god-mode.md) | M | Shift click or a box picks several ships and orders go to all of them |
 | US-T1219 | Stage a battle (built) | [1](gdd/01-god-mode.md) | M | Pick hulls, sides and a place, start the fight and replay it |
 | US-T1220 | Powers on a thing (built) | [1](gdd/01-god-mode.md) | L | Influence buys the god a mend, a shield, a silence or a strike on what is selected |
-| US-T1221 | The satellite seat has a job | [2](gdd/02-pilot-mode.md) | M | A satellite can sweep for contacts, relay or jam |
+| US-T1221 | The satellite seat has a job (built) | [2](gdd/02-pilot-mode.md) | M | A satellite can sweep for contacts, relay or jam |
 | US-T1222 | A pilot sees only what the seat senses (built) | [1](gdd/01-god-mode.md) | M | Weapon fire, wrecks, craft and mechs outside the seat's contacts are not drawn |
 | US-T1223 | Joystick buttons and hats (built) | [11](gdd/11-interface-and-controls.md) | M | Buttons and hats can be bound in any slot |
 | US-T1224 | Photo mode (built) | [11](gdd/11-interface-and-controls.md) | M | A free camera with time stopped, the HUD off, lens and roll, and a picture key |

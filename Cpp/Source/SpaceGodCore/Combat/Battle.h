@@ -317,6 +317,9 @@ namespace SpaceGod::Core
 		/// shield regeneration all down until it comes back.</summary>
 		double Stunned = 0;
 
+		/// <summary>US-T1221: the battle second a jamming satellite's beam holds it until (<see cref="SatelliteWork"/>).</summary>
+		double JammedUntilS = 0;
+
 		/// <summary>The command ship on its side it fights coordinated under this step, or null (U.SPC-T477, see
 		/// <see cref="FleetCoordination"/>).</summary>
 		cs::Ref<BattleUnit> CommandedBy;

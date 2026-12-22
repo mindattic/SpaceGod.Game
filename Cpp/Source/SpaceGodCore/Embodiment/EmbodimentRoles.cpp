@@ -12,6 +12,7 @@
 #include "Combat/Battle.h"
 #include "Combat/CombatState.h"
 #include "Combat/CombatSpecs.h"
+#include "Infrastructure/Satellite.h"
 #include "KeyNames.h"
 #include "ScaleModel.h"
 #include "Ships.h"
@@ -215,7 +216,19 @@ namespace SpaceGod::Core
 		p.Title = "SATELLITE";
 		p.Verb = "Flying";
 		p.Status = Name();
-		Add(p, "Mouse", "point its boresight");
+		// US-T1221
+		if (auto s = Satellite())
+			switch (s->Command.Job)
+			{
+			case SatelliteJob::Sweep: p.Status = "Sweeping down the beam"; break;
+			case SatelliteJob::Relay: p.Status = cs::Cat("Relaying ", s->Reached, s->Reached == 1 ? " contact" : " contacts"); break;
+			case SatelliteJob::Jam: p.Status = s->Reached > 0 ? cs::Cat("Jamming ", s->Reached, " in the fight") : cs::String("Jamming: no fight in the beam"); break;
+			default: break;
+			}
+		Add(p, "Mouse", "point its beam");
+		Add(p, "Left mouse (hold)", "sweep: see far down the beam");
+		Add(p, "Right mouse (hold)", "jam: every gun in the beam shoots worse");
+		Add(p, cs::Cat(KeyNames::Of("boost", "Left Shift"), " (hold)"), "relay: tell the world below what is in the beam");
 		Add(p, "W/S  A/D Q/E", "nudge it on its thrusters");
 		Add(p, "P", "back to the free SpaceGod view");
 		return p;

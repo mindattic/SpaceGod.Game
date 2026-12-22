@@ -103,6 +103,8 @@ namespace SpaceGod::Core
 		command.StrafeRight = input.StrafeRight;
 		command.StrafeUp = input.StrafeUp;
 		command.Roll = input.Roll;
+		// US-T1221: one job at a time, for as long as its trigger is held.
+		command.Job = input.Primary ? SatelliteJob::Sweep : input.Secondary ? SatelliteJob::Jam : input.Boost ? SatelliteJob::Relay : SatelliteJob::None;
 		s->Command = command;
 	}
 
