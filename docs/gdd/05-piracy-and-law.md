@@ -75,7 +75,8 @@ is lost as court costs (U.SPC-T389).
 
 ### Rewards for hunting pirates (US-T958)
 
-`law.pirateKillPay`: 0.01 (0 to 0.1) of the hull's price. `law.pirateKillStanding`: 2.
+`law.pirateKillPay`: 0.01 (0 to 0.1) of the hull's price, into the player's purse (US-T1192).
+`law.pirateKillStanding`: 2.
 
 ### Contraband and smuggling
 

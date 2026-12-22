@@ -297,6 +297,13 @@ namespace SpaceGod::Core
 
 		void NotifyAdded(cs::Ref<Ship> ship);
 
+		/// <summary>The purse the player's work in <paramref name="ship"/> is paid into, the one a port takes payment from (US-T1192).</summary>
+		cs::Ref<Faction> PlayerPurse(const cs::Ref<Ship>& ship) const;
+
+		/// <summary>Pays the player for work done in <paramref name="ship"/> (or takes it, below nothing): into
+		/// <see cref="PlayerPurse"/>, and onto the hull's own running profit where that purse is its flag's (US-T1192).</summary>
+		void PayPlayer(const cs::Ref<Ship>& ship, double credits);
+
 		/// <summary>Raised for every entry in <see cref="Events"/> as it is logged (the log itself keeps only the latest 400).</summary>
 		cs::Event<WorldEvent> Logged;
 

@@ -244,6 +244,17 @@ namespace SpaceGod::Core
 
 	void World::NotifyAdded(cs::Ref<Ship> ship) { ShipAdded.Invoke(ship); }
 
+	cs::Ref<Faction> World::PlayerPurse(const cs::Ref<Ship>& ship) const { return ship != nullptr ? ship->Faction : nullptr; }
+
+	void World::PayPlayer(const cs::Ref<Ship>& ship, double credits)
+	{
+		auto purse = PlayerPurse(ship);
+		if (purse == nullptr) return;
+		purse->Treasury += credits;
+		// A hull's running profit is its flag's money: one flying other colours has none of this in its books.
+		if (ship->Faction == purse) ship->Credits += credits;
+	}
+
 	void World::Log(double jd, cs::String text, WorldEventKind kind, int body)
 	{
 		auto e = WorldEvent(jd, text, kind, body);

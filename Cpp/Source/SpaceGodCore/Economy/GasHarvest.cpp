@@ -857,9 +857,9 @@ namespace SpaceGod::Core
 		if (!key.empty()) Goodwill.TryGetValue(key, goodwill);
 		if (state == ContractState::Completed)
 		{
-			// The pay to the hull that did it (its pilot's purse); the standing to its captain's own record and its colours.
+			// The pay to the player's purse (US-T1192); the standing to its captain's own record and its colours.
 			if (c->Patron != nullptr) c->Patron->Treasury -= c->Pay;
-			if (ship != nullptr) ship->Credits += c->Pay;
+			world->PayPlayer(ship, c->Pay);
 			Standing(rec, c->Patron, CompleteStanding + 0.5 * c->Orbits);
 			if (!key.empty())
 			{

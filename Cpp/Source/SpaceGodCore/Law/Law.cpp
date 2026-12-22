@@ -577,7 +577,7 @@ namespace SpaceGod::Core
 			paid += Economy::HullPrice(u->Ship->Spec->Class) * PirateKillPayShare()->Value;
 		}
 		if (hulls == 0) return;
-		piloted->Credits += paid;
+		world->PayPlayer(piloted, paid);
 		Adjust(rec, juris, hulls * PirateKillStanding()->Value);
 		cs::String what = hulls == 1 ? cs::String("a pirate hull") : cs::Cat(hulls, " pirate hulls");
 		world->Log(jd, cs::Cat(juris->Name, " pays the ", piloted->Name, " ", Cr(paid), " cr for ", what, " at ", b->Name), WorldEventKind::Law, shownBody);

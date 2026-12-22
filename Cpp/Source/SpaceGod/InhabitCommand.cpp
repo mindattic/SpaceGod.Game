@@ -550,7 +550,7 @@ namespace
 			auto here = app.Fleet()->StateOf(patrol, jd).HelioKm;
 			auto forward = (app.Fleet()->StateOf(mark, jd).HelioKm - here).Normalized();
 			auto rec = world->Law->RecordOf(patrol);
-			scene->credits = patrol->Credits;
+			scene->credits = world->PlayerPurse(patrol)->Treasury;
 			scene->standing = rec != nullptr ? rec->StandingWith(scene->juris) : 0;
 			// A pirate hull the authority is paid to be rid of, not one with a bounty on its captain (that is paid by the bounty instead,
 			// and the staged hull lies where a rider sees the fight): whatever bounty the fight's end posts on it is lifted at once.
@@ -579,7 +579,7 @@ namespace
 		{
 			auto patrol = scene->patrol;
 			auto rec = app.World()->Law->RecordOf(patrol);
-			double paid = patrol->Credits - scene->credits;
+			double paid = app.World()->PlayerPurse(patrol)->Treasury - scene->credits;
 			double standing = (rec != nullptr ? rec->StandingWith(scene->juris) : 0) - scene->standing;
 			if (paid > 0 && standing > 0)
 			{

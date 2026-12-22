@@ -115,7 +115,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1189 | A key and a badge for the Missions board | [10](gdd/10-missions-and-career.md) | S | One key opens the Missions board, and the quiet HUD shows a badge when an offer arrives |
 | US-T1190 | Set the callsign in the game | [10](gdd/10-missions-and-career.md) | S | A text field on the Missions board's pilot line sets the callsign |
 | US-T1191 | Opportunity pay follows the difficulty (built) | [10](gdd/10-missions-and-career.md) | S | Event director payments go through Difficulty::PayFor, as contracts do |
-| US-T1192 | Every reward is money the player can spend | [4](gdd/04-economy.md) | S | Pirate kill, survey, derelict and harvest pay reaches the purse a port takes payment from |
+| US-T1192 | Every reward is money the player can spend (built) | [4](gdd/04-economy.md) | S | Pirate kill, survey, derelict and harvest pay reaches the purse a port takes payment from |
 | US-T1193 | The player pays lane and gate tolls | [4](gdd/04-economy.md) | S | Joining a lane and crossing a gate charge the hull the toll the AI pays, and a crossing takes its days on the clock |
 | US-T1194 | Sell or scrap a hull the house owns | [4](gdd/04-economy.md) | S | The fleet panel sells a hull at a yard for part of its price less damage, or scraps it |
 | US-T1195 | Buy every hull a yard builds | [4](gdd/04-economy.md) | S | The buy list offers each class the yard builds, warships gated by standing |

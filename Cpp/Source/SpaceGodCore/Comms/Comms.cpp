@@ -801,7 +801,8 @@ namespace SpaceGod::Core
 		auto good = ship->CargoGood;
 		double tonnes = cs::Math::Min(CargoFootprint::Of(good).Tonnes, ship->CargoTonnes);
 		double cost = cs::Math::Round(price * tonnes);
-		if (c.Speaker->Credits < cost)
+		auto purse = c.World->PlayerPurse(c.Speaker);
+		if (purse == nullptr || purse->Treasury < cost)
 		{
 			r.Lines.Add({ who, cs::Cat("That's ", cs::Fmt(cost, "N0"), " credits. Come back when you have them."), false });
 			r.Outcome = CommsOutcome::Refused;
@@ -814,8 +815,9 @@ namespace SpaceGod::Core
 			r.Outcome = CommsOutcome::Refused;
 			return r;
 		}
-		c.Speaker->Credits -= cost;
+		c.World->PayPlayer(c.Speaker, -cost);
 		ship->Credits += cost;
+		ship->Faction->Treasury += cost;
 		double before = ship->CargoTonnes;
 		ship->CargoTonnes -= tonnes;
 		if (before > 0) ship->CargoCost *= ship->CargoTonnes / before;

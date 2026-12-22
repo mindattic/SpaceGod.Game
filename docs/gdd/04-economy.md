@@ -215,8 +215,9 @@ and the player's piloted hull pay nothing.
   "Credits". Flying a navy hull spends the navy's treasury.
 - "Your fleet" (F10) has its own house account. "Deposit 10 M cr" and "Withdraw 10 M cr" move money between it and the
   flown faction's treasury.
-- Each hull also has a running profit (`Ship::Credits`). Pirate kill pay, survey and derelict rewards, and harvest
-  contract pay add to it, not to a treasury.
+- Every reward goes into the purse the port takes payment from (`World::PayPlayer`, US-T1192): pirate kill pay, survey,
+  derelict and wreck pay, and harvest contracts. A trade over the comms is paid from it too. Each hull also keeps a
+  running profit (`Ship::Credits`), which is only its books.
 - A Freighter captain start (US-T247) gives a freighter under the house flag and 250,000 cr.
 
 ## 4.10 Player property
@@ -313,7 +314,6 @@ A freighter's grid is 6 cells wide with rows for each pod.
 |---|---|---|---|
 | Player spends their hull's whole faction treasury, and can move it into the house account 10 M at a time | One player wallet. Market, repair, fines and refuel spend it. A navy or company hull uses a service allowance. Remove Deposit from a foreign purse, or gate it on ownership | `Economy.cpp`, `Economy/Holdings.cpp`, `Combat/PortRepairs.cpp`, `Combat/Outfitting.cpp`, `Law/Law.cpp` (`PayFine`), `UI/Hud.Boards.cpp` | L |
 | "Take into fleet" gives any lawful hull for free | Allow it only for bought hulls and lawful prizes. Otherwise charge `HullPrice`, or record theft as a crime with a bounty | `Holdings::Enlist`, `Law.cpp` | M |
-| Rewards paid to `Ship::Credits` cannot be spent | Pay pirate kill, survey, derelict and harvest rewards into the same wallet that ports spend | `Law.cpp` (`PayPirateKills`), `DeepSpaceLife.cpp`, `Economy/GasHarvest.cpp`, `Comms/Comms.cpp` | S |
 | The piloted hull pays no lane toll and no gate toll | Charge `Economy::LaneToll` on joining a lane and a mass-based toll on a gate crossing, paid to the keeper or gate owner; warships exempt | `World::PayToll`, `UnitySpaceApp.Lanes.cpp` (`BeginRide`), `UnitySpaceApp.Main2.cpp` (`UpdateGateActivation`) | S |
 | Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
 | The house cannot sell or scrap a hull | Sell at a yard for `HullPrice` x 0.55 less damage; scrap for 0.15; same for plants and warehouses | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
