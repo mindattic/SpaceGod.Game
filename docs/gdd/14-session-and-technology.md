@@ -115,7 +115,7 @@ the console.
 | Area | Console commands |
 |---|---|
 | Settings | `sg.Get`, `sg.Set`, `sg.Toggle`, `sg.Reset`, `sg.Settings`, `sg.Bindings`, `sg.Help`, `sg.Find` |
-| Play | `sg.Cheat`, `sg.Missions`, `sg.Objectives`, `sg.Inhabit`, `sg.Possess`, `sg.StandDown`, `sg.Squadron`, `sg.BigBattle`, `sg.GFight`, `sg.DogfightDemo`, `sg.PlayLoop` |
+| Play | `sg.Cheat`, `sg.Missions`, `sg.Objectives`, `sg.Inhabit`, `sg.Possess`, `sg.StandDown`, `sg.Squadron`, `sg.BigBattle`, `sg.GFight`, `sg.DogfightDemo`, `sg.PlayLoop`, `sg.Boards` |
 | World | `sg.Sim`, `sg.Civ`, `sg.LightSociety`, `sg.Society`, `sg.Frontier`, `sg.Harvest`, `sg.Lore`, `sg.Radio`, `sg.Comms` |
 | Views | `sg.Effects`, `sg.Ambience`, `sg.Sky`, `sg.SkyMode`, `sg.Skybox`, `sg.Lighting`, `sg.HullLighting`, `sg.HullMaster`, `sg.Lod`, `sg.Manalith`, `sg.BioMass`, `sg.Tether`, `sg.Berths`, `sg.Shine` |
 | Test and capture | `sg.LaunchTest`, `sg.Rewind`, `sg.HoldRewind`, `sg.Shot`, `sg.Tour`, `sg.Stage`, `sg.Feel`, `sg.ExportVehicles`, `sg.Assemble`, `sg.IndexKitParts` |
@@ -152,5 +152,4 @@ stories, soak and audit loops.
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
-| Plays as a normal game | Title and loading screen, shader cache, clean first start of the package (US-T993) | `Config/`, `Game/`, `tools/package.ps1` | M |
 | Co-op proofs | Run and fix the co-op smokes and the three-fight rewind proof before 1.1 | `Coop/CoopSmoke*`, `tools/play.ps1` | M |

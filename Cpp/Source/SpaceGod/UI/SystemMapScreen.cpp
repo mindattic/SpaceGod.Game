@@ -77,6 +77,7 @@ namespace SpaceGod::UI
 		fitted = false;
 		builtAt = -10.0f;
 		dragging = false;
+		if (selectedKey.empty() && app->Selected.IsBody()) selectedKey = cs::Cat("b", app->Selected.Body); // US-T1258: on the world in hand
 	}
 
 	// ---------------------------------------------------------------- the items
@@ -797,7 +798,7 @@ namespace SpaceGod::UI
 		Toggle(y, x, w, showOrbits, "Orbits");
 		Toggle(y, x, w, showLanes, "Lanes, ramps and spurs");
 		Toggle(y, x, w, showContacts, "Contacts");
-		Toggle(y, x, w, showFields, "Belts, fields, nebulae, graveyards");
+		Toggle(y, x, w, showFields, "Belts, nebulae, graveyards");
 		Toggle(y, x, w, showLabels, "Names");
 		y += 8;
 		GUI::Label(Rect(x, y, w, 20), "KEY", label);

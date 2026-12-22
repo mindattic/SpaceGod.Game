@@ -42,10 +42,10 @@ namespace SpaceGod::UI
 			{
 				case Tab::Market: return "Market";
 				case Tab::Outfitting: return "Outfitting";
-				case Tab::Repair: return "Repair & Rearm";
+				case Tab::Repair: return "Repair";
 				case Tab::Contracts: return "Contracts";
 				case Tab::Bounties: return "Bounties";
-				case Tab::Fleet: return "Fleet & property";
+				case Tab::Fleet: return "Property";
 				case Tab::Trade: return "Trade desk";
 				case Tab::Crew: return "Crew";
 				case Tab::Locals: return "Locals";
@@ -142,8 +142,8 @@ namespace SpaceGod::UI
 		auto old = GUI::contentColor;
 		GUI::contentColor = Dim;
 		GUI::Label(Rect(r.x + 12, r.y + 58, w - 24, 18), cs::Cat("Credits ", Credits(ship->Purse()->Treasury),
-			Economy::ServiceLeft(ship) > 0 ? cs::Cat("   ·   the ", ship->Faction->Name, " pays ", Credits(Economy::ServiceLeft(ship)), " of its fuel and repairs") : cs::String(), standing,
-			"   ·   1-9, 0 pick a tab   ·   Shift+M closes, Esc too; flying off undocks"), small); // US-T335
+			Economy::ServiceLeft(ship) > 0 ? cs::Cat("   ·   the ", ship->Faction->Name, " still pays ", Credits(Economy::ServiceLeft(ship))) : cs::String(), standing,
+			"   ·   1-9, 0 tabs   ·   Shift+M closes"), small); // US-T335
 		float y = r.y + 80;
 		switch (app->PortTabOpen)
 		{
@@ -154,7 +154,7 @@ namespace SpaceGod::UI
 			{
 				cs::String key = TabKey(app->PortTabOpen);
 				GUI::Label(Rect(r.x + 12, y, w - 24, 18), cs::Cat(TabName(app->PortTabOpen), " is open", key.empty() ? cs::String() : cs::Cat(" (", key, " opens it directly, anywhere)"),
-					".   Pick another tab to change, or Repair & Rearm to mend the hull."), small);
+					".   Pick another tab to change, or Repair to mend and rearm the hull."), small);
 				break;
 			}
 		}
