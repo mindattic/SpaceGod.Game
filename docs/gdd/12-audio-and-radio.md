@@ -105,4 +105,3 @@ kept (`Captions.h`). Size and background are settings. Radio lines are not capti
 |---|---|---|---|
 | Docking and undocking radio traffic | Raise arrival and departure events at settlements and play DockingRequest, Clearance, Departure | `SpaceGodCore/Radio/ChatterEvents.h`, Fleet events | M |
 | No sound for mech, repair robot or possession | Mech footsteps and jump jets, repair torch, the possession energy crossing | `Audio/FlightSounds.cpp` (or new `SeatSounds`), from `Views/MechView`, `EvaWorkerView`, `PossessionFx` | M |
-| Stale Piper log message | Say "falling back to Windows SAPI" instead of "it stays silent" | `Voice/PiperTts.cpp:60` | S |

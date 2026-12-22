@@ -127,7 +127,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1201 | Vents follow the halves of a split wreck | [13](gdd/13-art-and-effects.md) | S | Fire and gas come from the drifting bow and stern, not from where the hull was |
 | US-T1202 | Stations are drawn from inside | [1](gdd/01-god-mode.md) | S | The god's inside view shows a station's decks as it does a hull's |
 | US-T1203 | A crash leaves a report | [14](gdd/14-session-and-technology.md) | S | The next start after a crash says so and names the folder with the log and dump |
-| US-T1204 | The Piper message says what happens | [12](gdd/12-audio-and-radio.md) | S | The log says Windows speech takes over when Piper is missing |
+| US-T1204 | The Piper message says what happens (built) | [12](gdd/12-audio-and-radio.md) | S | The log says Windows speech takes over when Piper is missing |
 
 ### Second: systems that make the hours worth it
 

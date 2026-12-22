@@ -57,7 +57,7 @@ namespace SpaceGod::Voice
 			UE_LOG(LogSpaceGod, Display, TEXT("[Voice] Piper %s at %s"), *VersionText, *full);
 			return;
 		}
-		UE_LOG(LogSpaceGod, Display, TEXT("[Voice] No Piper found (SPACEGOD_PIPER_DIR, the package's Piper/ or Vendor/Piper): it stays silent."));
+		UE_LOG(LogSpaceGod, Display, TEXT("[Voice] No Piper found (SPACEGOD_PIPER_DIR, the package's Piper/ or Vendor/Piper): Windows speech (SAPI) takes over, unless Settings > Audio > Voice engine is Piper, which then stays silent."));
 	}
 
 	bool PiperTts::Available()
