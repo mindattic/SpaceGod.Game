@@ -383,7 +383,12 @@ namespace SpaceGod::Core
 		SG_F(OverviewSpanAu), SG_F(Planets), SG_F(Primary), SG_F(RaDeg), SG_F(ReferenceIDeg), SG_F(ReferenceNodeDeg),
 		SG_F(Stations), SG_F(Summary),
 		SG_OPT(Oddity), // US-T449: absent from older saves
+		SG_OPT(Moons), // US-T1239: absent from older saves
 		SG_LOADED([](SystemSpec& s) { Frontier::Note(s); }))
+
+	SG_SERIALIZE(MoonSpec, "SpaceGod.Core.MoonSpec",
+		SG_F(AKm), SG_F(ArgPeriDeg), SG_F(Color), SG_F(E), SG_F(MassEarth), SG_F(MeanAnomalyDeg), SG_F(Name), SG_F(Planet),
+		SG_F(RadiusEarth), SG_F(Summary), SG_F(TiltDeg))
 
 	SG_ENUM(FrontierKind, "SpaceGod.Core.FrontierKind")
 

@@ -12,6 +12,7 @@ namespace SpaceGod::Core
 	class StellarNode;
 	class CompanionSpec;
 	class PlanetSpec;
+	class MoonSpec;
 	class StationSpec;
 	class OrbitalElements;
 
@@ -85,6 +86,9 @@ namespace SpaceGod::Core
 		static DVec3 SkyNormal(const cs::Ref<SystemSpec>& spec, double iDeg, double nodeDeg);
 
 		static cs::Ref<BodyDefinition> Planet(const cs::Ref<Result>& r, const cs::Ref<SystemSpec>& spec, const cs::Ref<PlanetSpec>& p, const cs::Ref<StarSpec>& host);
+
+		/// <summary>US-T1239: a moon about <paramref name="planet"/>, its period from the two masses, always showing it one face.</summary>
+		static cs::Ref<BodyDefinition> Moon(const cs::Ref<MoonSpec>& m, const cs::Ref<BodyDefinition>& planet);
 
 		/// <summary>A fixed phase (degrees) from the name, for planets whose phase is not catalogued.</summary>
 		static double NamePhase(const cs::String& name);

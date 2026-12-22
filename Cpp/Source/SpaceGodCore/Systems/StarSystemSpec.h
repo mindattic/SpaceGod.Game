@@ -166,6 +166,30 @@ namespace SpaceGod::Core
 		float AtmosphereStrength = 0;
 	};
 
+	/// <summary>US-T1239: a moon of one of a system's planets, on its own orbit in the planet's equator (or tilted out of it).</summary>
+	class MoonSpec final
+	{
+	public:
+		cs::String Name;
+
+		/// <summary>The planet it orbits.</summary>
+		cs::String Planet;
+
+		double AKm = 0;
+		double E = 0;
+		double MassEarth = 0;
+		double RadiusEarth = 0;
+
+		/// <summary>Tilt of its orbit out of the planet's equator, degrees.</summary>
+		double TiltDeg = 0;
+
+		/// <summary>Mean anomaly at J2000 (degrees), and the direction of its periapsis in the plane.</summary>
+		double MeanAnomalyDeg = 0, ArgPeriDeg = 0;
+
+		cs::String Summary;
+		cs::Nullable<Rgb> Color;
+	};
+
 	/// <summary>A debris belt or disc, a ring of dust and planetesimals about one star.</summary>
 	class DiscSpec final
 	{
@@ -250,6 +274,8 @@ namespace SpaceGod::Core
 		cs::Ref<StellarNode> Primary;
 		cs::List<cs::Ref<CompanionSpec>> Companions;
 		cs::List<cs::Ref<PlanetSpec>> Planets;
+		/// <summary>US-T1239: the planets' moons; absent from older saves, whose systems keep none.</summary>
+		cs::List<cs::Ref<MoonSpec>> Moons;
 		cs::List<cs::Ref<DiscSpec>> Discs;
 		cs::List<cs::Ref<StationSpec>> Stations;
 

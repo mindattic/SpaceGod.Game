@@ -47,6 +47,15 @@ namespace SpaceGod::Core
 			disc->Normal = normal; disc->Summary = d->Summary;
 			r->Discs.Add(disc);
 		}
+		// Last, so every body listed before moons were modelled keeps its index.
+		for (const auto& m : spec->Moons)
+		{
+			cs::Ref<BodyDefinition> planet;
+			for (const auto& b : r->Bodies)
+				if (b->Name == m->Planet) { planet = b; break; }
+			if (planet == nullptr) throw cs::InvalidOperationException(cs::Cat(m->Name, ": unknown planet ", m->Planet));
+			r->Bodies.Add(Moon(m, planet));
+		}
 		return r;
 	}
 
@@ -209,6 +218,31 @@ namespace SpaceGod::Core
 			b->AtmosphereColor = Rgb(b->Color.R * 1.05f, b->Color.G * 1.05f, b->Color.B * 1.05f);
 			b->AtmosphereStrength = 0.3f;
 		}
+		return b;
+	}
+
+	cs::Ref<BodyDefinition> StarSystemBuilder::Moon(const cs::Ref<MoonSpec>& m, const cs::Ref<BodyDefinition>& planet)
+	{
+		auto pole = Astro::PoleFromRaDec(planet->PoleRaDeg, planet->PoleDecDeg);
+		auto across = DVec3::Cross(cs::Math::Abs(pole.Z) < 0.9 ? DVec3::UnitZ : DVec3::UnitX, pole).Normalized();
+		double t = m->TiltDeg * Astro::Deg2Rad, w = m->ArgPeriDeg * Astro::Deg2Rad;
+		// Tilted about the line of nodes (across), with the periapsis measured round from it.
+		auto normal = (pole * cs::Math::Cos(t) + DVec3::Cross(across, pole) * cs::Math::Sin(t)).Normalized();
+		auto peri = across * cs::Math::Cos(w) + DVec3::Cross(normal, across) * cs::Math::Sin(w);
+		double gm = m->MassEarth * EarthGm;
+		double period = OrbitalElements::PeriodFromGm(m->AKm, planet->Gm + gm);
+		double ra, dec;
+		Astro::RaDecOf(normal, ra, dec);
+
+		auto b = cs::New<BodyDefinition>();
+		b->Name = m->Name; b->Kind = BodyKind::Moon; b->ParentName = m->Planet;
+		b->RadiusKm = m->RadiusEarth * EarthRadiusKm; b->Gm = gm;
+		b->Elements = OrbitalElements::FromVectors(Astro::J2000, m->AKm, m->E, peri, normal, m->MeanAnomalyDeg, period);
+		b->PoleRaDeg = ra; b->PoleDecDeg = dec;
+		b->RotationHours = period * 24; b->FacesParent = true;
+		b->Color = m->Color.has_value() ? *m->Color : Rgb(0.55f, 0.53f, 0.5f);
+		b->Status = BodyStatus::Fictional;
+		b->Summary = m->Summary;
 		return b;
 	}
 

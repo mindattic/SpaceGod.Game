@@ -155,6 +155,33 @@ namespace SpaceGod::Core
 
 		cs::Ref<SystemSpec> Define(const cs::Ref<StarEntry>& star, int seed) override;
 
+		/// <summary>
+		/// US-T1239: how moons are seeded, by the planet's mass. A small world has one now and then (a giant impact), an ice
+		/// giant a few, a gas giant a family; all lie between where tides would tear them up and where the star would pull
+		/// them away, so a planet close in to its star keeps none.
+		/// </summary>
+		struct MoonTune
+		{
+			/// <summary>The most a planet has, and the mean it is drawn from: rocky, ice giant, gas giant.</summary>
+			static constexpr int MostRocky = 2, MostIce = 5, MostGas = 8;
+			static constexpr double MeanRocky = 0.55, MeanIce = 2, MeanGas = 4.5;
+			/// <summary>Where an ice giant and a gas giant begin, Earth masses.</summary>
+			static constexpr double IceFrom = 8, GasFrom = 50;
+			/// <summary>The nearest a moon orbits (planet radii) and the farthest (share of the planet's Hill sphere, and radii).</summary>
+			static constexpr double InnerRadii = 4, HillShare = 0.3, OuterRadii = 90;
+			/// <summary>Each moon is this many times farther out than the one before.</summary>
+			static constexpr double SpacingLo = 1.45, SpacingHi = 2.3;
+			/// <summary>A moon's share of its planet's mass: rocky worlds' and giants'; and the heaviest there is, Earth masses.</summary>
+			static constexpr double RockyLo = 2e-4, RockyHi = 0.015, GiantLo = 1e-6, GiantHi = 8e-5, Heaviest = 0.4;
+			/// <summary>The lightest worth drawing as a world, Earth masses (Miranda is 1.1e-5).</summary>
+			static constexpr double Lightest = 1e-5;
+			/// <summary>Sunlight (Earth = 1) under which a moon is mostly ice.</summary>
+			static constexpr double IceFlux = 0.15;
+		};
+
+		/// <summary>US-T1239: gives <paramref name="system"/>'s planets their moons, from a stream of their own (the same seed, the same moons).</summary>
+		static void AddMoons(SystemSpec& system, uint64_t seed);
+
 	private:
 		static cs::String Kind(const cs::String& spectral);
 

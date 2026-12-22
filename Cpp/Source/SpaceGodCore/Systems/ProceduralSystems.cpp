@@ -242,7 +242,54 @@ namespace SpaceGod::Core
 		// US-T449: a strange frontier star made what it is, from a stream of its own after everything above was drawn.
 		auto odd = Frontier::Classify(star->Seed, star->PositionLy);
 		if (odd != FrontierKind::None) Frontier::Furnish(*system, odd, star->Seed, seed);
+		AddMoons(*system, SeededRandom::Mix(seed, static_cast<long long>(star->Seed), 1239));
 		return system;
+	}
+
+	void ProceduralSystems::AddMoons(SystemSpec& system, uint64_t seed)
+	{
+		// A rogue planet's "planets" are its moons already.
+		if (system.Oddity == FrontierKind::RoguePlanet) return;
+		static const char* const numerals[] = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII" };
+		static_assert(MoonTune::MostGas <= 8);
+		const auto stars = system.Stars();
+		auto rng = SeededRandom(seed);
+		for (const auto& p : system.Planets)
+		{
+			cs::Ref<StarSpec> host;
+			for (const auto& s : stars)
+				if (cs::Strings::EqualsOrdinalIgnoreCase(s->Name, p->Host)) host = s;
+			if (host == nullptr) continue;
+			const bool gas = p->MassEarth >= MoonTune::GasFrom, ice = !gas && p->MassEarth >= MoonTune::IceFrom;
+			const int most = gas ? MoonTune::MostGas : ice ? MoonTune::MostIce : MoonTune::MostRocky;
+			const int count = cs::Math::Min(most, rng.Poisson(gas ? MoonTune::MeanGas : ice ? MoonTune::MeanIce : MoonTune::MeanRocky));
+			const double radiusKm = p->RadiusEarth * StarSystemBuilder::EarthRadiusKm;
+			const double hillKm = p->AAu * Astro::AuKm * (1 - p->E)
+				* cs::Math::Pow(p->MassEarth * StarSystemBuilder::EarthGm / (3 * host->MassSolar * StarSystemBuilder::SunGm), 1.0 / 3);
+			const double outerKm = cs::Math::Min(hillKm * MoonTune::HillShare, radiusKm * MoonTune::OuterRadii);
+			const double flux = HabitableZones::MeanFlux(host->LuminositySolar, p->AAu, p->E);
+			// A rocky world's one moon lies well out, as an impact leaves it; a giant's family starts close.
+			double a = radiusKm * MoonTune::InnerRadii * (gas || ice ? rng.Range(1, 2) : rng.Range(2, 12));
+			for (int i = 0; i < count && a < outerKm; i++)
+			{
+				double share = gas || ice ? rng.LogRange(MoonTune::GiantLo, MoonTune::GiantHi) : rng.LogRange(MoonTune::RockyLo, MoonTune::RockyHi);
+				double mass = cs::Math::Max(MoonTune::Lightest, cs::Math::Min(MoonTune::Heaviest, share * p->MassEarth));
+				auto m = cs::New<MoonSpec>();
+				m->Name = cs::Cat(p->Name, " ", numerals[i]); m->Planet = p->Name;
+				m->AKm = a; m->MassEarth = mass;
+				const bool icy = flux < MoonTune::IceFlux;
+				m->RadiusEarth = NearbySystems::RadiusFromMass(mass) * (icy ? 1.15 : 1);
+				m->E = rng.Range(0, 0.03);
+				m->TiltDeg = rng.Range(0, gas || ice ? 2 : 8);
+				m->MeanAnomalyDeg = rng.Range(0, 360);
+				m->ArgPeriDeg = rng.Range(0, 360);
+				m->Color = icy ? Rgb(0.78f, 0.8f, 0.83f) : Rgb(0.55f, 0.52f, 0.49f);
+				m->Summary = cs::Cat(icy ? "An icy moon of " : "A rocky moon of ", p->Name, ", ", cs::Fmt(m->RadiusEarth * StarSystemBuilder::EarthRadiusKm * 2, "N0"),
+					" km across, ", cs::Fmt(a, "N0"), " km out. Made up from the galaxy's seed. Fiction.");
+				system.Moons.Add(m);
+				a *= rng.Range(MoonTune::SpacingLo, MoonTune::SpacingHi);
+			}
+		}
 	}
 
 	cs::String ProceduralSystems::Kind(const cs::String& spectral)

@@ -101,7 +101,22 @@ Star classes: M 73%, K 12%, G 7%, F 3%, A 0.6%, B 0.13%, white dwarf 5%, L 1.27%
 
 Planets: Poisson mean 2.6 (0.6 around white dwarfs, 0.5 below 0.08 solar masses, 1.5 above 2). Orbits are spaced 1.4 to 3
 times apart, inside 200 AU. 60% are 0.1 to 5 Earth masses, 25% are 5 to 50, 15% are 50 to 3000. A belt has a 15% chance.
-There are no moons and no settlements, and no gate.
+There are no settlements and no gate.
+
+Moons (US-T1239, `ProceduralSystems::AddMoons`, numbers in `MoonTune`). Each planet draws its moons from a stream of its own,
+so the stars and planets are what they were:
+
+| Planet | Mean | Most | A moon's share of its planet's mass |
+|---|---|---|---|
+| Rocky, under 8 Earth masses | 0.55 | 2 | 0.0002 to 0.015 |
+| Ice giant, 8 to 50 | 2 | 5 | 1e-6 to 8e-5 |
+| Gas giant, over 50 | 4.5 | 8 | 1e-6 to 8e-5 |
+
+A moon orbits past 4 planet radii and inside 0.3 of the planet's Hill sphere and 90 radii, so a planet close to its star keeps
+none. Its period follows from the two masses, and it shows its planet one face. Where sunlight is under 0.15 of Earth's it
+is icy. Each is named after its planet with a Roman numeral, and can be scanned, surveyed and orbited like any body. A
+system saved before moons were modelled keeps none. The hand-built systems of 9.2 have none either: no moon of a real planet
+there has been confirmed.
 
 Streaming:
 
@@ -247,7 +262,6 @@ Status: built.
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| Procedural and catalogue systems have no moons | Seed moons per planet by mass (none to a few for rocky, many for giants) with real orbits and views | `Systems/ProceduralSystems.cpp` | M |
 | Catalogue stars lack their known planets | A compiled table of confirmed exoplanets per catalogue star, built instead of a bare star and habitat | `Systems/CatalogueStars.cpp` | M |
 | Far systems can never be settled | Let powers found colonies in discovered systems without a gate, by FTL colony ship, so the frontier fills over time | `Systems/GalaxyStreaming`, `Economy/Colonisation.h` | L |
 | Relics end at a sale | A set of relic chains: pieces from several sites combine into a story and a reward (drive, sensor or weapon part) | `Systems/Relics.h`, `DiscoveryLog` | M |
