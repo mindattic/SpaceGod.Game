@@ -234,6 +234,17 @@ namespace SpaceGod
 		auto cost = TripPlan::Estimate(Galaxy, ActiveSystem, ship, PlayerHelioKm(), to, port, way, Clock->Jd);
 		if (!cost.Refusal.empty()) { ShowToast(cs::Cat("No trip: ", cost.Refusal)); return; }
 		if (SystemCruiseActive()) DropSystemCruise(cs::String());
+		// US-T1259: off the pad, out of the berth or the line for one first: a hull a port still holds is put back every frame.
+		bool there = to == ActiveSystem && DockedAt != nullptr && (port == nullptr || port == DockedAt);
+		if (!there)
+		{
+			if (DockedAt != nullptr) Undock(cs::Cat("Cast off from ", DockedAt->Name));
+			if (dockApproachPort != port) StopDockApproach("the trip sets out");
+			if (PendingDock != port) DropDockLine();
+			DropLanding();
+			DropBerthGuide();
+			landingLeaving = berthLeaving = true;
+		}
 		ClearLaneRoute();
 		tripTo = to;
 		tripPort = port != nullptr ? port->Name : cs::String();
@@ -377,6 +388,7 @@ namespace SpaceGod
 			port = TripPort();
 			if (port == nullptr) { EndTrip(tripPort.empty() ? cs::String("no port here will have you") : cs::Cat(tripPort, " will not have you")); return; }
 			if (DockedAt == port) { EndTrip(cs::String()); return; }
+			if (PendingDock == port) { tripLeg = "HOLDING FOR A BERTH"; return; } // US-T1259: UpdateDocking takes it in as one frees
 			if (tripDocking) { EndTrip("the docking approach was broken off"); return; }
 		}
 		if (DockedAt != nullptr) Undock(cs::Cat("Cast off from ", DockedAt->Name));

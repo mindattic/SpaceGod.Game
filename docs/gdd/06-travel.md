@@ -106,6 +106,8 @@ rides can stall on a worn lane.
   propellant and tolls: cruise and gates, lanes and gates, or the hull's own FTL. A way that cannot be flown says why.
 - One autopilot flies it: up clear of the world (`trip.climb`), cruise to a ramp or gate, the ride, the gate, the FTL run, the
   cruise in and the docking approach. The estimate takes the cruise drive for systems nobody runs yet.
+- A trip lifts off or casts off first, and leaves any other port's line. At a port with every berth taken it holds in line and
+  docks as one frees (US-T1259).
 - A leg broken off is taken up again, 4 times at most (`trip.tries`). A fight, a flight key in cruise, Shift+J or TAKE THE HELM BACK
   ends the trip. A trip is not saved: a load gives the helm back where the hull is.
 - AI factions build new gates: 2 constructors, 30 days of planning, 2 years or more (U.SPC-T97).

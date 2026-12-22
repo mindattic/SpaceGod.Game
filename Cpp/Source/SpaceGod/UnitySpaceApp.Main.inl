@@ -419,6 +419,8 @@ public:
 	double DockApproachKm() const { return dockApproachLeftKm; }
 	bool StartDockApproach(const cs::Ref<Core::Settlement>& port, bool quiet = false);
 	void StopDockApproach(const cs::String& why);
+	/// <summary>US-T1259: out of the line for a berth the hull holds in, if it is in one, or gives back the berth just cleared.</summary>
+	void DropDockLine();
 
 	/// <summary>US-T1212: whether the hull flown is close enough to <paramref name="port"/>'s station and slow enough past it to
 	/// be docked (<see cref="Core::Berths::DockRange"/>, <see cref="Core::Berths::DockSpeed"/>), and if not, why. A port with no

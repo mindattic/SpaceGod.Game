@@ -332,7 +332,17 @@ namespace SpaceGod
 		DockedStation = PendingDockStation = nullptr;
 		DockedBerth = -1;
 		DockedShip = dockApproachShip = nullptr;
+		dockApproachStation = nullptr;
 		ShowPort = false;
+		// US-T1259: and so do the pad stood on, the berth it was being hauled into (its hull forgotten first, so that nothing is
+		// asked of the old world) and the trip under way.
+		DropLanding();
+		berthHaulShip = nullptr;
+		DropBerthGuide();
+		landingLeaving = berthLeaving = false;
+		landingFrame = berthFrame = -2;
+		tripTo = nullptr;
+		tripShip = nullptr;
 		TankerDueS = -1;
 		propellantWarning = 0;
 		termsPrompted = nullptr;

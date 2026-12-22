@@ -9,12 +9,14 @@
 #include "SpaceGodLog.h"
 #include "Target.h"
 #include "UI/Hud.h"
+#include "UI/TripPanel.h"
 #include "UnitySpaceAppActor.h"
 
 #include "BodyCatalog.h"
 #include "BodyDefinition.h"
 #include "Economy/Economy.h"
 #include "Economy/Settlement.h"
+#include "Systems/TripPlan.h"
 #include "World.h"
 
 #include "Containers/Ticker.h"
@@ -88,6 +90,17 @@ namespace
 				a.ShowSystemMap = true;
 			}, [](UnitySpaceApp& a) { a.ShowSystemMap = false; } });
 		pages->push_back({ TEXT("port"), [](UnitySpaceApp& a) { if (auto port = Busiest(a, false)) a.Dock(port); }, [](UnitySpaceApp&) {} });
+		// Cast off on a trip to another port: the berth, the hold and the helm change hands (US-T1259).
+		pages->push_back({ TEXT("underway"), [](UnitySpaceApp& a)
+			{
+				if (a.DockedAt == nullptr) return;
+				for (const auto& to : SpaceGod::UI::TripPorts(a, a.ActiveSystem))
+					if (to->Body != a.DockedAt->Body && a.TripCost(a.ActiveSystem, to, TripWay::Cruise).Refusal.empty())
+					{
+						a.StartTrip(TripWay::Cruise, a.ActiveSystem, to);
+						return;
+					}
+			}, [](UnitySpaceApp&) {} });
 
 		// Two seconds a step of real time: open, picture, shut.
 		struct State

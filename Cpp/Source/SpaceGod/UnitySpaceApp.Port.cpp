@@ -362,6 +362,7 @@ namespace SpaceGod
 			}
 		}
 		if (SystemCruiseActive()) DropSystemCruise(cs::String());
+		if (PendingDock != port) DropDockLine(); // US-T1259: bound elsewhere, it is out of the other port's line
 		auto infra = World()->Infrastructure;
 		auto station = infra != nullptr ? infra->BerthingStationOf(port) : nullptr;
 		int held = -1;
@@ -382,6 +383,14 @@ namespace SpaceGod
 		if (!quiet) ShowToast(cs::Cat("DOCKING APPROACH: ", station != nullptr ? station->Name : port->Name, " brings you in",
 			line.empty() ? cs::String() : cs::Cat("; ", line), "   (Shift+M or the stick calls it off)"));
 		return true;
+	}
+
+	void UnitySpaceApp::DropDockLine()
+	{
+		if (PendingDock == nullptr) return;
+		if (World()->Infrastructure != nullptr) World()->Infrastructure->ReleaseBerth(World()->PilotedShip);
+		PendingDock = nullptr;
+		PendingDockStation = nullptr;
 	}
 
 	void UnitySpaceApp::StopDockApproach(const cs::String& why)
@@ -418,7 +427,7 @@ namespace SpaceGod
 		DockPoint(port, station, goal, velocity, off);
 		Core::DVec3 facing = Core::DVec3::Zero;
 		bool orbiting = station != nullptr && !station->AtLagrange() && station->Orbit != nullptr;
-		bool posed = false, holding = PendingDock != nullptr;
+		bool posed = false, holding = PendingDock == port && station != nullptr;
 		if (orbiting && Structures != nullptr)
 		{
 			int berth = -1;
