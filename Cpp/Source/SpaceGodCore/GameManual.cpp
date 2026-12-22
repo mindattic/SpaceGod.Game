@@ -239,6 +239,13 @@ namespace SpaceGod::Core
 				  "capital ships 12, the tugs 15 and hardest; heavy pods come in slower. Pirates who win a fight tractor in "
 				  "their share of the dead hulls' pods. The dev menu's Spawn > Cargo-laden wreck (or console sg.Tractor wreck) "
 				  "blows a laden freighter apart just ahead of you."),
+				T("Towing a hull", // US-T1214
+				  "The beam also takes a whole hull: a derelict, or a friendly ship out of propellant or too badly hit to fly. "
+				  "Shift+T takes the one you have locked, or the nearest in reach, and it trails behind you. The heavier it is "
+				  "for your beam, the slower you go and the more propellant every burn takes, on the cruise drive too; a hull "
+				  "past the beam's limit will not budge. Lanes, FTL, going dark and a fight all let it go. Bring it near a port "
+				  "with a shipyard: a derelict goes to the breakers for salvage pay, a crippled ship is repaired and refuelled "
+				  "and its owners pay for the rescue."),
 				T("Hands-on mining",
 				  "At the helm of a miner (or an ore or capture tug) you carry an industrial mining laser; any other hull can have "
 				  "mining lasers fitted into its free space at a yard (F2), each one a grade up to 3 (a miner with one fitted "

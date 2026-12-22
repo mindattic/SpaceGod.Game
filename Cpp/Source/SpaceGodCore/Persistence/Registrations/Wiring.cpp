@@ -356,7 +356,7 @@ namespace SpaceGod::Core
 		// A group running the player down is flown by the chase, not its schedule (U.SPC-T273).
 		fleet->IsHeld = [this](cs::Ref<Ship> ship)
 		{
-			return ship->Battle != nullptr || ship->Derelict || ship == PilotedShip || (ship->Voyage != nullptr && ship->Voyage->AtGate) ||
+			return ship->Battle != nullptr || ship->Derelict || ship == PilotedShip || (PilotedShip != nullptr && PilotedShip->HullInTow == ship) || (ship->Voyage != nullptr && ship->Voyage->AtGate) ||
 				(Pursuit != nullptr && Pursuit->Active() && Pursuit->Of(ship) != nullptr);
 		};
 		// The player's captains keep their own time in port (mining a claim, waiting on a charge).

@@ -3336,7 +3336,8 @@ namespace SpaceGod::Core
 		PruneTracking(jd);
 
 		for (const auto& s : Fleet()->Ships())
-			if (s->Derelict && !s->Destroyed && jd - s->DerelictSinceJd > 25) s->Destroyed = true;
+			if (s->Derelict && !s->Destroyed && jd - s->DerelictSinceJd > 25 &&
+				(world->PilotedShip == nullptr || world->PilotedShip->HullInTow != s)) s->Destroyed = true;
 		Wrecks->AdvanceTo(jd);
 		Crews->Daily(Diplomacy(), jd);
 		// A polity recruits once a day from every settlement it holds in any system, by the world that keeps its books.

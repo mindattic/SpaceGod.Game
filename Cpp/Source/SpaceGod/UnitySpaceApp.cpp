@@ -1262,6 +1262,7 @@ namespace SpaceGod
 		// A charge stops where it is (U.SPC-T417): the crew does not jump on its own.
 		StopFtl();
 		EndSalvage(cs::String());
+		ReleaseTow(cs::String());
 		SalvageApproach = cs::String();
 		TankerDueS = -1;
 		propellantWarning = 0;

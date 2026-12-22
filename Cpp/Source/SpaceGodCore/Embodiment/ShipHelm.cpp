@@ -19,6 +19,7 @@
 #include "Combat/Outfitting.h"
 #include "Combat/PilotFlight.h"
 #include "Combat/PilotTuning.h"
+#include "Combat/Towing.h"
 #include "Combat/War.h"
 #include "Combat/WeakPatches.h"
 #include "Economy/HandMining.h"
@@ -207,6 +208,14 @@ namespace SpaceGod::Core
 				hull.VerticalAccel * engines, hull.PitchYawAngularAccel, hull.RollAngularAccel);
 			input.BoostRecharge = engines;
 		}
+		// A hull in tow (US-T1214): every push has both to move.
+		double pace = Towing::Pace(ship);
+		if (pace < 1)
+		{
+			tuning.MaxSpeed *= pace;
+			hull = HullDynamics(hull.MassKt, hull.MainAccel * pace, hull.RetroAccel * pace, hull.LateralAccel * pace,
+				hull.VerticalAccel * pace, hull.PitchYawAngularAccel * pace, hull.RollAngularAccel * pace);
+		}
 		// A small craft's boost is the pool the pips refill (US-T738), at the helm as in a fighter's seat (US-T832).
 		if (Loadout::IsSmallCraft(ship->Spec->Class))
 		{
@@ -257,7 +266,7 @@ namespace SpaceGod::Core
 		Drift::Fly(model, f->State, ship->Combat, hull, tuning, input, gravity, dt); // the model, or drift (US-T165)
 		auto pos = f->State.Pos;
 		auto vel = f->State.Vel;
-		Propulsion::ApplyManoeuvre(ship, pos, vel, posBefore, velBefore + gravity * dt, dt, f->Moored ? 0 : Propulsion::HandBurn()->Value * (f->Boosting ? Propulsion::BoostBurn()->Value : 1));
+		Propulsion::ApplyManoeuvre(ship, pos, vel, posBefore, velBefore + gravity * dt, dt, f->Moored ? 0 : Towing::LadenFactor(ship) * Propulsion::HandBurn()->Value * (f->Boosting ? Propulsion::BoostBurn()->Value : 1));
 		f->State.Pos = pos;
 		f->State.Vel = vel;
 

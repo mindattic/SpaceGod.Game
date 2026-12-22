@@ -12,6 +12,7 @@
 #include "Combat/PilotTuning.h"
 #include "Combat/Pursuit.h"
 #include "Combat/SystemCruise.h"
+#include "Combat/Towing.h"
 #include "Embodiment/Embodiment.h"
 #include "Embodiment/HelmFlight.h"
 #include "Ephemeris.h"
@@ -219,11 +220,12 @@ namespace SpaceGod
 			}
 			else cruiseTarget = CruiseNoseTarget(helio, pilotForward(), 20);
 		}
-		if (!systemCruise.Engage(helmFlight->Input, HullDynamics::Of(ship->Combat->Spec).MassKt, ship->MassTonnes() / 1000))
+		if (!systemCruise.Engage(helmFlight->Input, HullDynamics::Of(ship->Combat->Spec).MassKt, ship->MassTonnes() * Towing::LadenFactor(ship) / 1000))
 		{
 			ShowToast("No cruise: the drive answers only a helmsman's hands");
 			return;
 		}
+		systemCruise.TopKmS *= Towing::Pace(ship); // US-T1214: slower again by the beam's rated load
 		// Off at a thousand times light's speed: whoever was running the hull down is left behind.
 		if (World()->Pursuit != nullptr && World()->Pursuit->Active()) World()->Pursuit->ReleaseAll(Clock->Jd);
 		DVec3 at;

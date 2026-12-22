@@ -8,14 +8,19 @@
 #include "Combat/CargoPods.h"
 #include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
+#include "Combat/Towing.h"
 #include "Combat/War.h"
 #include "Combat/Wreck.h"
 #include "Comms/Comms.h"
 #include "Economy/CargoHold.h"
+#include "Economy/Economy.h"
 #include "Economy/Goods.h"
+#include "Economy/Settlement.h"
 #include "Ephemeris.h"
 #include "Fleet.h"
+#include "Infrastructure/Infrastructure.h"
 #include "Sensors/SensorPosture.h"
+#include "Settings/GameSetting.h"
 #include "ScaleModel.h"
 #include "Ships.h"
 #include "SimClock.h"
@@ -90,7 +95,7 @@ namespace SpaceGod
 		return anchor + p->LocalAt(jd).SwapYZ() * BattleKmScale();
 	}
 
-	bool UnitySpaceApp::TractorLock(cs::String& said)
+	bool UnitySpaceApp::TractorReady(cs::String& said)
 	{
 		said = cs::String();
 		auto ship = World()->PilotedShip;
@@ -101,6 +106,13 @@ namespace SpaceGod
 		if (SystemCruiseActive()) { said = "No tractor beam under the cruise drive: drop out first (Shift+J)"; return false; }
 		if (InFtlCruise() || Travel->Active) { said = "No tractor beam between the stars"; return false; }
 		if (SensorPosture::Offline(ship->Combat)) { said = "No tractor beam while powered down (Shift+F3 to power up)"; return false; }
+		return true;
+	}
+
+	bool UnitySpaceApp::TractorLock(cs::String& said)
+	{
+		if (!TractorReady(said)) return false;
+		auto ship = World()->PilotedShip;
 		auto pods = World()->War->Wrecks->Pods;
 		auto spec = TractorSpec::Of(ship->Spec->Class);
 		double d = 0;
@@ -144,10 +156,124 @@ namespace SpaceGod
 		if (!why.empty()) ShowToast(why);
 	}
 
+	// ---------------------------------------------------------------- a hull in tow (US-T1214)
+
+	cs::Ref<Ship> UnitySpaceApp::TowCandidate(double& distanceKm)
+	{
+		auto ship = World()->PilotedShip;
+		auto me = TractorShipHelio();
+		double jd = Clock->Jd, reach = TractorSpec::Of(ship->Spec->Class).RangeKm;
+		cs::Ref<Ship> pick;
+		distanceKm = cs::Double::PositiveInfinity;
+		for (const auto& s : Fleet()->Ships())
+		{
+			if (!Towing::Needs(World(), ship, s) || !Fleet()->IsPresent(s)) continue;
+			// From skin to skin: a big hull's middle can be out of a small beam's reach.
+			double d = cs::Math::Max(0.0, (Fleet()->StateOf(s, jd).HelioKm - me).Length() - 0.5 * (s->LengthKm() + ship->LengthKm()));
+			if (d > reach) continue;
+			bool locked = pilotLockTarget.IsShip() && pilotLockTarget.Ship == s;
+			if (!locked && d >= distanceKm) continue;
+			distanceKm = d;
+			pick = s;
+			if (locked) break;
+		}
+		return pick;
+	}
+
+	bool UnitySpaceApp::TowLock(cs::String& said)
+	{
+		if (!TractorReady(said)) return false;
+		auto ship = World()->PilotedShip;
+		double d = 0;
+		auto hull = TowCandidate(d);
+		if (hull == nullptr) return false;
+		bool locked = pilotLockTarget.IsShip() && pilotLockTarget.Ship == hull;
+		double podKm = 0;
+		auto pods = World()->War->Wrecks->Pods;
+		if (!locked && pods != nullptr && pods->Nearest(World(), TractorShipHelio(), Clock->Jd, d, podKm) != nullptr) return false;
+		cs::String why;
+		if (!Towing::CanTow(World(), ship, hull, why))
+		{
+			said = cs::Cat("No tow for the ", hull->Name, ": ", why);
+			return false;
+		}
+		Towing::Hitch(World(), ship, hull);
+		towedHull = nullptr;
+		return true;
+	}
+
+	void UnitySpaceApp::ReleaseTow(const cs::String& why)
+	{
+		towedHull = nullptr;
+		auto ship = World() != nullptr ? World()->PilotedShip : nullptr;
+		if (ship == nullptr || ship->HullInTow == nullptr) return;
+		Towing::LetGo(World(), ship, Clock->Jd);
+		if (!why.empty()) ShowToast(why);
+	}
+
+	void UnitySpaceApp::UpdateTow(const cs::Ref<Ship>& ship, float dt)
+	{
+		auto hull = ship->HullInTow;
+		double jd = Clock->Jd;
+		if (hull->Destroyed || hull->GateDeparted) { ReleaseTow("The hull in tow is gone"); return; }
+		if (ship->Battle != nullptr || hull->Battle != nullptr) { ReleaseTow("Tow let go: battle stations"); return; }
+		if (Salvage != nullptr) { ReleaseTow("Tow let go: the clamps hold a hull"); return; }
+		if (ship->Phase == ShipPhase::Lane || InFtlCruise() || Travel->Active || SensorPosture::Offline(ship->Combat))
+		{
+			ReleaseTow(cs::Cat("The beam cannot hold the ", hull->Name, " through this: tow let go"));
+			return;
+		}
+		if (towedHull != hull)
+		{
+			auto spec = TractorSpec::Of(ship->Spec->Class);
+			towedHull = hull;
+			towRelKm = Fleet()->StateOf(hull, jd).HelioKm - TractorShipHelio();
+			if (towRelKm.Length() > spec.RangeKm * TractorBeam::SnapRange + 0.5 * (hull->LengthKm() + ship->LengthKm()))
+			{
+				ReleaseTow(cs::Cat("The beam lost the ", hull->Name));
+				return;
+			}
+		}
+		towRelKm = Towing::Trail(ship, towRelKm, pilotForward(), dt);
+		Core::Fleet::PinAt(hull, pilotFrameBody, pilotOffsetKm() + towRelKm, pilotForward(), jd);
+
+		// The nearest yard at this world that would take it.
+		cs::Ref<Settlement> yard;
+		double yardKm = cs::Double::PositiveInfinity;
+		if (!SystemCruiseActive())
+			for (const auto& s : Economy()->Settlements)
+			{
+				if (!s->HasShipyard() || !CanTradeNow(s)) continue;
+				DVec3 km, velocity;
+				double off = 0;
+				DockPoint(s, World()->Infrastructure != nullptr ? World()->Infrastructure->BerthingStationOf(s) : nullptr, km, velocity, off);
+				if (off < yardKm) { yardKm = off; yard = s; }
+			}
+		if (yard != nullptr && yardKm <= Towing::HandoverKm()->Value)
+		{
+			cs::String name = hull->Name;
+			auto got = Towing::Deliver(World(), ship, yard, jd);
+			towedHull = nullptr;
+			ShowToast(cs::Cat(yard->Name, "'s tugs take the ", name, got.Salvaged ? " to the breakers" : " in for repairs",
+				got.Paid > 0 ? cs::Cat(": ", cs::Fmt(got.Paid, "N0"), got.Salvaged ? " cr salvage" : " cr rescue pay") : cs::String()));
+			return;
+		}
+		tractorReadout = cs::Cat("IN TOW  ·  ", hull->Name, hull->Derelict ? " (derelict)" : " (crippled)", "  ·  ", cs::Fmt(hull->MassTonnes(), "N0"), " t  ·  ",
+			cs::Fmt(100 * Towing::Pace(ship), "0"), "% speed|Shift+T lets go  ·  ",
+			yard != nullptr ? cs::Cat(yard->Name, " yard ", Km(yardKm), " off, takes it within ", Km(Towing::HandoverKm()->Value), " for ", cs::Fmt(Towing::PayFor(World(), ship, yard), "N0"), " cr")
+				: cs::String("take it to a port with a shipyard"));
+	}
+
 	void UnitySpaceApp::UpdateTractor(const cs::Ref<Ship>& ship, float dt)
 	{
 		tractorReadout = cs::String();
 		if (ship == nullptr || ship->Destroyed || ship->Spec == nullptr || World()->War == nullptr) return;
+		if (ship->HullInTow != nullptr)
+		{
+			if (Input.ToggleTractor) ReleaseTow(cs::Cat("Let go of the ", ship->HullInTow->Name));
+			else UpdateTow(ship, dt);
+			return;
+		}
 		if (Salvage != nullptr)
 		{
 			if (tractorPod != nullptr) TractorRelease("Beam off: the clamps hold the hull");
@@ -163,9 +289,14 @@ namespace SpaceGod
 			if (tractorPod != nullptr) TractorRelease("Tractor beam off");
 			else
 			{
-				cs::String said;
+				cs::String said, tow;
+				if (TowLock(tow))
+				{
+					ShowToast(cs::Cat("In tow: the ", ship->HullInTow->Name, ", ", cs::Fmt(ship->HullInTow->MassTonnes(), "N0"), " t. Take it to a port with a shipyard"));
+					return;
+				}
 				if (TractorLock(said)) ShowToast(cs::Cat("Tractor beam on: ", PodLine(tractorPod)));
-				else ShowToast(said);
+				else ShowToast(tow.empty() ? said : tow);
 			}
 		}
 
@@ -212,7 +343,13 @@ namespace SpaceGod
 			return;
 		}
 
-		// Free: the nearest pod about, for the readout.
+		// Free: a hull in reach that wants a tow, else the nearest pod about, for the readout.
+		double towKm = 0;
+		if (auto hull = ship->Battle == nullptr ? TowCandidate(towKm) : nullptr)
+		{
+			tractorReadout = cs::Cat(hull->Derelict ? "DERELICT  ·  " : "CRIPPLED  ·  ", hull->Name, "  ·  ", cs::Fmt(hull->MassTonnes(), "N0"), " t  ·  ", Km(towKm), "|Shift+T  take it in tow");
+			return;
+		}
 		if (pods == nullptr || pods->Items.Count() == 0) return;
 		double d = 0;
 		auto near = pods->Nearest(World(), me, jd, spec.RangeKm * 4, d);

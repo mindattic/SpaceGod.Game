@@ -145,7 +145,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Active ping (void stop: ping) | Tab | helm | - |
 | Go dark / power up | Shift+F3 | helm | - |
 | Derelict latch | 1, then 1-4 | alongside a wreck | - |
-| Tractor beam | Shift+T | helm | sg.Tractor |
+| Tractor beam, or a disabled hull in tow | Shift+T | helm | sg.Tractor |
 | Gas giant contract / raid a skimmer | Home / Shift+Home | helm at a giant | - |
 
 ## Combat

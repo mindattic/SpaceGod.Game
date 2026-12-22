@@ -509,6 +509,9 @@ namespace SpaceGod::Core
 		/// </summary>
 		cs::Ref<ColonyShip> Colony;
 
+		/// <summary>The disabled hull this one has in tow at the helm (US-T1214, <see cref="Towing"/>), or null.</summary>
+		cs::Ref<Ship> HullInTow;
+
 		/// <summary>Tonnes latched on (<see cref="Tow"/>), or 0.</summary>
 		double TowTonnes() const;
 

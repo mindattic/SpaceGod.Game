@@ -1266,6 +1266,18 @@ namespace SpaceGod
 					shipStates[i] = Core::ShipState(Ephemeris()->Helio(pilotFrameBody) + pilotOffsetKm(), pilotForward(), pilotVelKmS().Length(), false, 0);
 					continue;
 				}
+				// In tow (US-T1214): astern of the hull at the helm, at the ships' own scale, so the pair never overlaps.
+				auto tug = World()->PilotedShip;
+				if (tug != nullptr && tug->HullInTow == ship && ship->Battle == nullptr && ship->Orbit != nullptr && ship->Orbit->Body == pilotFrameBody)
+				{
+					auto rel = ship->Orbit->OffsetAt(jd) - pilotOffsetKm();
+					auto towed = ship->Orbit->TangentAt(jd);
+					shipScene[i] = PilotedScene() + rel.SwapYZ() * BattleKmScale();
+					shipRotation[i] = ToRotation(towed, Core::DVec3::UnitZ);
+					shipRotationInitialised[i] = true;
+					shipStates[i] = Core::ShipState(Ephemeris()->Helio(pilotFrameBody) + pilotOffsetKm() + rel, towed, pilotVelKmS().Length(), false, 0);
+					continue;
+				}
 				// Running the player down (U.SPC-T273): where the chase has it, nose on its way, drive lit.
 				auto chase = World()->Pursuit != nullptr && World()->Pursuit->Active() ? World()->Pursuit->Of(ship) : nullptr;
 				if (chase != nullptr)

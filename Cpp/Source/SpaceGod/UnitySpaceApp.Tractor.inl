@@ -21,6 +21,9 @@ public:
 	/// <summary>Lets the pod go; says <paramref name="why"/> on a toast if given.</summary>
 	void TractorRelease(const cs::String& why);
 
+	/// <summary>US-T1214: lets the hull in tow go; says <paramref name="why"/> on a toast if given.</summary>
+	void ReleaseTow(const cs::String& why);
+
 	/// <summary>The dev menu's cargo wreck: a laden freighter spawned a little ahead of the hull flown (or the camera) and blown
 	/// apart there through the same loss a collision is, so it spills its cargo as pods. Null (with <paramref name="said"/>) if
 	/// it cannot be done here.</summary>
@@ -61,3 +64,16 @@ private:
 	void DrawTractorReadout();
 
 	Core::DVec3 TractorShipHelio();
+
+	/// <summary>Whether the hull flown can work the beam at all where it is.</summary>
+	bool TractorReady(cs::String& said);
+
+	// US-T1214: the beam on a hull (Core::Towing). towedHull is the one towRelKm (its place from the tug, km) is for.
+	cs::Ref<Core::Ship> towedHull;
+	Core::DVec3 towRelKm;
+	/// <summary>The hull in reach that wants a tow, the locked one first, and how far off it is; null if none.</summary>
+	cs::Ref<Core::Ship> TowCandidate(double& distanceKm);
+	/// <summary>Shift+T on a hull: false when there is none nearer than the nearest pod, or it cannot be towed (<paramref name="said"/>).</summary>
+	bool TowLock(cs::String& said);
+	/// <summary>Each frame with a hull in tow: it trails, and a yard in reach takes it over.</summary>
+	void UpdateTow(const cs::Ref<Core::Ship>& ship, float dt);

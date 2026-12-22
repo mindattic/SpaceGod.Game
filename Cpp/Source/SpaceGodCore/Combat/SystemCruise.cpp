@@ -1,6 +1,7 @@
 // US-T127: the in-system cruise drive (see Combat/SystemCruise.h).
 
 #include "Combat/SystemCruise.h"
+#include "Combat/Towing.h"
 #include "Astro.h"
 #include "Combat/PilotFlight.h"
 #include "Economy/Propulsion.h"
@@ -51,7 +52,7 @@ namespace SpaceGod::Core
 
 	double SystemCruise::PropellantFor(const cs::Ref<Ship>& ship, double km)
 	{
-		return ship != nullptr && km > 0 ? Propulsion::PropellantFor(ship, BurnPerAu()->Value * km / Astro::AuKm) : 0;
+		return ship != nullptr && km > 0 ? Propulsion::PropellantFor(ship, BurnPerAu()->Value * km / Astro::AuKm) * Towing::LadenFactor(ship) : 0;
 	}
 
 	bool SystemCruise::Engage(const PilotInput& input, double massKt, double ladenKt)
