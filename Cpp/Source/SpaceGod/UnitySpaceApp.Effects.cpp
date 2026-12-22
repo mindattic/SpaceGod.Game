@@ -84,6 +84,16 @@ namespace SpaceGod
 				worldFx->Portal(at, Vector3(static_cast<float>(way.X), static_cast<float>(way.Y), static_cast<float>(way.Z)), r, Tune::GateColor * bright);
 			}
 
+		// Whether a place is at one of this system's gates.
+		auto atGate = [&](const DVec3& scene)
+		{
+			if (ActiveSystem == nullptr) return false;
+			double reach = Tune::GateArrivalDiameters * Scale()->ShipLength(Views::GateView::DiameterKm);
+			for (const auto& gate : ActiveSystem->Gates())
+				if ((scene - Scale()->MapNear(Ephemeris(), BodyScenes(), Catalog()->Root()->Index, gate->PositionKm)).Length() <= reach) return true;
+			return false;
+		};
+
 		Views::FxHull h;
 		cs::List<Views::HullThrusters::JetView> mains, others;
 		cs::List<Vector3> vents;
@@ -96,23 +106,30 @@ namespace SpaceGod
 			// A gate taking it: space folds shut on it where it was last drawn.
 			if (ship->Destroyed && ship->GateDeparted)
 			{
-				if (seen.Live && !rewinding) worldFx->GateTransit(seen.Scene, seen.Forward, Mathf::Max(seen.Length, gateScale), false);
+				if (seen.Live && !rewinding)
+				{
+					// US-T1200: gone with no gate by it, it went on its own FTL drive.
+					if (atGate(seen.Scene)) worldFx->GateTransit(seen.Scene, seen.Forward, Mathf::Max(seen.Length, gateScale), false);
+					else worldFx->FtlJump(seen.Scene, seen.Forward, seen.Length, false);
+				}
 				seen.Live = false;
 				continue;
 			}
 			bool live = !ship->Destroyed && placed;
 			// New to this system's fleet beside one of its gates: it came through it.
-			if (live && !fresh && i >= fxShipCount && !rewinding && ActiveSystem != nullptr)
+			if (live && !fresh && i >= fxShipCount && !rewinding && atGate(shipScene[i]))
+				worldFx->GateTransit(shipScene[i], shipRotation[i] * Vector3::forward(), Mathf::Max(static_cast<float>(shipLength[i]), gateScale), true);
+			// US-T1200: every ship's own cruise drive is seen biting as it goes onto a hyperlane, and letting go as it comes
+			// off (the helm's is below). Only a ship big enough on screen, so a busy lane costs nothing from afar.
+			bool onLane = live && ship->Phase == ShipPhase::Lane;
+			if (live && seen.Live && onLane != seen.OnLane && !rewinding && ship != World()->PilotedShip
+				&& shipLength[i] * ppu / cs::Math::Max((shipScene[i] - SpaceCamera->ScenePosition).Length(), 1e-9) > Tune::DriveFlashMinPx)
 			{
-				double gateSize = Scale()->ShipLength(Views::GateView::DiameterKm);
-				for (const auto& gate : ActiveSystem->Gates())
-				{
-					auto at = Scale()->MapNear(Ephemeris(), BodyScenes(), Catalog()->Root()->Index, gate->PositionKm);
-					if ((shipScene[i] - at).Length() > Tune::GateArrivalDiameters * gateSize) continue;
-					worldFx->GateTransit(shipScene[i], shipRotation[i] * Vector3::forward(), Mathf::Max(static_cast<float>(shipLength[i]), gateScale), true);
-					break;
-				}
+				auto fwd = shipRotation[i] * Vector3::forward();
+				if (onLane) worldFx->CruiseEngage(shipScene[i], fwd, static_cast<float>(shipLength[i]));
+				else worldFx->FtlJump(shipScene[i], fwd, static_cast<float>(shipLength[i]), true);
 			}
+			seen.OnLane = onLane;
 			seen.Live = live;
 			if (live)
 			{

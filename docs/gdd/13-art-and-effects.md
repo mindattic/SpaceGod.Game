@@ -131,10 +131,16 @@ pieces are Nanite. `AssetStreamer` loads off the game frame and warms the next s
 (TrueScale.md, US-T1171, 1280x720, 210 units): game scale mean 50.11 ms (20 fps), real 34.25 ms (29.2 fps), with
 single-frame hitches over 1 s. **The target is not met.**
 
+## Built since this chapter
+
+- **Every ship's drives show** (US-T1200): cruise and FTL flashes for AI hulls as for the hull at the helm
+  ([Effects.md](../Effects.md)).
+- **Each spacecraft has its own shape** (US-T1250): a relay, a probe, Hubble, Webb, the ISS and Tiangong are told apart at a
+  glance.
+
 ## Gaps
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | Fight frame rate | Hold 30 fps at minimum (16.7 ms preferred) in the five-carrier fight at both scales; remove the second-long hitches; record the top costs (US-T896) | `Views/FighterViews`, `BattleFx`, `WorldFx`, sim profile | L |
-| Effects missing on other hulls | Show cruise engage and drive flashes for AI hulls, not only the helm's | `UnitySpaceApp.Effects.*`, `WorldFx` | S |
 | Hardpoints still procedural | Fit hangar bay doors and spinal guns from kit parts when the pack is there | `Rendering/UscKit.cpp` | S |

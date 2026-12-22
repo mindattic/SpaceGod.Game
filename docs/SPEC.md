@@ -311,6 +311,8 @@ so that nothing is left to invent before it is published.
 - **The Developer Scene** — US-T1186 ([DeveloperScene.md](DeveloperScene.md)): any one asset alone, on a loop, from
   `-DevScene=<id>` or `sg.DevScene`.
 - **Effects that sell** — US-T1187 ([Effects.md](Effects.md)).
+- **Cruise and FTL effects on every ship** — US-T1200 ([Effects.md](Effects.md)).
+- **Each spacecraft has its own shape** — US-T1250 ([gdd/13](gdd/13-art-and-effects.md)).
 - **The build list** — US-T1184: 62 stories, US-T1188 to US-T1249, listed with what each does in
   [GDD.md](GDD.md#still-to-build).
 - **The sign-off board** — SGS-T57, in SpaceGod.Studio.

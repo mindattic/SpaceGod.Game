@@ -25,7 +25,7 @@ private:
 	/// <summary>Each ship as last drawn (by its index in the fleet): where a gate took it from, and whether it is new here.</summary>
 	struct FxShipSeen
 	{
-		bool Live = false;
+		bool Live = false, OnLane = false;
 		Core::DVec3 Scene;
 		Vector3 Forward;
 		float Length = 0;
