@@ -51,7 +51,7 @@ frame: the craft's at the controls, the command view's otherwise.
 | Field pulse beside a lane (US-T961, helm bar) | no | with its band's projector | with its band's projector | with its own or its band's projector | with a projector fitted (9,000 t and up) | no | no | no | no |
 | Lane wiring (US-T196) | no | yes | yes | yes | yes | n/a | n/a | n/a | n/a |
 | Hyperspace toll (ed7979f) | n/a | paid on entry | paid | paid | paid (cargo-weighted) | n/a | n/a | n/a | n/a |
-| FTL (Enter, PgDn, End) | no | yes, past the rim | yes | yes | yes | no | no | no | no |
+| FTL (Enter, PgDn, End) | no | no: inside a carrier's hangar | no: inside a carrier's hangar | carriers and gate breakers, past the rim; battleships and command cruisers with the drive fitted; cruisers, destroyers and frigates by gate; corvettes stay in their system | explorers only; the rest by gate | no | no | no | no |
 | Tractor (Shift+T) | no | yes (cargo pods) | yes | yes | yes | no | no | no | no |
 | Time dial (`,` `.` Space) | yes | yes; held at real time in a fight or when hunted | same | same | same | yes (a seat in a fight holds real time while the battle steps) | same | same | yes |
 | Reset time (T) | yes | no: T locks the hull | no | no | no | no | no | no | no |

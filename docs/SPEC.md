@@ -294,8 +294,8 @@ Sol runs live; inhabit any ship, station or mech, ride along or take over, hunt 
   (US-T1117) are pending.
 #### F13.3 Sky-threat spec current — US-T1020 — MS-149 (570)
 - **Manalith debris: continuous tail** — US-T994 — built (6aabf8d)
-  The shared spec's Debris section matches GridGame's owner direction (GG-T2190). The view's code still runs the old
-  debris: US-T1159 (open).
+  The shared spec's Debris section matches GridGame's owner direction (GG-T2190). The view's code follows it
+  (US-T1159, built).
 - **Somnolith rename in spec** — US-T998 — built (39516b1)
   The shared spec's prose names the Somnolith (GG-T2194); file and code identifiers unchanged.
 #### F13.4 1.2 polish and release — US-T1021 — MS-149 (560)

@@ -16,7 +16,7 @@ comments across the combat code point here and the file itself had never been wr
 | Interceptor, Recon | Interceptor | `LightFighterFlightModel` (Interceptor handling) | FreeAim |
 | Courier | Runner | `LightFighterFlightModel` (Runner handling) | FreeAim |
 | Gunship, GatePicket | HeavyFighter | `HeavyFighterFlightModel` | DirectNose |
-| Bomber, AssaultShuttle | Bomber | `BomberFlightModel` | DirectNose |
+| Bomber, AssaultShuttle | Bomber | `BomberFlightModel` | DirectNose (AssaultShuttle: Helm) |
 | Freighter, Miner, Explorer, OreTug, CaptureTug, LaneTender | Hauler | `HaulerFlightModel` | Hauler |
 | Carrier, Battleship, Cruiser, Destroyer, CommandCruiser, Frigate, Corvette, GateBreaker | Capital | `CapitalFlightModel` (per-class `CapitalHandling`, `CapitalHandling::Of`) | Helm |
 

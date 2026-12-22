@@ -61,7 +61,7 @@ What is in the game today, and where it is written down.
 | `deploy.bat` | Asks **1) Deploy & Run** (`run.ps1 -Redeploy -RunRelease`) or **2) Run** (`run.ps1 -RunRelease`; deploys first if there is none). `deploy.bat --deploy` only deploys. |
 | `run.ps1` | The MindAttic run menu (deploy-lib `Invoke-AppRun`): **1) Redeploy** packages Shipping (`tools/package.ps1`) into the one flat Release copy at `<Release folder>\SpaceGod.Game` (what `/release` does) and refreshes the Desktop shortcut `SpaceGod`; **2) Run Debug** opens the project in the Unreal Editor; **3) Run Release**. `-Redeploy`, `-RunDebug`, `-RunRelease` skip the menu; `-DryRun` shows the steps. |
 
-Every game these scripts start records: they pass `-capture video hq` (see Recording below).
+A game records only when it is asked to: `-capture video` (see Recording below; US-T991).
 
 ```powershell
 ./run.ps1 -Redeploy -RunRelease   # deploy and play
