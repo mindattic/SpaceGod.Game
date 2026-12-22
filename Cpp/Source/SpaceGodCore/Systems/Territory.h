@@ -27,6 +27,7 @@ namespace SpaceGod::Core
 	class Civilization;
 	class Exploration;
 	class Relics;
+	class PilotCampaign;
 	class Settlement;
 	class Ship;
 	class StarSystem;
@@ -177,6 +178,10 @@ namespace SpaceGod::Core
 		/// sold or traded, see <see cref="Relics"/>), kept here so it saves with the territory; null until the first
 		/// artefact (and in older saves).</summary>
 		cs::Ref<SpaceGod::Core::Relics> Relics;
+
+		/// <summary>US-T1207: the player's campaign (see <see cref="PilotCampaign"/>), kept here so it saves with the
+		/// territory; null until a player has a career (and in older saves).</summary>
+		cs::Ref<PilotCampaign> Campaign;
 
 	private:
 		/// <summary>Who held each system at the last review.</summary>

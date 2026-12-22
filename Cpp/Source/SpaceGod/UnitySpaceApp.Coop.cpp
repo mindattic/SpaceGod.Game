@@ -31,6 +31,7 @@
 #include "Combat/Fighters.h" // US-T1103: a flown craft's stick, for the digest
 #include "Combat/LaneInterdictors.h" // US-T983
 #include "Combat/PilotCareer.h" // US-T1136
+#include "Combat/PilotCampaign.h" // US-T1207
 #include "Combat/TacticalWriteBack.h" // US-T1138
 #include "Combat/War.h"
 #include "Economy/Economy.h"
@@ -838,6 +839,8 @@ namespace SpaceGod
 			cs::String newestDebriefing = career->History.Count() > 0 ? career->History[career->History.Count() - 1]->Debriefing : cs::String();
 			sb += cs::Cat(" ", Wire::Hex(Wire::Fnv1a64(newestDebriefing)), "\n");
 		}
+		if (auto campaign = PilotCampaign::Find(*Galaxy)) // US-T1207
+			sb += cs::Cat("campaign ", campaign->Step, " ", Wire::D(campaign->Progress), " ", Wire::D(campaign->Earned), "\n");
 		sb += cs::Cat("light ", Wire::Hex(Core::Populace::ReadoutHashOf(*Galaxy)), "\n"); // US-T977: the populace's readout
 		return sb;
 	}

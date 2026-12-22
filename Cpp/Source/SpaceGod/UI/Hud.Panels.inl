@@ -95,6 +95,10 @@ private:
 	/// and its Accept button, and the newest debriefing (the board opens on a new one).</summary>
 	void DrawMissions();
 
+	/// <summary>US-T1207: the board's other page: the campaign's objectives, the one in hand, and its end.</summary>
+	void DrawCampaign();
+	bool missionsOnCampaign = false;
+
 	/// <summary>US-T1206: the marker of the mission taken up, on the port or wreck its leg flies to.</summary>
 	void DrawMissionMarker();
 

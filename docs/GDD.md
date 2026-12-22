@@ -49,8 +49,7 @@ Every feature serves one of these. One that serves none is cut.
 2. **First evening.** Missions, a first port, a first trade and a first bounty. The player finds out that a crime needs a
    witness, that a price has a reason, and that holding one key undoes a death.
 3. **First week.** Their own hulls, a rank, a side in a war, gates to other stars, a god's nudge that swings an election.
-4. **After that.** The frontier past fifty light years, relics, a house that runs itself, and a campaign to finish
-   (not built: US-T1207).
+4. **After that.** The frontier past fifty light years, relics, a house that runs itself, and a campaign to finish.
 
 ## Two ways to play, one world
 
@@ -135,7 +134,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 |---|---|---|---|---|
 | US-T1205 | One wallet for the player (built) | [4](gdd/04-economy.md) | L | The player has one purse that ports, fines, repair and fuel spend, and a navy hull no longer hands over its navy's treasury |
 | US-T1206 | More kinds of mission, paid (built) | [10](gdd/10-missions-and-career.md) | M | Recon, salvage, ferry and strike missions, paid in credits by difficulty, with the pay on the board |
-| US-T1207 | A campaign to finish | [10](gdd/10-missions-and-career.md) | L | A chain of objectives over war, frontier and relics with a visible end and a reward |
+| US-T1207 | A campaign to finish (built) | [10](gdd/10-missions-and-career.md) | L | A chain of objectives over war, frontier and relics with a visible end and a reward |
 | US-T1208 | A pirate career | [5](gdd/05-piracy-and-law.md) | L | Join a clan at a haven, take its jobs, rise in it, share its plunder and be hunted for betraying it |
 | US-T1209 | Surrender to the law (built) | [5](gdd/05-piracy-and-law.md) | M | A wanted player can give up cargo and money or serve time, or pay a fine in parts |
 | US-T1210 | The cruise drive has a cost and a limit (built) | [6](gdd/06-travel.md) | M | Crossing a system burns reaction mass by mass and distance, at a speed set by the hull |

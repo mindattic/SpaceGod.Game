@@ -20,6 +20,7 @@
 #include "Camera/StarTravel.h"
 #include "Combat/Battle.h"
 #include "Combat/PilotCareer.h" // US-T812
+#include "Combat/PilotCampaign.h" // US-T1207
 #include "Coop/CoopPeer.h"
 #include "Input/KeyBindings.h"
 #include "Systems/CruiseDrive.h"
@@ -266,6 +267,13 @@ namespace SpaceGod::UI
 					// US-T1137: a co-op client too: ReturnToCommand lets go through the frames (ReleaseSeat's CoopRoutes, the
 					// helm's CoopRoutesHelmRelease), so the seat goes back to its AI on every peer in frame order.
 					if (app->AtControls()) debriefReturn = true;
+					missionsOnCampaign = false; // US-T1207: a debriefing is read on the missions page
+				}
+				if (auto campaign = Core::PilotCampaign::Find(*app->Galaxy); campaign != nullptr && campaign->FinishPending)
+				{
+					campaign->FinishPending = false;
+					missionsOnCampaign = true; // US-T1207: the end is shown as it happens
+					app->ShowMissions = true;
 				}
 				return true;
 			};

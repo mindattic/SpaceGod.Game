@@ -5,8 +5,12 @@
 #include "UI/Hud.h"
 
 #include "UnitySpaceApp.h"
+#include "Astro.h"
+#include "Combat/PilotCampaign.h"
 #include "Combat/PilotCareer.h"
 #include "Ships.h"
+#include "Systems/Galaxy.h"
+#include "PlayerOptions.h"
 #include "World.h"
 
 namespace SpaceGod::UI
@@ -81,8 +85,70 @@ namespace SpaceGod::UI
 		DrawLabel(line, p + Vector2(18, -20), UiStyle::Warning, true);
 	}
 
+	void Hud::DrawCampaign()
+	{
+		if (auto career = Core::PilotCareer::Find(app->World())) career->DebriefPending = false; // one behind the end waits on the other page
+		const auto& steps = Core::PilotCampaign::Steps();
+		auto campaign = Core::PilotCampaign::Find(*app->Galaxy);
+		int at = campaign != nullptr ? campaign->Step : 0;
+		bool finished = campaign != nullptr && campaign->Finished();
+		constexpr float w = 760, stepH = 20, endH = 96;
+		int chapters = 0;
+		const char* chapter = "";
+		for (const auto& s : steps)
+			if (cs::String(chapter) != s.Chapter)
+			{
+				chapter = s.Chapter;
+				chapters++;
+			}
+		auto r = Place(w, 60 + (steps.Count() + chapters) * stepH + 8 + endH);
+		auto old = GUI::contentColor;
+		GUI::Label(Rect(r.x + 12, r.y + 6, 420, 22), finished ? cs::String("CAMPAIGN COMPLETE") : cs::Cat("CAMPAIGN  ·  ", at + 1, " of ", steps.Count()), title);
+		if (GUI::Button(Rect(r.x + w - 172, r.y + 6, 160, 20), "Missions", button)) missionsOnCampaign = false;
+		GUI::contentColor = Dim;
+		GUI::Label(Rect(r.x + 12, r.y + 30, w - 24, 18), cs::String("One objective at a time, from the war to the frontier, the relics and home. What you have already done counts."), small);
+		float y = r.y + 54;
+		chapter = "";
+		for (int i = 0; i < steps.Count(); i++)
+		{
+			const auto& s = steps[i];
+			if (cs::String(chapter) != s.Chapter)
+			{
+				chapter = s.Chapter;
+				GUI::contentColor = Dim;
+				GUI::Label(Rect(r.x + 12, y, w - 24, stepH), cs::String(chapter), small);
+				y += stepH;
+			}
+			GUI::contentColor = i < at ? UiStyle::Good : i == at ? Color::white() : Dim;
+			GUI::Label(Rect(r.x + 28, y, 400, stepH), cs::String(s.Title), small);
+			cs::String state = i < at ? cs::Cat("done ", PlayerOptions::Date(Core::Astro::ToDateTime(campaign->DoneJd[i])))
+				: i == at && s.Need > 1 && campaign != nullptr ? cs::Cat(cs::Fmt(campaign->Progress, "0"), " of ", cs::Fmt(s.Need, "0")) : cs::String();
+			GUI::Label(Rect(r.x + 436, y, 160, stepH), state, small);
+			GUI::Label(Rect(r.x + 604, y, w - 616, stepH), cs::Cat(cs::Fmt(Core::PilotCampaign::PayOf(i), "N0"), " cr"), small);
+			y += stepH;
+		}
+		if (!missionText)
+		{
+			missionText = cs::New<GUIStyle>(*small);
+			missionText->wordWrap = true;
+		}
+		GUI::contentColor = Color::white();
+		cs::String end = finished
+			? cs::Cat("You flew in the war, went out past the charts, read a relic chain through and came home with a part from it. It took ",
+				cs::Fmt(campaign->FinishedJd - campaign->StartedJd, "N0"), " days and paid ", cs::Fmt(campaign->Earned, "N0"), " cr. The ", Core::PilotCampaign::Medal,
+				" is on your record. The war, the frontier and the other relics are still there.")
+			: cs::Cat("Next: ", steps[at].Title, ". ", steps[at].Hint);
+		GUI::Label(Rect(r.x + 12, y + 8, w - 24, endH - 12), end, missionText);
+		GUI::contentColor = old;
+	}
+
 	void Hud::DrawMissions()
 	{
+		if (missionsOnCampaign)
+		{
+			DrawCampaign();
+			return;
+		}
 		auto career = Core::PilotCareer::Find(app->World());
 		if (career != nullptr)
 		{
@@ -118,7 +184,8 @@ namespace SpaceGod::UI
 			cs::Cat("Merit ", cs::Fmt(career->Merit, "0"), "   Sorties ", career->Sorties, " (", career->Victories, " won)   Kills ", career->Kills,
 				" + ", career->CraftKills, " craft   Capitals ", career->CapitalsCrippled, "   Missions ", career->MissionsWon, "/",
 				career->MissionsWon + career->MissionsFailed), small);
-		GUI::Label(Rect(r.x + 12, r.y + 48, w - 24, 18), medals.empty() ? cs::String("Medals: none yet") : cs::Cat("Medals: ", medals), small);
+		if (GUI::Button(Rect(r.x + w - 172, r.y + 46, 160, 20), "Campaign", button)) missionsOnCampaign = true; // US-T1207
+		GUI::Label(Rect(r.x + 12, r.y + 48, w - 196, 18), medals.empty() ? cs::String("Medals: none yet") : cs::Cat("Medals: ", medals), small);
 		if (debriefReturn && GUI::Button(Rect(r.x + w - 172, r.y + 6, 160, 20), "Back to command", button)) app->ShowMissions = false; // US-T906
 
 		float y = r.y + 70;

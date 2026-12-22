@@ -71,6 +71,32 @@ destroyers and the Sol frigate "SFS Vigilant" start a fight near the nearest wor
 **Touches.** Fly this (`UnitySpaceApp.Embodiment.cpp`) picks a free fighter or launches one from a carrier, else the
 ship's helm, and sets warp 0. Losing the player craft returns to command (US-T904).
 
+## 10.2b The campaign
+
+**For the player.** One chain of nine objectives with an end. Ticket US-T1207. Status: built.
+
+**Sees and does.** The Campaign button on the Missions board opens its page: the objectives by chapter, the one in hand
+with its count and a hint, and what each pays. Each one done is a notice and a line in the news. The last opens the page
+by itself, reading CAMPAIGN COMPLETE with how long it took and what it paid. The game runs on afterwards.
+
+| Chapter | Objective | Counts | Pay, share of `missions.pay` |
+|---|---|---|---|
+| The war | Win a fight | the career's victories, every system | 0.5 |
+| The war | Fly three missions to success | missions won | 1.5 |
+| The war | Cripple an enemy capital | capitals crippled | 2.5 |
+| The frontier | Fly to a star 50 light-years from Sol | the system the flown hull is in | 2 |
+| The frontier | Make ten first discoveries | the survey ledger's firsts | 2 |
+| The relics | Cut into a relic | relics read | 3 |
+| The relics | Read a whole relic chain | 3 relics read | 5 |
+| The way home | Win three more fights | victories since the last objective | 4 |
+| The way home | Bring a relic part home to Sol | a hull with a part, flown in Sol | 5, and `missions.campaignReward` (5 M cr) |
+
+**Rules** (`Combat/PilotCampaign.h/.cpp`, run by `Galaxy::AdvanceTo`, saved with the territory). Only the objective in
+hand counts at any moment, but it counts what was done before it was set, so an older save catches up at once and is
+paid. Only "Win three more fights" starts from nothing. Pay goes through `Difficulty::PayFor` into the house account.
+Each objective gives 25 Influence XP and the last 300 and the Campaign Star medal. In co-op the campaign is shared, and
+the flown-hull objectives read the hull at the helm. Nothing is scripted into the world and nothing is drawn at random.
+
 ## 10.3 Pilot career
 
 **For the player.** A record that says who they are and how they did. Status: built.
@@ -252,10 +278,8 @@ the god's contracts, discoveries and Influence level, and the ships owned. Each 
 profile with its date, not in a save; Main menu > Extras > Achievements lists them. An older save earns at once what it
 already holds. Scripted runs earn none.
 
-No campaign, story chain or end condition ties these together. Ranks top out at 800 merit, Influence at level 10.
+The campaign (10.2b) ties the war, the frontier and the relics together and has an end. Ranks top out at 800 merit, Influence at level 10.
 
 ## Gaps
 
-| Gap | What it should do | Where | Size |
-|---|---|---|---|
-| No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
+None open.

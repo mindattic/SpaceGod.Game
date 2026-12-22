@@ -27,6 +27,7 @@
 #include "Systems/VoidBaseBuilder.h"
 #include "Systems/VoidSites.h"
 #include "Combat/GatePickets.h"
+#include "Combat/PilotCampaign.h" // US-T1207
 #include "Economy/Economy.h"
 #include "Economy/Holdings.h"
 #include "Settings/GameSetting.h"
@@ -257,6 +258,7 @@ namespace SpaceGod::Core
 		Exploration::Run(*this, jd);
 		// A relic's artefacts die with the hull that cut them, same as survey data (US-T1109).
 		Relics::Run(*this, jd);
+		PilotCampaign::Run(*this, jd); // US-T1207: reads both ledgers above
 		if (Construction) Construction->Update(jd);
 		if (Wars) Wars->Update(jd);
 		// Wars leave consequences (US-T105): objectives for the SpaceGod, refugee tribes, their grudges and plots (only once the game has made them).
