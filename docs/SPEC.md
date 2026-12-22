@@ -312,6 +312,7 @@ so that nothing is left to invent before it is published.
   `-DevScene=<id>` or `sg.DevScene`.
 - **Effects that sell** — US-T1187 ([Effects.md](Effects.md)).
 - **Cruise and FTL effects on every ship** — US-T1200 ([Effects.md](Effects.md)).
+- **Spanish, French and German menus and HUD labels, from `Data/Languages`** — US-T1248 ([gdd/11](gdd/11-interface-and-controls.md)).
 - **Each spacecraft has its own shape** — US-T1250 ([gdd/13](gdd/13-art-and-effects.md)).
 - **The build list** — US-T1184: 62 stories, US-T1188 to US-T1249, listed with what each does in
   [GDD.md](GDD.md#still-to-build).

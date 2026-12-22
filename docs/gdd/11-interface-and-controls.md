@@ -302,11 +302,22 @@ A to take, X blur, Y the strip, B back. Esc or the key again puts the camera bac
 
 ## 11.9 Not present
 
-No localisation: all text is English literals in code. No loading screen.
+No loading screen.
+
+### Other languages (US-T1248)
+
+Options, Interface, Language: English, Español, Français or Deutsch. The change is at once and is kept with the profile.
+
+- Text stays English in the code. As it is drawn, it is looked up in `Data/Languages/<code>.json`; a text the table lacks is drawn in English.
+- A table's `{0}` stands for a name or number, so "Reset {0}" covers every group. Lines, and parts joined by a middle dot, are looked up one by one.
+- Covered now: the main menu, the pause menu, the settings pages' names and the main HUD labels, about 320 texts. Still English: most setting descriptions, the help pages, the boards' longer text, the radio and the news.
+- `sg.Language missing` writes the texts drawn so far that the language in use lacks. To add a language, add its file and its name in `UI/Language.cpp`.
+- Scripted runs stay in English.
+
+A setting's row in Options is as tall as its description needs (US-T1252).
 
 ## Gaps
 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | Loading screen and title screen | A screen over start-up, New Game, load and shader warm-up, so no hitch or black frame shows (US-T993) | `Game/`, `Config/DefaultEngine.ini` | M |
-| Localisation | Move UI and help strings to string tables; a language setting | `UI/`, `SpaceGodCore/GameManual.cpp` | L |

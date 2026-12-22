@@ -181,7 +181,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1245 | Famous people and ships (built) | [8](gdd/08-lore.md) | M | Figures and ships of each era with an article, and a wreck or museum where one survives |
 | US-T1246 | History by era in the Encyclopedia (built) | [8](gdd/08-lore.md) | M | Articles per era and event, opened by visiting their place |
 | US-T1247 | Approved lore ships with the game | [8](gdd/08-lore.md) | L | The Prose drafts the owner approves are pulled in for every faction, place, hull and book |
-| US-T1248 | Other languages | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |
+| US-T1248 | Other languages (built) | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |
 | US-T1249 | Hangar doors and spinal guns from the kit (built) | [13](gdd/13-art-and-effects.md) | S | Both use kit parts when the pack is present |
 
 Also open, from before this document: loading screen, shader cache and a clean first start (US-T993), and the frame rate

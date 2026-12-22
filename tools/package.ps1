@@ -121,6 +121,14 @@ if (Test-Path -LiteralPath $assetsFile) {
   Copy-Item -LiteralPath $assetsFile -Destination $assetsOut -Force
 }
 
+# 6c. The interface's languages (US-T1248): Data/Languages/*.json beside Engine/, where UI/Language.cpp looks first.
+$languages = Join-Path $repo 'Data\Languages'
+if (Test-Path -LiteralPath $languages) {
+  $languagesOut = Join-Path $archive 'Languages'
+  New-Item -ItemType Directory -Force $languagesOut | Out-Null
+  Copy-Item -Path (Join-Path $languages '*.json') -Destination $languagesOut -Force
+}
+
 # 7. Piper and its voice (US-T586; Vendor/README.md): Vendor/Piper's piper/ and voices/ into <archive>/Piper/, beside
 #    the package's Engine/ folder. Fetched by tools/fetch-piper.ps1; without it the game speaks through Windows SAPI.
 $piperRoot = Join-Path $repo 'Vendor\Piper'

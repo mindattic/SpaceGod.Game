@@ -52,6 +52,8 @@ namespace SpaceGod::UI
 
 		/// Whether the menu scene's menu is up (the C# track's MainMenu.Showing; the smoke run asks).
 		static bool Showing();
+		/// US-T1248: opens the settings over the menu, when it is up (sg.Language's pictures).
+		static void ShowSettings();
 
 		/// Stands in for the GameObject's transform (the sky is parented to it).
 		cs::Ref<Transform> transform = cs::New<Transform>();

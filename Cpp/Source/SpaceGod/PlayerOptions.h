@@ -33,6 +33,8 @@ namespace SpaceGod
 
 		// ---------------------------------------------------------------- Gameplay
 
+		/// US-T1248: the language of the interface, in the Interface group.
+		static const cs::Ref<Core::ChoiceSetting>& Language();
 		/// Off, or 2 / 5 / 10 / 15 / 30 real minutes between autosaves (5 before the player changes it).
 		static const cs::Ref<Core::ChoiceSetting>& AutosaveInterval();
 		/// US-T616: 1 / 3 / 5 / 10 autosaves taking turns (3 before the player changes it).

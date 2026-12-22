@@ -9,6 +9,7 @@
 #include "Input/KeyBindings.h" // US-T249
 #include "Settings/GameSetting.h"
 #include "UI/Hud.h"
+#include "UI/Language.h"
 #include "UnityCompat/UnityGui.h"
 
 using namespace SpaceGod::Core;
@@ -47,6 +48,16 @@ namespace SpaceGod
 	bool PlayerOptions::IsPlayerGroup(const cs::String& group) { return PlayerGroups().Contains(group); }
 
 	// ---------------------------------------------------------------- Gameplay
+
+	const cs::Ref<ChoiceSetting>& PlayerOptions::Language()
+	{
+		static const cs::Ref<ChoiceSetting> value = cs::New<ChoiceSetting>("interface.language", SettingGroups::Interface, "Language",
+			UI::Language::Names(), 0,
+			"The language of the menus, the settings and the HUD's main labels. What has no translation yet is shown in English.",
+			"language translation english spanish french german espanol francais deutsch idioma langue sprache")
+			->Applying([](int language) { UI::Language::Use(language); });
+		return value;
+	}
 
 	const cs::Ref<ChoiceSetting>& PlayerOptions::AutosaveInterval()
 	{
@@ -237,7 +248,7 @@ namespace SpaceGod
 
 	void PlayerOptions::Declare()
 	{
-		AutosaveInterval(); AutosaveSlots(); AutosaveOnDock(); AutosaveBeforeJump(); DistanceUnits(); Notices(); ConfirmQuit(); LayoutWithSituation(); CameraShake(); CameraFeel(); CinematicLaunch(); SeatTransition(); FreePossession(); PauseOnFocusLoss(); PauseOnControllerLoss(); Clock(); Dates();
+		Language(); AutosaveInterval(); AutosaveSlots(); AutosaveOnDock(); AutosaveBeforeJump(); DistanceUnits(); Notices(); ConfirmQuit(); LayoutWithSituation(); CameraShake(); CameraFeel(); CinematicLaunch(); SeatTransition(); FreePossession(); PauseOnFocusLoss(); PauseOnControllerLoss(); Clock(); Dates();
 		UiScale(); TextSize(); HudOpacity(); StancePalette(); ReduceFlashes();
 	}
 

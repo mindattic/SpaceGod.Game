@@ -143,6 +143,11 @@ namespace SpaceGod::UI
 
 	bool MainMenu::Showing() { return sceneMenu != nullptr && sceneWorldAlive.IsValid(); }
 
+	void MainMenu::ShowSettings()
+	{
+		if (Showing()) sceneMenu->settings->OpenSettings();
+	}
+
 	void MainMenu::DrawGui(UWorld* world, UCanvas* /*canvas*/)
 	{
 		if (!sceneMenu) return;

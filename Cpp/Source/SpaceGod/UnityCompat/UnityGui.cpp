@@ -1,4 +1,6 @@
 #include "UnityCompat/UnityGui.h"
+
+#include "UI/Language.h"
 #include "UnityCompat/GuiPadNav.h" // US-T250
 
 #include "UnityCompat/UnityRuntime.h"
@@ -215,9 +217,10 @@ namespace SpaceGod::UnityCompat
 			return lines;
 		}
 
-		void DrawTextBlock(const GUIStyle& style, const Rect& contentRect, const cs::String& text, Color color)
+		void DrawTextBlock(const GUIStyle& style, const Rect& contentRect, const cs::String& english, Color color)
 		{
-			if (text.empty() || !renderer) return;
+			if (english.empty() || !renderer) return;
+			const cs::String& text = UI::Language::Of(english); // US-T1248: every label is drawn, and measured below, as the player reads it
 			int size = style.EffectiveFontSize();
 			float wrap = style.wordWrap ? contentRect.width : 0;
 			auto lines = LayoutLines(text, size, style.fontStyle, wrap);
@@ -718,7 +721,7 @@ namespace SpaceGod::UnityCompat
 	Vector2 GUIStyle::CalcSize(const GUIContent& content) const
 	{
 		int size = EffectiveFontSize();
-		auto lines = LayoutLines(content.text, size, fontStyle, 0);
+		auto lines = LayoutLines(UI::Language::Of(content.text), size, fontStyle, 0);
 		float w = 0;
 		for (const auto& l : lines) w = Mathf::Max(w, MeasureWidth(l, size, fontStyle));
 		float h = LineHeightOf(size, fontStyle) * static_cast<float>(lines.size());
@@ -746,7 +749,7 @@ namespace SpaceGod::UnityCompat
 		if (fixedHeight > 0) return fixedHeight;
 		int size = EffectiveFontSize();
 		float wrap = wordWrap ? Mathf::Max(1.0f, width - padding.horizontal()) : 0;
-		auto lines = LayoutLines(content.text, size, fontStyle, wrap);
+		auto lines = LayoutLines(UI::Language::Of(content.text), size, fontStyle, wrap);
 		float h = LineHeightOf(size, fontStyle) * static_cast<float>(lines.size());
 		if (content.image && content.text.empty()) h = static_cast<float>(content.image->height);
 		return h + padding.vertical();
