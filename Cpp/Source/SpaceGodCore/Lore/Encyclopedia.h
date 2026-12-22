@@ -129,7 +129,7 @@ namespace SpaceGod::Core
 		/// <summary>
 		/// Unlocks what the player has come to know from shared state: in every system the log says was visited, the
 		/// factions holding its found settlements, the goods in their markets, their industries and the hulls in its space;
-		/// the factions of the pilots met; the Prose books recovered (<paramref name="recoveredBooks"/>); and the Prose texts
+		/// the factions of the pilots met; the history its places tell (Canon::Articles); the Prose books recovered (<paramref name="recoveredBooks"/>); and the Prose texts
 		/// about the universe a find of the log is keyed to. Reads only; returns how many it unlocked.
 		/// </summary>
 		int Sweep(const Galaxy& galaxy, const DiscoveryLog* log, const cs::List<cs::String>& recoveredBooks);
@@ -219,6 +219,8 @@ namespace SpaceGod::Core
 		void AddControlCard();
 		/// <summary>The manual's chapters (GameManual), one guide each, with the keys each prints.</summary>
 		void AddGuides();
+		/// <summary>US-T1245: the people and ships of history (Canon::Articles).</summary>
+		void AddHistory(const LoreLibrary& lore);
 		/// <summary>The Prose books recovered and the texts about the universe as a whole.</summary>
 		void AddLore(const LoreLibrary& lore, const cs::List<cs::String>& recoveredBooks);
 		/// <summary>Every good and industry, and the markets of the settlements found.</summary>

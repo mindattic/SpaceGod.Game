@@ -112,6 +112,7 @@ namespace SpaceGod
 		AddControlArticles(book);
 		book.AddControlCard();
 		book.AddGuides();
+		book.AddHistory(lore); // US-T1245
 		book.AddLore(lore, books);
 		book.AddDiscoveries(*Galaxy, log, lore, Clock != nullptr ? Clock->Jd : 0.0);
 		book.AddCommerce(*Galaxy, &log);

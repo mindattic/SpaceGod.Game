@@ -68,7 +68,13 @@ Unexplained things met in play, which HISTORY does not cover:
 
 ## 8.3 Notable people, ships and places
 
-Canon names one ship, Lantern, and no notable people. People met in play are generated: pilots, families, houses,
+Canon has seventeen people of history, about two to an era, and seven articles on its famous ships (US-T1245, `docs/HISTORY.md` "People and
+ships", `Lore/Canon.cpp`). Each has an Encyclopedia article, opened by selecting or flying to a world that remembers them,
+or by entering their system. Four fields hold what is left of the ships: Lantern's Rest (Alpha Centauri), Kittiwake's Berth
+(Barnard's Star), Testament Field (Epsilon Eridani) and Sparrows' Roost (Tau Ceti). They are real wrecks that can be
+visited, laid the first time a helm comes in. A save where a system's graveyard was already laid keeps what it had.
+
+People met in play are generated: pilots, families, houses,
 leaders (chapter 07). Career call signs and raider names are generated too.
 
 Places with canon dates: Shackleton Station, Isla Isabela (the Thread), Earth Orbital, Tycho City, Ares Prime, Ceres Hub,
@@ -156,5 +162,4 @@ Status: built (pipeline), not built (content).
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | No approved lore ships | Owner approves the Prose drafts; pull and commit descriptions for every faction, settlement, system, hull and named body, books for ships and settlements, encounter and social bark pools | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |
-| No canon people or ships beyond Lantern | A written set of historical figures and famous ships per era, each with an Encyclopedia article and, where it still exists, a wreck or museum to find | `docs/HISTORY.md`, `Lore/Encyclopedia.cpp`, `Systems/Graveyards.cpp` | M |
 | History is one manual chapter | Encyclopedia Lore articles per era and per key event, unlocked by visiting its place | `Lore/Encyclopedia.cpp` | M |

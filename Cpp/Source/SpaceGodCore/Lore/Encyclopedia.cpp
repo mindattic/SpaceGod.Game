@@ -213,6 +213,15 @@ namespace SpaceGod::Core
 					&& log->Has(cs::Cat("pilot|", sys->Name, "|", p->Id, " ", p->Name)))
 					Unlock(Encyclopedia::FactionId(p->Faction->Name));
 		}
+		if (log != nullptr)
+			for (const auto& c : Canon::Articles())
+				for (const char* place : c.Places)
+				{
+					auto found = log->Find(place);
+					if (found == nullptr || (found->Kind == DiscoveryKind::Star && !EncVisited(log, found->Name))) continue;
+					Unlock(Encyclopedia::LoreId(c.Key()));
+					break;
+				}
 		for (const auto& key : recoveredBooks) Unlock(Encyclopedia::LoreId(key));
 		if (log != nullptr)
 			for (const auto& e : log->Entries)
@@ -268,7 +277,7 @@ namespace SpaceGod::Core
 		{
 			case EncyclopediaCategory::Controls: return "Every key and button, as they are bound now.";
 			case EncyclopediaCategory::Guides: return "The manual, chapter by chapter.";
-			case EncyclopediaCategory::Lore: return "Ship logs and station records you recover, the Bio Mass, Void Raider strikes and signs of the Watcher you come across, and what Prose has written of the universe they belong to.";
+			case EncyclopediaCategory::Lore: return "The people and ships of history, opened by going to the places that remember them (select or fly to a world, enter a system), ship logs and station records you recover, the Bio Mass, Void Raider strikes and signs of the Watcher you come across, and what Prose has written of the universe they belong to.";
 			case EncyclopediaCategory::Astronomy: return "A body is written in when you open it on the scan card (select it) or bring a helm in close; a star when you visit its system; a void sight when you stop at it.";
 			case EncyclopediaCategory::Commerce: return "Goods and industries are learned in the markets of the settlements you find; the markets themselves as you visit them.";
 			case EncyclopediaCategory::Factions: return "A faction is learned when you visit a system it holds settlements or ships in, or meet one of its pilots.";
@@ -580,6 +589,26 @@ namespace SpaceGod::Core
 				for (const auto& l : s->Lines) keys = cs::Cat(keys, keys.empty() ? "" : "\n", l.Keys.empty() ? cs::String("   ") : cs::Cat(l.Keys, "  -  "), l.Text);
 				a->AddSection(cs::Cat("Keys: ", EncSentence(s->Title)), keys);
 			}
+			Add(a);
+		}
+	}
+
+	void Encyclopedia::AddHistory(const LoreLibrary& lore)
+	{
+		for (const auto& c : Canon::Articles())
+		{
+			auto a = cs::New<EncyclopediaArticle>();
+			a->LoreKey = c.Key();
+			a->Id = LoreId(a->LoreKey);
+			a->Category = EncyclopediaCategory::Lore;
+			a->Title = c.Title;
+			a->Subtitle = cs::Cat(c.Line, ". ", Canon::Eras()[c.Era]);
+			a->AddKeywords(c.Kind == CanonKind::Person ? "history person people figure" : "history famous ship ships wreck");
+			a->AddKeywords(Canon::Eras()[c.Era]);
+			a->AddSection("", lore.Long(a->LoreKey, c.Text));
+			for (const auto& f : Canon::Fields())
+				for (const auto& [hulk, cls] : f.Hulks)
+					if (cs::String(hulk) == c.Title) a->AddSection("Where she lies", cs::Cat(f.Name, ", in the ", f.Root, " system."));
 			Add(a);
 		}
 	}

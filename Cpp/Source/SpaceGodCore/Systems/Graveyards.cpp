@@ -2,6 +2,8 @@
 
 #include "Systems/Graveyards.h"
 
+#include "Lore/Canon.h"
+
 #include "Astro.h"
 #include "BodyCatalog.h"
 #include "Fleet.h"
@@ -168,7 +170,28 @@ namespace SpaceGod::Core
 			return g;
 		}
 
-		cs::List<Graveyard> Build(const cs::String& root, double teffK, double luminosity)
+		/// <summary>US-T1245: the fields of famous ships at this star, the same in every game, on their own random stream.</summary>
+		void AddCanonFields(const cs::String& root, cs::List<Graveyard>& list)
+		{
+			for (const auto& f : Canon::Fields())
+			{
+				if (root != f.Root) continue;
+				Stream rng(cs::Cat(root, "/", f.Name));
+				Graveyard g = Make(rng, root, DVec3(f.X, f.Y, f.Z).Normalized() * (f.Au * Astro::AuKm), 0.004 * Astro::AuKm, false, f.Hulks.Count(), 0);
+				g.Name = f.Name;
+				g.Note = f.Note;
+				for (int i = 0; i < g.Hulks.Count(); i++)
+				{
+					auto& h = g.Hulks[i];
+					h.Name = cs::Cat("the ", std::get<0>(f.Hulks[i]), " (", g.Name, ")");
+					h.Class = std::get<1>(f.Hulks[i]);
+					h.CargoTonnes = 0; // stripped long ago: they are kept, not lost
+				}
+				list.Add(g);
+			}
+		}
+
+		cs::List<Graveyard> BuildChance(const cs::String& root, double teffK, double luminosity)
 		{
 			cs::List<Graveyard> list;
 			if (root.empty() || root == "Sun" || root == "Sol" || root == "Sol System") return list;
@@ -210,6 +233,13 @@ namespace SpaceGod::Core
 			// And now and then a derelict station on its own.
 			if (rng.U() < 0.2)
 				list.Add(Make(rng, root, Away(2 * Astro::AuKm, 12 * Astro::AuKm), rng.Range(300, 900), rng.U() < 0.3, 0, 1));
+			return list;
+		}
+
+		cs::List<Graveyard> Build(const cs::String& root, double teffK, double luminosity)
+		{
+			auto list = BuildChance(root, teffK, luminosity);
+			AddCanonFields(root, list);
 			return list;
 		}
 
@@ -303,8 +333,11 @@ namespace SpaceGod::Core
 		}
 		world->Log(jd, cs::Cat("Wrecks lie in the dark here: ", yards[0].Name), WorldEventKind::Info, -1);
 		for (const auto& g : yards)
+		{
+			if (!g.Note.empty()) world->Log(jd, g.Note, WorldEventKind::Info, -1);
 			for (const auto& st : g.Stations)
 				if (!st.Summary.empty()) world->Log(jd, st.Summary, WorldEventKind::Info, -1);
+		}
 	}
 
 	cs::List<LurkSite> Graveyards::LurkSites(const cs::Ref<World>& world)

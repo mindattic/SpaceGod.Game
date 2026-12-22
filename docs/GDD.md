@@ -178,7 +178,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | US-T1242 | Relic chains | [9](gdd/09-galaxy-and-frontier.md) | M | Pieces from several sites make a story and a reward |
 | US-T1243 | Radio lines can come from the lore library (built) | [8](gdd/08-lore.md) | S | Chatter reads a bark pool by situation and faction, falling back to the built-in lines |
 | US-T1244 | Canon for the powers beyond Sol (built) | [8](gdd/08-lore.md) | M | History, founding and seat for the Centauri powers and the nearby societies |
-| US-T1245 | Famous people and ships | [8](gdd/08-lore.md) | M | Figures and ships of each era with an article, and a wreck or museum where one survives |
+| US-T1245 | Famous people and ships (built) | [8](gdd/08-lore.md) | M | Figures and ships of each era with an article, and a wreck or museum where one survives |
 | US-T1246 | History by era in the Encyclopedia | [8](gdd/08-lore.md) | M | Articles per era and event, opened by visiting their place |
 | US-T1247 | Approved lore ships with the game | [8](gdd/08-lore.md) | L | The Prose drafts the owner approves are pulled in for every faction, place, hull and book |
 | US-T1248 | Other languages | [11](gdd/11-interface-and-controls.md) | L | UI and help text in string tables with a language setting |

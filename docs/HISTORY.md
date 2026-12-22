@@ -335,6 +335,113 @@ Charter of 2822. `Cpp/Source/SpaceGodCore/Lore/Canon.cpp` repeats these for the 
 - **Fleece Carriers** (Golden Fleece). Founded 2855 to work the longest settled lane out from Sol. Their crews are
   paid by the light-year.
 
+## People and ships
+
+Each has an article in the Encyclopedia, opened by going to a place that remembers them. `Lore/Canon.cpp` repeats these;
+change both together. The four fields where famous ships lie are laid by `Systems/Graveyards.cpp`.
+
+### The Long Recovery
+
+- **Amara Vell** (first child of the Moon, 2124-2219). Born at Shackleton Station on 9 March 2124, the first person
+  born off Earth. She never visited it. Asked at ninety what she had missed, she said weather, and that she had been
+  told it was overrated. The Moon keeps her birthday.
+- **Tobias Lindqvist** (drafter of the Orbital Accords, 2098-2171). A shipping lawyer who wrote the Orbital Accords of
+  2146 in eleven weeks because nobody senior thought a registry for orbit would matter. Every traffic call in human
+  space still follows the order he put the words in: who you are, where you are, what you want.
+
+### The Cislunar Age
+
+- **Ines Calderon Vega** (chief engineer of the Thread, 2131-2189). She ran the building of the Ascension Tether from
+  its first anchor in 2163 through all three failures. She died two years before the first climber reached
+  geostationary orbit in 2191. It carried her ashes, and the Tether Authority still leaves the first seat of the first
+  climber each morning empty.
+- **Dmitri Solheim** (pilot of the first fusion torch, 2215-2251). He flew the first practical fusion drive in 2251
+  from Earth orbit to the Moon and back in a morning, and was killed four months later flying the second. The
+  turn-over at the middle of a torch flight is still called a Solheim.
+
+### The Expansion
+
+- **Nkechi Adair** (founder of Ceres Hub, 2259-2347). A water prospector who staked Ceres in 2296 and, instead of
+  selling the claim, sold berths on it. By the Belt rush of the 2310s every ship going outward stopped at her dock.
+  She charged by the hour and never raised the price of water.
+- **Marit Halloran** (first harbourmaster of Kraken Port, 2351-2430). She landed on Titan's Kraken Mare in 2394 with
+  ninety people and a pump. The port's oldest rule is hers: nobody is turned away from a warm room, whatever flag they
+  came under. The Compact wrote it into its charter in 2489.
+
+### The Charter Wars
+
+- **Ruth Vantongeren** (speaker of the Ceres Strike, 2380-2454). An ore clerk who read the Belt's demands aloud on an
+  open channel in 2423, and kept reading them every hour while the Sol Authority's ships closed in. She signed the
+  Belt Consortium's charter in 2431 and the Treaty of Vesta in 2449, with the same pen.
+- **Osei Marchand** (admiral of the Compact, 2466-2531). He commanded the Compact's fleet near Saturn in the first
+  true fleet actions in history. After Callisto's largest town was destroyed in 2518 he offered his resignation to its
+  survivors, who refused it. He died in the last month of the war.
+
+### The Lightless Crossing
+
+- **Yusuf Arkwright** (captain of Lantern, 2521-2611). He took Lantern out of Sol in 2566 and was woken one month in
+  every ten to look after her. He was awake when she reached Alpha Centauri in 2611, and died before the first
+  landing. He had spent just over four years awake on a voyage of forty-five.
+- **Marguerite Tsai** (inventor of the cruise drive, 2570-2662). Her field drive of 2614 put Mars a day from Earth.
+  She gave the patent to nobody and the drawings to everybody, and lived to see three companies sue each other over
+  who had stolen it.
+- **Lantern** (sleeper ship, launched 2566). The first ship to leave for another star. She carried 2,000 people to
+  Alpha Centauri at a tenth of the speed of light and arrived in 2611. Her hull was lived in for thirty years more,
+  then stripped for the first domes at Proxima. What is left was towed to Lantern's Rest in 2742 and is looked after
+  by nobody in particular, very carefully.
+- **Wayfarer's Rest and Whale Song** (sleeper ships, launched 2592 and 2589). Two of the eleven ships that followed
+  Lantern. Wayfarer's Rest reached Epsilon Eridani in 2697 and Whale Song reached Tau Ceti in 2708. Both were broken
+  up for their metal, and both systems are governed by their passengers' descendants.
+- **The three that never called** (sleeper ships Evensong, Halcyon and Patience). Three of the twelve sleeper ships of
+  the Lightless Crossing were never heard from again: Evensong, Halcyon and Patience. Their arrival dates are still
+  read out each year at Earth Orbital, and a channel is still kept clear for them.
+
+### The Gate Century
+
+- **Priya Lund** (opener of the first gate, 2658-2740). She threw the switch at Earth's L1 point in 2709, forty years
+  after her mother had helped launch the sister gate toward Proxima. She went through on the first ship. The recording
+  of her at the far side is eleven seconds of silence and then a request for a cup of tea.
+- **Joao Ferreira Holt** (captain of the Kittiwake, 2690-2768). In 2734 he sent a boat to look at a warm mass drifting
+  near Barnard's Star, and watched it eaten. He turned his ship round and ran for the gate with the pictures. He gave
+  the Biomass no name; he always called it that thing.
+- **Cora Whitlock** (builder of the burn line, 2709-2791). A flood engineer who was told in 2751 to wall in the
+  Carolina Fall. She drew the line forty kilometres further back than she was asked to, and moved four million people
+  behind it in nineteen days. It has never had to be moved again.
+- **Threadbearer** (gate tender, launched 2668). The sleeper ship that carried the first gate's sister to Proxima, a
+  voyage of forty years with a crew of sixty. When the gate opened in 2709 her crew met people who had left Sol that
+  morning. She lies beside Lantern.
+- **Kittiwake** (survey ship, in service 2719-2734). The first ship to meet the Biomass, at Barnard's Star in 2734.
+  She lost a boat and brought back the pictures. She was quarantined at once, never cleared, and was left where she
+  was parked: the paperwork is still open.
+
+### The Long Frontier
+
+- **Anselm Rourke** (the first Banner, about 2805-2871). A lane pilot who lost his ship to a carrying company's lien,
+  stole her back in 2843 and hung a black sheet across her name. Eleven crews joined him in a year. The Black Banner
+  has had many leaders since and no portrait of the first.
+- **Sunniva Dray** (keeper of the Eridani gate, 2828-2902). In 2872, with two forts and nine ships, she held the gate
+  at Epsilon Eridani for sixteen days against a fleet. Every gate fort built since is laid out the way hers were. She
+  would not say which side's fleet it had been; she said the gate did not ask.
+- **Iron Testament** (battleship, lost 2872). The largest ship lost in the Gate War, broken by two forts at the
+  Epsilon Eridani gate in 2872 with the escorts Sabine and Good Measure. Navies stopped building single great ships
+  within a generation, and this one is the reason they give.
+- **Thousand Sparrows** (carrier, in service 2904-2961). The first of the great carriers, and the ship that proved a
+  hundred fighters through a gate were worth more than one battleship. She was sold for scrap to Tau Ceti in 2961,
+  where the breakers looked at her for a week and then refused the job.
+
+### The Threshold
+
+- **Teodor Imai** (the man who counted, 2921-3004). The Federation statistician who announced in 2968 that humanity's
+  power use had passed 10^16 watts. He spent the rest of his life explaining that it was a measure of heat, not of
+  merit.
+- **Halvard Nystrom** (speaker of the Compact, born 2951). He refused to renew the Frontier Charter for Federation
+  companies in 3009. He has said since that he expected a lawsuit. He is still Speaker, and the war that followed is
+  in its seventh year.
+
+Where they lie: **Lantern's Rest** at Alpha Centauri (Lantern, Threadbearer), **Kittiwake's Berth** at Barnard's Star,
+**Testament Field** at Epsilon Eridani (Iron Testament, Sabine, Good Measure) and **Sparrows' Roost** at Tau Ceti (Thousand
+Sparrows).
+
 ## The Biomass, for writers
 
 - It is a minor threat, and it looks manageable: ten globules at most in any system, burned on sight by everyone,

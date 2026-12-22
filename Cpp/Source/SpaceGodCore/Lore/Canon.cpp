@@ -2,6 +2,9 @@
 
 #include "Lore/Canon.h"
 
+#include "Lore/LoreKeys.h"
+#include "Ships.h"
+
 namespace SpaceGod::Core
 {
 	const cs::List<CanonPower>& Canon::Powers()
@@ -131,5 +134,109 @@ namespace SpaceGod::Core
 		for (const auto& p : Powers())
 			if (factionName == p.Name) return &p;
 		return nullptr;
+	}
+
+	cs::String CanonArticle::Key() const { return LoreKeys::Slug(cs::Cat("history-", Title)); }
+
+	const cs::List<const char*>& Canon::Eras()
+	{
+		static const cs::List<const char*> eras = { "The Long Recovery", "The Cislunar Age", "The Expansion", "The Charter Wars", "The Lightless Crossing",
+			"The Gate Century", "The Long Frontier", "The Threshold" };
+		return eras;
+	}
+
+	const cs::List<CanonArticle>& Canon::Articles()
+	{
+		static const cs::List<CanonArticle> articles = {
+			{ CanonKind::Person, 0, "Amara Vell", "First child of the Moon, 2124-2219",
+				"Born at Shackleton Station on 9 March 2124, the first person born off Earth. She never visited it. Asked at ninety what she had missed, she said weather, and that she had been told it was overrated. The Moon keeps her birthday.",
+				{ "body|Sol System|Moon" } },
+			{ CanonKind::Person, 0, "Tobias Lindqvist", "Drafter of the Orbital Accords, 2098-2171",
+				"A shipping lawyer who wrote the Orbital Accords of 2146 in eleven weeks because nobody senior thought a registry for orbit would matter. Every traffic call in human space still follows the order he put the words in: who you are, where you are, what you want.",
+				{ "body|Sol System|Earth" } },
+			{ CanonKind::Person, 1, "Ines Calderon Vega", "Chief engineer of the Thread, 2131-2189",
+				"She ran the building of the Ascension Tether from its first anchor in 2163 through all three failures. She died two years before the first climber reached geostationary orbit in 2191. It carried her ashes, and the Tether Authority still leaves the first seat of the first climber each morning empty.",
+				{ "body|Sol System|Earth" } },
+			{ CanonKind::Person, 1, "Dmitri Solheim", "Pilot of the first fusion torch, 2215-2251",
+				"He flew the first practical fusion drive in 2251 from Earth orbit to the Moon and back in a morning, and was killed four months later flying the second. The turn-over at the middle of a torch flight is still called a Solheim.",
+				{ "body|Sol System|Moon" } },
+			{ CanonKind::Person, 2, "Nkechi Adair", "Founder of Ceres Hub, 2259-2347",
+				"A water prospector who staked Ceres in 2296 and, instead of selling the claim, sold berths on it. By the Belt rush of the 2310s every ship going outward stopped at her dock. She charged by the hour and never raised the price of water.",
+				{ "body|Sol System|Ceres" } },
+			{ CanonKind::Person, 2, "Marit Halloran", "First harbourmaster of Kraken Port, 2351-2430",
+				"She landed on Titan's Kraken Mare in 2394 with ninety people and a pump. The port's oldest rule is hers: nobody is turned away from a warm room, whatever flag they came under. The Compact wrote it into its charter in 2489.",
+				{ "body|Sol System|Titan" } },
+			{ CanonKind::Person, 3, "Ruth Vantongeren", "Speaker of the Ceres Strike, 2380-2454",
+				"An ore clerk who read the Belt's demands aloud on an open channel in 2423, and kept reading them every hour while the Sol Authority's ships closed in. She signed the Belt Consortium's charter in 2431 and the Treaty of Vesta in 2449, with the same pen.",
+				{ "body|Sol System|Ceres" } },
+			{ CanonKind::Person, 3, "Osei Marchand", "Admiral of the Compact, 2466-2531",
+				"He commanded the Compact's fleet near Saturn in the first true fleet actions in history. After Callisto's largest town was destroyed in 2518 he offered his resignation to its survivors, who refused it. He died in the last month of the war.",
+				{ "body|Sol System|Callisto", "body|Sol System|Saturn" } },
+			{ CanonKind::Person, 4, "Yusuf Arkwright", "Captain of Lantern, 2521-2611",
+				"He took Lantern out of Sol in 2566 and was woken one month in every ten to look after her. He was awake when she reached Alpha Centauri in 2611, and died before the first landing. He had spent just over four years awake on a voyage of forty-five.",
+				{ "star|Alpha Centauri|Alpha Centauri" } },
+			{ CanonKind::Person, 4, "Marguerite Tsai", "Inventor of the cruise drive, 2570-2662",
+				"Her field drive of 2614 put Mars a day from Earth. She gave the patent to nobody and the drawings to everybody, and lived to see three companies sue each other over who had stolen it.",
+				{ "body|Sol System|Mars" } },
+			{ CanonKind::Person, 5, "Priya Lund", "Opener of the first gate, 2658-2740",
+				"She threw the switch at Earth's L1 point in 2709, forty years after her mother had helped launch the sister gate toward Proxima. She went through on the first ship. The recording of her at the far side is eleven seconds of silence and then a request for a cup of tea.",
+				{ "star|Alpha Centauri|Alpha Centauri" } },
+			{ CanonKind::Person, 5, "Joao Ferreira Holt", "Captain of the Kittiwake, 2690-2768",
+				"In 2734 he sent a boat to look at a warm mass drifting near Barnard's Star, and watched it eaten. He turned his ship round and ran for the gate with the pictures. He gave the Biomass no name; he always called it that thing.",
+				{ "star|Barnard's Star|Barnard's Star" } },
+			{ CanonKind::Person, 5, "Cora Whitlock", "Builder of the burn line, 2709-2791",
+				"A flood engineer who was told in 2751 to wall in the Carolina Fall. She drew the line forty kilometres further back than she was asked to, and moved four million people behind it in nineteen days. It has never had to be moved again.",
+				{ "body|Sol System|Earth" } },
+			{ CanonKind::Person, 6, "Anselm Rourke", "The first Banner, about 2805-2871",
+				"A lane pilot who lost his ship to a carrying company's lien, stole her back in 2843 and hung a black sheet across her name. Eleven crews joined him in a year. The Black Banner has had many leaders since and no portrait of the first.",
+				{ "body|Sol System|Deimos" } },
+			{ CanonKind::Person, 6, "Sunniva Dray", "Keeper of the Eridani gate, 2828-2902",
+				"In 2872, with two forts and nine ships, she held the gate at Epsilon Eridani for sixteen days against a fleet. Every gate fort built since is laid out the way hers were. She would not say which side's fleet it had been; she said the gate did not ask.",
+				{ "star|Epsilon Eridani|Epsilon Eridani" } },
+			{ CanonKind::Person, 7, "Teodor Imai", "The man who counted, 2921-3004",
+				"The Federation statistician who announced in 2968 that humanity's power use had passed 10^16 watts. He spent the rest of his life explaining that it was a measure of heat, not of merit.",
+				{ "body|Sol System|Mercury", "body|Sol System|Earth" } },
+			{ CanonKind::Person, 7, "Halvard Nystrom", "Speaker of the Compact, born 2951",
+				"He refused to renew the Frontier Charter for Federation companies in 3009. He has said since that he expected a lawsuit. He is still Speaker, and the war that followed is in its seventh year.",
+				{ "body|Sol System|Titan" } },
+
+			{ CanonKind::Ship, 4, "Lantern", "Sleeper ship, launched 2566",
+				"The first ship to leave for another star. She carried 2,000 people to Alpha Centauri at a tenth of the speed of light and arrived in 2611. Her hull was lived in for thirty years more, then stripped for the first domes at Proxima. What is left was towed to Lantern's Rest in 2742 and is looked after by nobody in particular, very carefully.",
+				{ "graveyard|Alpha Centauri|Lantern's Rest" } },
+			{ CanonKind::Ship, 5, "Threadbearer", "Gate tender, launched 2668",
+				"The sleeper ship that carried the first gate's sister to Proxima, a voyage of forty years with a crew of sixty. When the gate opened in 2709 her crew met people who had left Sol that morning. She lies beside Lantern.",
+				{ "graveyard|Alpha Centauri|Lantern's Rest" } },
+			{ CanonKind::Ship, 4, "Wayfarer's Rest and Whale Song", "Sleeper ships, launched 2592 and 2589",
+				"Two of the eleven ships that followed Lantern. Wayfarer's Rest reached Epsilon Eridani in 2697 and Whale Song reached Tau Ceti in 2708. Both were broken up for their metal, and both systems are governed by their passengers' descendants.",
+				{ "star|Epsilon Eridani|Epsilon Eridani", "star|Tau Ceti|Tau Ceti" } },
+			{ CanonKind::Ship, 4, "The three that never called", "Sleeper ships Evensong, Halcyon and Patience",
+				"Three of the twelve sleeper ships of the Lightless Crossing were never heard from again: Evensong, Halcyon and Patience. Their arrival dates are still read out each year at Earth Orbital, and a channel is still kept clear for them.",
+				{ "body|Sol System|Earth" } },
+			{ CanonKind::Ship, 5, "Kittiwake", "Survey ship, in service 2719-2734",
+				"The first ship to meet the Biomass, at Barnard's Star in 2734. She lost a boat and brought back the pictures. She was quarantined at once, never cleared, and was left where she was parked: the paperwork is still open.",
+				{ "graveyard|Barnard's Star|Kittiwake's Berth" } },
+			{ CanonKind::Ship, 6, "Iron Testament", "Battleship, lost 2872",
+				"The largest ship lost in the Gate War, broken by two forts at the Epsilon Eridani gate in 2872 with the escorts Sabine and Good Measure. Navies stopped building single great ships within a generation, and this one is the reason they give.",
+				{ "graveyard|Epsilon Eridani|Testament Field" } },
+			{ CanonKind::Ship, 6, "Thousand Sparrows", "Carrier, in service 2904-2961",
+				"The first of the great carriers, and the ship that proved a hundred fighters through a gate were worth more than one battleship. She was sold for scrap to Tau Ceti in 2961, where the breakers looked at her for a week and then refused the job.",
+				{ "graveyard|Tau Ceti|Sparrows' Roost" } },
+		};
+		return articles;
+	}
+
+	const cs::List<CanonField>& Canon::Fields()
+	{
+		static const cs::List<CanonField> fields = {
+			{ "Alpha Centauri", "Lantern's Rest", "Two old hulls hang here with their running lights still lit: Lantern, the first ship to cross to another star, and Threadbearer, who carried the first gate.",
+				14, 0.35, 0.2, 0.9, { { "Lantern", ShipClass::Freighter }, { "Threadbearer", ShipClass::Freighter } } },
+			{ "Barnard's Star", "Kittiwake's Berth", "A small survey ship lies here inside a ring of dead quarantine buoys: the Kittiwake, who met the Biomass first.",
+				3.2, -0.7, 0.7, 0.1, { { "Kittiwake", ShipClass::Explorer } } },
+			{ "Epsilon Eridani", "Testament Field", "Warships of the Gate War lie here where two forts broke them in 2872, the battleship Iron Testament among them.",
+				7.5, 0.8, 0.55, -0.12, { { "Iron Testament", ShipClass::Battleship }, { "Sabine", ShipClass::Destroyer }, { "Good Measure", ShipClass::Destroyer } } },
+			{ "Tau Ceti", "Sparrows' Roost", "A carrier hangs here with her decks open and empty: Thousand Sparrows, the first of the great carriers, sold for scrap and never cut.",
+				4.4, -0.5, -0.85, 0.08, { { "Thousand Sparrows", ShipClass::Carrier } } },
+		};
+		return fields;
 	}
 }

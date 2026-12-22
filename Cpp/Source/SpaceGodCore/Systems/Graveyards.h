@@ -57,6 +57,9 @@ namespace SpaceGod::Core
 		cs::List<GraveHulk> Hulks;
 		cs::List<DerelictStation> Stations;
 
+		/// <summary>US-T1245: what the log says of it when a helm first comes in (empty for an ordinary graveyard).</summary>
+		cs::String Note;
+
 		/// <summary>The drawn wreckage (not simulated): chunks and container-sized pieces, km from the root, and their sizes.</summary>
 		cs::List<DVec3> ChunkOffsetsKm;
 		cs::List<double> ChunkRadiiKm;
@@ -93,6 +96,8 @@ namespace SpaceGod::Core
 	/// US-T85: Wolf 359 always keeps one, and not a random one: the Muster, the hulks of a picket fleet that met something
 	/// here long ago, and at its heart what they met, the Unison's cube (<see cref="DerelictStation.Cube"/>), dark but for a
 	/// faint light in its lattice, and still there.
+	///
+	/// US-T1245: a system where famous ships of history lie (Canon::Fields) keeps their field as well as whatever chance gave it.
 	/// </summary>
 	class SPACEGODCORE_API Graveyards final
 	{
