@@ -62,6 +62,25 @@ namespace SpaceGod::UI
 		}
 	}
 
+	void Hud::DrawMissionMarker()
+	{
+		auto career = Core::PilotCareer::Find(app->World());
+		auto m = career != nullptr ? career->AcceptedMission() : nullptr;
+		if (m == nullptr) return;
+		Core::DVec3 scene;
+		if (!app->MissionScene(m, scene)) return;
+		Vector2 p;
+		float depth = 0;
+		auto line = cs::Cat(m->Title, ": ", m->NextStep());
+		if (!app->ToGui(scene, p, depth) || p.x < 0 || p.x > Screen::width || p.y < 0 || p.y > Screen::height)
+		{
+			DrawOffscreenPointer(scene, m->Title);
+			return;
+		}
+		DrawBrackets(Rect(p.x - 15, p.y - 15, 30, 30), UiStyle::Warning, 1.5f);
+		DrawLabel(line, p + Vector2(18, -20), UiStyle::Warning, true);
+	}
+
 	void Hud::DrawMissions()
 	{
 		auto career = Core::PilotCareer::Find(app->World());
@@ -113,10 +132,11 @@ namespace SpaceGod::UI
 			bool taken = m->State == Core::MissionState::Accepted;
 			GUI::contentColor = taken ? UiStyle::Warning : m->Id == missionShown ? Color::white() : Dim;
 			cs::String patron = m->Patron != nullptr ? m->Patron->Name : cs::String("-");
-			if (GUI::Button(Rect(r.x + 12, y, w - 220, rowH - 2), cs::Cat(m->Title, "   ", Core::ToString(m->Kind), "   for ", patron, taken ? "   (accepted)" : ""), button))
+			if (GUI::Button(Rect(r.x + 12, y, w - 220, rowH - 2), cs::Cat(m->Title, "   ", Core::PilotCareer::KindName(m->Kind), "   for ", patron,
+				"   ", m->Pay > 0 ? cs::Cat(cs::Fmt(Core::PilotCareer::PayOf(m), "N0"), " cr") : cs::String("no pay"), taken ? "   (accepted)" : ""), button))
 				missionShown = m->Id;
 			if (GUI::Button(Rect(r.x + w - 200, y, 88, rowH - 2), "Brief", button)) missionShown = m->Id;
-			if (GUI::Button(Rect(r.x + w - 104, y, 92, rowH - 2), taken ? "Launch" : "Accept", button))
+			if (GUI::Button(Rect(r.x + w - 104, y, 92, rowH - 2), !taken ? "Accept" : m->IsFlight() ? "Locate" : "Launch", button))
 			{
 				debriefReturn = false; // launching from a debriefing must not bounce the new sortie back to command
 				app->AcceptMission(m->Id);
@@ -127,7 +147,7 @@ namespace SpaceGod::UI
 
 		// The briefing of the mission picked, else the newest debriefing.
 		auto shown = missionShown != 0 ? career->OpenMission(missionShown) : nullptr;
-		cs::String missionBody = shown != nullptr ? shown->Briefing
+		cs::String missionBody = shown != nullptr ? cs::Cat(shown->Briefing, shown->IsFlight() && shown->State == Core::MissionState::Accepted ? cs::Cat("\nNext: ", shown->NextStep(), ".") : cs::String())
 			: career->History.Count() > 0 ? career->History[career->History.Count() - 1]->Debriefing
 			: cs::String("Pick a mission to read its briefing.");
 		GUI::contentColor = Color::white();

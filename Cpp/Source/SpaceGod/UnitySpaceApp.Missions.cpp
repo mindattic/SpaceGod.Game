@@ -53,7 +53,22 @@ namespace SpaceGod
 			FlyThis(at != nullptr ? Target::OfUnit(m->Battle, at) : Target::OfBody(m->Battle->Body));
 			return;
 		}
-		ShowToast(cs::Cat(m->Title, " accepted: fly to ", m->Ship != nullptr ? m->Ship->Name : cs::String("the marker"), " (its marker is on the HUD)"));
+		HeadForMission(m);
+	}
+
+	void UnitySpaceApp::HeadForMission(const cs::Ref<Core::Mission>& m)
+	{
+		int body = m->GoalBody();
+		if (body >= 0) Select(Target::OfBody(body));
+		ShowToast(cs::Cat(m->Title, " accepted: ", m->NextStep(), " (its marker is on the HUD)"));
+	}
+
+	bool UnitySpaceApp::MissionScene(const cs::Ref<Core::Mission>& m, Core::DVec3& scene)
+	{
+		int body = m->GoalBody();
+		if (body < 0 || body >= bodyScene.Count()) return false;
+		scene = m->Port() == nullptr && m->Wreck != nullptr ? WreckScene(m->Wreck) : bodyScene[body];
+		return true;
 	}
 
 	void UnitySpaceApp::SetCallsign(const cs::String& typed)

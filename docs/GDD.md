@@ -134,7 +134,7 @@ person, M a few days, L a week or more. The order is by what a player would miss
 | Ticket | What | Chapter | Size | When it is done |
 |---|---|---|---|---|
 | US-T1205 | One wallet for the player (built) | [4](gdd/04-economy.md) | L | The player has one purse that ports, fines, repair and fuel spend, and a navy hull no longer hands over its navy's treasury |
-| US-T1206 | More kinds of mission, paid | [10](gdd/10-missions-and-career.md) | M | Recon, salvage, ferry and strike missions, paid in credits by difficulty, with the pay on the board |
+| US-T1206 | More kinds of mission, paid (built) | [10](gdd/10-missions-and-career.md) | M | Recon, salvage, ferry and strike missions, paid in credits by difficulty, with the pay on the board |
 | US-T1207 | A campaign to finish | [10](gdd/10-missions-and-career.md) | L | A chain of objectives over war, frontier and relics with a visible end and a reward |
 | US-T1208 | A pirate career | [5](gdd/05-piracy-and-law.md) | L | Join a clan at a haven, take its jobs, rise in it, share its plunder and be hunted for betraying it |
 | US-T1209 | Surrender to the law (built) | [5](gdd/05-piracy-and-law.md) | M | A wanted player can give up cargo and money or serve time, or pay a fine in parts |

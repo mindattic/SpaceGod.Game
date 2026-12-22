@@ -192,6 +192,12 @@ public:
 	/// every peer at its frame, and only the asker flies into it.</summary>
 	void AcceptMission(int id);
 
+	/// <summary>US-T1206: a mission with no fight to launch into, taken up: its world selected, and what to do next said.</summary>
+	void HeadForMission(const cs::Ref<Core::Mission>& m);
+
+	/// <summary>US-T1206: where the leg of the mission taken up flies to, scene units; false when there is none.</summary>
+	bool MissionScene(const cs::Ref<Core::Mission>& m, Core::DVec3& scene);
+
 	/// <summary>US-T1190: the pilot's callsign, from the Missions board or sg.Missions callsign: every peer's alike in co-op.</summary>
 	void SetCallsign(const cs::String& typed);
 

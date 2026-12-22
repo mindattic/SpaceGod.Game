@@ -913,6 +913,7 @@ namespace SpaceGod::UI
 		DrawTargetMarker(app->Selected, true);
 		DrawGroupMarkers(); // US-T1218
 		DrawOpportunityMarkers();
+		DrawMissionMarker(); // US-T1206
 		DrawBioMassMarkers(); // US-T125
 		DrawHarvest(); // US-T146
 

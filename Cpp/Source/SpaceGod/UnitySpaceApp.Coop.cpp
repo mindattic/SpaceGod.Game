@@ -1510,7 +1510,7 @@ namespace SpaceGod
 			FlyThis(unitAt != nullptr ? Target::OfUnit(m->Battle, unitAt) : Target::OfBody(m->Battle->Body));
 			return;
 		}
-		ShowToast(cs::Cat(m->Title, " accepted: fly to ", m->Ship != nullptr ? m->Ship->Name : cs::String("the marker"), " (its marker is on the HUD)"));
+		HeadForMission(m);
 	}
 
 	void UnitySpaceApp::CoopSetCallsign(CoopPeer& peer, int seat, const cs::String& name)

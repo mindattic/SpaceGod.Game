@@ -11,6 +11,10 @@
 // side a strike on that capital. Taken up, a mission is flown through "Fly this" (UnitySpaceApp::AcceptMission seats the
 // player through TakeSeat), and it is judged by what the fight booked: the debriefing reads the write-back's record.
 //
+// US-T1206: not every mission is a fight. A look at an enemy port, a flight recorder off a wreck and a load for a port
+// that is running short are flown to instead: two legs, there and then back to a port, each done by coming near enough.
+// Every mission pays credits, scaled by the difficulty (Difficulty::PayFor), out of its patron's treasury.
+//
 // Offered from World::UpdateAdventures, the player-present path (recorded for co-op and rewind like the adventures), every
 // ScanIntervalDays, from the war's battles and the director's open opportunities in list order, with no random draws:
 // every replay and lockstep peer offers the same. The AI-only bench never runs it, so War::Career stays null there.
@@ -25,8 +29,11 @@ namespace SpaceGod::Core
 	class BattleContribution;
 	class Faction;
 	class Opportunity;
+	class RangeSetting;
+	class Settlement;
 	class Ship;
 	class World;
+	class Wreck;
 
 	/// <summary>What a <see cref="Mission"/> asks of the pilot.</summary>
 	enum class MissionKind : int
@@ -42,6 +49,18 @@ namespace SpaceGod::Core
 
 		/// <summary>Hold a fight under way at a station until the station's side holds the field.</summary>
 		DefendStation,
+
+		/// <summary>US-T1206: take a close look at an enemy port and report to the patron's.</summary>
+		Recon,
+
+		/// <summary>US-T1206: take the flight recorder off a wreck and bring it to a port of its owners.</summary>
+		Salvage,
+
+		/// <summary>US-T1206: carry a load from one of the patron's ports to another that is running short of it.</summary>
+		Ferry,
+
+		/// <summary>US-T1206: break an enemy group in a fight under way with no station or capital in it.</summary>
+		StrikeGroup,
 	};
 	SPACEGODCORE_API const char* ToString(MissionKind v);
 
@@ -100,7 +119,29 @@ namespace SpaceGod::Core
 		/// <summary>What the fight booked for the pilot (<see cref="TacticalWriteBack"/>), once flown.</summary>
 		cs::Ref<BattleContribution> Contribution;
 
+		/// <summary>US-T1206: what the patron offers, credits, before the difficulty scales it, and what was paid in the end.</summary>
+		double Pay = 0, Paid = 0;
+
+		/// <summary>US-T1206: a mission of two legs (<see cref="IsFlight"/>): the leg it is on (0 there, 1 back), the port of
+		/// the first leg (null when that is <see cref="Wreck"/>), the port of the second, and the hull that flew the first.</summary>
+		int Leg = 0;
+		cs::Ref<Settlement> From, To;
+		cs::Ref<SpaceGod::Core::Wreck> Wreck;
+		cs::Ref<SpaceGod::Core::Ship> Carrier;
+
 		bool IsOpen() const { return State == MissionState::Offered || State == MissionState::Accepted; }
+
+		/// <summary>US-T1206: flown to in two legs rather than fought.</summary>
+		bool IsFlight() const { return Kind == MissionKind::Recon || Kind == MissionKind::Salvage || Kind == MissionKind::Ferry; }
+
+		/// <summary>US-T1206: the port the leg it is on flies to, or null (a wreck, or no flight).</summary>
+		cs::Ref<Settlement> Port() const { return !IsFlight() ? nullptr : Leg == 0 ? From : To; }
+
+		/// <summary>US-T1206: the world the leg it is on flies to, or -1.</summary>
+		int GoalBody() const;
+
+		/// <summary>US-T1206: what to do next, as the pilot is told.</summary>
+		cs::String NextStep() const;
 	};
 
 	/// <summary>A medal pinned on the pilot (US-T812).</summary>
@@ -165,7 +206,7 @@ namespace SpaceGod::Core
 		/// <summary>How long after the career is made the opening skirmish is seeded, seconds.</summary>
 		double OpeningWithinSeconds = 120;
 
-		static constexpr int MaxOpen = 4;
+		static constexpr int MaxOpen = 6;
 		static constexpr int HistoryCap = 30;
 		static constexpr int RankCount = 8;
 
@@ -180,6 +221,31 @@ namespace SpaceGod::Core
 
 		/// <summary>Standing with the patron a mission flown to success earns (<see cref="Law.Credit"/>).</summary>
 		static constexpr double MissionStanding = 3;
+
+		/// <summary>US-T1206: what an ordinary mission pays, thousands of credits; each kind pays its own share of it.</summary>
+		static const cs::Ref<RangeSetting>& MissionPay();
+
+		/// <summary>US-T1206: the share of <see cref="MissionPay"/> a kind of mission pays.</summary>
+		static double PayShare(MissionKind kind);
+
+		/// <summary>US-T1206: what <paramref name="m"/> pays the pilot, credits, at the difficulty played.</summary>
+		static double PayOf(const cs::Ref<Mission>& m);
+
+		/// <summary>US-T1206: the kind in words ("Strike group").</summary>
+		static const char* KindName(MissionKind kind);
+
+		/// <summary>US-T1206: how long a mission of two legs stays on offer, days.</summary>
+		static constexpr double FlightOfferDays = 2;
+
+		/// <summary>US-T1206: how near an enemy port's world a recon must come, and how near a wreck a salvage, km.</summary>
+		static constexpr double ReconKm = 20000;
+		static constexpr double WreckKm = 2000;
+
+		/// <summary>US-T1206: the stock of a good, against what its market wants on hand, a port is running short below.</summary>
+		static constexpr double ShortStock = 0.5;
+
+		/// <summary>US-T1206: enemy hulls to destroy for a strike on a group to succeed when its fight is not won.</summary>
+		static constexpr int StrikeKills = 3;
 
 		/// <summary>The career if it exists, never making it.</summary>
 		static cs::Ref<PilotCareer> Find(const cs::Ref<World>& world);
@@ -218,6 +284,14 @@ namespace SpaceGod::Core
 
 	private:
 		void Offer(const cs::Ref<World>& world, double jd);
+		void OfferFlights(const cs::Ref<World>& world, double jd);
+		void OfferRecon(const cs::Ref<World>& world, double jd);
+		void OfferSalvage(const cs::Ref<World>& world, double jd);
+		void OfferFerry(const cs::Ref<World>& world, double jd);
+		bool Offers(MissionKind kind) const;
+		void Fly(const cs::Ref<World>& world, const cs::Ref<Mission>& m, double jd);
+		static void Price(const cs::Ref<Mission>& m);
+		static void PayOut(const cs::Ref<World>& world, const cs::Ref<Mission>& m, cs::String& notes);
 		bool SeedOpening(const cs::Ref<World>& world, double jd, DVec3 playerHelioKm);
 		bool Known(const cs::String& key) const;
 		cs::Ref<Mission> Add(MissionKind kind, const cs::String& key, double jd, double expiresJd);

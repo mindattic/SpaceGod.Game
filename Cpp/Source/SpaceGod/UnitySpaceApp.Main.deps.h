@@ -43,6 +43,7 @@ namespace SpaceGod::Core
 	class EscapePod;
 	class LaneSite;
 	class Opportunity;
+	class Mission; // US-T1206
 	class Settlement;
 	class OrbitalStructure;
 }

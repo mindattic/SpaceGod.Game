@@ -95,6 +95,9 @@ private:
 	/// and its Accept button, and the newest debriefing (the board opens on a new one).</summary>
 	void DrawMissions();
 
+	/// <summary>US-T1206: the marker of the mission taken up, on the port or wreck its leg flies to.</summary>
+	void DrawMissionMarker();
+
 	/// <summary>US-T1189: how many missions came on offer since the board was last open (its badge), and what that is told by:
 	/// the career it was read on and its newest mission then.</summary>
 	int NewMissionOffers();

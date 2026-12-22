@@ -74,6 +74,7 @@
 #include "Systems/GalaxyStreaming.h"
 #include "Combat/Exclusion.h"
 #include "Combat/StationDefence.h" // US-T1228
+#include "Combat/PilotCareer.h" // US-T1206
 #include "Economy/Terraforming.h"
 #include "Systems/GateTransit.h"
 #include "Systems/InterstellarTraffic.h"
@@ -182,6 +183,7 @@ namespace SpaceGod::Core
 		StationDefence::Enabled(); StationDefence::FactoryShare(); StationDefence::HabitatShare(); StationDefence::DepotShare(); StationDefence::RepairDays();
 		StationDefence::RebuildDays(); StationDefence::Price(); StationDefence::HeldPay(); StationDefence::RetakeDays(); found++; // US-T1228
 		Exclusion::Enabled(); Exclusion::UpkeepPerDay(); Terraforming::Years(); Terraforming::AiTerraforms(); found++;
+		PilotCareer::MissionPay(); found++; // US-T1206
 		// ---- outside Core (C#: the other loaded assemblies that reference Core, after it)
 		auto extra = ExtraSources().ToArray();
 		for (const auto& touch : extra)

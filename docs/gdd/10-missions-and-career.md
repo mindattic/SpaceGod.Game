@@ -12,18 +12,20 @@ the code; where a doc differs, the code wins. Core paths are under `Cpp/Source/S
 
 | Currency | Earned by | Spent or read by | Code |
 |---|---|---|---|
-| Credits | contracts, opportunities, bounties, harvest protection, trade, salvage, ransom | ships, fittings, trade, charters | `Economy/`, `Law/` |
+| Credits | missions, contracts, opportunities, bounties, harvest protection, trade, salvage, ransom | ships, fittings, trade, charters | `Economy/`, `Law/` |
 | Faction standing | missions (+3), contracts, opportunities, pirate kills | who hires and who lets you dock | `Law/Law.cpp` |
 | Pilot merit | missions (+10) and battle contribution | rank | `Combat/PilotCareer.cpp` |
 | Influence (god XP) | talking a squad down, piloting, contracts, discoveries, objectives | levels 1 to 10 | `Embodiment/` |
 
 ## 10.2 Missions (the war's asks)
 
-**For the player.** Short combat jobs that drop them straight into a fight. Ticket US-T812. Status: built.
+**For the player.** Short paid jobs. Most drop them straight into a fight; recon, salvage and ferry runs are flown in two
+legs. Tickets US-T812 and US-T1206. Status: built.
 
 **Sees and does.** `Shift+F7` opens the Missions board, and a MISSIONS badge at the screen's edge says how many offers
-came in since it was last open, in the quiet HUD too (US-T1189). The board lists offers with Brief, Accept and Launch. Accept drops the player into the
-fight through Fly this. Only one mission is accepted at a time. A result banner ("MISSION COMPLETE" or "FAILED") shows
+came in since it was last open, in the quiet HUD too (US-T1189). The board lists offers with their kind, patron and pay, and Brief, Accept and Launch. Accept drops the player into the
+fight through Fly this. For a recon, salvage or ferry run it selects the world to fly to, marks the goal on the HUD and
+says what to do next, and Launch reads Locate. Only one mission is accepted at a time. A result banner ("MISSION COMPLETE" or "FAILED") shows
 for 8 s (US-T903), and the debrief is on the board.
 
 **Rules** (`Combat/PilotCareer.h/.cpp`, generated in `World::UpdateAdventures` while a player is present):
@@ -34,21 +36,34 @@ for 8 s (US-T903), and the debrief is on the board.
 | `StrikeCapital` | a live battle with a capital still standing (and no station) | at least one capital crippled |
 | `EscortConvoy` | a director convoy-escort opportunity | the ship is safe and the fight not lost, or the opportunity completed |
 | `InterceptRaid` | a director pirate-ambush opportunity | the raid is beaten |
+| `StrikeGroup` | a live battle of ships with no station or capital, a lawful side facing two hulls or more | the field is won, or 3 hulls destroyed |
+| `Recon` | a charted port whose owner is at war with a lawful power | the ship passes within 20,000 km of its world, then reaches the patron's port |
+| `Salvage` | a wreck by a world, its owners' port still standing | the ship passes within 2,000 km of the wreck, then reaches that port |
+| `Ferry` | a port under half its wanted stock of a good its owner has spare elsewhere | the ship calls at the port that has it, then at the port that lacks it |
+
+Recon, salvage and ferry runs are on offer one of each at a time, for 2 days. The second leg must be flown in the hull
+that flew the first; losing it, or leaving the system in it, fails the mission. What is carried takes no hold space.
+A port is reached at the same distance as for a contract.
+
+**Pay** (US-T1206). A mission pays its share of the setting `missions.pay` (100 k cr), capped at what the patron holds,
+out of the patron's treasury into the house account, scaled by `Difficulty::PayFor`. The board shows the scaled figure.
+Shares: strike capital 2.5, defend station 1.8, strike group 1.4, intercept 0.9, salvage 0.8, recon 0.7, escort 0.6,
+ferry 0.5. An escort or intercept also earns its opportunity's own reward when that is seen through.
 
 | Constant | Value |
 |---|---|
 | Scan interval | 0.002 days |
-| `MaxOpen` | 4 |
+| `MaxOpen` | 6 |
 | `OfferDays` (battle missions) | 0.5 |
 | `HistoryCap` | 30 |
 | `MissionMerit` | 10 |
 | `MissionStanding` | 3 (`Law::Credit`) |
 
-Missions pay **no credits**: merit and standing only. Titles are "Operation" plus one of 16 words (Hammerfall, Lantern,
+Missions also earn merit and standing. Titles are "Operation" plus one of 16 words (Hammerfall, Lantern,
 Iron Veil, Nightjar, Cold Harbor, Sabre, Long Watch, Ember, Black Tide, Kestrel, Bulwark, Far Light, Thunderhead,
 Silent Oath, Gauntlet, Meridian). Generation draws no random numbers.
 
-**Opening skirmish** (US-T919). 120 s after the career is made, if there is no battle and no offer, two pirate
+**Opening skirmish** (US-T919). 120 s after the career is made, if there is no battle and no fight on offer, two pirate
 destroyers and the Sol frigate "SFS Vigilant" start a fight near the nearest world.
 
 **Console.** `sg.Missions [show|accept <n>|callsign <name>]`.
@@ -94,7 +109,7 @@ treasury, capped by it.
 |---|---|---|---|---|
 | Distress, under attack | 100,000 + 2% of cargo value | 6 | when the battle ends; 0.25 d | 1 |
 | Distress, adrift | 60,000 | 3 | on arrival; 1 d | 1 |
-| Distress, dry tanks | 50,000 | 3 | pumps 30% of the target's capacity | 1 |
+| Distress, dry tanks | 50,000 | 3 | pumps 30% of the target's capacity, keeping half your own tanks | 1 |
 | Distress, lure (bait) | reads as adrift; sprung, an ambush of 300,000 | 8 | 0.5 d | - |
 | Derelict | 180,000 military, 60,000 civil, + 15,000 per survivor | +4 per survivor | working the hulk; min(5 d, derelict life + 25) | 1000 |
 | Wreck | 25,000 | - | 6 d | 1000 |
@@ -244,4 +259,3 @@ No campaign, story chain or end condition ties these together. Ranks top out at 
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | No long-term goal | A chain of multi-stage objectives across systems (built from war state, frontier and relics), with a visible finish and a reward beyond rank 8 and level 10 | new `Combat/Campaign` next to `PilotCareer`; a tab in `UI/Hud.Missions.cpp` | L |
-| Only four mission kinds, one-step, no credits | Add recon, salvage, ferry and strike-group kinds; pay credits scaled by `Difficulty::PayFor`; show pay on the board | `Combat/PilotCareer.cpp` | M |
