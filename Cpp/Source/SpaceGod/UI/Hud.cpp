@@ -1369,14 +1369,14 @@ namespace SpaceGod::UI
 			}
 			else net = "FIGHTING ALONE";
 			float netW = Mathf::Max(260.0f, Mathf::Min(static_cast<float>(Screen::width) - x0 - 16, 4 * (w + 14) + 120));
-			DrawLabel(FitText(net, minorLabel, netW), Vector2(x0, app->PilotControlMode == PilotControl::Helm ? y - 104 : y - 52), netTint, true);
+			DrawLabel(FitText(net, minorLabel, netW), Vector2(x0, app->PilotControlMode == PilotControl::Helm ? y - 170 : y - 52), netTint, true);
 		}
 		// US-T380: an EMP's stun, which silences the guns and drives, said plainly over the gauges while it lasts.
 		if (me->Stunned > 0)
-			// US-T401: at a capital's helm the captain's orders (y - 32) and patches (y - 50) take that space, and the armour
-			// advice sits above them (y - 68), so the warning goes over all three there.
+			// US-T401, US-T1255: at a capital's helm the battery (y - 36), the line (y - 80), the orders (y - 98), the patches
+			// (y - 116) and the armour advice (y - 134) take that space, so the warning goes over them all there.
 			DrawLabel(cs::Cat("SYSTEMS KNOCKED OUT ", Mathf::CeilToInt(static_cast<float>(me->Stunned)), " s"),
-				Vector2(x0, app->PilotControlMode == PilotControl::Helm ? y - 86 : y - 34), HostileColor, true);
+				Vector2(x0, app->PilotControlMode == PilotControl::Helm ? y - 152 : y - 34), HostileColor, true);
 		// US-T404: hostile recon jamming this hull, at the right end of the gauge row (ElectronicWarfare::JamFactor, read only).
 		{
 			double jam = ElectronicWarfare::JamFactor(battle, me);
@@ -1412,7 +1412,7 @@ namespace SpaceGod::UI
 		AddMount(line, c, SubsystemKind::EmpLauncher, "EMP", "middle mouse");
 		AddMount(line, c, SubsystemKind::MineLayer, "MINES", Input::KeyBindings::Keys(Input::KeyAction::DropMine).c_str());
 		if (line.Count() > 0) DrawLabel(cs::Strings::Join("    ", line), Vector2(x0, y + 12), Dim, true);
-		if (app->PilotControlMode == PilotControl::Helm) DrawBroadside(battle, me, x0, y + 30);
+		if (app->PilotControlMode == PilotControl::Helm) DrawBroadside(battle, me, x0, y - 36); // US-T1255: over the gauges and their headings; the flight line is under them
 	}
 
 	// ---------------------------------------------------------------- the reactor's split (US-T94)
