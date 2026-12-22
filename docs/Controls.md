@@ -116,6 +116,7 @@ The pure part is unit-checked by `BindingCoreTests` (tools/build-core.ps1); `sg.
 | Ride along in the selected ship / back to the god's view (US-T954) | Ctrl+P / Esc | command / riding | selection card > Ride along |
 | Take the ridden ship's helm / hand it back and ride on / back to the god's view (US-T955) | P / P / P or Esc | riding / at that helm / riding after hand-back | pause menu > Return to command |
 | Spawn and pilot grid | V | command | dev menu > Spawn |
+| Stage a battle (US-T1219) | V, then the button | command | - |
 | Practice fighter | Shift+V | command | dev menu > Spawn |
 | Steer | Mouse | controls | - |
 | Thrust / telegraph | W / S | controls | - |

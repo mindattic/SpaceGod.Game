@@ -41,6 +41,7 @@
 #include "Combat/GateBreakers.h"
 #include "Combat/GatePickets.h"
 #include "Combat/GodOrders.h"
+#include "Combat/StagedFight.h"
 #include "Combat/LaneInterdictors.h"
 #include "Combat/MarineHabitats.h"
 #include "Combat/NaniteRepairs.h"
@@ -98,6 +99,7 @@ namespace SpaceGod::Core
 		BattleTuning::FallBackStandKm(); BattleTuning::CrippleCallWeightKm(); BattleTuning::WithdrawCoverKm(); BattleTuning::MergeKm();
 		BattleTuning::ExtendKm(); BattleTuning::TailKm(); found++; // US-T540 (not a C# source)
 		GodOrders::GroupsPerLevel(); // US-T1217
+		StagedFight::MaxHulls(); StagedFight::OpenKm(); // US-T1219
 		BoardingShuttles::TeamSize(); BoardingShuttles::LatchSeconds(); BoardingShuttles::RangeKm(); BoardingShuttles::GateSeizeDays(); found++;
 		BreacherBays::TeamSize(); BreacherBays::ReadySeconds(); BreacherBays::CycleSeconds(); BreacherBays::RoundSpeedKmS(); BreacherBays::SteerKmS2();
 		BreacherBays::RangeKm(); BreacherBays::ImpactDamage(); found++;

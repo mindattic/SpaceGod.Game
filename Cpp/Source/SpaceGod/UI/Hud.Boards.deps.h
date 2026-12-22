@@ -7,6 +7,7 @@
 #include "UnityCompat/UnityTypes.h"
 #include "UnityCompat/UnityGui.h"
 #include "World.h" // WorldEvent (by value in newsShown), WorldEventKind
+#include "Combat/StagedFight.h" // StagedSide (by value in stageSides), US-T1219
 
 namespace SpaceGod::Core
 {

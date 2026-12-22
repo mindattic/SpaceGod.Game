@@ -253,9 +253,16 @@ Developer flags: `Invulnerable`, `OneHitKills`, `NoWeaponCooldown`, `NoHeat`, `U
 
 Rules: cheat menu entries are refused in co-op ("single-player only") and between stars.
 
-A player-facing staging tool (choose hulls, sides and positions, then start the fight): Not built.
+Staging a battle (US-T1219, `SpaceGodCore/Combat/StagedFight.h`, `SpaceGod/UI/Hud.Stage.cpp`): the spawn screen has a
+second page, "Stage a battle". Hulls clicked in the grid join one of two sides, each under any flag in the system, at
+most 12 a side. The place is ahead of the camera, by the world selected or at the nearest gate. The two lines open 14 km
+apart, facing each other, and the camera watches. Both numbers are settings. "Run it again" clears the last fight away
+and puts the same hulls back whole at the same spot; the shots fall differently each time. To see the same fight again,
+hold the rewind. "Clear it away" ends the fight and takes its ships and wrecks out of the world. A hull the player is
+flying or owns stays. A staged fight is a real one: other powers hear of it, and ships nearby may join it. It goes
+through the session command `stagefight`, so it works in co-op.
 
-Status: partly built.
+Status: built.
 
 ## 1.10 God-only panels
 
@@ -272,5 +279,4 @@ Status: built.
 
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
-| Player-facing battle staging | Pick hulls, sides and places, start and replay a fight, not only spawn beside the camera | New screen over `UnitySpaceApp.Spawn.cpp`; `War` battle start | M |
 | Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |

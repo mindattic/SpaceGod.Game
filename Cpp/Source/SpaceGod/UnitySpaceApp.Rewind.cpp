@@ -699,6 +699,7 @@ namespace SpaceGod
 		}
 		else if (verb == "tanker") CallTanker();
 		else if (verb == "godorder") RunGodOrder(args); // US-T1217
+		else if (verb == "stagefight") RunStagedFight(args, false); // US-T1219
 		else if (verb == "civ")
 		{
 			bool sent = false;

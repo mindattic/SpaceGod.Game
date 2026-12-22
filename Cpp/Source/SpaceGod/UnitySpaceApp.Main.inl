@@ -78,6 +78,23 @@ public:
 
 	/// <summary>US-T1217: the session command behind them, on every peer: "kind body-or-ship ship,ship,...".</summary>
 	void RunGodOrder(const cs::String& args);
+
+	/// <summary>US-T1219: where a staged fight opens: ahead of the camera, by the world selected, or at the nearest gate.</summary>
+	enum class StagePlace { Here, World, Gate };
+	bool StagePlaceOpen(StagePlace place) const;
+
+	/// <summary>US-T1219: sets the two sides against each other at <paramref name="place"/>, through the session command
+	/// stream, and has the camera watch. The last staged fight and its ships are cleared away first.</summary>
+	void StageFight(const Core::StagedSide& a, const Core::StagedSide& b, StagePlace place);
+	/// <summary>US-T1219: the last staged fight again, the same hulls whole at the same spot.</summary>
+	void StageAgain();
+	bool CanStageAgain() const;
+	/// <summary>US-T1219: ends the staged fight and takes its ships away.</summary>
+	void ClearStage();
+	/// <summary>US-T1219: the session command behind them ("clear", or the two sides and the spot), on every peer.</summary>
+	void RunStagedFight(const cs::String& args, bool watch);
+	/// <summary>US-T1219: the last fight staged, as its command, and the system it was staged in.</summary>
+	cs::String stagedLast, stagedIn;
 	Target Hovered = Target::None();
 
 	/// <summary>The ship under direct player control, if any (ship-only, or <see cref="Target.None"/>).</summary>

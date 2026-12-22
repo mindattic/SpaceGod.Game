@@ -116,6 +116,7 @@ namespace SpaceGod::Core
 		};
 		// US-T194: the distress calls send patrols into fights (Join) and tell the pilot (pilotNotices).
 		friend class RaidDistress;
+		friend class StagedFight; // US-T1219: starts and settles the fights the god sets up
 	private:
 
 		cs::Ref<World> world;

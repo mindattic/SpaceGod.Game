@@ -199,6 +199,18 @@ private:
 	/// </summary>
 	void DrawSpawn();
 
+	/// <summary>US-T1219: the spawn screen's staging column: the two sides, the place, start and again.</summary>
+	void DrawStage(Rect r);
+	void CheckStageSides();
+	void NextStageFlag(int side);
+	void AddToStage(Core::ShipClass cls);
+	/// Whether the spawn screen is on its staging page, the side a hull clicked joins, and where the fight opens (a
+	/// UnitySpaceApp::StagePlace).
+	bool staging = false;
+	int stageSide = 0, stagePlace = 0;
+	Core::StagedSide stageSides[2];
+	Vector2 stageScroll[2];
+
 	// ---------------------------------------------------------------- cargo hold
 
 	/// <summary>

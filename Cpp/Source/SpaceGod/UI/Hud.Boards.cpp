@@ -1219,9 +1219,9 @@ namespace SpaceGod::UI
 		GUI::Box(Rect(0, 0, static_cast<float>(Screen::width), static_cast<float>(Screen::height)), GUIContent::none(), panel);
 		RegisterUi(Rect(0, 0, static_cast<float>(Screen::width), static_cast<float>(Screen::height)));
 
-		GUI::Label(Rect(40, 24, 500, 30), "SPAWN & PILOT", title);
+		GUI::Label(Rect(40, 24, 500, 30), staging ? "STAGE A BATTLE" : "SPAWN & PILOT", title);
 		GUI::contentColor = Dim;
-		GUI::Label(Rect(40, 56, 700, 20), cs::Cat("Click a hull to spawn and pilot it at the camera   ·   ", CloseHint(::SpaceGod::Input::KeyAction::SpawnPilot)), small); // US-T390
+		GUI::Label(Rect(40, 56, 700, 20), cs::Cat(staging ? "Click hulls to add them to the side chosen on the right" : "Click a hull to spawn and pilot it at the camera", "   ·   ", CloseHint(::SpaceGod::Input::KeyAction::SpawnPilot)), small); // US-T390
 		GUI::contentColor = Color::white();
 
 		if (GUI::Button(Rect(Screen::width - 210, 28, 160, 26), spawnHostile ? "FACTION: HOSTILE" : "FACTION: HOME", spawnHostile ? buttonActive : button))
@@ -1232,14 +1232,24 @@ namespace SpaceGod::UI
 		// US-T88: the dogfight demo, at a light fighter's helm (Shift-click: a heavy fighter's) against four pirates.
 		if (GUI::Button(Rect(Screen::width - 730, 28, 250, 26), "DOGFIGHT DEMO  (Shift: heavy)", button))
 			app->StartDogfightDemo(Event::current().shift);
+		// US-T1219: a fight between two sides, set up here and watched.
+		if (GUI::Button(Rect(Screen::width - 210, 60, 160, 26), staging ? "SPAWN & PILOT" : "STAGE A BATTLE", staging ? buttonActive : button))
+			staging = !staging;
 		if (GUI::Button(Rect(Screen::width - 40, 24, 30, 30), "X", button))
 			app->ShowSpawn = false;
 
 		auto faction = spawnHostile ? app->World()->Pirates : app->World()->Sol;
 		constexpr float cell = 176.0f, gap = 20.0f, top = 96.0f, labelH = 30.0f;
-		int perRow = Mathf::Max(1, Mathf::FloorToInt((Screen::width - 80 + gap) / (cell + gap)));
+		constexpr float stageW = 300.0f;
+		float room = Screen::width - 80 - (staging ? stageW + gap : 0.0f);
+		int perRow = Mathf::Max(1, Mathf::FloorToInt((room + gap) / (cell + gap)));
 		float gridW = perRow * (cell + gap) - gap;
-		float startX = (Screen::width - gridW) * 0.5f;
+		float startX = staging ? 40.0f : (Screen::width - gridW) * 0.5f;
+		if (staging)
+		{
+			DrawStage(Rect(Screen::width - 40 - stageW, top, stageW, Screen::height - top - 24));
+			faction = stageSides[stageSide].Flag;
+		}
 
 		for (int i = 0; i < SpawnClasses().Count(); i++)
 		{
@@ -1253,8 +1263,12 @@ namespace SpaceGod::UI
 			GUI::Label(Rect(r.x, r.yMax() - labelH, cell, labelH), ShipClassSpec::Of(cls)->DisplayName, title);
 			if (GUI::Button(r, GUIContent::none(), GUIStyle::none()))
 			{
-				app->SpawnShip(cls, spawnHostile);
-				app->ShowSpawn = false;
+				if (staging) AddToStage(cls);
+				else
+				{
+					app->SpawnShip(cls, spawnHostile);
+					app->ShowSpawn = false;
+				}
 			}
 		}
 	}
