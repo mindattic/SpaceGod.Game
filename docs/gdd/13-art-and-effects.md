@@ -135,6 +135,9 @@ single-frame hitches over 1 s. **The target is not met.**
 
 - **Every ship's drives show** (US-T1200): cruise and FTL flashes for AI hulls as for the hull at the helm
   ([Effects.md](../Effects.md)).
+- **Hangar doors and spinal guns from the kit** (US-T1249, `Rendering/UscKit.cpp`): with the Ultimate Spaceships Creator
+  pack there, a hangar's lit mouth has an armoured frame and a door run half up, and a spinal gun is a trunk, breech and
+  barrel of kit modules with its lit coils standing out of them. Without the pack both are the procedural parts, as before.
 - **Each spacecraft has its own shape** (US-T1250): a relay, a probe, Hubble, Webb, the ISS and Tiangong are told apart at a
   glance.
 
@@ -143,4 +146,3 @@ single-frame hitches over 1 s. **The target is not met.**
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | Fight frame rate | Hold 30 fps at minimum (16.7 ms preferred) in the five-carrier fight at both scales; remove the second-long hitches; record the top costs (US-T896) | `Views/FighterViews`, `BattleFx`, `WorldFx`, sim profile | L |
-| Hardpoints still procedural | Fit hangar bay doors and spinal guns from kit parts when the pack is there | `Rendering/UscKit.cpp` | S |

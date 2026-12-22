@@ -591,7 +591,8 @@ namespace SpaceGod::Views
 			// Ultimate Spaceships Creator's turret module and barrels when that pack is there (US-T142), else the Star
 			// Sparrow kit's when the hull is (US-T110): a pod barbette and its barrels.
 			cs::List<cs::Ref<Renderer>> list;
-			bool usc = !d->Spinal && Rendering::UscKit::Turret(mount, sub->Kind(), Ship->Faction, false, list);
+			bool usc = d->Spinal ? Rendering::UscKit::Spinal(mount, sub->Kind(), Ship->Faction, list) // US-T1249
+				: Rendering::UscKit::Turret(mount, sub->Kind(), Ship->Faction, false, list);
 			bool kit = usc || (!d->Spinal && Rendering::StarSparrowKit::Turret(mount, sub->Kind(), Ship->Faction, false, list));
 			if (!kit)
 				list.Add(ShipModels::Part(mount, d->Spinal ? ShipMeshFactory::GetSpinal(sub->Kind(), Ship->Faction)

@@ -168,7 +168,8 @@ hardpoint is fitted from them too (`UscKit::Turret`), sized to the procedural pa
 | Bridge | a cargo block, with the procedural mast and lit window strip |
 | Radiator | a cargo module flattened into the panel |
 
-A hangar stays its procedural lit bay door, and a spinal gun (laid the length of the keel) its procedural trunk.
+A hangar is its lit bay door in a frame of cargo modules, with a door leaf run half up. A spinal gun (laid the length of
+the keel) is a trunk and breech of cargo modules under a barrel of gun modules, its lit coils kept (US-T1249).
 
 The order is USC, then Star Sparrow, then procedural: without USC (or with `-NoUSC`) the Star Sparrow kit draws them,
 without that too (or headless) the procedural hulls. `-SpaceGodShipLineup=<dir>` adds a `usc-models` sheet of every

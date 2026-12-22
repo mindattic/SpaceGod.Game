@@ -592,9 +592,53 @@ namespace SpaceGod::Rendering
 			// The block stops short of the procedural bridge's lit window strip (z 0.010 to 0.014), which stays in front of it.
 			case SubsystemKind::Bridge: return housing(Vector3(0, 0.005f, -0.004f), Vector3(0.024f, 0.01f, 0.024f)) && accent();
 			case SubsystemKind::Radiator: return housing(Vector3(0, 0, 0), Vector3(0.11f, 0.003f, 0.07f));
-			// A hangar is its lit bay door in the hull: the procedural glow is the whole of it.
+			// US-T1249: a hangar's lit mouth in an armoured frame, the door run half up into it. The door is as deep as the
+			// light, so it shows from either side.
+			case SubsystemKind::Hangar:
+				return housing(Vector3(0, 0.0105f, 0), Vector3(0.066f, 0.007f, 0.012f)) && housing(Vector3(0, -0.0105f, 0), Vector3(0.066f, 0.007f, 0.012f))
+					&& housing(Vector3(-0.0295f, 0, 0), Vector3(0.007f, 0.014f, 0.012f)) && housing(Vector3(0.0295f, 0, 0), Vector3(0.007f, 0.014f, 0.012f))
+					&& housing(Vector3(0, 0.0045f, 0), Vector3(0.052f, 0.005f, 0.008f)) && accent();
 			default: return false;
 		}
+	}
+
+	bool UscKit::Spinal(const cs::Ref<Transform>& parent, SubsystemKind kind, const cs::Ref<Faction>& faction, cs::List<cs::Ref<Renderer>>& into)
+	{
+		if (!Available()) return false;
+		bool pirate = Pirate(faction);
+		auto boxMaterial = Livery("GalacticLeopard_Parts", faction);
+		auto gunMaterial = pirate ? Livery("VoidWhale_Parts", faction) : boxMaterial;
+		auto root = NewChild(parent, "KitSpinal");
+		auto add = [&](const char* name, Vector3 at, Vector3 size, const cs::Ref<Material>& skin)
+		{
+			auto mr = Module(root, name, at, size, skin);
+			if (!mr) return false;
+			into.Add(mr);
+			return true;
+		};
+		// As ShipMeshFactory::GetSpinal lays it: the muzzle at the mount, 0.8 of the hull running astern. The trunk and the
+		// barrel go down in lengths, so no module is stretched far out of shape and the joints read as frames.
+		constexpr float length = 0.8f;
+		constexpr int trunks = 6, barrels = 4;
+		for (int i = 0; i < trunks; i++)
+			if (!add("GalacticLeopardCargo", Vector3(0, 0, -(i + 0.5f) * length / trunks), Vector3(0.036f, 0.028f, length / trunks * 0.92f), boxMaterial)) return false;
+		if (!add("GalacticLeopardCargo", Vector3(0, 0, -length + 0.03f), Vector3(0.056f, 0.046f, 0.068f), boxMaterial)) return false;
+		// Thick enough to hide the plain barrel, thin enough to leave the lit coils standing round it.
+		float thick = kind == SubsystemKind::Coilgun ? 0.0205f : kind == SubsystemKind::PlasmaCannon ? 0.031f : 0.025f;
+		const char* barrel = pirate ? "VoidWhaleCannon" : "GalacticLeopardGun";
+		for (int i = 0; i < barrels; i++)
+		{
+			float z = -(i + 0.5f) * length / barrels, run = length / barrels;
+			if (kind == SubsystemKind::Railgun)
+			{
+				if (!add(barrel, Vector3(-0.008f, 0.0145f, z), Vector3(0.007f, 0.011f, run), gunMaterial) || !add(barrel, Vector3(0.008f, 0.0145f, z), Vector3(0.007f, 0.011f, run), gunMaterial))
+					return false;
+			}
+			else if (!add(barrel, Vector3(0, kind == SubsystemKind::Coilgun ? 0.012f : 0.014f, z), Vector3(thick, thick, run), gunMaterial)) return false;
+		}
+		// The lit coils, braces and muzzle of the plain gun, whose trunk and barrel are inside the kit's.
+		into.Add(ShipModels::Part(root, ShipMeshFactory::GetSpinal(kind, faction), "Accent"));
+		return true;
 	}
 
 	bool UscKit::Extent(ShipClass cls, CivilCraft civil, int id, const cs::Ref<Faction>& faction, Vector3& min, Vector3& max)

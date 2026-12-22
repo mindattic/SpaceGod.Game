@@ -63,9 +63,14 @@ namespace SpaceGod::Rendering
 		/// upright (+Y) and facing +Z in ship lengths. Navies get the Galactic Leopard turret, pirates the Void Whale one.
 		/// US-T1000: a fixed hardpoint (launchers, fixed and hull-mounted guns, phaser strip, shield generator, nanite foundry,
 		/// bridge block, radiator) is its whole fitting on the base call, from the same modules, with the procedural part's
-		/// lit details kept where the kit body leaves them showing. False for a hardpoint the pack does not draw (a hangar's
-		/// bay door, a spinal gun), or without the pack.</summary>
+		/// lit details kept where the kit body leaves them showing. False for a hardpoint the pack does not draw, or without
+		/// the pack.</summary>
 		static bool Turret(const cs::Ref<Transform>& parent, Core::SubsystemKind kind, const cs::Ref<Core::Faction>& faction, bool barrels,
+			cs::List<cs::Ref<Renderer>>& into);
+
+		/// <summary>US-T1249: a spinal gun from the pack's modules, laid as ShipMeshFactory::GetSpinal lays it (the muzzle at the
+		/// mount, the gun running astern down the keel), with that one's lit coils and muzzle kept. False without the pack.</summary>
+		static bool Spinal(const cs::Ref<Transform>& parent, Core::SubsystemKind kind, const cs::Ref<Core::Faction>& faction,
 			cs::List<cs::Ref<Renderer>>& into);
 
 		/// <summary>The pack's ship (its model name, e.g. GalacticLeopard31) a class flies for a faction.</summary>
