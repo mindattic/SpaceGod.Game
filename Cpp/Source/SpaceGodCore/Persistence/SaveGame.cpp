@@ -9,6 +9,7 @@
 #include <system_error>
 
 #include "Astro.h"
+#include "Economy/Settlement.h"
 #include "NewGameSetup.h" // US-T247
 #include "Persistence/ObjectGraph.h"
 #include "Ships.h"
@@ -446,7 +447,8 @@ namespace SpaceGod::Core
 	// (PilotState, SimClock, Galaxy, Ship register in their own files.)
 
 	SG_SERIALIZE(SaveSession, "Unity.SpaceGod.Core.SaveSession",
-		SG_F(ActiveSystem), SG_F(Piloted), SG_F(PilotFrameBody), SG_F(Pilot), SG_F(PilotAim), SG_F(FlightAssistOff), SG_F(ScaleGoal))
+		SG_F(ActiveSystem), SG_F(Piloted), SG_F(PilotFrameBody), SG_F(Pilot), SG_F(PilotAim), SG_F(FlightAssistOff), SG_F(ScaleGoal),
+		SG_OPT(DockedAt), SG_OPT(DockingAt)) // US-T1213, absent from older saves
 
 	SG_SERIALIZE(SaveData, "Unity.SpaceGod.Core.SaveData",
 		SG_F(Clock), SG_F(Galaxy), SG_F(Session))

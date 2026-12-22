@@ -1,6 +1,6 @@
 // US-T266: docking at a port and the port screen's tabs (declared in UnitySpaceApp.Main.inl). The screen itself is the
 // HUD's (UI/Hud.Port.cpp). Docking is the player's own view of being alongside: nothing in the simulation reads it, so it
-// is not saved and goes through no co-op frame; what is bought docked goes through the panels' own co-op entries.
+// goes through no co-op frame; what is bought docked goes through the panels' own co-op entries. A save keeps it (US-T1213).
 // US-T435: docking takes one of the port's station's berths (Infrastructure::RequestBerth), the same capacity the traffic
 // calling there fills; with every berth taken the hull holds alongside in line and is cleared in as one frees.
 // US-T1212: a hull docks close to the station and slow past it (CloseAndSlow); from further off the same key has the port
@@ -504,6 +504,26 @@ namespace SpaceGod
 			return;
 		}
 		Dock(port);
+	}
+
+	void UnitySpaceApp::RestoreDocking(const cs::Ref<SaveSession>& saved, const cs::Ref<Ship>& ship)
+	{
+		auto infra = World()->Infrastructure;
+		auto port = saved->DockedAt;
+		if (port == nullptr || port->Fallen || !NearPort(port))
+		{
+			if (infra != nullptr && saved->DockingAt == nullptr) infra->ReleaseBerth(ship);
+			if (saved->DockingAt != nullptr && NearPort(saved->DockingAt)) StartDockApproach(saved->DockingAt, /*quiet:*/ true);
+			return;
+		}
+		DockedAt = port;
+		wasDocked = true; // no autosave for a docking that was made before the save
+		int berth = -1;
+		auto station = infra != nullptr ? infra->BerthedAt(ship, berth) : nullptr;
+		if (station == nullptr || station->Settlement != port) return;
+		DockedStation = station;
+		DockedBerth = infra->RequestBerth(station, ship);
+		DockedShip = ship;
 	}
 
 	bool UnitySpaceApp::SceneToFrameKm(int body, Core::DVec3 scene, Core::DVec3 guessKm, Core::DVec3& km)

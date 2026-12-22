@@ -316,5 +316,4 @@ Self-destruct fuses: small craft 5 s, light hull 8 s, capital 15 s, station 20 s
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
 | Docking manoeuvre for helm hulls | Fly into a berth or a carrier or station bay with guidance, as craft do on decks; open the port on arrival | `Combat/FlightDecks.*` (generalise), `SpaceGod/UnitySpaceApp.Port.cpp` | L |
-| Saved docked state | Berth survives save and load; undock places the ship at the berth | `Infrastructure::RequestBerth`, persistence registrations | M |
 | Planetary landing and takeoff | Approach a surface port, land, trade, lift off; view from outside only | `Combat/PilotFlight.*`, `ShipPhase::Landed`, port screen | L |

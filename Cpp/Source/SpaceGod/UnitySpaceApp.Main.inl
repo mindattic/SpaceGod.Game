@@ -466,6 +466,9 @@ public:
 	/// it where it stands, with no berth at the station in orbit.</summary>
 	bool Dock(const cs::Ref<Core::Settlement>& port, bool berth = true);
 
+	/// <summary>US-T1213: the docked hull of a loaded game, in its berth again; or its way in taken up where it was.</summary>
+	void RestoreDocking(const cs::Ref<Core::SaveSession>& saved, const cs::Ref<Core::Ship>& ship);
+
 	/// <summary>Casts off from the port docked at: closes the port screen and the panel its tab opened. Says <paramref name="why"/>.</summary>
 	void Undock(const cs::String& why);
 

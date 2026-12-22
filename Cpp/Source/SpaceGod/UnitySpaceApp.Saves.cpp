@@ -238,6 +238,8 @@ namespace SpaceGod
 			s->Pilot = pilot();
 			s->PilotAim = pilotAim;
 			s->FlightAssistOff = pilotFlightAssistOff;
+			s->DockedAt = DockedAt; // US-T1213
+			s->DockingAt = DockApproachActive() ? dockApproachPort : PendingDock;
 		}
 		return data;
 	}
@@ -284,6 +286,7 @@ namespace SpaceGod
 			pilotFlightAssistOff = saved->FlightAssistOff;
 			// A ride under way goes on from where it was (EnterPiloting has taken it up again).
 			if (ship->Battle == nullptr && ship->Phase != ShipPhase::Lane) PinWherePiloted(ship);
+			RestoreDocking(saved, ship); // US-T1213
 		}
 		else
 		{
@@ -324,6 +327,12 @@ namespace SpaceGod
 		SalvageApproach = cs::String();
 		salvagePrompted = nullptr;
 		salvageLogShown = 0;
+		// US-T1213: the port docked at belongs to the world being left; the loaded game brings its own.
+		DockedAt = PendingDock = dockApproachPort = nullptr;
+		DockedStation = PendingDockStation = nullptr;
+		DockedBerth = -1;
+		DockedShip = dockApproachShip = nullptr;
+		ShowPort = false;
 		TankerDueS = -1;
 		propellantWarning = 0;
 		termsPrompted = nullptr;

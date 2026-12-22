@@ -115,7 +115,8 @@ namespace SpaceGod::Core
 		SG_F(SurfaceKm), SG_F(body), SG_F(lockedEpoch), SG_F(lockedRate), SG_F(lockedW0), SG_F(owner))
 
 	SG_SERIALIZE(Infrastructure, "Unity.SpaceGod.Core.Infrastructure",
-		SG_F(Constellations), SG_F(Rings), SG_F(Structures), SG_F(catalog), SG_F(ephemeris))
+		SG_F(Constellations), SG_F(Rings), SG_F(Structures), SG_F(catalog), SG_F(ephemeris),
+		SG_OPT(requested)) // US-T1213, absent from older saves
 
 	SG_SERIALIZE(OrbitalStructure, "Unity.SpaceGod.Core.OrbitalStructure",
 		SG_F(Berthed), SG_F(Body), SG_F(Holding), SG_F(Industry), SG_F(Kind), SG_F(Lagrange), SG_F(LengthKm), SG_F(Name), SG_F(Note), SG_F(Orbit),

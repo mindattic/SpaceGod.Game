@@ -362,8 +362,8 @@ namespace SpaceGod::Core
 		cs::Ref<OrbitalStructure> HoldingAt(const cs::Ref<Ship>& ship, int& place) const;
 
 	private:
-		/// <summary>The station each ship has asked a berth of (the player's docking). Not saved: docking is the player's view
-		/// of being alongside (UnitySpaceApp::Dock), so a loaded game starts undocked and the berth is freed.</summary>
+		/// <summary>The station each ship has asked a berth of (the player's docking). Saved, so a loaded game has the hull in
+		/// the berth it was saved in (US-T1213).</summary>
 		cs::Dictionary<cs::Ref<Ship>, cs::Ref<OrbitalStructure>> requested;
 
 		/// <summary>Ship to (station, berth or -(place + 1) holding), rebuilt from the stations' lists whenever they change.

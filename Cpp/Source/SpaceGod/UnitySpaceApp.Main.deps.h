@@ -22,6 +22,7 @@ namespace SpaceGod::Core
 	class Galaxy;
 	class StarSystem;
 	struct StagedSide; // US-T1219
+	class SaveSession; // US-T1213
 	class BodyCatalog;
 	class BodyDefinition;
 	class Ephemeris;

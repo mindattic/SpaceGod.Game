@@ -22,6 +22,7 @@ namespace SpaceGod::Core
 	class SimClock;
 	class Galaxy;
 	class Ship;
+	class Settlement;
 
 	/// <summary>
 	/// The parts of the player's session the simulation does not hold itself: which system was being
@@ -39,6 +40,11 @@ namespace SpaceGod::Core
 		PilotState Pilot;
 		DVec3 PilotAim;
 		bool FlightAssistOff = false;
+
+		/// <summary>The port the flown hull is docked at, or null; and the one it was on its way into or in line for (US-T1213).
+		/// Its berth is the station's own record (<see cref="Infrastructure"/>).</summary>
+		cs::Ref<Settlement> DockedAt;
+		cs::Ref<Settlement> DockingAt;
 
 		/// <summary>1 gameplay, 0 realistic.</summary>
 		double ScaleGoal = 1;
