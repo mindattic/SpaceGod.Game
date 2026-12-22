@@ -7,6 +7,7 @@
 #include "BodyCatalog.h"
 #include "Combat/GodOrders.h"
 #include "Coop/CoopWire.h"
+#include "Embodiment/GodActs.h"
 #include "Fleet.h"
 #include "Sensors/Sensors.h"
 #include "Ships.h"
@@ -102,6 +103,31 @@ namespace SpaceGod
 			: static_cast<int>(GodOrders::Meant(World(), ships[0], Hovered.IsBody() ? Hovered.Body : -1, Hovered.IsShip() ? Hovered.Ship : nullptr));
 		OrderSelected(kind, Hovered);
 		return true;
+	}
+
+	void UnitySpaceApp::ActOnSelected(int kind)
+	{
+		auto ships = SelectedShips();
+		if (ships.Count() == 0) return;
+		cs::String args = cs::Cat(kind, " ");
+		for (int i = 0; i < ships.Count(); i++) args = cs::Cat(args, i > 0 ? "," : "", ships[i]->Id);
+		if (!CoopSends("godact", args)) RunGodAct(args);
+	}
+
+	void UnitySpaceApp::RunGodAct(const cs::String& args)
+	{
+		auto a = Coop::Wire::Split(args, ' ');
+		if (a.size() < 2 || World() == nullptr || Fleet() == nullptr) return;
+		int kind = Coop::Wire::ParseI(a[0]);
+		if (kind < 0 || kind >= GodActs::Kinds) return;
+		const auto& all = Fleet()->Ships();
+		cs::List<cs::Ref<Ship>> ships;
+		for (const auto& word : Coop::Wire::Split(a[1], ','))
+		{
+			int id = Coop::Wire::ParseI(word);
+			if (id >= 0 && id < all.Count()) ships.Add(all[id]);
+		}
+		ShowToast(GodActs::Do(World(), ships, static_cast<GodActKind>(kind), Clock->Jd));
 	}
 
 	void UnitySpaceApp::RunGodOrder(const cs::String& args)

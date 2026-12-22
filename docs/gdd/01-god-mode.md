@@ -208,9 +208,25 @@ page, US-T371). The verbs are in `SpaceGod/CivHandCommands.cpp`.
 Read-only views: feuds, regimes, trials, admirals, crime, money, chronicle, exiles, opinion. In co-op a verb goes
 through the `civ` entry so every peer applies it.
 
-The god has no direct power over matter. No verb moves, destroys, creates or repairs a selected thing.
+Direct powers (US-T1220, `SpaceGodCore/Embodiment/GodActs.h`): the selection card has four acts for the ships selected.
 
-Status: built for societies. Direct powers: Not built.
+| Act | Effect | Power, for each step of the hull's size |
+|---|---|---|
+| Mend | Half the hull and hardpoints back | 8 |
+| Shield | Every field up at three times its strength; in a fight the extra bleeds away | 6 |
+| Silence | In a fight, drives and guns out for 20 seconds. In orbit, the ship and its escorts stay 12 more hours | 10 |
+| Strike | A blow worth 40% of the hull; shields soak what they can | 15 |
+
+- The Influence level holds 20 power a level, all of it back in 2 days. The level itself is never spent. A hull's size
+  step is the Influence it asks for (1.6), and somebody else's hull also needs that level.
+- Every number is a setting (`godActs.*`). The power spent is saved. In co-op the players share it, and an act goes
+  through the session command `godact`.
+- Refused, with the reason: a hulk, a hull with nothing to mend or no working emitter, silence on a ship under way
+  outside a fight, a strike on a ship down at a port, and silence or a strike on the player's own helm outside a fight.
+- Nobody is blamed for an act: a strike is no crime and moves no relations.
+- The acts are on ships only. Stations, ports and worlds have none. Outside a fight an act has no light of its own.
+
+Status: built.
 
 ## 1.8 Commanding from above
 
@@ -279,4 +295,3 @@ Status: built.
 
 | Gap | What it should do | Where in the code | Size |
 |---|---|---|---|
-| Direct god powers on a selection | A small set of Influence-gated acts on matter (mend, disable, shield, strike), as session commands | `SpaceGod/CivHandCommands.cpp` pattern; `Influence.h` for cost | L |

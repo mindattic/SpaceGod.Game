@@ -202,5 +202,6 @@ namespace SpaceGod::Core
 
 	SG_SERIALIZE(SpaceGodInfluence, "SpaceGod.Core.SpaceGodInfluence",
 		SG_F(Xp), SG_F(Interventions), SG_F(Missions), SG_F(CareersSteered),
-		SG_OPT(Discoveries)) // US-T260, absent from older saves
+		SG_OPT(Discoveries), // US-T260, absent from older saves
+		SG_OPT(PowerSpent), SG_OPT(PowerSpentJd)) // US-T1220, absent from older saves
 }

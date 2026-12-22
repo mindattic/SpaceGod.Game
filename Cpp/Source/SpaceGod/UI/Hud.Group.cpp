@@ -5,6 +5,8 @@
 #include "UnitySpaceApp.h"
 #include "Combat/Battle.h"
 #include "Combat/GodOrders.h"
+#include "Embodiment/GodActs.h"
+#include "SimClock.h"
 #include "Ships.h"
 #include "World.h"
 
@@ -50,6 +52,7 @@ namespace SpaceGod::UI
 	{
 		using Core::GodOrderKind;
 		if (ships.Count() == 0) return;
+		DrawActs(Rect(r.x, r.y + 48, r.width, r.height - 48), ships);
 		auto world = app->World();
 		cs::String why;
 		bool may = false;
@@ -81,6 +84,44 @@ namespace SpaceGod::UI
 			if (now) app->OrderSelected(i, Target::None());
 			else app->ArmedOrder = app->ArmedOrder == i ? -1 : i;
 		}
+	}
+
+	void Hud::DrawActs(Rect r, const cs::List<cs::Ref<Core::Ship>>& ships)
+	{
+		using Core::GodActKind;
+		auto world = app->World();
+		double jd = app->Clock->Jd;
+		bool can[Core::GodActs::Kinds] = {};
+		double cost[Core::GodActs::Kinds] = {};
+		// The reason shown is a strike's: the one act every hull can suffer, so what stays it is the god's own reach or power.
+		cs::String why;
+		for (int i = 0; i < Core::GodActs::Kinds; i++)
+			for (const auto& s : ships)
+			{
+				cs::String no;
+				if (Core::GodActs::May(world, s, static_cast<GodActKind>(i), jd, no))
+				{
+					can[i] = true;
+					cost[i] += Core::GodActs::Cost(world, s, static_cast<GodActKind>(i));
+				}
+				else if (why.empty() && static_cast<GodActKind>(i) == GodActKind::Strike) why = no;
+			}
+		bool any = can[0] || can[1] || can[2] || can[3];
+		auto old = GUI::contentColor;
+		GUI::contentColor = Dim;
+		GUI::Label(Rect(r.x, r.y, r.width, 18), any ? cs::Cat("Your hand  ·  power ", cs::Fmt(Core::GodActs::Power(world, jd), "0"), " of ", cs::Fmt(Core::GodActs::Most(world), "0"))
+			: cs::Cat("Out of your hand: ", why), small);
+		GUI::contentColor = old;
+		if (!any) return;
+		bool enabled = GUI::enabled;
+		float bw = r.width / Core::GodActs::Kinds;
+		for (int i = 0; i < Core::GodActs::Kinds; i++)
+		{
+			GUI::enabled = enabled && can[i];
+			cs::String act = Core::ToString(static_cast<GodActKind>(i));
+			if (GUI::Button(Rect(r.x + i * bw, r.y + 20, bw - 3, 22), can[i] ? cs::Cat(act, "  ", cs::Fmt(cost[i], "0")) : act, button)) app->ActOnSelected(i);
+		}
+		GUI::enabled = enabled;
 	}
 
 	void Hud::DrawGroupMarkers()

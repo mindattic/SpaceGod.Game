@@ -57,6 +57,10 @@ namespace SpaceGod::Core
 		/// <summary>US-T260: first discoveries credited (absent from older saves).</summary>
 		int Discoveries = 0;
 
+		/// <summary>US-T1220: the power spent on acts and not yet back when it was last counted, and when that was
+		/// (<see cref="GodActs.Power"/>; absent from older saves).</summary>
+		double PowerSpent = 0, PowerSpentJd = 0;
+
 		// ---- transient (not saved): the HUD's flash of the last gain, and the dev waiver.
 
 		/// <summary>The last gain, for the HUD: what for, how much, and a sequence number that moves on each gain.</summary>

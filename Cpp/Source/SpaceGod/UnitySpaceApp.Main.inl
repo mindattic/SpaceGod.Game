@@ -79,6 +79,11 @@ public:
 	/// <summary>US-T1217: the session command behind them, on every peer: "kind body-or-ship ship,ship,...".</summary>
 	void RunGodOrder(const cs::String& args);
 
+	/// <summary>US-T1220: does one of the god's acts (a Core::GodActKind) to the ships selected, through the session command
+	/// stream; and the command behind it, on every peer: "kind ship,ship,...".</summary>
+	void ActOnSelected(int kind);
+	void RunGodAct(const cs::String& args);
+
 	/// <summary>US-T1219: where a staged fight opens: ahead of the camera, by the world selected, or at the nearest gate.</summary>
 	enum class StagePlace { Here, World, Gate };
 	bool StagePlaceOpen(StagePlace place) const;

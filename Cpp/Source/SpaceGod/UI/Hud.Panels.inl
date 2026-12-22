@@ -279,7 +279,9 @@ private:
 
 	/// <summary>US-T1217: the order buttons for the ships selected (or why they take none), one row of a card.</summary>
 	void DrawOrders(Rect r, const cs::List<cs::Ref<Core::Ship>>& ships);
-	static constexpr float OrdersH = 50;
+	static constexpr float OrdersH = 98; // the orders, then the god's acts (US-T1220)
+	/// <summary>US-T1220: the god's acts on the ships selected, and the power there is for them.</summary>
+	void DrawActs(Rect r, const cs::List<cs::Ref<Core::Ship>>& ships);
 
 	/// <summary>US-T1218: the brackets round every ship of the group, and the box while it is dragged.</summary>
 	void DrawGroupMarkers();
