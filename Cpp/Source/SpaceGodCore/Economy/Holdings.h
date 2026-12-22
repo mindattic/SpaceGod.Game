@@ -398,6 +398,20 @@ namespace SpaceGod::Core
 		/// </summary>
 		cs::Ref<OwnedShip> Enlist(const cs::Ref<Ship>& ship, double jd);
 
+		/// <summary>What a yard pays for <paramref name="owned"/>, less its damage, or (<paramref name="scrap"/>) what its breakers
+		/// do: the shares a trading company gets (US-T1194).</summary>
+		static double SalePrice(const cs::Ref<OwnedShip>& owned, bool scrap);
+
+		/// <summary>The shipyard <paramref name="owned"/> lies at that would take it, or null with the reason in <paramref name="why"/>:
+		/// moored at a yard that deals with the house, nobody at its helm, not in a fight nor out on charter (US-T1194).</summary>
+		cs::Ref<Settlement> CanSell(const cs::Ref<OwnedShip>& owned, bool scrap, cs::String& why) const;
+
+		/// <summary>
+		/// Sells a hull of the house's, with what is in its hold, to the yard it lies at: it flies the yard owner's flag from
+		/// then on. Or (<paramref name="scrap"/>) sends it to that yard's breakers. Its captain is paid off and its policy
+		/// ends. Returns the credits paid, 0 with the reason in <paramref name="why"/> if it cannot (US-T1194).
+		/// </summary>
+		double SellHull(const cs::Ref<OwnedShip>& owned, bool scrap, double jd, cs::String& why);
 	private:
 		cs::Ref<OwnedShip> Add(const cs::Ref<Ship>& ship, double jd, double price);
 

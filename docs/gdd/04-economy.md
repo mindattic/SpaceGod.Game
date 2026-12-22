@@ -180,6 +180,11 @@ The player buys a Freighter, Miner, Courier or Destroyer at a lawful port with a
 house account to the yard's owner. The hull appears at once (`Holdings::Buy`). AI yards build with shipyard build
 points. Warships and platforms cost 7.8% of hull price a year in upkeep.
 
+"Sell" on a hull's row in "Your fleet" offers both ways out of it (US-T1194). A yard pays 0.55 of the price less the hull's
+damage, and the hull flies the yard owner's flag from then on. The breakers pay 0.15 whatever its state. The hull has to
+lie at a shipyard that deals with the house, with nobody at its helm, not in a fight and not out on charter. Its cargo is
+sold with it, its captain is paid off and its insurance ends.
+
 ## 4.8 Fuel, ammunition and repair
 
 - Reaction mass is water or hydrocarbons, with He-3 at 0.0005 t per tonne. Refuel at a port's market or repair tab.
@@ -319,6 +324,6 @@ A freighter's grid is 6 cells wide with rows for each pod.
 | Player spends their hull's whole faction treasury, and can move it into the house account 10 M at a time | One player wallet. Market, repair, fines and refuel spend it. A navy or company hull uses a service allowance. Remove Deposit from a foreign purse, or gate it on ownership | `Economy.cpp`, `Economy/Holdings.cpp`, `Combat/PortRepairs.cpp`, `Combat/Outfitting.cpp`, `Law/Law.cpp` (`PayFine`), `UI/Hud.Boards.cpp` | L |
 | "Take into fleet" gives any lawful hull for free | Allow it only for bought hulls and lawful prizes. Otherwise charge `HullPrice`, or record theft as a crime with a bounty | `Holdings::Enlist`, `Law.cpp` | M |
 | Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
-| The house cannot sell or scrap a hull | Sell at a yard for `HullPrice` x 0.55 less damage; scrap for 0.15; same for plants and warehouses | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
+| The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
 | Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |
 | The player can buy only four hull classes | Offer each class the yard builds, gated by standing and licence (warships by polity standing) | `UI/Hud.Boards.cpp` buy list, `Holdings::CanBuyAt` | S |

@@ -26,6 +26,7 @@ private:
 	// ---------------------------------------------------------------- the player's fleet (U.SPC-T102)
 
 	Vector2 fleetScroll;
+	cs::Ref<Core::OwnedShip> fleetSelling; // US-T1194: the hull whose row asks whether to sell it, scrap it or keep it
 
 	/// <summary>
 	/// The player's fleet and property (F10): the house account and its books, every owned ship with its captain,
@@ -38,6 +39,7 @@ private:
 
 	/// <summary>Steps a ship to the next standing orders it can carry out: hold, a trade route between where it is and the
 	/// selected world, mining the house's first claim it can work, escorting the selected (or flown) ship, a patrol.</summary>
+	void SellHull(const cs::Ref<Core::OwnedShip>& o, bool scrap); // US-T1194
 	cs::Ref<Core::StandingOrder> NextOrders(const cs::Ref<Core::OwnedShip>& o, const Target& sel);
 
 	// ---------------------------------------------------------------- market board

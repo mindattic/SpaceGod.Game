@@ -7,6 +7,7 @@
 #include "Combat/Battle.h"
 #include "Combat/CombatState.h"
 #include "Combat/Diplomacy.h"
+#include "Combat/War.h"
 #include "Economy/Charters.h"
 #include "Economy/Companies.h"
 #include "Economy/Contracts.h"
@@ -287,6 +288,81 @@ namespace SpaceGod::Core
 		Book(jd, cs::Cat("The ", ship->Name, " joins your fleet"), 0, /*earned:*/ false);
 		world->Log(jd, cs::Cat("The ", ship->Name, " joins your fleet"), WorldEventKind::Info, ship->Orbit ? ship->Orbit->Body : -1);
 		return owned;
+	}
+
+	double Holdings::SalePrice(const cs::Ref<OwnedShip>& owned, bool scrap)
+	{
+		if (owned == nullptr || owned->Ship == nullptr) return 0;
+		double price = Economy::HullPrice(owned->Ship->Spec->Class);
+		// The breakers pay by the tonne: a wreck of a hull weighs the same.
+		return scrap ? price * Companies::ScrapShare
+			: price * Companies::ResaleShare * cs::Math::Max(0.1, 1 - (owned->Ship->Combat ? owned->Ship->Combat->Damage() : 0));
+	}
+
+	cs::Ref<Settlement> Holdings::CanSell(const cs::Ref<OwnedShip>& owned, bool scrap, cs::String& why) const
+	{
+		why = cs::String();
+		if (owned == nullptr || owned->Lost || !Owns(owned->Ship)) { why = "it is no longer yours"; return nullptr; }
+		auto ship = owned->Ship;
+		if (ship == world->PilotedShip) { why = "leave its helm first"; return nullptr; }
+		if (owned->OnCharter()) { why = "it is out on charter"; return nullptr; }
+		if (ship->Battle != nullptr) { why = "it is in a fight"; return nullptr; }
+		if (ship->Voyage != nullptr || ship->Orbit == nullptr || (ship->Phase != ShipPhase::Parked && ship->Phase != ShipPhase::Landed)) { why = "it is under way"; return nullptr; }
+		auto yard = YardAt(ship->Orbit->Body);
+		if (yard == nullptr) { why = "it must lie at a world with a shipyard that deals with you"; return nullptr; }
+		if (!scrap && yard->Owner->Treasury < SalePrice(owned, false)) { why = cs::Cat(yard->Owner->Name, " cannot afford it"); return nullptr; }
+		return yard;
+	}
+
+	double Holdings::SellHull(const cs::Ref<OwnedShip>& owned, bool scrap, double jd, cs::String& why)
+	{
+		auto yard = CanSell(owned, scrap, why);
+		if (yard == nullptr) return 0;
+		auto ship = owned->Ship;
+		Settle(owned, jd);
+		Economy()->Release(ship);
+		if (ship->HasCargo && ship->CargoTonnes > 0)
+		{
+			// What is in its hold goes ashore at the yard's market first.
+			int g = static_cast<int>(ship->CargoGood);
+			double value = yard->SaleValue(ship->CargoGood, ship->CargoTonnes), tax = value * Economy::PortTax;
+			yard->Stock[g] += ship->CargoTonnes;
+			yard->TradeVolumeCredits += value;
+			yard->Owner->Treasury += tax;
+			House->Treasury += value - tax;
+			BookBalance -= ship->CargoCost;
+			Book(jd, cs::Cat("Cargo sold off the ", owned->Name()), value - tax);
+			yard->RefreshPrices();
+		}
+		ship->HasCargo = false;
+		ship->CargoTonnes = 0;
+		ship->CargoCost = 0;
+		ship->CargoBonus = 0;
+		ship->CargoDestination = nullptr;
+		ship->Cargo = cs::String();
+		double paid = SalePrice(owned, scrap);
+		if (!scrap) yard->Owner->Treasury -= paid;
+		House->Treasury += paid;
+		Dismiss(owned, jd);
+		owned->Lost = true;
+		owned->LostJd = jd;
+		owned->LostHow = cs::Cat(scrap ? "was broken up at " : "was sold at ", yard->Name);
+		cs::String what = cs::Cat(cs::Strings::ToLowerInvariant(ship->Spec->DisplayName), " ", ship->Name);
+		Book(jd, cs::Cat(scrap ? "Scrapped the " : "Sold the ", what, " at ", yard->Name), paid);
+		world->Log(jd, cs::Cat(yard->Name, scrap ? "'s breakers take the " : " buys the ", what, " from your fleet"), WorldEventKind::Economy, yard->Body);
+		if (scrap)
+		{
+			// As a company's hull goes (Companies::Scrap): no wreck, and nobody follows it to the breakers.
+			if (world->War) world->War->HandOverCommand(ship);
+			ship->Scrapped = true;
+			ship->Destroyed = true;
+			ship->GateDeparted = true;
+		}
+		else ship->Faction = yard->Owner;
+		// Anyone escorting it stands down.
+		for (const auto& other : Ships)
+			if (!other->Lost && other->Orders->Kind == StandingOrderKind::Escort && other->Orders->Charge == ship) Order(other, StandingOrder::Hold());
+		return paid;
 	}
 
 	cs::Ref<OwnedShip> Holdings::Add(const cs::Ref<Ship>& ship, double jd, double price)

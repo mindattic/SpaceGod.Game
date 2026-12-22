@@ -279,6 +279,13 @@ namespace SpaceGod::UI
 			app->ShowToast(bought != nullptr ? cs::Cat("Bought the ", bought->Name(), " at ", port->Name) : cs::String("Cannot afford it here"));
 			return true;
 		}
+		if (verb == "sellhull") // US-T1194
+		{
+			auto h = world->Holdings;
+			auto o = h != nullptr ? At(h->Ships, a.at(0)) : nullptr;
+			if (o != nullptr) SellHull(o, Wire::ParseI(a.at(1)) != 0);
+			return true;
+		}
 		if (verb == "warehouse")
 		{
 			auto h = world->Holdings;

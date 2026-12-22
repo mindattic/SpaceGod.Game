@@ -416,6 +416,29 @@ namespace SpaceGod::UI
 				world->Trade != nullptr && world->Trade->Insurance->Of(o) != nullptr ? "  ·  insured" : "");
 			GUI::Label(Rect(4, ly, 540, rowH), cs::Cat(o->Name(), "  (", o->Ship->Spec->DisplayName, ")  ·  ", captain, "  ·  ", o->Orders->Describe(world->Catalog()),
 				"  ·  net ", Credits(o->Net())), small);
+			if (fleetSelling == o)
+			{
+				// Asked about: what a yard pays for it, what its breakers do, or keep it (US-T1194).
+				cs::String why;
+				bool was = GUI::enabled;
+				for (bool scrap : { false, true })
+				{
+					GUI::enabled = was && h->CanSell(o, scrap, why) != nullptr;
+					if (GUI::Button(Rect(w - 36 - (scrap ? 140 : 236), ly, 94, rowH - 2), cs::Cat(scrap ? "Scrap " : "Sell ", Credits(Holdings::SalePrice(o, scrap))), button) &&
+						!CoopSends("sellhull", K(h->Ships, o), scrap ? 1 : 0))
+						SellHull(o, scrap);
+				}
+				GUI::enabled = was;
+				if (GUI::Button(Rect(w - 36 - 44, ly, 42, rowH - 2), "Keep", button)) fleetSelling = nullptr;
+				ly += rowH;
+				continue;
+			}
+			if (GUI::Button(Rect(w - 36 - 40, ly, 38, rowH - 2), "Sell", button))
+			{
+				cs::String why;
+				if (h->CanSell(o, true, why) != nullptr) fleetSelling = o;
+				else app->ShowToast(cs::Cat("Cannot sell the ", o->Name(), ": ", why));
+			}
 			if (GUI::Button(Rect(w - 36 - 236, ly, 70, rowH - 2), o->Captain == nullptr ? "Hire" : "Dismiss", button) && !CoopSends("captain", K(h->Ships, o))) // US-T44 (US-T43)
 			{
 				if (o->Captain == nullptr)
@@ -430,7 +453,7 @@ namespace SpaceGod::UI
 				GUI::contentColor = Dim;
 				GUI::Label(Rect(w - 36 - 162, ly, 160, rowH), "on charter (\\)", small);
 			}
-			else if (GUI::Button(Rect(w - 36 - 162, ly, 160, rowH - 2), "Orders: next", button) &&
+			else if (GUI::Button(Rect(w - 36 - 162, ly, 120, rowH - 2), "Orders: next", button) &&
 				!CoopSends("orders", K(h->Ships, o), CoopKeyText(sel))) // US-T44 (US-T43)
 			{
 				auto next = NextOrders(o, sel);
@@ -468,6 +491,14 @@ namespace SpaceGod::UI
 				cs::Math::Abs(e->Amount) >= 1 ? cs::Cat("  ", e->Amount > 0 ? "+" : "", Credits(e->Amount), e->Cash ? "" : " (loss)") : cs::String()), small);
 		}
 		GUI::contentColor = old;
+	}
+
+	void Hud::SellHull(const cs::Ref<OwnedShip>& o, bool scrap)
+	{
+		cs::String why;
+		double paid = app->World()->Holdings->SellHull(o, scrap, app->Clock->Jd, why);
+		if (fleetSelling == o) fleetSelling = nullptr;
+		app->ShowToast(paid > 0 ? cs::Cat("The ", o->Name(), scrap ? " goes to the breakers for " : " is sold for ", Credits(paid)) : cs::Cat("Cannot sell the ", o->Name(), ": ", why));
 	}
 
 	cs::Ref<StandingOrder> Hud::NextOrders(const cs::Ref<OwnedShip>& o, const Target& sel)
