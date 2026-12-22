@@ -677,12 +677,17 @@ namespace SpaceGod::UI
 		if (lawRow > 0)
 		{
 			GUI::contentColor = UiStyle::Danger;
-			GUI::Label(Rect(r.x + 12, r.y + 50 + extra, w - 230, 18), refused ? cs::Cat("DOCKING REFUSED: ", market->Owner->Name, " will not let you in")
+			GUI::Label(Rect(r.x + 12, r.y + 50 + extra, w - (wantedHere ? 358 : 230), 18), refused ? cs::Cat("DOCKING REFUSED: ", market->Owner->Name, " will not let you in")
 				: cs::Cat("WANTED by ", market->Owner->Name), small);
 			// Fines are paid at the port's office even when it will not let the ship dock to trade.
 			if (wantedHere && GUI::Button(Rect(r.xMax() - 210, r.y + 48 + extra, 196, 20), cs::Cat("Pay bounty  ", Credits(pilotRecord->BountyBy(market->Owner))), button) &&
 				!CoopSends("bounty", K(market))) // US-T44 (US-T43): an entry in co-op
 				PayBounty(market); // US-T44 (US-T43): the original's call, moved into PayBounty (Hud.Coop.cpp)
+			// US-T1209: or a part of it at a time, while more than one is owed.
+			double part = wantedHere ? app->World()->Law->InstalmentOf(app->World()->PilotedShip, market->Owner) : 0;
+			if (part > 0 && part < pilotRecord->BountyBy(market->Owner) && GUI::Button(Rect(r.xMax() - 340, r.y + 48 + extra, 126, 20), cs::Cat("Pay part  ", Credits(part)), button) &&
+				!CoopSends("bountypart", K(market)))
+				PayBountyPart(market);
 			GUI::contentColor = Dim;
 		}
 		float top = r.y + 50 + extra + lawRow;
@@ -1638,8 +1643,10 @@ namespace SpaceGod::UI
 		if (hail == nullptr || app->CommsOpen()) return; // US-T215: the comms panel takes precedence over the patrol hail line (it drew behind it)
 		UiMotion::Scope motion("hud.hail"); // US-T255
 		int seconds = Mathf::CeilToInt(static_cast<float>(hail->SecondsLeft(app->Clock->Jd)));
+		double term = hail->Interdiction && app->World()->PilotedShip != nullptr ? app->World()->Law->TermFor(app->World()->PilotedShip, hail->By) : 0; // US-T1209
 		cs::String s = cs::Cat("HAILED  ·  ", cs::Strings::ToUpperInvariant(hail->By->Name), " PATROL ", cs::Strings::ToUpperInvariant(hail->Patrol->Name), "  ·  ",
-			hail->Interdiction ? cs::Cat("HEAVE TO:  1 pay the ", Credits(hail->Fine), " fine, or be fired on in ", seconds, " s")
+			hail->Interdiction ? cs::Cat("HEAVE TO:  1 pay the ", Credits(hail->Fine), " fine   2 give up cargo and money", term > 0 ? cs::Cat("   3 serve ", cs::Fmt(term, "0"), " days") : cs::String(),
+				"   or be fired on in ", seconds, " s")
 				: cs::Cat("CARGO SCAN: hold position, ", seconds, " s  (running is a crime)"), cs::Cat("    ", BoundKeys(::SpaceGod::Input::KeyAction::Hail), " parley")); // US-T390
 		auto line = GUIContent(s);
 		float lw = text->CalcSize(line).x + 28;

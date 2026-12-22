@@ -764,6 +764,8 @@ private:
 	/// player's purse. Returns true while that hail has the number keys.
 	/// </summary>
 	bool UpdateLawHail(const cs::Ref<Core::Ship>& ship);
+	/// <summary>The days in the cells that settle what a power wants of the player pass (US-T1209).</summary>
+	void ServeSentence(const cs::Ref<Core::Ship>& ship, const cs::Ref<Core::Faction>& by);
 
 	/// <summary>Turns mouse delta + throttle/strafe keys into a flight command and steps the hull's
 	/// position every frame piloting is active, before <see cref="UpdateShips"/> reads it.</summary>

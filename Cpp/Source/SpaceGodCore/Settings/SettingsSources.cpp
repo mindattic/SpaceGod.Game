@@ -130,6 +130,7 @@ namespace SpaceGod::Core
 		// ---- Core/Law/
 		Law::PirateKillPayShare(); Law::PirateKillStanding(); found++;      // US-T958 (not a C# source)
 		Law::ArmsLicence(); Law::WarBanWeight(); found++;                   // US-T1197 (not a C# source)
+		Law::SurrenderShare(); Law::LongestTerm(); Law::DayInCells(); Law::InstalmentShare(); found++; // US-T1209 (not a C# source)
 		// ---- Core/Rendering/
 		SkyboxSettings::DefaultSky(); SkyboxSettings::Brightness(); SkyboxSettings::NebulaResolution(); found++; // Rendering/Skyboxes.cs
 		// ---- Core/Sensors/

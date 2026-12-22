@@ -1313,7 +1313,32 @@ namespace SpaceGod
 				ShowToast(cs::Cat("Paid ", Num(paid, "N0"), " cr in fines to ", hail->By->Name, ": you are free to go"));
 			else ShowToast(cs::Cat("Not enough credits to pay the fine of ", Num(hail->Fine, "N0"), " cr"));
 		}
+		else if (Input.NumberKey == 2) // US-T1209
+		{
+			double money = 0, tonnes = 0;
+			if (World()->Law->Surrender(ship, hail->By, Clock->Jd, money, tonnes))
+				ShowToast(cs::Cat("Surrendered: ", hail->By->Name, " takes ", Num(tonnes, "N0"), " t of cargo and ", Num(money, "N0"), " cr, and calls it settled"));
+			else ShowToast(cs::Cat("They want more than you have aboard: at least ", Num(hail->Fine * Core::Law::SurrenderShare()->Value, "N0"), " cr of cargo and money"));
+		}
+		else if (Input.NumberKey == 3) ServeSentence(ship, hail->By);
 		return true;
+	}
+
+	void UnitySpaceApp::ServeSentence(const cs::Ref<Ship>& ship, const cs::Ref<Core::Faction>& by)
+	{
+		double days = World()->Law->TermFor(ship, by);
+		if (!World()->Law->ServeTime(ship, by, Clock->Jd))
+		{
+			ShowToast("It is too much to work off: pay it, whole or in parts at a port");
+			return;
+		}
+		// The days go by a day at a time, so the systems step as they would under warp.
+		for (double left = days; left > 0; left -= 1)
+		{
+			Clock->SetJd(Clock->Jd + cs::Math::Min(1.0, left));
+			Galaxy->Update(Clock->Jd);
+		}
+		ShowToast(cs::Cat("Time served: ", Num(days, "N0"), " days in the ", by->Name, "'s cells. You are free to go"));
 	}
 
 	void UnitySpaceApp::UpdatePiloting(float dt)

@@ -46,6 +46,7 @@ private:
 
 	// ---- the original's actions, as their buttons do them (moved here so a frame can carry them out too)
 	void PayBounty(const cs::Ref<Core::Settlement>& market);
+	void PayBountyPart(const cs::Ref<Core::Settlement>& market); // US-T1209
 	void HandOverPrisoners(const cs::Ref<Core::Ship>& ship, const cs::Ref<Core::Settlement>& port);
 	void DeliverOutlaw(const cs::Ref<Core::Outlaws>& outlaws, const cs::Ref<Core::Outlaw>& o, const cs::Ref<Core::Settlement>& port);
 	void RansomOutlaw(const cs::Ref<Core::Outlaws>& outlaws, const cs::Ref<Core::Outlaw>& o, const cs::Ref<Core::Settlement>& port);

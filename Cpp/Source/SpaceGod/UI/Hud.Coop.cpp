@@ -169,6 +169,12 @@ namespace SpaceGod::UI
 			if (market != nullptr && world->Law != nullptr) PayBounty(market);
 			return true;
 		}
+		if (verb == "bountypart") // US-T1209
+		{
+			auto market = Port(a.at(0));
+			if (market != nullptr) PayBountyPart(market);
+			return true;
+		}
 		// ---- the port screen's Repair & Rearm (US-T266)
 		if (verb == "repair")
 		{
@@ -384,6 +390,20 @@ namespace SpaceGod::UI
 		app->ShowToast(law->PayFine(app->World()->PilotedShip, market->Owner, app->Clock->Jd, paid)
 			? cs::Cat("Paid ", Credits(paid), " to ", market->Owner->Name, ": the bounty is lifted")
 			: cs::String("Not enough credits to pay off the bounty"));
+	}
+
+	void Hud::PayBountyPart(const cs::Ref<Settlement>& market)
+	{
+		auto law = app->World()->Law;
+		auto ship = app->World()->PilotedShip;
+		if (law == nullptr || ship == nullptr) return;
+		double paid = 0;
+		bool done = law->PayInstalment(ship, market->Owner, app->Clock->Jd, paid);
+		auto rec = law->FindRecord(ship);
+		double left = rec != nullptr ? rec->BountyBy(market->Owner) : 0;
+		app->ShowToast(!done ? cs::String("Not enough credits for that")
+			: left > 0 ? cs::Cat("Paid ", Credits(paid), " to ", market->Owner->Name, ": ", Credits(left), " to go. Its patrols leave you be for ", cs::Fmt(Law::InstalmentGraceDays, "0"), " days")
+			: cs::Cat("Paid ", Credits(paid), " to ", market->Owner->Name, ": the bounty is lifted"));
 	}
 
 	void Hud::HandOverPrisoners(const cs::Ref<Ship>& ship, const cs::Ref<Settlement>& port)

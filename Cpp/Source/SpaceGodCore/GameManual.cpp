@@ -630,7 +630,7 @@ namespace SpaceGod::Core
 				  "pick the array (6) and shoot it out, and only a station or ship watching from outside the fight can tell."), // US-T96
 				T("Patrols and scans",
 				  "Navy patrols and corvettes hail you in their space for a cargo scan: hold still. Wanted, you are ordered to "
-				  "heave to and pay (1) or be interdicted. Fines can be paid at any of a faction's ports."),
+				  "heave to and pay (1), give up your cargo and money (2) or serve time (3), or be interdicted. Fines can be paid at any of a faction's ports, whole or in parts."),
 				T("Bounties and outlaws",
 				  "Every raider captain has a record and a price. The bounty board (F4) lists who is wanted, where last seen "
 				  "and who hunts them. A bounty pays in full alive (board the flagship and hand the captain over) and half "

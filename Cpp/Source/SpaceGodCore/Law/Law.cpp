@@ -119,6 +119,34 @@ namespace SpaceGod::Core
 		return s;
 	}
 
+	const cs::Ref<RangeSetting>& Law::SurrenderShare()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "surrenderShare", "Surrender takes", 0.5, 0, 1, 0.05, "",
+			TuningScope::Simulation, "How much of a fine your cargo and money together must cover before a patrol accepts your surrender.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Law::LongestTerm()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "longestTerm", "Longest sentence", 180, 1, 720, 1, " days",
+			TuningScope::Simulation, "The longest you can be held to work off a fine. A bigger fine has to be paid.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Law::DayInCells()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "dayInCells", "A day served is worth", 5000, 500, 100000, 500, " cr",
+			TuningScope::Simulation, "How much of a fine each day in the cells works off.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Law::InstalmentShare()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("law", "instalment", "Fine instalment", 0.25, 0.05, 1, 0.05, "",
+			TuningScope::Simulation, "The part of what is left of a fine that a port's office takes at a time.");
+		return s;
+	}
+
 	std::tuple<double, double, double> Law::Severity(CrimeKind k)
 	{
 		switch (k)
@@ -357,11 +385,102 @@ namespace SpaceGod::Core
 		}
 		ship->Purse()->Treasury -= paid;
 		if (f != ship->Purse()) f->Treasury += paid; // a fine to one's own faction is burned as court costs (U.SPC-T389)
+		Settled(rec, f, jd);
+		world->Log(jd, cs::Cat("The ", ship->Name, " pays ", Cr(paid), " cr in fines to ", f->Name), WorldEventKind::Law, ship->Orbit ? ship->Orbit->Body : -1);
+		return true;
+	}
+
+	void Law::Settled(const cs::Ref<LawRecord>& rec, const cs::Ref<Faction>& f, double jd)
+	{
 		ClearBounty(rec, f);
 		if (rec->StandingWith(f) < DockMinStanding) (*rec->Standing)[f] = DockMinStanding;
 		if (Hail != nullptr && Hail->By == f) Hail = nullptr;
 		scannedUntil[f] = jd + ScanCooldownDays;
-		world->Log(jd, cs::Cat("The ", ship->Name, " pays ", Cr(paid), " cr in fines to ", f->Name), WorldEventKind::Law, ship->Orbit ? ship->Orbit->Body : -1);
+	}
+
+	double Law::SurrenderWorth(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f)
+	{
+		auto rec = FindRecord(ship);
+		if (rec == nullptr || ship->Purse() == nullptr) return 0;
+		double cargo = ship->HasCargo ? ship->CargoTonnes * GoodInfo::Of(ship->CargoGood)->BasePrice : 0;
+		for (const auto& item : ship->PersonalHold()->Items()) cargo += item->Tonnes() * GoodInfo::Of(item->Good)->BasePrice;
+		return cargo + cs::Math::Min(cs::Math::Max(0.0, ship->Purse()->Treasury), cs::Math::Max(0.0, rec->BountyBy(f) - cargo));
+	}
+
+	bool Law::Surrender(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, double jd, double& money, double& tonnes)
+	{
+		money = tonnes = 0;
+		auto rec = FindRecord(ship);
+		double fine = rec != nullptr ? rec->BountyBy(f) : 0;
+		if (fine <= 0 || SurrenderWorth(ship, f) < fine * SurrenderShare()->Value) return false;
+		double cargo = 0;
+		if (ship->HasCargo)
+		{
+			tonnes += ship->CargoTonnes;
+			cargo += ship->CargoTonnes * GoodInfo::Of(ship->CargoGood)->BasePrice;
+			world->Economy->Release(ship);
+			ship->HasCargo = false;
+			ship->CargoTonnes = 0;
+			ship->CargoCost = 0;
+			ship->CargoBonus = 0;
+			ship->CargoDestination = nullptr;
+			ship->Cargo = cs::String();
+		}
+		for (const auto& item : cs::List<cs::Ref<CargoItem>>(ship->PersonalHold()->Items()))
+		{
+			tonnes += item->Tonnes();
+			cargo += item->Tonnes() * GoodInfo::Of(item->Good)->BasePrice;
+			ship->PersonalHold()->Remove(item);
+		}
+		money = cs::Math::Min(cs::Math::Max(0.0, ship->Purse()->Treasury), cs::Math::Max(0.0, fine - cargo));
+		ship->Purse()->Treasury -= money;
+		f->Treasury += money;
+		Settled(rec, f, jd);
+		world->Log(jd, cs::Cat("The ", ship->Name, " surrenders to the ", f->Name, ", which takes ", cs::Fmt(tonnes, "N0"), " t of cargo and ", Cr(money), " cr"), WorldEventKind::Law, ship->Orbit ? ship->Orbit->Body : -1);
+		return true;
+	}
+
+	double Law::TermFor(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f)
+	{
+		auto rec = FindRecord(ship);
+		double days = rec != nullptr ? cs::Math::Ceiling(rec->BountyBy(f) / DayInCells()->Value) : 0;
+		return days <= LongestTerm()->Value ? days : 0;
+	}
+
+	bool Law::ServeTime(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, double jd)
+	{
+		double days = TermFor(ship, f);
+		if (days <= 0) return false;
+		for (const auto& item : ContrabandIn(ship, f)) ship->PersonalHold()->Remove(item);
+		Settled(FindRecord(ship), f, jd + days);
+		world->Log(jd, cs::Cat("The captain of the ", ship->Name, " gives themselves up to the ", f->Name, ": ", cs::Fmt(days, "0"), " days"), WorldEventKind::Law, ship->Orbit ? ship->Orbit->Body : -1);
+		return true;
+	}
+
+	double Law::InstalmentOf(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f)
+	{
+		constexpr double Smallest = 10000;
+		auto rec = FindRecord(ship);
+		double owed = rec != nullptr ? rec->BountyBy(f) : 0;
+		return cs::Math::Min(owed, cs::Math::Max(Smallest, owed * InstalmentShare()->Value));
+	}
+
+	bool Law::PayInstalment(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, double jd, double& paid)
+	{
+		paid = InstalmentOf(ship, f);
+		auto rec = FindRecord(ship);
+		if (rec != nullptr && paid >= rec->BountyBy(f)) return PayFine(ship, f, jd, paid);
+		if (paid <= 0 || ship->Purse()->Treasury < paid)
+		{
+			paid = 0;
+			return false;
+		}
+		ship->Purse()->Treasury -= paid;
+		f->Treasury += paid;
+		rec->Bounty[f] = rec->BountyBy(f) - paid;
+		if (Hail != nullptr && Hail->By == f) Hail = nullptr;
+		scannedUntil[f] = jd + InstalmentGraceDays;
+		world->Log(jd, cs::Cat("The ", ship->Name, " pays ", Cr(paid), " cr towards its fines to ", f->Name), WorldEventKind::Law, ship->Orbit ? ship->Orbit->Body : -1);
 		return true;
 	}
 
@@ -729,7 +848,7 @@ namespace SpaceGod::Core
 			hail->DueJd = jd + (wanted ? HailSeconds : ScanSeconds) / Astro::SecondsPerDay;
 			Hail = hail;
 			Notice(wanted
-				? cs::Cat(f->Name, " patrol ", p->Name, ": \"", ship->Name, ", you are wanted. Heave to and pay ", Cr(Hail->Fine), " cr, or we open fire.\"")
+				? cs::Cat(f->Name, " patrol ", p->Name, ": \"", ship->Name, ", you are wanted. Heave to: pay ", Cr(Hail->Fine), " cr or give yourself up, or we open fire.\"")
 				: cs::Cat(f->Name, " patrol ", p->Name, ": \"", ship->Name, ", hold your position for a cargo scan.\""));
 			return;
 		}

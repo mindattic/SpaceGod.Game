@@ -21,6 +21,7 @@ Code: `Cpp/Source/SpaceGodCore/Law/`, `Systems/PirateClans.cpp`, `Combat/` (raid
 | Sell plunder | "Sell ... to fences" at a haven or lawless station |
 | Sell goods a port will not take | the back door on the trade desk (`\`) |
 | Pay a fine when a patrol hails | 1 |
+| Give up cargo and money, or serve time, when a patrol hails | 2, 3 |
 | Pay a bounty | "Pay bounty" on the port's market panel, even when docking is refused |
 | Take a bounty, deliver or ransom prisoners | F7, F4 |
 | Answer a pirate's demand | 1 hand over, 2 refuse |
@@ -74,13 +75,25 @@ Patrols are non-escort military ships of a military, non-pirate faction that is 
 - Routine scans happen only in the patrol's own jurisdiction. A navy does not stop its own warships. The same patrol
   waits 0.5 days before scanning again; trespass is recorded at most once a day.
 - A scan seizes contraband from the personal hold and records Smuggling.
-- A wanted hull is interdicted. Pay (1) before the timer ends or the patrol attacks.
+- A wanted hull is interdicted. Pay (1), surrender (2) or serve time (3) before the timer ends, or the patrol attacks.
 - Leaving range or dropping off its sensors (silent running, a body in the way) counts as fleeing.
 
 ### Paying
 
 Paying clears the bounty and lifts standing to at least -25. The money goes to the faction. A fine to your own faction
 is lost as court costs (U.SPC-T389).
+
+### Surrender (US-T1209)
+
+A wanted captain a patrol hails has two more ways out, and both settle the bounty as paying does.
+
+- 2 gives up all the cargo aboard, at base price, and the money the fine still asks. The patrol accepts if that covers
+  `law.surrenderShare` (0.5) of the fine.
+- 3 serves time: one day for each `law.dayInCells` (5,000 cr), with contraband seized. The clock moves on by those days.
+  A fine worth more than `law.longestTerm` (180 days) cannot be served.
+
+At a port, "Pay part" on the market panel takes `law.instalment` (a quarter of what is left, 10,000 cr at least). The rest
+stays posted, but that power's patrols leave the captain be for 15 days.
 
 ### Rewards for hunting pirates (US-T958)
 
@@ -209,4 +222,3 @@ Raids cut stock and move prices (chapter 4). Lane danger changes AI routes and i
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | No pirate career beyond robbing | Join a clan at a haven; haven board with jobs (raid a route, run smuggled goods, ambush, escort); clan standing, ranks, a share of plunder, expulsion and a price on a traitor | `Contracts.cpp` (excludes havens), `Systems/PirateClans.cpp`, `Comms/Pilots.cpp`, port screen | L |
-| A wanted player can only pay in full or fight | Surrender: the patrol seizes cargo and what money there is, or the captain serves time (days skipped); installments at a port | `Law::AnswerHail`, `Law::PayFine`, `UnitySpaceApp::UpdateLawHail` | M |

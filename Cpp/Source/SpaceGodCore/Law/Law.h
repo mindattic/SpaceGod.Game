@@ -330,6 +330,39 @@ namespace SpaceGod::Core
 		/// </summary>
 		cs::Ref<Crime> Commit(const cs::Ref<LawRecord>& offender, CrimeKind kind, cs::Ref<Faction> jurisdiction, const cs::Ref<Faction>& victim, int body, double jd, const cs::String& witness, const cs::String& detail = cs::String(), double loss = 0);
 
+		/// <summary>US-T1209: the share of a fine a surrendering captain's cargo and money must cover; the days a captain can be held,
+		/// and what a day in the cells is worth; and the part of a fine a port takes at a time.</summary>
+		static const cs::Ref<RangeSetting>& SurrenderShare();
+		static const cs::Ref<RangeSetting>& LongestTerm();
+		static const cs::Ref<RangeSetting>& DayInCells();
+		static const cs::Ref<RangeSetting>& InstalmentShare();
+
+		/// <summary>What <paramref name="ship"/> has to give up to <paramref name="f"/>: its cargo at base price and as much of its purse
+		/// as the fine asks (US-T1209).</summary>
+		double SurrenderWorth(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f);
+
+		/// <summary>
+		/// Gives up all the cargo aboard, and the money the fine still asks, to <paramref name="f"/>: the bounty is settled even
+		/// if that is less than it. False, and nothing taken, if it comes to less than <see cref="SurrenderShare"/> of it
+		/// (US-T1209).
+		/// </summary>
+		bool Surrender(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, double jd, double& money, double& tonnes);
+
+		/// <summary>The days in the cells that settle what <paramref name="f"/> wants of the ship's captain, or 0 for none or too much to
+		/// work off (US-T1209).</summary>
+		double TermFor(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f);
+
+		/// <summary>Settles the bounty for time served; the caller moves the clock on. Contraband aboard is taken (US-T1209).</summary>
+		bool ServeTime(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, double jd);
+
+		/// <summary>The part of the bounty a port takes now (US-T1209).</summary>
+		double InstalmentOf(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f);
+
+		/// <summary>Pays that part. The rest stays posted, but <paramref name="f"/>'s patrols leave the captain be for
+		/// <see cref="InstalmentGraceDays"/>. False if the purse cannot cover it (US-T1209).</summary>
+		bool PayInstalment(const cs::Ref<Ship>& ship, const cs::Ref<Faction>& f, double jd, double& paid);
+		static constexpr double InstalmentGraceDays = 15;
+
 		/// <summary>Pays off the bounty <paramref name="f"/> has posted on the pilot of <paramref name="ship"/> (the hull the
 		/// player flies), from that ship's purse: the bounty is cleared and standing is restored as far as docking there again.
 		/// False (nothing paid) if there is no bounty or the purse cannot cover it.</summary>
@@ -475,6 +508,8 @@ namespace SpaceGod::Core
 		void CheckTrespass(const cs::Ref<Ship>& ship, int body, DVec3 offsetKm, double jd);
 
 		static cs::String Cr(double v);
+		/// <summary>The books closed on a bounty however it was settled: docking allowed again, the hail over (US-T1209).</summary>
+		void Settled(const cs::Ref<LawRecord>& rec, const cs::Ref<Faction>& f, double jd);
 
 		SG_SERIALIZABLE(Law); // ObjectGraph registration (Law.cpp)
 	};
