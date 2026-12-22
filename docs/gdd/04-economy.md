@@ -224,8 +224,7 @@ cannot cover is owed: the purse goes below zero and the ship goes on.
 
 - At a port, purchases, repairs and fines spend the treasury of the flown hull's faction. The screen calls it
   "Credits". Flying a navy hull spends the navy's treasury.
-- "Your fleet" (F10) has its own house account. "Deposit 10 M cr" and "Withdraw 10 M cr" move money between it and the
-  flown faction's treasury.
+- "Your fleet" (F10) has its own house account. No money moves between it and a power's treasury (US-T1196).
 - Every reward goes into the purse the port takes payment from (`World::PayPlayer`, US-T1192): pirate kill pay, survey,
   derelict and wreck pay, and harvest contracts. A trade over the comms is paid from it too. Each hull also keeps a
   running profit (`Ship::Credits`), which is only its books.
@@ -243,8 +242,8 @@ cannot cover is owed: the purse goes below zero and the ship goes on.
 | Claim | yield x base x 60; 300 cr/day; yield 4,000 x sqrt(40/base) t/day |
 | Plant (US-T265) | price 90 days of output at base; 100 cr per worker per day + 2,000; idle cost 25%; 10 days of stock; raid 5%/day at full danger takes 30%, plant down 3 days |
 
-Take into fleet (`Holdings::Enlist`) moves the flown hull and its cargo under the house flag at no cost. It refuses a
-pirate hull, an escort, a wreck, a hull in battle and one already owned.
+A flown hull that is not the house's can be bought from its owner or stolen (US-T1196, chapter 5). Its cargo comes with it.
+Neither works on a pirate hull, an escort, a wreck, a hull in battle or one already owned.
 
 ## 4.11 Trade desk
 
@@ -324,7 +323,6 @@ A freighter's grid is 6 cells wide with rows for each pod.
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | Player spends their hull's whole faction treasury, and can move it into the house account 10 M at a time | One player wallet. Market, repair, fines and refuel spend it. A navy or company hull uses a service allowance. Remove Deposit from a foreign purse, or gate it on ownership | `Economy.cpp`, `Economy/Holdings.cpp`, `Combat/PortRepairs.cpp`, `Combat/Outfitting.cpp`, `Law/Law.cpp` (`PayFine`), `UI/Hud.Boards.cpp` | L |
-| "Take into fleet" gives any lawful hull for free | Allow it only for bought hulls and lawful prizes. Otherwise charge `HullPrice`, or record theft as a crime with a bounty | `Holdings::Enlist`, `Law.cpp` | M |
 | Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
 | The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
 | Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |

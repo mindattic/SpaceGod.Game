@@ -13,6 +13,7 @@
 #include "Astro.h"
 #include "BodyCatalog.h"
 #include "BodyDefinition.h"
+#include "Ephemeris.h"
 #include "Hyperlanes.h"
 #include "ScaleModel.h"
 #include "Ships.h"
@@ -32,6 +33,7 @@
 #include "Combat/Wreck.h"
 #include "Economy/BlackMarket.h" // US-T962: plunder sold to fences
 #include "Economy/CargoHold.h"
+#include "Economy/Companies.h"
 #include "Economy/Contracts.h"
 #include "Economy/Economy.h"
 #include "Economy/Goods.h"
@@ -267,12 +269,13 @@ namespace SpaceGod::UI
 		float x = r.x + 12, y = r.y + 30;
 		if (purse != nullptr)
 		{
-			if (GUI::Button(Rect(x, y, 150, 20), "Deposit 10 M cr", button) && !CoopSends("deposit")) // US-T44 (US-T43): an entry in co-op (as each button below)
-				app->ShowToast(h->Deposit(purse, 1e7, jd) ? cs::String("10 M cr into the house account") : cs::String("The purse cannot spare it"));
-			if (GUI::Button(Rect(x + 156, y, 150, 20), "Withdraw 10 M cr", button) && !CoopSends("withdraw"))
-				app->ShowToast(h->Withdraw(purse, 1e7, jd) ? cs::Cat("10 M cr out to the ", purse->Name) : cs::String("Not that much in the account"));
-			if (!h->Owns(flown) && GUI::Button(Rect(x + 312, y, 220, 20), cs::Cat("Take ", flown->Name, " into the fleet"), button) && !CoopSends("enlist"))
-				app->ShowToast(h->Enlist(flown, jd) != nullptr ? cs::Cat(flown->Name, " flies your flag now") : cs::String("It cannot join the fleet"));
+			// The hull under the player belongs to someone: bought from them, or stolen (US-T1196).
+			if (GUI::Button(Rect(x, y, 260, 20), cs::Cat("Buy the ", flown->Name, "  ", Credits(Holdings::BuyOutPrice(flown))), button) && !CoopSends("buyout")) // US-T44 (US-T43): an entry in co-op (as each button below)
+				BuyOutHull();
+			if (GUI::Button(Rect(x + 266, y, 170, 20), "Steal it", button) && !CoopSends("steal")) StealHull();
+			GUI::contentColor = Dim;
+			GUI::Label(Rect(x + 444, y + 2, w - 468, 18), cs::Cat("It belongs to ", flown->Company != nullptr ? flown->Company->Name : purse->Name, "."), small);
+			GUI::contentColor = Color::white();
 		}
 		else
 		{
@@ -499,6 +502,28 @@ namespace SpaceGod::UI
 				cs::Math::Abs(e->Amount) >= 1 ? cs::Cat("  ", e->Amount > 0 ? "+" : "", Credits(e->Amount), e->Cash ? "" : " (loss)") : cs::String()), small);
 		}
 		GUI::contentColor = old;
+	}
+
+	void Hud::BuyOutHull()
+	{
+		auto world = app->World();
+		auto flown = world->PilotedShip;
+		if (flown == nullptr || world->Holdings == nullptr || world->Holdings->Owns(flown)) return;
+		cs::String why;
+		app->ShowToast(world->Holdings->BuyOut(flown, app->Clock->Jd, why) != nullptr ? cs::Cat("The ", flown->Name, " is yours")
+			: cs::Cat("Cannot buy the ", flown->Name, ": ", why));
+	}
+
+	void Hud::StealHull()
+	{
+		auto world = app->World();
+		auto flown = world->PilotedShip;
+		if (flown == nullptr || world->Holdings == nullptr || world->Holdings->Owns(flown)) return;
+		double jd = app->Clock->Jd;
+		int body = app->PilotFrameBody();
+		auto stolen = world->Holdings->Steal(flown, body, app->Ephemeris()->HelioAt(body, jd) + app->PilotOffsetKm(), jd);
+		// (Seen, the law's own notice says so after this one.)
+		app->ShowToast(stolen != nullptr ? cs::Cat("The ", flown->Name, " flies your flag now") : cs::String("It cannot join the fleet"));
 	}
 
 	void Hud::BuyHull(const cs::Ref<Settlement>& port, ShipClass cls)

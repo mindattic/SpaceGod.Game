@@ -51,6 +51,9 @@ namespace SpaceGod::Core
 
 		/// <summary>US-T264: cutting ore by hand on a rock someone else holds the claim to (a settlement's own body).</summary>
 		ClaimJumping,
+
+		/// <summary>US-T1196: flying off with a hull that belongs to someone else.</summary>
+		Theft,
 	};
 	SPACEGODCORE_API const char* ToString(CrimeKind v);
 
@@ -321,9 +324,10 @@ namespace SpaceGod::Core
 		/// no further. Witnessed, it is posted by the jurisdiction (or, in lawless space, by the victim's faction
 		/// if it is a lawful one): notoriety up, standing down with the poster (and, by
 		/// <see cref="VictimStandingShare"/>, with the victim's faction if that is someone else) and a bounty in
-		/// the poster's space, renewed for <see cref="BountyDays"/>.
+		/// the poster's space, renewed for <see cref="BountyDays"/>. What was taken (<paramref name="loss"/>, in credits) goes on
+		/// top of the bounty, so paying it off never comes cheaper than buying.
 		/// </summary>
-		cs::Ref<Crime> Commit(const cs::Ref<LawRecord>& offender, CrimeKind kind, cs::Ref<Faction> jurisdiction, const cs::Ref<Faction>& victim, int body, double jd, const cs::String& witness, const cs::String& detail = cs::String());
+		cs::Ref<Crime> Commit(const cs::Ref<LawRecord>& offender, CrimeKind kind, cs::Ref<Faction> jurisdiction, const cs::Ref<Faction>& victim, int body, double jd, const cs::String& witness, const cs::String& detail = cs::String(), double loss = 0);
 
 		/// <summary>Pays off the bounty <paramref name="f"/> has posted on the pilot of <paramref name="ship"/> (the hull the
 		/// player flies), from that ship's purse: the bounty is cleared and standing is restored as far as docking there again.

@@ -259,17 +259,8 @@ namespace SpaceGod::UI
 			return true;
 		}
 		// ---- the player's fleet
-		if (verb == "deposit" || verb == "withdraw" || verb == "enlist")
-		{
-			auto h = world->Holdings;
-			auto flown = world->PilotedShip;
-			cs::Ref<Faction> purse = flown != nullptr && h != nullptr && flown->Faction != h->House ? flown->Faction : nullptr;
-			if (purse == nullptr) return true;
-			if (verb == "deposit") app->ShowToast(h->Deposit(purse, 1e7, jd) ? cs::String("10 M cr into the house account") : cs::String("The purse cannot spare it"));
-			else if (verb == "withdraw") app->ShowToast(h->Withdraw(purse, 1e7, jd) ? cs::Cat("10 M cr out to the ", purse->Name) : cs::String("Not that much in the account"));
-			else if (!h->Owns(flown)) app->ShowToast(h->Enlist(flown, jd) != nullptr ? cs::Cat(flown->Name, " flies your flag now") : cs::String("It cannot join the fleet"));
-			return true;
-		}
+		if (verb == "buyout") { BuyOutHull(); return true; } // US-T1196
+		if (verb == "steal") { StealHull(); return true; }
 		if (verb == "hull")
 		{
 			auto h = world->Holdings;

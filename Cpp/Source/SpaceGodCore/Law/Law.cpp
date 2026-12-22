@@ -43,6 +43,7 @@ namespace SpaceGod::Core
 			case CrimeKind::Trespass: return "Trespass";
 			case CrimeKind::FleeingScan: return "FleeingScan";
 			case CrimeKind::ClaimJumping: return "ClaimJumping"; // US-T264
+			case CrimeKind::Theft: return "Theft"; // US-T1196
 		}
 		return "";
 	}
@@ -111,6 +112,7 @@ namespace SpaceGod::Core
 			case CrimeKind::Smuggling: return std::make_tuple(5.0, 8.0, 20000.0);
 			case CrimeKind::Trespass: return std::make_tuple(3.0, 5.0, 10000.0);
 			case CrimeKind::ClaimJumping: return std::make_tuple(4.0, 6.0, 15000.0); // US-T264
+			case CrimeKind::Theft: return std::make_tuple(20.0, 30.0, 100000.0); // US-T1196 (and the price of the hull)
 			default: return std::make_tuple(6.0, 10.0, 30000.0);
 		}
 	}
@@ -124,6 +126,7 @@ namespace SpaceGod::Core
 			case CrimeKind::Smuggling: return "smuggling contraband";
 			case CrimeKind::Trespass: return "trespass";
 			case CrimeKind::ClaimJumping: return "claim jumping"; // US-T264
+			case CrimeKind::Theft: return "stealing a ship"; // US-T1196
 			default: return "fleeing a scan";
 		}
 	}
@@ -285,7 +288,7 @@ namespace SpaceGod::Core
 
 	// ---------------------------------------------------------------- crimes
 
-	cs::Ref<Crime> Law::Commit(const cs::Ref<LawRecord>& offender, CrimeKind kind, cs::Ref<Faction> jurisdiction, const cs::Ref<Faction>& victim, int body, double jd, const cs::String& witness, const cs::String& detail)
+	cs::Ref<Crime> Law::Commit(const cs::Ref<LawRecord>& offender, CrimeKind kind, cs::Ref<Faction> jurisdiction, const cs::Ref<Faction>& victim, int body, double jd, const cs::String& witness, const cs::String& detail, double loss)
 	{
 		if (jurisdiction != nullptr && jurisdiction->IsPirate) jurisdiction = nullptr;
 		auto crime = cs::New<Crime>();
@@ -305,6 +308,7 @@ namespace SpaceGod::Core
 			return crime;
 		}
 		auto [notoriety, standing, bounty] = Severity(kind);
+		bounty += loss;
 		auto poster = crime->PostedBy;
 		offender->Notoriety += notoriety;
 		Adjust(offender, poster, -standing);

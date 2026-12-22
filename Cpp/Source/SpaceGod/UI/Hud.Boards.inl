@@ -40,6 +40,8 @@ private:
 
 	/// <summary>Steps a ship to the next standing orders it can carry out: hold, a trade route between where it is and the
 	/// selected world, mining the house's first claim it can work, escorting the selected (or flown) ship, a patrol.</summary>
+	void BuyOutHull(); // US-T1196
+	void StealHull();
 	void BuyHull(const cs::Ref<Core::Settlement>& port, Core::ShipClass cls); // US-T1195
 	void SellHull(const cs::Ref<Core::OwnedShip>& o, bool scrap); // US-T1194
 	cs::Ref<Core::StandingOrder> NextOrders(const cs::Ref<Core::OwnedShip>& o, const Target& sel);

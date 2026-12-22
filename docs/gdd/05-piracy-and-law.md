@@ -44,6 +44,7 @@ warships 2 million.
 | Smuggling | 5 | 8 | 20,000 |
 | Trespass | 3 | 5 | 10,000 |
 | Claim jumping | 4 | 6 | 15,000 |
+| Stealing a ship | 20 | 30 | 100,000 and the price of the hull |
 | Fleeing a scan | 6 | 10 | 30,000 |
 
 | Rule | Value (`Law.cpp`) |
@@ -56,6 +57,14 @@ warships 2 million.
 | Prices | up to 10% cheaper at +50, 30% dearer at -50 |
 
 A record belongs to the hull's captain (US-T148). Changing hulls leaves the bounty behind. That is by design.
+
+### Taking a hull (US-T1196)
+
+A hull the player flies but does not own belongs to its power or company. "Your fleet" offers two ways to make it the
+house's. "Buy" pays its owner the yard price less damage, and a warship needs the same standing as at a yard (chapter 4).
+"Steal it" costs nothing. Seen by anyone else, it is a crime, and the bounty holds the price of the hull. Unseen, nobody
+posts anything, as with every crime. Pirate hulls cannot be taken this way. Prizes and a new game's own ship are free. A
+power's treasury can no longer be moved into the house account.
 
 ### Patrols
 
@@ -196,4 +205,3 @@ Raids cut stock and move prices (chapter 4). Lane danger changes AI routes and i
 | No faction bans any good (`Faction::Contraband` is never filled) | Each polity gets a banned list by law and war (for example Munitions to outsiders). Show it on the market panel. Scans and the back door already read it | `World.cpp` polity setup, `Law/Law.cpp`, `UI/Hud.Boards.cpp` | S |
 | No pirate career beyond robbing | Join a clan at a haven; haven board with jobs (raid a route, run smuggled goods, ambush, escort); clan standing, ranks, a share of plunder, expulsion and a price on a traitor | `Contracts.cpp` (excludes havens), `Systems/PirateClans.cpp`, `Comms/Pilots.cpp`, port screen | L |
 | A wanted player can only pay in full or fight | Surrender: the patrol seizes cargo and what money there is, or the captain serves time (days skipped); installments at a port | `Law::AnswerHail`, `Law::PayFine`, `UnitySpaceApp::UpdateLawHail` | M |
-| Taking another faction's hull into your fleet, or its money, is no crime | Record a theft crime with witnesses, bounty and standing loss | `Holdings::Enlist`, `Holdings::Deposit`, `Law::Commit` | S |

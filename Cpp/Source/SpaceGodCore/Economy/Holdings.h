@@ -2,6 +2,7 @@
 // Port of Unity.SpaceGod Assets/UnitySpace/Core/Economy/Holdings.cs (US-T18).
 
 #include "Cs/Cs.h"
+#include "DVec3.h"
 #include "Economy/Goods.h" // GoodInfo::Count (Property::Stock's length)
 #include "Persistence/Serializable.h"
 
@@ -417,6 +418,23 @@ namespace SpaceGod::Core
 		/// a pirate's, or already the house's).
 		/// </summary>
 		cs::Ref<OwnedShip> Enlist(const cs::Ref<Ship>& ship, double jd);
+
+		/// <summary>What <paramref name="ship"/> costs to buy from whoever flies it: a yard's price less its damage (US-T1196).</summary>
+		static double BuyOutPrice(const cs::Ref<Ship>& ship);
+
+		/// <summary>
+		/// Buys a hull that flies another flag from its owner (its trading company, or its power's treasury) and takes it into
+		/// the fleet. Null with the reason in <paramref name="why"/> if the owner will not sell or the account cannot pay
+		/// (US-T1196).
+		/// </summary>
+		cs::Ref<OwnedShip> BuyOut(const cs::Ref<Ship>& ship, double jd, cs::String& why);
+
+		/// <summary>
+		/// Takes a hull that flies another flag into the fleet without paying: theft by whoever is at its helm, at
+		/// <paramref name="helioKm"/> near <paramref name="body"/>. It counts if anyone saw it, and then the bounty is the
+		/// hull's price and more (US-T1196).
+		/// </summary>
+		cs::Ref<OwnedShip> Steal(const cs::Ref<Ship>& ship, int body, DVec3 helioKm, double jd);
 
 		/// <summary>What a yard pays for <paramref name="owned"/>, less its damage, or (<paramref name="scrap"/>) what its breakers
 		/// do: the shares a trading company gets (US-T1194).</summary>

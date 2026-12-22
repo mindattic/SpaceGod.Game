@@ -355,6 +355,41 @@ namespace SpaceGod::Core
 		return owned;
 	}
 
+	double Holdings::BuyOutPrice(const cs::Ref<Ship>& ship)
+	{
+		return ship == nullptr ? 0 : Economy::HullPrice(ship->Spec->Class) * cs::Math::Max(0.1, 1 - (ship->Combat ? ship->Combat->Damage() : 0));
+	}
+
+	cs::Ref<OwnedShip> Holdings::BuyOut(const cs::Ref<Ship>& ship, double jd, cs::String& why)
+	{
+		why = cs::String();
+		if (ship == nullptr || ship->Faction == nullptr) { why = "there is no hull to buy"; return nullptr; }
+		if (!Licensed(ship->Faction, ship->Spec->Class, why)) return nullptr;
+		double price = BuyOutPrice(ship);
+		if (House->Treasury < price) { why = "the house account cannot pay for it"; return nullptr; }
+		auto company = ship->Company;
+		auto seller = ship->Faction;
+		auto owned = Enlist(ship, jd);
+		if (owned == nullptr) { why = "it cannot join the fleet as it is"; return nullptr; }
+		if (company != nullptr) company->Cash += price;
+		else seller->Treasury += price;
+		House->Treasury -= price;
+		owned->PricePaid = price;
+		Book(jd, cs::Cat("Bought the ", ship->Name, " from ", company != nullptr ? company->Name : seller->Name), -price, /*earned:*/ false);
+		return owned;
+	}
+
+	cs::Ref<OwnedShip> Holdings::Steal(const cs::Ref<Ship>& ship, int body, DVec3 helioKm, double jd)
+	{
+		auto victim = ship != nullptr ? ship->Faction : nullptr;
+		double price = BuyOutPrice(ship);
+		auto owned = Enlist(ship, jd);
+		if (owned == nullptr || victim == nullptr || victim == House || world->Law == nullptr) return owned;
+		cs::String witness = world->Law->FindWitness(helioKm, jd, [ship](cs::Ref<Ship> s) { return s == ship; });
+		world->Law->Commit(world->Law->RecordOf(ship), CrimeKind::Theft, world->Law->JurisdictionAt(body), victim, body, jd, witness, ship->Name, price);
+		return owned;
+	}
+
 	double Holdings::SalePrice(const cs::Ref<OwnedShip>& owned, bool scrap)
 	{
 		if (owned == nullptr || owned->Ship == nullptr) return 0;
