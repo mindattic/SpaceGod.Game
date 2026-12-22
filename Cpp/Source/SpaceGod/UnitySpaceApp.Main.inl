@@ -637,6 +637,7 @@ private:
 	cs::Ref<Views::FighterViews> fighterViews;
 	cs::Ref<Views::LaneView> laneView;
 	cs::Ref<Views::GateView> gateView;
+	cs::Ref<Views::LandingPadView> landingPadView; // US-T1230
 	cs::Ref<Views::EmbeddedPods> embeddedPods;
 	cs::Ref<Views::SatelliteSwarm> swarm;
 	cs::List<cs::Ref<Core::Faction>> viewFaction;

@@ -39,6 +39,7 @@ namespace SpaceGod
 	cs::Ref<Settlement> UnitySpaceApp::PortAlongside()
 	{
 		if (!IsPiloting() || World()->PilotedShip == nullptr) return nullptr;
+		if (auto down = LandedAt()) return down; // US-T1230: the port it stands at
 		cs::Ref<Settlement> port = nullptr;
 		for (const auto& s : Economy()->Settlements)
 		{
@@ -55,6 +56,11 @@ namespace SpaceGod
 		{
 			ShowPort = !ShowPort;
 			if (ShowPort) OpenPortTab(PortTabOpen);
+			return;
+		}
+		if (auto down = LandedAt()) // US-T1230: on the ground there is no berth to be flown to
+		{
+			Dock(down, /*berth:*/ false);
 			return;
 		}
 		if (DockApproachActive())
@@ -326,6 +332,7 @@ namespace SpaceGod
 	bool UnitySpaceApp::CloseAndSlow(const cs::Ref<Settlement>& port, cs::String& why)
 	{
 		why = cs::String();
+		if (port != nullptr && port == LandedAt()) return true; // US-T1230: down on its pad, whatever it has in orbit
 		if (port == nullptr || !NearPort(port)) { why = "out of range"; return false; }
 		auto infra = World()->Infrastructure;
 		Core::DVec3 km, velocity;

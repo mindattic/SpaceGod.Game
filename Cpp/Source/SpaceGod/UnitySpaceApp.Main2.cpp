@@ -95,6 +95,7 @@
 #include "Views/EmbeddedPods.h"
 #include "Views/FighterViews.h"
 #include "Views/GateView.h"
+#include "Views/LandingPadView.h" // US-T1230
 #include "Views/InterstellarView.h"
 #include "Views/LaneView.h"
 #include "Views/LaneTunnel.h" // US-T196: the in-lane offset drawn to meet the tunnel's wall
@@ -261,7 +262,7 @@ namespace SpaceGod
 			auto centre = Ephemeris()->Helio(b) - frameHelio;
 			if ((pilotOffsetKm() - centre).Length() > body->RadiusKm * Core::PilotFlight::GravityReachRadii) continue;
 			double sink = 0;
-			if (!Core::PilotFlight::KeepAboveSurface(pilot(), centre, body->RadiusKm + cs::Math::Max(0.5, ship->LengthKm()), sink)) continue;
+			if (!Core::PilotFlight::KeepAboveSurface(pilot(), centre, body->RadiusKm + RestKm(ship), sink)) continue;
 			if (!SurfaceImpact(ship, b, (pilotOffsetKm() - centre).Normalized(), sink)) return false;
 		}
 		return true;
@@ -2011,6 +2012,7 @@ namespace SpaceGod
 		UpdatePlatforms();
 		laneView->Update(ShowLanes && PerceptionShown() < 0.5f); // US-T446: the lanes are the god's chart, not a pilot's view
 		gateView->Update(true, nearGate);
+		landingPadView->Update(); // US-T1230
 		fighterViews->Update();
 		UpdatePilotRcs(dt); // US-T165: the flown hull's RCS jets, on its view (a ship's, or a seat craft's) as placed above
 		embeddedPods->Update();

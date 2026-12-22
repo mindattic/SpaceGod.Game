@@ -43,6 +43,7 @@
 #include "Views/EmbeddedPods.h"
 #include "Views/FighterViews.h"
 #include "Views/GateView.h"
+#include "Views/LandingPadView.h" // US-T1230
 #include "Views/InterstellarView.h"
 #include "Views/LaneView.h"
 #include "Views/LineStrip.h"
@@ -355,6 +356,7 @@ namespace SpaceGod
 		fighterViews = cs::New<Views::FighterViews>(this, systemRoot);
 		laneView = cs::New<Views::LaneView>(this, systemRoot);
 		gateView = cs::New<Views::GateView>(this, systemRoot);
+		landingPadView = cs::New<Views::LandingPadView>(this, systemRoot); // US-T1230
 		embeddedPods = cs::New<Views::EmbeddedPods>(this, systemRoot);
 		platformViews.Clear();
 		entryGlows.Clear();
@@ -1555,12 +1557,13 @@ namespace SpaceGod
 
 		// What the world does to the hull this frame, for the helm to fly in: the pull of the bodies near it, flight assist,
 		// drives knocked out by an interdiction pulse (U.SPC-T42), and a port's approach for a hauler's docking mode (U.SPC-T443).
-		bool held = StepBerthGuide(ship, dt); // US-T1229: held with the station it is berthing at
+		// US-T1229, US-T1230: held with the station it is berthing at, or on a pad on the ground.
+		bool held = (!PadHolds() && StepBerthGuide(ship, dt)) || (berthStation == nullptr && StepLanding(ship, dt));
 		helmFlight->Gravity = held ? DVec3::Zero : PilotGravity();
 		helmFlight->AssistOff = pilotFlightAssistOff;
-		helmFlight->DrivesDown = PilotStunSeconds() > 0 || BerthHauling();
+		helmFlight->DrivesDown = PilotStunSeconds() > 0 || BerthHauling() || PadHolds();
 		helmFlight->DockingApproach = PortApproach();
-		helmFlight->Moored = DockApproachActive() || BerthHauling() || (DockedBerth >= 0 && ship == DockedShip); // US-T1212
+		helmFlight->Moored = DockApproachActive() || BerthHauling() || PadHolds() || (DockedBerth >= 0 && ship == DockedShip); // US-T1212
 		// The hull flies behind its helm (U.SPC-T449): its class's own flight model (U.SPC-T17, docs/FLIGHT_MODELS.md), on
 		// its own tanks, with what its role's controls add (a hauler's load, a capital's telegraph and weak-patch roll).
 		EmbodimentInput stick;

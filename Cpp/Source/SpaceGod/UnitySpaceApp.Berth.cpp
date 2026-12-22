@@ -40,7 +40,8 @@ namespace SpaceGod
 	cs::Ref<OrbitalStructure> UnitySpaceApp::BerthStationNear(const cs::Ref<Ship>& ship, double reachKm)
 	{
 		cs::Ref<OrbitalStructure> best;
-		double bestKm = reachKm;
+		// US-T1230: coming down to a pad, a station passing further off than it does not take the ship.
+		double bestKm = landingPort.Settlement != nullptr ? cs::Math::Min(reachKm, (landingPadKm - pilotOffsetKm()).Length()) : reachKm;
 		for (const auto& st : World()->Infrastructure->Structures)
 		{
 			if (st->Body != pilotFrameBody || st->AtLagrange() || st->Orbit == nullptr || st->Fighting || st->BerthCount() <= 0) continue;

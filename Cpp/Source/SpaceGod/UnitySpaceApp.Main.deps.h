@@ -16,6 +16,7 @@
 #include "UI/PauseMenu.h"              // pauseMenu's initialiser (cs::New<PauseMenu>)
 
 #include <tuple>
+#include "Infrastructure/LandingPorts.h" // US-T1230: held by value
 
 namespace SpaceGod::Core
 {
@@ -74,6 +75,7 @@ namespace SpaceGod::Views
 	class FighterViews;
 	class LaneView;
 	class GateView;
+	class LandingPadView; // US-T1230
 	class EmbeddedPods;
 	class SatelliteSwarm;
 }
