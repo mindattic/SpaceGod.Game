@@ -410,7 +410,8 @@ War news also moves WarHawk, the appetite for war, but only on the worlds of the
 | Peace, on both sides | -0.3 |
 
 A state's own chance of starting a war is multiplied by 1 + 0.8 (`light.hawkPull`) x its people's mean WarHawk
-(`Populace::WarZeal`), and its daily recruiting moves half as far. GodFaith drives the Revival event and nothing else.
+(`Populace::WarZeal`), and its daily recruiting moves half as far. GodFaith drives the Revival event
+and what a world gives or refuses the god (US-T1235, setting `civ.faithCounts`, on; 7.15).
 
 | Setting (`tune.light.*`) | Default |
 |---|---|
@@ -438,9 +439,15 @@ Views: feuds, regimes, trials, admirals, crime, money, chronicle, exiles, opinio
 
 The god can also command a polity (7.8, 7.10), spawn things (7.6) and take over craft.
 
+Faith (US-T1235, `Populace::FaithXpOf`, `Populace::Defies`). A world with GodFaith above 0.2 is devoted: each month it gives
+5 (`light.faithXp`) x its faith in Influence XP. A world below -0.2 doubts: on 75% (`light.doubtGuard`) x its doubt of days
+it shakes off riot, arm, racket, crackdown, landmark, festival, plague, cure, disaster and aid. The roll is made once a day
+for each world, so asking again the same day gets the same answer. Sway always works, so faith can be won back. The
+galaxy map's Opinion view shows both figures for each world.
+
 Influence (`Embodiment/Influence.h`, US-T140) limits what the god can embody. Levels 1 to 10, XP for level L is
 50 x L x (L - 1), titles Whisper, Murmur, Voice, Presence, Hand, Will, Dominion, Sovereign, Ascendant, Godhead. XP comes
-from interventions, missions, career, discovery and dev grants. Required level: gunship and corvette 2, frigate and
+from interventions, missions, career, discovery, faith and dev grants. Required level: gunship and corvette 2, frigate and
 destroyer 3, cruiser 4, carrier and battleship 5, command cruiser 6, gate breaker 7, gate fort 5, platform 3,
 satellite 1, others 1. Turret and repair seats are 2 lower; epic-named hulls are 2 or 3 higher.
 
@@ -522,6 +529,5 @@ Status: built.
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
 | Research is three flat tracks | A tree of named technologies with prerequisites, each changing a real number (FTL spool, sensor range, gate build time, industry kinds, hull unlocks), shown in COMMAND | `Systems/StrategicCommand.h`, `SpaceGod/UI/GalaxyMapScreen.cpp` | L |
-| GodFaith changes nothing the god feels | Devoted worlds grant influence XP over time and doubting worlds resist hands; show it on the Opinion map | `Systems/Civilization/Populace.Feedback.cpp`, `Embodiment/Influence.cpp` | M |
 | No terraforming | A long project on a world (stages, goods, cost, years) that raises habitability, population ceiling and farm output, with a changed globe | new module beside `Economy/Colonisation.h`; planet view in `Shared/Plugins/SpaceGodRender` | L |
 | Exclusion on Earth has no gameplay | Burn-line upkeep cost and news; a breach event the god or navy can fight | `Combat/BioMass.h`, `World.cpp` | S |

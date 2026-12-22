@@ -35,6 +35,8 @@ namespace SpaceGod::Core
 		Dev,
 		/// <summary>US-T260: a first discovery made in a body (a star charted, a body, sight, anomaly or graveyard surveyed).</summary>
 		Discovery,
+		/// <summary>US-T1235: a month of the devoted worlds' faith (<see cref="Populace.FaithXp"/>).</summary>
+		Faith,
 	};
 	SPACEGODCORE_API const char* ToString(InfluenceSource v);
 

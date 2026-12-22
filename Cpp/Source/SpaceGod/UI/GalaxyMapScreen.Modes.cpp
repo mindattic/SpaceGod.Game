@@ -924,7 +924,14 @@ namespace SpaceGod::UI
 				if (c == nullptr || c->Where == nullptr || c->System != m->System) continue;
 				worlds++;
 				double stance = Populace::MoodOf(*app->Galaxy, c->Where, static_cast<Topic>(opinionTopic));
-				Line(y, x, w, cs::Cat(c->Where->Name, ": ", Stance(stance), stance > 0 ? cs::Cat(", ", words.For) : stance < 0 ? cs::Cat(", ", words.Against) : cs::String()),
+				cs::String felt; // US-T1235: what its faith is worth to the SpaceGod
+				if (static_cast<Topic>(opinionTopic) == Topic::GodFaith)
+				{
+					double xp = Populace::FaithXpOf(*app->Galaxy, c->Where), defiance = Populace::DefianceOf(*app->Galaxy, c->Where);
+					if (xp > 0) felt = cs::Cat("  ·  +", cs::Fmt(xp, "0.0"), " Influence a month");
+					else if (defiance > 0) felt = cs::Cat("  ·  shakes off your hand ", cs::Fmt(defiance * 100, "0"), "% of days");
+				}
+				Line(y, x, w, cs::Cat(c->Where->Name, ": ", Stance(stance), stance > 0 ? cs::Cat(", ", words.For) : stance < 0 ? cs::Cat(", ", words.Against) : cs::String(), felt),
 					OpinionTint(stance));
 			}
 		if (worlds == 0) Line(y, x, w, "No settled world here to ask.", Dim);

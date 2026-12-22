@@ -521,6 +521,58 @@ namespace SpaceGod::Core
 		return cs::Math::Max(0.0, 1 + HawkPull()->Value * MoodOf(galaxy, f, Topic::WarHawk));
 	}
 
+	const cs::Ref<ToggleSetting>& Populace::FaithCounts()
+	{
+		static const cs::Ref<ToggleSetting> s = cs::New<ToggleSetting>("civ.faithCounts", SettingGroups::Civilizations,
+			"Faith in the god counts", true,
+			"Worlds devoted to the SpaceGod add to its Influence each month; worlds that doubt it can shake off a hand laid on them.",
+			"faith god influence devoted doubt hand opinion");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Populace::FaithXp()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("light", "faithXp", "Influence from faith", 5, 0, 50, 0.5, "XP/month",
+			TuningScope::Simulation, "The Influence XP a world wholly devoted to the SpaceGod gives each month; a less devoted one gives its share.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Populace::DoubtGuard()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("light", "doubtGuard", "Doubt's guard", 0.75, 0, 1, 0.05, "",
+			TuningScope::Simulation, "The share of days a world wholly doubting the SpaceGod shakes off a hand laid on it; a less doubting one its share.");
+		return s;
+	}
+
+	namespace
+	{
+		bool FaithActs(const Galaxy& galaxy)
+		{
+			auto command = galaxy.Polities != nullptr ? galaxy.Polities->Command : nullptr;
+			return command != nullptr && command->Acts(Populace::FaithCounts());
+		}
+	}
+
+	double Populace::FaithXpOf(const Galaxy& galaxy, const cs::Ref<Settlement>& s)
+	{
+		if (!FaithActs(galaxy)) return 0;
+		double faith = MoodOf(galaxy, s, Topic::GodFaith);
+		return faith > DevotedAt ? FaithXp()->Value * faith : 0;
+	}
+
+	double Populace::DefianceOf(const Galaxy& galaxy, const cs::Ref<Settlement>& s)
+	{
+		if (!FaithActs(galaxy)) return 0;
+		double doubt = -MoodOf(galaxy, s, Topic::GodFaith);
+		return doubt > DevotedAt ? DoubtGuard()->Value * doubt : 0;
+	}
+
+	bool Populace::Defies(const Galaxy& galaxy, const cs::Ref<Settlement>& s, double jd)
+	{
+		double chance = DefianceOf(galaxy, s);
+		return chance > 0 && Roll(H(HashText(s->Name), DayOf(jd), 0xD0B7u), chance);
+	}
+
 	int Populace::GroupOf(const cs::Ref<Settlement>& s) const
 	{
 		if (s == nullptr) return -1;

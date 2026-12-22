@@ -228,6 +228,17 @@ namespace SpaceGod
 			};
 			auto said = [&done](const cs::String& why, const char* what) -> cs::String { if (why.empty()) done = what; return why; };
 
+			// US-T1235: a world that doubts the SpaceGod may shake off a hand laid on it, for the day.
+			const bool onWorld = verb == "riot" || verb == "arm" || verb == "racket" || verb == "crackdown" || verb == "landmark" || verb == "festival"
+				|| verb == "plague" || verb == "cure" || verb == "disaster";
+			if (onWorld || verb == "aid")
+			{
+				auto target = world(onWorld ? 1 : 2);
+				if (target != nullptr && Core::Populace::Defies(galaxy, target, jd))
+					return cs::Cat(target->Name, " doubts you, and shakes off your hand today (", cs::Fmt(Core::Populace::DefianceOf(galaxy, target) * 100, "0"),
+						"% of days). Win its faith, or try another day");
+			}
+
 			// US-T385: Society's own hands (sg.Society's, which refuses co-op; here they go through CivHandAsk like the rest and
 			// roll nothing but the day's hashes, so every peer does the same). "fund <business> <credits>", "send <person> <world>".
 			if (verb == "fund") return said(society->Fund(galaxy, society->BusinessById(num(1)), args.size() > 2 ? std::atof(args[2].c_str()) : 0.0, jd), "An anonymous backer pays in");

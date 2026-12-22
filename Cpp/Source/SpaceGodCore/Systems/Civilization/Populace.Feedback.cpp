@@ -5,6 +5,7 @@
 #include "Systems/Civilization/Populace.h"
 
 #include "Economy/Settlement.h"
+#include "Embodiment/Influence.h"
 #include "Settings/GameSetting.h"
 #include "Settings/Tuning.h"
 #include "Systems/Civilization/Civilization.h"
@@ -103,6 +104,18 @@ namespace SpaceGod::Core
 		if (jd < NextPollJd) return;
 		const double polled = NextPollJd;
 		NextPollJd = cs::Math::Floor(jd) + Civilization::MonthDays;
+		// US-T1235: the devoted worlds' month of faith is the SpaceGod's reach.
+		double faithXp = 0;
+		int devoted = 0;
+		for (const auto& s : Groups)
+		{
+			if (s == nullptr || s->Fallen) continue;
+			double xp = FaithXpOf(galaxy, s);
+			faithXp += xp;
+			if (xp > 0) devoted++;
+		}
+		if (faithXp > 0 && galaxy.Systems.Count() > 0)
+			SpaceGodInfluence::Grant(galaxy.Systems[0]->World, InfluenceSource::Faith, faithXp, cs::Cat("the faith of ", devoted, devoted == 1 ? " world" : " worlds"));
 		for (const auto& s : Groups)
 		{
 			if (s == nullptr || Mood(s, Topic::PolitySupport) == 0) continue;

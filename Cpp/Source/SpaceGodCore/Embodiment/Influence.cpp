@@ -29,6 +29,7 @@ namespace SpaceGod::Core
 		case InfluenceSource::Career: return "Career";
 		case InfluenceSource::Dev: return "Dev";
 		case InfluenceSource::Discovery: return "Discovery";
+		case InfluenceSource::Faith: return "Faith";
 		}
 		return "?";
 	}

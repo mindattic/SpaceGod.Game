@@ -101,6 +101,21 @@ namespace SpaceGod::Core
 		/// <summary>US-T1234: what <paramref name="f"/>'s people's appetite for war multiplies its odds of going to war and its recruiting
 		/// by; 1 when the setting is off, there is no society or the powers do not act (the Bench).</summary>
 		static double WarZeal(const Galaxy& galaxy, const cs::Ref<Faction>& f);
+		/// <summary>US-T1235: devoted worlds feed the SpaceGod's Influence and doubting ones shake off its hands.</summary>
+		static const cs::Ref<ToggleSetting>& FaithCounts();
+		/// <summary>US-T1235: the Influence XP a wholly devoted world gives each month.</summary>
+		static const cs::Ref<RangeSetting>& FaithXp();
+		/// <summary>US-T1235: the share of days a wholly doubting world shakes off a hand laid on it.</summary>
+		static const cs::Ref<RangeSetting>& DoubtGuard();
+		/// <summary>US-T1235: a world is devoted above this faith, and doubting below minus this.</summary>
+		static constexpr double DevotedAt = 0.2;
+		/// <summary>US-T1235: what the faith of <paramref name="s"/> gives a month, XP (0 unless it is devoted and the setting is on).</summary>
+		static double FaithXpOf(const Galaxy& galaxy, const cs::Ref<Settlement>& s);
+		/// <summary>US-T1235: the chance (0..1) on any day that <paramref name="s"/> shakes off the SpaceGod's hand (0 unless it doubts and the setting is on).</summary>
+		static double DefianceOf(const Galaxy& galaxy, const cs::Ref<Settlement>& s);
+		/// <summary>US-T1235: whether <paramref name="s"/> shakes off a hand laid on it on the day of <paramref name="jd"/>: the same
+		/// answer all that day and for every co-op peer.</summary>
+		static bool Defies(const Galaxy& galaxy, const cs::Ref<Settlement>& s, double jd);
 		/// <summary>US-T978: a world's opinion on a topic as last read: its mean stance, the shares of supporters, neutrals
 		/// and sceptics, and the share whose side changed since the reading before.</summary>
 		struct Reading
