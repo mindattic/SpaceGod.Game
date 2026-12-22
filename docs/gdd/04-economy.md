@@ -191,7 +191,10 @@ sold with it, its captain is paid off and its insurance ends.
 
 - Reaction mass is water or hydrocarbons, with He-3 at 0.0005 t per tonne. Refuel at a port's market or repair tab.
 - A tanker can be called: 40,000 cr plus 94.5 cr per tonne. AI tops up below 97%; lane rides burn none.
-- At the helm the cruise drive, FTL jumps and the autopilot's run out burn reaction mass. Flying by hand burns next to none.
+- At the helm the cruise drive, FTL jumps and the autopilot's run out burn reaction mass.
+- So does flying by hand (US-T1211): `cruise.handBurn` (10) times what each change of speed takes by the rocket equation, and
+  `cruise.boostBurn` (3) times that again on boost. Coasting burns nothing; flight assist's braking counts. A hull that
+  runs dry drifts. It warns at 15%; then refuel at a port or call a tanker. Fighter seats and AI crews are not charged.
 - Repair (`Combat/PortRepairs.cpp`, US-T266): hull costs 6,000 t of alloys and 400 t of electronics per km of hull;
   a mount 60 + 20 t per km (at least 0.5); shields 4 per km (at least 0.1); a missile 1.5 t of munitions, a round 0.05.
   Priced at the port's market, plus tax and yard labour.
@@ -328,7 +331,6 @@ A freighter's grid is 6 cells wide with rows for each pod.
 | Gap | What it should do | Where | Size |
 |---|---|---|---|
 | Prize money goes to the flag the player flies | A prize court pays the player a share of a hull or cargo taken for another power | `Combat/War.cpp` | S |
-| Flying by hand burns no reaction mass | Burn propellant for thrust, boost and cruise by hull mass, at rates the refuel price makes matter | `Embodiment/HelmFlight.cpp`, `UnitySpaceApp.Cruise.cpp` | M |
 | The house cannot sell a plant or a warehouse | Sell back to the port for part of the price, as a hull is sold | `Economy/Holdings.cpp`, `UI/Hud.Boards.cpp` | S |
 | Bought hulls appear instantly and use no yard capacity | An order queued on the yard's build points, delivered when done, with a progress line in the fleet panel | `Holdings::Buy`, `Economy.cpp` shipyard stage | M |
 

@@ -23,6 +23,7 @@
 #include "Combat/WeakPatches.h"
 #include "Economy/HandMining.h"
 #include "Economy/Propulsion.h"
+#include "Settings/GameSetting.h"
 #include "Infrastructure/Infrastructure.h" // DockingRing
 
 namespace SpaceGod::Core
@@ -256,7 +257,7 @@ namespace SpaceGod::Core
 		Drift::Fly(model, f->State, ship->Combat, hull, tuning, input, gravity, dt); // the model, or drift (US-T165)
 		auto pos = f->State.Pos;
 		auto vel = f->State.Vel;
-		Propulsion::ApplyManoeuvre(ship, pos, vel, posBefore, velBefore + gravity * dt, dt);
+		Propulsion::ApplyManoeuvre(ship, pos, vel, posBefore, velBefore + gravity * dt, dt, Propulsion::HandBurn()->Value * (f->Boosting ? Propulsion::BoostBurn()->Value : 1));
 		f->State.Pos = pos;
 		f->State.Vel = vel;
 

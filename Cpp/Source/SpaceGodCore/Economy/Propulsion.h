@@ -7,6 +7,7 @@
 namespace SpaceGod::Core
 {
 	class Ship;
+	class RangeSetting;
 	enum class Good : int;
 
 	/// <summary>
@@ -98,9 +99,15 @@ namespace SpaceGod::Core
 		/// <paramref name="velBefore"/> to <paramref name="vel"/> (km/s) and the position on from
 		/// <paramref name="posBefore"/> over <paramref name="dt"/> seconds. The change is paid for in
 		/// propellant; a ship that cannot pay for it (dry, or running dry part way) gets only what its tanks
-		/// covered and coasts on with the rest, so a dry hull drifts on the velocity it had.
+		/// covered and coasts on with the rest, so a dry hull drifts on the velocity it had. <paramref name="rate"/> is
+		/// how many times what the manoeuvre itself takes it burns (US-T1211).
 		/// </summary>
-		static void ApplyManoeuvre(const cs::Ref<Ship>& ship, DVec3& pos, DVec3& vel, DVec3 posBefore, DVec3 velBefore, double dt);
+		static void ApplyManoeuvre(const cs::Ref<Ship>& ship, DVec3& pos, DVec3& vel, DVec3 posBefore, DVec3 velBefore, double dt, double rate = 1);
+
+		/// <summary>US-T1211: how many times a manoeuvre's own reaction mass a hull flown by hand burns for it (its thrusters throw
+		/// far more, far slower, than the main drive's transit burn), and how many times that again on boost.</summary>
+		static const cs::Ref<RangeSetting>& HandBurn();
+		static const cs::Ref<RangeSetting>& BoostBurn();
 
 		/// <summary>What an emergency tanker brings a ship that has run dry: enough to fill its tanks.</summary>
 		static double TankerLoad(const cs::Ref<Ship>& ship);

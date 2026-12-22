@@ -53,6 +53,7 @@
 #include "Combat/WeakPatches.h"
 #include "Economy/Economy.h"
 #include "Economy/Holdings.h"
+#include "Economy/Propulsion.h"
 #include "Economy/TradeDesk.h"
 #include "Law/Law.h"
 #include "Rendering/Skyboxes.h"
@@ -129,6 +130,7 @@ namespace SpaceGod::Core
 		Holdings::WarshipStanding(); Holdings::CapitalStanding(); found++;  // US-T1195 (not a C# source)
 		Economy::ServiceAllowance(); Galaxy::OpeningPurse(); found++;       // US-T1205 (not a C# source)
 		SystemCruise::TopSpeed(); SystemCruise::BurnPerAu(); found++;       // US-T1210 (not a C# source)
+		Propulsion::HandBurn(); Propulsion::BoostBurn(); found++;           // US-T1211 (not a C# source)
 		// ---- Core/Law/
 		Law::PirateKillPayShare(); Law::PirateKillStanding(); found++;      // US-T958 (not a C# source)
 		Law::ArmsLicence(); Law::WarBanWeight(); found++;                   // US-T1197 (not a C# source)

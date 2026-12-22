@@ -3,6 +3,8 @@
 #include "Economy/Propulsion.h"
 #include "Economy/Goods.h"
 #include "Astro.h"
+#include "Settings/GameSetting.h"
+#include "Settings/Tuning.h"
 #include "Ships.h"
 #include "Trajectories.h"
 
@@ -58,13 +60,27 @@ namespace SpaceGod::Core
 		return cs::Math::Max(0.0, cs::Math::Min(1.0, reached / deltaVKmS));
 	}
 
-	void Propulsion::ApplyManoeuvre(const cs::Ref<Ship>& ship, DVec3& pos, DVec3& vel, DVec3 posBefore, DVec3 velBefore, double dt)
+	void Propulsion::ApplyManoeuvre(const cs::Ref<Ship>& ship, DVec3& pos, DVec3& vel, DVec3 posBefore, DVec3 velBefore, double dt, double rate)
 	{
 		auto change = vel - velBefore;
-		double share = Spend(ship, change.Length());
+		double share = Spend(ship, change.Length() * rate);
 		if (share >= 1) return;
 		vel = velBefore + change * share;
 		pos = posBefore + (velBefore + vel) * (0.5 * dt);
+	}
+
+	const cs::Ref<RangeSetting>& Propulsion::HandBurn()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("cruise", "handBurn", "Hand flying burn", 10, 0, 100, 1, "x",
+			TuningScope::Simulation, "How much reaction mass your own flying burns, times what the change of speed itself takes. 0 burns none.");
+		return s;
+	}
+
+	const cs::Ref<RangeSetting>& Propulsion::BoostBurn()
+	{
+		static const cs::Ref<RangeSetting> s = Tuning::Knob("cruise", "boostBurn", "Boost burn", 3, 1, 20, 0.5, "x",
+			TuningScope::Simulation, "How much more reaction mass a boost burns than the same thrust without it.");
+		return s;
 	}
 
 	double Propulsion::TankerLoad(const cs::Ref<Ship>& ship) { return cs::Math::Max(0.0, ship->PropellantCapacity() - ship->Propellant()); }
