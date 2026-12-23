@@ -6,6 +6,7 @@
 #include "Combat/FlightModels.h"
 #include "Combat/PilotTuning.h"
 #include "Combat/Fighters.h"
+#include "Combat/VehicleData.h"
 #include "Settings/GameSetting.h"
 #include "Ships.h"
 #include "Astro.h"
@@ -225,6 +226,8 @@ namespace SpaceGod::Core
 		return mix[((squadron % mix.Count()) + mix.Count()) % mix.Count()];
 	}
 
+	cs::String FighterCraft::LayoutId(FighterRole role) { return cs::Cat("fighter/", ToString(role)); }
+
 	void FighterCraft::Register(const cs::Ref<FighterCraft>& craft)
 	{
 		TypeInit();
@@ -248,6 +251,8 @@ namespace SpaceGod::Core
 	cs::Ref<FighterCraft> FighterCraft::Add(FighterRole role, cs::String name, ShipClass cls, double lengthKm, double massKt, double angularAccel, double boost, double boostSeconds, cs::Ref<CombatSpec> spec,
 		double huntsFightersKm, bool screensBombers)
 	{
+		// US-T1266: its hardpoints where the vehicle data file (SpaceGod.Studio's edits) puts them.
+		VehicleData::ApplyTo(LayoutId(role), spec->Layout);
 		spec->DesignName = name;
 		spec->LengthKm = lengthKm;
 		spec->MassKt = massKt;

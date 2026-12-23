@@ -5722,6 +5722,243 @@
       "note": "drawn when no kit (nor a Kenney craft) draws the class"
     },
     {
+      "id": "procedural:fighter/AssaultShuttle",
+      "name": "Carrier assault shuttle (Procedural AssaultShuttle)",
+      "kind": "fighter",
+      "source": "procedural",
+      "classes": ["AssaultShuttle"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/AssaultShuttle"],
+      "lengthMeters": 30,
+      "mesh": "Data/Vehicles/Meshes/procedural_AssaultShuttle.obj",
+      "meshCommitted": true,
+      "sourceMeshes": [],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.1525, -0.1, -0.48],
+        "max": [0.19999999, 0.120000005, 0.48]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.08, 0, -0.48],
+          "exhaust": [0, 0, -1],
+          "radius": 0.05,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.08, 0, -0.48],
+          "exhaust": [0, 0, -1],
+          "radius": 0.05,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of procedural:AssaultShuttle when no kit draws the class"
+    },
+    {
+      "id": "procedural:fighter/Bomber",
+      "name": "Carrier bomber (Procedural Bomber)",
+      "kind": "fighter",
+      "source": "procedural",
+      "classes": ["Bomber"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/Bomber"],
+      "lengthMeters": 24,
+      "mesh": "Data/Vehicles/Meshes/procedural_Bomber.obj",
+      "meshCommitted": true,
+      "sourceMeshes": [],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.45, -0.155, -0.5],
+        "max": [0.45, 0.09, 0.45]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.07, 0, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.05,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.07, 0, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.05,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of procedural:Bomber when no kit draws the class"
+    },
+    {
+      "id": "procedural:fighter/HeavyFighter",
+      "name": "Carrier heavy fighter (Procedural Gunship)",
+      "kind": "fighter",
+      "source": "procedural",
+      "classes": ["Gunship"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/HeavyFighter"],
+      "lengthMeters": 20,
+      "mesh": "Data/Vehicles/Meshes/procedural_Gunship.obj",
+      "meshCommitted": true,
+      "sourceMeshes": [],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.29999998, -0.1, -0.48250002],
+        "max": [0.29999998, 0.1, 0.505]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.07, 0, -0.48250002],
+          "exhaust": [0, 0, -1],
+          "radius": 0.04,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.07, 0, -0.48250002],
+          "exhaust": [0, 0, -1],
+          "radius": 0.04,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of procedural:Gunship when no kit draws the class"
+    },
+    {
+      "id": "procedural:fighter/Interceptor",
+      "name": "Carrier interceptor (Procedural Interceptor)",
+      "kind": "fighter",
+      "source": "procedural",
+      "classes": ["Interceptor"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/Interceptor"],
+      "lengthMeters": 16,
+      "mesh": "Data/Vehicles/Meshes/procedural_Interceptor.obj",
+      "meshCommitted": true,
+      "sourceMeshes": [],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.31, -0.035, -0.465],
+        "max": [0.31, 0.065, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [0, 0, -0.465],
+          "exhaust": [0, 0, -1],
+          "radius": 0.035,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of procedural:Interceptor when no kit draws the class"
+    },
+    {
+      "id": "procedural:fighter/Recon",
+      "name": "Carrier recon fighter (Procedural Recon)",
+      "kind": "fighter",
+      "source": "procedural",
+      "classes": ["Recon"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/Recon"],
+      "lengthMeters": 17,
+      "mesh": "Data/Vehicles/Meshes/procedural_Recon.obj",
+      "meshCommitted": true,
+      "sourceMeshes": [],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.36, -0.0775, -0.465],
+        "max": [0.36, 0.1, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [0, 0, -0.465],
+          "exhaust": [0, 0, -1],
+          "radius": 0.04,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of procedural:Recon when no kit draws the class"
+    },
+    {
+      "id": "procedural:fighter/SpaceSuperiority",
+      "name": "Carrier fighter (Procedural Fighter)",
+      "kind": "fighter",
+      "source": "procedural",
+      "classes": ["Fighter"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/SpaceSuperiority"],
+      "lengthMeters": 18,
+      "mesh": "Data/Vehicles/Meshes/procedural_Fighter.obj",
+      "meshCommitted": true,
+      "sourceMeshes": [],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.249, -0.04, -0.4675],
+        "max": [0.249, 0.08, 0.47]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [0, 0, -0.4675],
+          "exhaust": [0, 0, -1],
+          "radius": 0.04,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of procedural:Fighter when no kit draws the class"
+    },
+    {
       "id": "procedural:platform",
       "name": "Defence platform",
       "kind": "platform",
@@ -12217,6 +12454,174 @@
         }
       ],
       "note": "drawn when the Ultimate Spaceships Creator pack is not available"
+    },
+    {
+      "id": "starsparrow:fighter/AssaultShuttle",
+      "name": "Carrier assault shuttle (Star Sparrow AssaultShuttle)",
+      "kind": "fighter",
+      "source": "starsparrow",
+      "classes": ["AssaultShuttle"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/AssaultShuttle"],
+      "lengthMeters": 30,
+      "mesh": "Data/Vehicles/Meshes/Kit/starsparrow_AssaultShuttle.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Core.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Engine.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Plasma.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Thruster.uasset"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.15999998, -0.095, -0.48],
+        "max": [0.19500001, 0.094999984, 0.4799999]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of starsparrow:AssaultShuttle when the Ultimate Spaceships Creator pack is not available"
+    },
+    {
+      "id": "starsparrow:fighter/Bomber",
+      "name": "Carrier bomber (Star Sparrow Bomber)",
+      "kind": "fighter",
+      "source": "starsparrow",
+      "classes": ["Bomber"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/Bomber"],
+      "lengthMeters": 24,
+      "mesh": "Data/Vehicles/Meshes/Kit/starsparrow_Bomber.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Core.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Engine.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Plasma.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Tail.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Thruster.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Wing.uasset"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.4119844, -0.145, -0.48],
+        "max": [0.41198444, 0.16862518, 0.44999993]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of starsparrow:Bomber when the Ultimate Spaceships Creator pack is not available"
+    },
+    {
+      "id": "starsparrow:fighter/HeavyFighter",
+      "name": "Carrier heavy fighter (Star Sparrow Gunship)",
+      "kind": "fighter",
+      "source": "starsparrow",
+      "classes": ["Gunship"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/HeavyFighter"],
+      "lengthMeters": 20,
+      "mesh": "Data/Vehicles/Meshes/Kit/starsparrow_Gunship.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Core.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Engine.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Plasma.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Tail.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Thruster.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Weapon.uasset", "Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrowModule_Wing.uasset"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.24650028, -0.07, -0.49],
+        "max": [0.24650027, 0.14, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of starsparrow:Gunship when the Ultimate Spaceships Creator pack is not available"
+    },
+    {
+      "id": "starsparrow:fighter/Interceptor",
+      "name": "Carrier interceptor (Star Sparrow Interceptor)",
+      "kind": "fighter",
+      "source": "starsparrow",
+      "classes": ["Interceptor"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/Interceptor"],
+      "lengthMeters": 16,
+      "mesh": "Data/Vehicles/Meshes/Kit/starsparrow_Interceptor.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrow08.uasset"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.34456044, -0.20017996, -0.5],
+        "max": [0.34456038, 0.20017996, 0.49999994]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of starsparrow:Interceptor when the Ultimate Spaceships Creator pack is not available"
+    },
+    {
+      "id": "starsparrow:fighter/Recon",
+      "name": "Carrier recon fighter (Star Sparrow Recon)",
+      "kind": "fighter",
+      "source": "starsparrow",
+      "classes": ["Recon"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/Recon"],
+      "lengthMeters": 17,
+      "mesh": "Data/Vehicles/Meshes/Kit/starsparrow_Recon.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrow12.uasset"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.17183535, -0.12776099, -0.49999997],
+        "max": [0.17183532, 0.127761, 0.49999997]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of starsparrow:Recon when the Ultimate Spaceships Creator pack is not available"
+    },
+    {
+      "id": "starsparrow:fighter/SpaceSuperiority",
+      "name": "Carrier fighter (Star Sparrow Fighter)",
+      "kind": "fighter",
+      "source": "starsparrow",
+      "classes": ["Fighter"],
+      "civil": [],
+      "structures": [],
+      "factions": "any",
+      "layouts": ["fighter/SpaceSuperiority"],
+      "lengthMeters": 18,
+      "mesh": "Data/Vehicles/Meshes/Kit/starsparrow_Fighter.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/Content/ThirdParty/StarSparrow/Meshes/SM_StarSparrow13.uasset"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.2206271, -0.13745005, -0.5],
+        "max": [0.2206271, 0.13745002, 0.49999997]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of starsparrow:Fighter when the Ultimate Spaceships Creator pack is not available"
     },
     {
       "id": "usc:ForceBadger04",
@@ -21947,6 +22352,550 @@
         }
       ],
       "note": ""
+    },
+    {
+      "id": "usc:fighter/AssaultShuttle/StriderOx01",
+      "name": "Carrier assault shuttle (StriderOx01)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["AssaultShuttle"],
+      "civil": [],
+      "structures": [],
+      "factions": "pirate",
+      "layouts": ["fighter/AssaultShuttle"],
+      "lengthMeters": 30,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_StriderOx01.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_StriderOx01_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.3179087, -0.1851235, -0.5],
+        "max": [0.31790864, 0.1851235, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0, 0.0146, -0.4257],
+          "exhaust": [0, -0, -1],
+          "radius": 0.022,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [-0.1359, -0.0708, -0.3314],
+          "exhaust": [0, -0, -1],
+          "radius": 0.0386,
+          "engine": -1
+        },
+        {
+          "id": "port2",
+          "pos": [0.1359, -0.0708, -0.3314],
+          "exhaust": [0, -0, -1],
+          "radius": 0.0386,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:StriderOx01, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/AssaultShuttle/StriderOx18",
+      "name": "Carrier assault shuttle (StriderOx18)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["AssaultShuttle"],
+      "civil": [],
+      "structures": [],
+      "factions": "navy",
+      "layouts": ["fighter/AssaultShuttle"],
+      "lengthMeters": 30,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_StriderOx18.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_StriderOx18_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.35220346, -0.23573504, -0.5],
+        "max": [0.35220352, 0.23573503, 0.49999997]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0, 0.2202, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.007,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [-0, 0.0351, -0.4725],
+          "exhaust": [0, 0.174, -0.985],
+          "radius": 0.0278,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:StriderOx18, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/Bomber/NightAye09",
+      "name": "Carrier bomber (NightAye09)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Bomber"],
+      "civil": [],
+      "structures": [],
+      "factions": "pirate",
+      "layouts": ["fighter/Bomber"],
+      "lengthMeters": 24,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_NightAye09.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_NightAye09_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.32271752, -0.27700856, -0.5],
+        "max": [0.32271752, 0.27700853, 0.49999994]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0, -0, -0.43],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0316,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:NightAye09, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/Bomber/NightAye20",
+      "name": "Carrier bomber (NightAye20)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Bomber"],
+      "civil": [],
+      "structures": [],
+      "factions": "navy",
+      "layouts": ["fighter/Bomber"],
+      "lengthMeters": 24,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_NightAye20.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_NightAye20_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.61295676, -0.1896043, -0.5],
+        "max": [0.61295676, 0.18960428, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.2431, 0.0113, -0.5],
+          "exhaust": [-0, -0, -1],
+          "radius": 0.0095,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.2431, 0.0113, -0.5],
+          "exhaust": [-0, -0, -1],
+          "radius": 0.0095,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:NightAye20, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/HeavyFighter/StriderOx10",
+      "name": "Carrier heavy fighter (StriderOx10)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Gunship"],
+      "civil": [],
+      "structures": [],
+      "factions": "pirate",
+      "layouts": ["fighter/HeavyFighter"],
+      "lengthMeters": 20,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_StriderOx10.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_StriderOx10_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.31088677, -0.19005948, -0.50000006],
+        "max": [0.3108867, 0.19005947, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [0, 0.1404, -0.5],
+          "exhaust": [0, -0, -1],
+          "radius": 0.0247,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:StriderOx10, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/HeavyFighter/StriderOx14",
+      "name": "Carrier heavy fighter (StriderOx14)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Gunship"],
+      "civil": [],
+      "structures": [],
+      "factions": "navy",
+      "layouts": ["fighter/HeavyFighter"],
+      "lengthMeters": 20,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_StriderOx14.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_StriderOx14_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.38827577, -0.19400962, -0.5],
+        "max": [0.38827577, 0.1940096, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0, 0.0628, -0.4755],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0297,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [-0.2003, 0.0428, -0.4232],
+          "exhaust": [0, 0, -1],
+          "radius": 0.05,
+          "engine": -1
+        },
+        {
+          "id": "port2",
+          "pos": [0.2003, 0.0428, -0.4232],
+          "exhaust": [-0, 0, -1],
+          "radius": 0.05,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:StriderOx14, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/Interceptor/HyperFalcon08",
+      "name": "Carrier interceptor (HyperFalcon08)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Interceptor"],
+      "civil": [],
+      "structures": [],
+      "factions": "pirate",
+      "layouts": ["fighter/Interceptor"],
+      "lengthMeters": 16,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_HyperFalcon08.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_HyperFalcon08_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.42230293, -0.10246734, -0.5],
+        "max": [0.42230293, 0.10246734, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.1216, 0.0094, -0.3654],
+          "exhaust": [0, -0.233, -0.973],
+          "radius": 0.017,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.1216, 0.0094, -0.3654],
+          "exhaust": [0, -0.233, -0.973],
+          "radius": 0.017,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:HyperFalcon08, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/Interceptor/HyperFalcon17",
+      "name": "Carrier interceptor (HyperFalcon17)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Interceptor"],
+      "civil": [],
+      "structures": [],
+      "factions": "navy",
+      "layouts": ["fighter/Interceptor"],
+      "lengthMeters": 16,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_HyperFalcon17.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_HyperFalcon17_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.1636535, -0.25699624, -0.4999999],
+        "max": [0.16365343, 0.25699624, 0.49999997]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [0, 0.224, -0.4264],
+          "exhaust": [0, 0.42, -0.908],
+          "radius": 0.0137,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.1318, -0.0964, -0.371],
+          "exhaust": [0.087, -0, -0.996],
+          "radius": 0.0189,
+          "engine": -1
+        },
+        {
+          "id": "port2",
+          "pos": [-0.1443, -0.0964, -0.3699],
+          "exhaust": [-0.087, -0, -0.996],
+          "radius": 0.0189,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:HyperFalcon17, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/Recon/HyperFalcon19",
+      "name": "Carrier recon fighter (HyperFalcon19)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Recon"],
+      "civil": [],
+      "structures": [],
+      "factions": "navy",
+      "layouts": ["fighter/Recon"],
+      "lengthMeters": 17,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_HyperFalcon19.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_HyperFalcon19_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.28949282, -0.19972578, -0.49999994],
+        "max": [0.28949276, 0.1997258, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.0748, -0.0499, -0.4896],
+          "exhaust": [0, -0.42, -0.908],
+          "radius": 0.016,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.0748, -0.0499, -0.4896],
+          "exhaust": [0, -0.42, -0.908],
+          "radius": 0.016,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:HyperFalcon19, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/Recon/NightAye12",
+      "name": "Carrier recon fighter (NightAye12)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Recon"],
+      "civil": [],
+      "structures": [],
+      "factions": "pirate",
+      "layouts": ["fighter/Recon"],
+      "lengthMeters": 17,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_NightAye12.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_NightAye12_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.36411566, -0.13998385, -0.5],
+        "max": [0.36411563, 0.13998386, 0.49999997]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.2979, 0.0672, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0182,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [-0.2979, -0.0672, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0182,
+          "engine": -1
+        },
+        {
+          "id": "port2",
+          "pos": [0.2979, 0.0672, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0182,
+          "engine": -1
+        },
+        {
+          "id": "port3",
+          "pos": [0.2979, -0.0672, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0182,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:NightAye12, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/SpaceSuperiority/HyperFalcon07",
+      "name": "Carrier fighter (HyperFalcon07)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Fighter"],
+      "civil": [],
+      "structures": [],
+      "factions": "navy",
+      "layouts": ["fighter/SpaceSuperiority"],
+      "lengthMeters": 18,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_HyperFalcon07.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_HyperFalcon07_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.48274183, -0.14525135, -0.5],
+        "max": [0.48274183, 0.14525136, 0.5]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.0818, -0.0373, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0274,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.1001, -0.0373, -0.5],
+          "exhaust": [0, 0, -1],
+          "radius": 0.0274,
+          "engine": -1
+        },
+        {
+          "id": "port2",
+          "pos": [-0.0184, 0.0382, -0.4145],
+          "exhaust": [0, -0.57, -0.821],
+          "radius": 0.0553,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:HyperFalcon07, whose engine ports are edited there"
+    },
+    {
+      "id": "usc:fighter/SpaceSuperiority/HyperFalcon10",
+      "name": "Carrier fighter (HyperFalcon10)",
+      "kind": "fighter",
+      "source": "usc",
+      "classes": ["Fighter"],
+      "civil": [],
+      "structures": [],
+      "factions": "pirate",
+      "layouts": ["fighter/SpaceSuperiority"],
+      "lengthMeters": 18,
+      "mesh": "Data/Vehicles/Meshes/Kit/usc_HyperFalcon10.obj",
+      "meshCommitted": false,
+      "sourceMeshes": ["Cpp/SourceArt/ThirdParty/USC/Pieces/SM_USC_HyperFalcon10_Hull_Whole.fbx"],
+      "meshTransform": {
+        "space": "model",
+        "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+      },
+      "bounds": {
+        "min": [-0.5052433, -0.13477215, -0.5],
+        "max": [0.5052433, 0.13477217, 0.49999997]
+      },
+      "sections": ["Hull"],
+      "enginePortsEditable": false,
+      "enginePorts": [
+        {
+          "id": "port0",
+          "pos": [-0.0406, -0.0469, -0.0822],
+          "exhaust": [-0, -0, -1],
+          "radius": 0.0063,
+          "engine": -1
+        },
+        {
+          "id": "port1",
+          "pos": [0.0406, -0.0469, -0.0822],
+          "exhaust": [-0, -0, -1],
+          "radius": 0.0063,
+          "engine": -1
+        }
+      ],
+      "rcs": [],
+      "note": "a carrier's launched craft, drawn with the model of usc:HyperFalcon10, whose engine ports are edited there"
     }
   ],
   "classLayouts": {
@@ -22402,6 +23351,496 @@
           "kind": "Reactor",
           "name": "Reactor",
           "pos": [0, 0, -0.25],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        }
+      ]
+    },
+    "fighter/AssaultShuttle": {
+      "class": "AssaultShuttle",
+      "design": "assault shuttle",
+      "lengthMeters": 30,
+      "vehicles": ["procedural:fighter/AssaultShuttle", "starsparrow:fighter/AssaultShuttle", "usc:fighter/AssaultShuttle/StriderOx01", "usc:fighter/AssaultShuttle/StriderOx18"],
+      "hardpoints": [
+        {
+          "id": "hp0",
+          "index": 0,
+          "kind": "Countermeasures",
+          "name": "Countermeasures",
+          "pos": [0, 0, -0.4],
+          "facesAft": true,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp1",
+          "index": 1,
+          "kind": "ShieldGenerator",
+          "name": "Shield generator",
+          "pos": [0, 0, -0.3],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        }
+      ]
+    },
+    "fighter/Bomber": {
+      "class": "Bomber",
+      "design": "bomber",
+      "lengthMeters": 24,
+      "vehicles": ["procedural:fighter/Bomber", "starsparrow:fighter/Bomber", "usc:fighter/Bomber/NightAye09", "usc:fighter/Bomber/NightAye20"],
+      "hardpoints": [
+        {
+          "id": "hp0",
+          "index": 0,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [0, 0.05, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp1",
+          "index": 1,
+          "kind": "Torpedo",
+          "name": "Torpedo",
+          "pos": [0, -0.1, 0],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp2",
+          "index": 2,
+          "kind": "Countermeasures",
+          "name": "Countermeasures",
+          "pos": [0, 0, -0.4],
+          "facesAft": true,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp3",
+          "index": 3,
+          "kind": "ShieldGenerator",
+          "name": "Shield generator",
+          "pos": [0, 0, -0.3],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        }
+      ]
+    },
+    "fighter/HeavyFighter": {
+      "class": "Gunship",
+      "design": "heavy fighter",
+      "lengthMeters": 20,
+      "vehicles": ["procedural:fighter/HeavyFighter", "starsparrow:fighter/HeavyFighter", "usc:fighter/HeavyFighter/StriderOx10", "usc:fighter/HeavyFighter/StriderOx14"],
+      "hardpoints": [
+        {
+          "id": "hp0",
+          "index": 0,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [0.25, 0, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp1",
+          "index": 1,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [-0.25, 0, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp2",
+          "index": 2,
+          "kind": "MissileLauncher",
+          "name": "Missile launcher",
+          "pos": [0.15, -0.1, 0.1],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 20,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp3",
+          "index": 3,
+          "kind": "MissileLauncher",
+          "name": "Missile launcher",
+          "pos": [-0.15, -0.1, 0.1],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 20,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp4",
+          "index": 4,
+          "kind": "Countermeasures",
+          "name": "Countermeasures",
+          "pos": [0, 0, -0.4],
+          "facesAft": true,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp5",
+          "index": 5,
+          "kind": "ShieldGenerator",
+          "name": "Shield generator",
+          "pos": [0, 0, -0.3],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        }
+      ]
+    },
+    "fighter/Interceptor": {
+      "class": "Interceptor",
+      "design": "interceptor",
+      "lengthMeters": 16,
+      "vehicles": ["procedural:fighter/Interceptor", "starsparrow:fighter/Interceptor", "usc:fighter/Interceptor/HyperFalcon08", "usc:fighter/Interceptor/HyperFalcon17"],
+      "hardpoints": [
+        {
+          "id": "hp0",
+          "index": 0,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [0.2, 0, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp1",
+          "index": 1,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [-0.2, 0, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp2",
+          "index": 2,
+          "kind": "MissileLauncher",
+          "name": "Missile launcher",
+          "pos": [0, -0.1, 0.1],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 20,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp3",
+          "index": 3,
+          "kind": "Countermeasures",
+          "name": "Countermeasures",
+          "pos": [0, 0, -0.4],
+          "facesAft": true,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp4",
+          "index": 4,
+          "kind": "ShieldGenerator",
+          "name": "Shield generator",
+          "pos": [0, 0, -0.3],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        }
+      ]
+    },
+    "fighter/Recon": {
+      "class": "Recon",
+      "design": "recon fighter",
+      "lengthMeters": 17,
+      "vehicles": ["procedural:fighter/Recon", "starsparrow:fighter/Recon", "usc:fighter/Recon/HyperFalcon19", "usc:fighter/Recon/NightAye12"],
+      "hardpoints": [
+        {
+          "id": "hp0",
+          "index": 0,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [0, -0.05, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp1",
+          "index": 1,
+          "kind": "Countermeasures",
+          "name": "Countermeasures",
+          "pos": [0, 0, -0.4],
+          "facesAft": true,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp2",
+          "index": 2,
+          "kind": "ShieldGenerator",
+          "name": "Shield generator",
+          "pos": [0, 0, -0.3],
+          "facesAft": false,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        }
+      ]
+    },
+    "fighter/SpaceSuperiority": {
+      "class": "Fighter",
+      "design": "fighter",
+      "lengthMeters": 18,
+      "vehicles": ["procedural:fighter/SpaceSuperiority", "starsparrow:fighter/SpaceSuperiority", "usc:fighter/SpaceSuperiority/HyperFalcon07", "usc:fighter/SpaceSuperiority/HyperFalcon10"],
+      "hardpoints": [
+        {
+          "id": "hp0",
+          "index": 0,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [0.22, 0, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp1",
+          "index": 1,
+          "kind": "FighterGuns",
+          "name": "Guns",
+          "pos": [-0.22, 0, 0.4],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 14,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp2",
+          "index": 2,
+          "kind": "MissileLauncher",
+          "name": "Missile launcher",
+          "pos": [0.12, -0.1, 0.1],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 20,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp3",
+          "index": 3,
+          "kind": "MissileLauncher",
+          "name": "Missile launcher",
+          "pos": [-0.12, -0.1, 0.1],
+          "facesAft": false,
+          "coneAxis": [0, 0, 1],
+          "coneHalfDeg": 20,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp4",
+          "index": 4,
+          "kind": "Countermeasures",
+          "name": "Countermeasures",
+          "pos": [0, 0, -0.4],
+          "facesAft": true,
+          "coneAxis": null,
+          "coneHalfDeg": null,
+          "buried": false,
+          "spinal": false,
+          "derived": false,
+          "socket": null,
+          "mount": null,
+          "size": null,
+          "artKey": null
+        },
+        {
+          "id": "hp5",
+          "index": 5,
+          "kind": "ShieldGenerator",
+          "name": "Shield generator",
+          "pos": [0, 0, -0.3],
           "facesAft": false,
           "coneAxis": null,
           "coneHalfDeg": null,

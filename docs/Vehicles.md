@@ -7,8 +7,8 @@ bridges...). It is written by the game itself (`sg.ExportVehicles`) from the cod
 exactly what the game shows, and the game reads it back: **engine ports and hardpoint positions and directions come
 from this file**, so editing it moves them in the game.
 
-Its editor is the sibling repo **SpaceGod.Studio** (a C# WPF vehicle viewer and port/hardpoint editor at
-`D:\Projects\MindAttic\SpaceGod.Studio`), which loads this file and the meshes it names, draws every engine port and
+Its editor is the sibling repo **SpaceGod.Studio** (a vehicle viewer and port/hardpoint editor, an Electron app over a .NET
+backend, at `D:\Projects\MindAttic\SpaceGod.Studio`), which loads this file and the meshes it names, draws every engine port and
 hardpoint as a handle on the mesh, and writes moved handles back into the same file. This repo never reads Studio.
 
 ## Writing it: `sg.ExportVehicles`
@@ -107,7 +107,7 @@ from what the game is using), so put nothing there that must survive an export.
 
 | field | type | read back | meaning |
 | --- | --- | --- | --- |
-| `id` | string | key | **Stable id**, `<source>:<model>`: `usc:GalacticLeopard31`, `starsparrow:Battleship`, `kenney:craft_miner`, `ssc:Combined20`, `procedural:Battleship`, `procedural:structure/Shipyard`, `mech:Mech`. Ids come from model names in the game's own tables, never from list positions, so they survive re-exports. Never change one. |
+| `id` | string | key | **Stable id**, `<source>:<model>`: `usc:GalacticLeopard31`, `starsparrow:Battleship`, `kenney:craft_miner`, `ssc:Combined20`, `usc:fighter/Interceptor/HyperFalcon17`, `procedural:Battleship`, `procedural:structure/Shipyard`, `mech:Mech`. Ids come from model names in the game's own tables, never from list positions, so they survive re-exports. Never change one. |
 | `name` | string | no | Display name. |
 | `kind` | string | no | `ship` (a hull class), `craft` (local traffic), `fighter` (a carrier's launched craft), `station` (free-flying station body, void station, megastructure), `structure` (orbital structure: factory, habitat, shipyard...), `satellite`, `platform` (defence platform), `mech`, `part` (a hardpoint part, pod, round or tow load). |
 | `source` | string | no | `usc` (Ultimate Spaceships Creator), `starsparrow` (Star Sparrow kit), `ssc` (Space Station Creator), `kenney` (Kenney Space Kit), `procedural` (built in code, ShipMeshFactory and friends), `mech` (baked Quaternius mech). |
@@ -151,6 +151,9 @@ thrusters see them (on the engine ports, or on the Engine hardpoints of a model 
 One entry per hull design, keyed by a stable **layout id**, the game's own hull-frame id:
 
 - `ship/<ShipClass>/<DesignName>`, e.g. `ship/Battleship/Battleship`, `ship/Destroyer/Strike Destroyer`;
+- `civil/<CivilCraft>`, e.g. `civil/Taxi`: local traffic;
+- `fighter/<FighterRole>`: the craft a carrier launches (squadrons, dogfights, the boarding shuttle), which carry mounts of
+  their own, not those of the full-size hull of their class (US-T1266, below);
 - `station/defence-platform`, `station/orbital-station`, `satellite/weapons`, `satellite/sensor`.
 
 ```json
@@ -196,6 +199,27 @@ One entry per hull design, keyed by a stable **layout id**, the game's own hull-
 | `mount` | string or null | no | The slot's mount type (`Energy`, `Ballistic`, `Missile`, `Shield`, `Engine`...). |
 | `size` | string or null | no | `Small`, `Medium` or `Large`: the biggest part it takes. |
 | `artKey` | string or null | no | The key the model library binds the stock part by, e.g. `TorpedoTube/Large`. |
+
+### The craft a carrier launches (`fighter/...`)
+
+`FighterCraft` (Combat/Dogfighting.cpp) declares six craft. Each is drawn with the model of its hull class, but is a much
+smaller craft with its own hardpoints, so moving a gun of `ship/Interceptor/Interceptor` does not move a carrier
+interceptor's; `fighter/Interceptor` does.
+
+| layout | craft | drawn as class |
+| --- | --- | --- |
+| `fighter/Interceptor` | interceptor | `Interceptor` |
+| `fighter/SpaceSuperiority` | fighter | `Fighter` |
+| `fighter/HeavyFighter` | heavy fighter | `Gunship` |
+| `fighter/Bomber` | bomber | `Bomber` |
+| `fighter/Recon` | recon fighter | `Recon` |
+| `fighter/AssaultShuttle` | assault shuttle (no guns) | `AssaultShuttle` |
+
+Each has vehicles of kind `fighter` to show it on: `usc:fighter/<FighterRole>/<model>` (the navies' model and the
+pirates'), `starsparrow:fighter/<FighterRole>` and `procedural:fighter/<FighterRole>`. They name the very `mesh` of the
+model they are drawn with (`usc:HyperFalcon17` for the navies' interceptor), and their `enginePorts` are a read-only copy
+of its: edit the ports on that vehicle, which both share. Their `rcs` is empty: Views/HullThrusters' jets are
+a ship's, not a launched craft's.
 
 **Placing hardpoints on a mesh:** hardpoints are in the same model frame as the mesh, so a hardpoint of layout L sits
 at `pos` on every vehicle whose `layouts` contains L, with no transform. (The game itself does exactly this: the kits'

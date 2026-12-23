@@ -24,6 +24,7 @@
 #include "Combat/CombatSpecs.h"
 #include "Combat/CombatState.h"
 #include "Combat/Construction.h"
+#include "Combat/Dogfighting.h"
 #include "Combat/Outfitting.h"
 #include "Combat/Radiators.h"
 #include "Combat/VehicleData.h"
@@ -270,6 +271,8 @@ namespace
 		ShipClass::Recon, ShipClass::AssaultShuttle, ShipClass::GateBreaker, ShipClass::CaptureTug,
 	};
 	const CivilCraft AllCivil[] = { CivilCraft::Bus, CivilCraft::Taxi, CivilCraft::Skiff, CivilCraft::Runabout, CivilCraft::Tourer };
+	const FighterRole AllFighters[] = { FighterRole::Interceptor, FighterRole::SpaceSuperiority, FighterRole::HeavyFighter, FighterRole::Bomber,
+		FighterRole::Recon, FighterRole::AssaultShuttle };
 	const IndustryKind AllIndustries[] = { IndustryKind::Mine, IndustryKind::Farm, IndustryKind::PharmaLab, IndustryKind::Smelter,
 		IndustryKind::ElectronicsFab, IndustryKind::MachineWorks, IndustryKind::MunitionsPlant, IndustryKind::Shipyard };
 	const char* const StationBodies[] = { "Rigil Gate", "Toliman Forge", "Blackhollow" };
@@ -322,6 +325,7 @@ namespace
 		std::vector<PortOut> FixedPorts; // the editable ports (usc), as the game uses them
 		const cs::List<cs::Ref<SubsystemDef>>* EngineLayout = nullptr;
 		Builder Build;
+		std::string DrawnAs; // the vehicle whose model (mesh, bounds, nozzles) this one is drawn with, in place of Build
 
 		// Results.
 		std::string Mesh;
@@ -809,7 +813,38 @@ namespace
 			};
 			all.push_back(std::move(v));
 		}
-		(void)find;
+		// The craft a carrier launches (US-T1266): drawn as their hull class (FighterViews::Create), with mounts of their own.
+		for (FighterRole role : AllFighters)
+		{
+			auto craft = FighterCraft::Of(role);
+			const ShipClass c = craft->Class;
+			auto add = [&](const std::string& id, const std::string& drawnAs, bool navy, bool isPirate, const std::string& note)
+			{
+				const Vehicle* source = find(drawnAs);
+				if (!source) return;
+				Vehicle v;
+				v.Id = id;
+				v.Name = cs::Cat("Carrier ", craft->Name, " (", source->Name, ")");
+				v.Kind = "fighter";
+				v.Source = source->Source;
+				v.Committed = source->Committed;
+				v.Navy = navy;
+				v.Pirate = isPirate;
+				v.Classes.insert(ToString(c));
+				v.AddLayout(FighterCraft::LayoutId(role));
+				v.DrawnAs = drawnAs;
+				v.Note = cs::Cat("a carrier's launched craft, drawn with the model of ", drawnAs, note);
+				all.push_back(std::move(v));
+			};
+			for (bool p : { false, true })
+			{
+				const cs::String model = UscKit::ModelOf(c, CivilCraft::None, 0, p ? pirate : grey);
+				add(cs::Cat("usc:", FighterCraft::LayoutId(role), "/", model), UscKit::VehicleId(model), !p, p, ", whose engine ports are edited there");
+			}
+			add(cs::Cat("starsparrow:", FighterCraft::LayoutId(role)), cs::Cat("starsparrow:", ToString(c)), true, true,
+				" when the Ultimate Spaceships Creator pack is not available");
+			add(cs::Cat("procedural:", FighterCraft::LayoutId(role)), cs::Cat("procedural:", ToString(c)), true, true, " when no kit draws the class");
+		}
 		std::sort(all.begin(), all.end(), [](const Vehicle& a, const Vehicle& b) { return a.Id < b.Id; });
 		return all;
 	}
@@ -822,6 +857,8 @@ namespace
 				if (CivilLayoutId(c) == layoutId) return LocalTraffic::DesignOf(c)->LengthKm * 1000;
 			return -1;
 		}
+		for (FighterRole r : AllFighters)
+			if (FighterCraft::LayoutId(r) == layoutId) return FighterCraft::Of(r)->Spec->LengthKm * 1000;
 		if (auto f = HullFrames::Of(layoutId)) return f->Design->LengthKm * 1000;
 		return -1;
 	}
@@ -902,6 +939,7 @@ namespace
 		for (auto& v : vehicles)
 		{
 			n.Vehicles++;
+			if (!v.DrawnAs.empty()) continue;
 			auto root = NewGameObject(v.Id);
 			root->transform->SetParent(holder->transform, false);
 			cs::List<cs::Ref<Renderer>> renderers;
@@ -946,6 +984,24 @@ namespace
 			Destroy(root);
 		}
 		Destroy(holder);
+		for (auto& v : vehicles)
+		{
+			if (v.DrawnAs.empty()) continue;
+			for (const auto& m : vehicles)
+			{
+				if (m.Id != v.DrawnAs) continue;
+				v.Mesh = m.Mesh;
+				v.Sources = m.Sources;
+				v.Sections = m.Sections;
+				v.HasBounds = m.HasBounds;
+				v.Min = m.Min;
+				v.Max = m.Max;
+				v.Ports = m.Ports;
+				break;
+			}
+			if (v.Mesh.empty()) n.NoMesh++;
+			n.Ports += static_cast<int>(v.Ports.size());
+		}
 
 		// The layouts, and which vehicles draw each.
 		std::map<std::string, std::vector<std::string>> drawnOn;
@@ -958,6 +1014,12 @@ namespace
 		{
 			std::string id = CivilLayoutId(c);
 			layouts.emplace(id, LayoutNode(id, std::nullopt, LocalTraffic::DesignOf(c), nullptr, drawnOn[id], n.Hardpoints));
+		}
+		for (FighterRole r : AllFighters)
+		{
+			auto craft = FighterCraft::Of(r);
+			std::string id = FighterCraft::LayoutId(r);
+			layouts.emplace(id, LayoutNode(id, craft->Class, craft->Spec, nullptr, drawnOn[id], n.Hardpoints));
 		}
 		n.Layouts = static_cast<int>(layouts.size());
 
@@ -1137,6 +1199,10 @@ namespace
 		if (carrier.Count() > 0)
 			UE_LOG(LogSpaceGod, Display, TEXT("sg.VehicleData: ship/Carrier/Carrier hp0 (%s) at (%.6g, %.6g, %.6g)"), UTF8_TO_TCHAR(ToString(carrier[0]->Kind)),
 				carrier[0]->X, carrier[0]->Y, carrier[0]->Z);
+		for (FighterRole r : AllFighters)
+			if (const auto& layout = FighterCraft::Of(r)->Spec->Layout; layout.Count() > 0)
+				UE_LOG(LogSpaceGod, Display, TEXT("sg.VehicleData: %s hp0 (%s) at (%.6g, %.6g, %.6g)"), *U(FighterCraft::LayoutId(r)),
+					UTF8_TO_TCHAR(ToString(layout[0]->Kind)), layout[0]->X, layout[0]->Y, layout[0]->Z);
 	}
 
 	FAutoConsoleCommand GVehicleData(

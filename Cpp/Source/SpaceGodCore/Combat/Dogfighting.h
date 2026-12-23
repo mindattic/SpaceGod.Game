@@ -104,6 +104,10 @@ namespace SpaceGod::Core
 
 		static FighterRole RoleOfSquadron(int squadron);
 
+		/// <summary>The vehicle data file's id for a craft's hardpoints (US-T1266, docs/Vehicles.md): its own, since a craft's
+		/// mounts are not those of the full-size hull of its class ("ship/...").</summary>
+		static cs::String LayoutId(FighterRole role);
+
 		static void Register(const cs::Ref<FighterCraft>& craft);
 
 		static cs::Ref<FighterCraft> Of(FighterRole role);
