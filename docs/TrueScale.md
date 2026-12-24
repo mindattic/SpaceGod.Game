@@ -313,8 +313,29 @@ the wings were out, ahead of the quit); real's is one frame at t=26 (a 992.79 ms
 ran 35 to 58 ms a frame with per-second worsts of 42 to 83 ms, apart from 235.63 ms in the first second (the wing coming out)
 and 321.54 ms at t=30; real had one more 236.73 ms frame at t=29. Game scale is the slower of the two here (about 15 ms a
 frame more than real). The 30 s game-scale run on 2026-12-08 (734 frames, 40.90 ms mean, 423.82 ms worst) is in the same
-range. Per-second lines are in each run's `LaunchTest.txt`. The top three costs from a Development build (stat unit, stat
-SpaceGodRadio, Insights) are not recorded yet: they need a Development build and an editor-class run.
+range. Per-second lines are in each run's `LaunchTest.txt`.
+
+Top three costs (US-T1174): a Development build (the editor binaries run with `-game`; there is no packaged Development
+exe) of e298eb5e, 2026-12-24, the same 1280x720 windowed run with `-statnamedevents -trace=cpu,gpu,frame,bookmark
+-ExecCmds="stat unit, stat SpaceGodRadio"`. The figures are ms per frame over the 40 s watch, exported from the Insights
+traces (`UnrealInsights.exe -NoUI`, `TimingInsights.ExportTimerStatistics`); they stand for `stat unit`'s Game, GPU and
+Draw, whose on-screen values were not recorded. `-statnamedevents` adds some overhead. No build or editor was running.
+
+| Scale | Frames | Mean ms (fps) | Worst ms | 1. Game thread: the app's tick | 2. GPU frame | 3. Render thread, waits excluded |
+|---|---|---|---|---|---|---|
+| game | 1166 | 34.33 (29.1) | 1080.47 | 27.7 | 13.9 | 8.5 |
+| real | 1297 | 30.86 (32.4) | 156.37 | 24.6 | 11.1 | 7.1 |
+
+1. The `UnitySpaceApp` actor's tick (simulation and views) is the frame: 24.8 ms (game) and 22.9 ms (real) of it is its own
+   time, which has no scopes inside, so the trace does not split it further.
+2. GPU: scene rendering is most of it, and temporal super resolution the largest named pass (3.7 ms game, 2.7 ms real).
+3. Render thread: the deferred renderer (4.6 and 3.9 ms) and primitive updates (2.5 and 2.1 ms).
+
+`stat SpaceGodRadio`: the whole radio tick is about 0.03 ms a frame.
+
+Hitches: the Shipping runs' 1.6 to 1.9 s single frames (game t=39, real t=26) did not recur here. The worst Development
+frames were in the app's tick too: game's 1080 ms in the first second of the launch, real's 156 ms at t=27. What caused the
+Shipping ones is not known.
 
 ## Settings this plan introduces
 
