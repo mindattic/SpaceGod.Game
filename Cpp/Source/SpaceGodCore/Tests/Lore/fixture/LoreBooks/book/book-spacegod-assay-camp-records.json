@@ -1,0 +1,18 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-spacegod-assay-camp-records",
+  "kind": "book",
+  "key": "spacegod/assay-camp/records",
+  "version": 1,
+  "hash": "sha256:0000000000000000000000000000000000000000000000000000000000000105",
+  "about": [
+    "spacegod"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Fixture Camp Records",
+    "pages": [
+      "Fixture camp records."
+    ]
+  }
+}

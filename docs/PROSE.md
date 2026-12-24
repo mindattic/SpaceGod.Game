@@ -388,13 +388,19 @@ placeholders, the tab keys and the scanner readings on the test-only `fixture/Lo
 
 ### Books (US-T261)
 
-A `book` is something the player finds and reads: a ship's log, a port's records. The game reads exactly two book keys,
-both made by `Core/Lore/LoreBooks` from `LoreKeys`:
+A `book` is something the player finds and reads: a ship's log, a port's records. The game reads three book keys,
+all made by `Core/Lore/LoreBooks` from `LoreKeys`:
 
 | Key | Found | Example |
 |---|---|---|
 | `ship-<sys>-<name>/log` | salvaging the hull's derelict, or the wreck it left, once nobody hostile is left aboard; or taking it as a prize in a fight the player's hull is in | `ship-sol-sfs-resolute/log` |
 | `settlement-<sys>-<name>/records` | docking at the port (Shift+M at a helm alongside it, with its clearance) | `settlement-sol-armstrong-station/records` |
+| `spacegod/assay-camp/records` | docking at a void station's assay camp that has no `/records` book of its own | the one key |
+
+The 165 void-station assay camps share one book (US-T1281, `LoreBooks::PortRecords`), recovered once, at the first camp
+the player docks at; keep it true of every camp. A camp's own key (`settlement-void-station-1-diamond-assay-camp/records`)
+is the same in every game, since the plan comes from the station's name alone, so a book written there takes the shared
+one's place at that camp.
 
 Write `title` (the logs screen lists it; with none the game shows "Log of ..." / "Records of ..." and the entity's
 words), `author` if anyone signs it, and `pages[]`, one screen each: the reader turns them with Left / Right. Blank

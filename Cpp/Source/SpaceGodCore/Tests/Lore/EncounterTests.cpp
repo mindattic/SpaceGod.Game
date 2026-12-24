@@ -25,6 +25,7 @@
 #include "Lore/LoreLibrary.h"
 #include "Lore/ScanTabs.h"
 #include "Shared/Json/MiniJson.h"
+#include "Systems/VoidSites.h"
 
 using namespace SpaceGod::Core;
 
@@ -204,6 +205,15 @@ namespace
 		LoreBook records;
 		Check(LoreBooks::Read(lib, LoreBooks::StationRecords("Sol System", "Test Port"), records), "a port's records read");
 		Check(records.Title == "Records of Sol Test Port" && records.Author.empty(), "no title: the entity's words name it");
+
+		// US-T1281: a void station's assay camp without its own book opens the camps' shared one; any other port only its own.
+		cs::String station = "Void Station 1", camp = VoidSites::Plan(station).OutpostName;
+		LoreBook shared;
+		Check(LoreBooks::PortRecords(lib, station, camp) == LoreBooks::AssayCampRecords, "an assay camp falls back to the shared records");
+		Check(LoreBooks::Read(lib, LoreBooks::AssayCampRecords, shared) && shared.Title == "Fixture Camp Records", "the shared records read");
+		Check(LoreBooks::PortRecords(lib, station, "Test Port") == "settlement-void-station-1-test-port/records", "another port at a void station keeps its own key");
+		Check(LoreBooks::PortRecords(lib, "Sol System", "Test Port") == "settlement-sol-test-port/records", "a port with a book keeps its own");
+		Check(LoreBooks::PortRecords(lib, "Sol System", camp) == LoreBooks::StationRecords("Sol System", camp), "a camp's name elsewhere is no assay camp");
 
 		LoreBook none;
 		Check(!LoreBooks::Read(lib, LoreBooks::ShipLog("Sol System", "Blank Hull"), none), "a book with no words is no book");

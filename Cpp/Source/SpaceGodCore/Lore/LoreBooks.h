@@ -43,6 +43,15 @@ namespace SpaceGod::Core
 		/// <summary>A port's records: settlement-&lt;sys&gt;-&lt;name&gt;/records.</summary>
 		static cs::String StationRecords(const cs::String& systemName, const cs::String& settlementName);
 
+		/// <summary>US-T1281: the one book every void station's assay camp shares (<see cref="PortRecords"/>).</summary>
+		static constexpr const char* AssayCampRecords = "spacegod/assay-camp/records";
+
+		/// <summary>
+		/// US-T1281: the records to recover at a port: its own (<see cref="StationRecords"/>), or, for a void station's assay
+		/// camp with no book of its own, the camps' shared one (<see cref="AssayCampRecords"/>).
+		/// </summary>
+		static cs::String PortRecords(const LoreLibrary& lib, const cs::String& systemName, const cs::String& settlementName);
+
 		/// <summary>
 		/// Reads the book keyed <paramref name="key"/>: false (and <paramref name="book"/> untouched) unless the library has a
 		/// `book` text there with at least one non-empty page. Empty pages are left out.

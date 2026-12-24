@@ -7,6 +7,7 @@
 // bring it in (StartDockApproach, UpdateDockApproach).
 
 #include "UnitySpaceApp.h"
+#include "GameLore.h"
 #include "Input/InputDevice.h" // US-T335
 
 #include "World.h"
@@ -153,7 +154,7 @@ namespace SpaceGod
 		MoorAtBerth(true);
 		ShowToast(cs::Cat("DOCKED at ", port->Name, berthNote, ": cleared by ", port->Owner->Name, standing, "   (Shift+M closes the port screen)"));
 		// US-T261: cleared in, the port's records are open to read (when Prose wrote them).
-		if (ActiveSystem != nullptr) RecoverLog(LoreBooks::StationRecords(ActiveSystem->Name, port->Name));
+		if (ActiveSystem != nullptr) RecoverLog(LoreBooks::PortRecords(GameLore(), ActiveSystem->Name, port->Name));
 		return true;
 	}
 

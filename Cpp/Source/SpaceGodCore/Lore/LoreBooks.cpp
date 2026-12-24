@@ -6,6 +6,8 @@
 #include "Lore/LoreKeys.h"
 #include "Lore/LoreLibrary.h"
 #include "Shared/Json/JsonObject.h"
+#include "Systems/VoidSites.h"
+#include "Systems/VoidStations.h"
 
 namespace SpaceGod::Core
 {
@@ -27,6 +29,13 @@ namespace SpaceGod::Core
 	cs::String LoreBooks::StationRecords(const cs::String& systemName, const cs::String& settlementName)
 	{
 		return LoreKeys::Named(LoreKeys::Settlement(systemName, settlementName), Records);
+	}
+
+	cs::String LoreBooks::PortRecords(const LoreLibrary& lib, const cs::String& systemName, const cs::String& settlementName)
+	{
+		cs::String own = StationRecords(systemName, settlementName);
+		bool camp = cs::Strings::StartsWith(systemName, VoidStations::Prefix) && VoidSites::Plan(systemName).OutpostName == settlementName;
+		return camp && !Has(lib, own) ? cs::String(AssayCampRecords) : own;
 	}
 
 	bool LoreBooks::Read(const LoreLibrary& lib, const cs::String& key, LoreBook& book)
