@@ -3,6 +3,7 @@
 // A C# null string is the empty string here (SalvageApproach, EndSalvage's toast).
 
 #include "UnitySpaceApp.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "DevScene/DevScene.h"
 #include "SpaceGodLog.h" // US-T940: AUDIT STEP marks in ResetToNow
 #include "CaptureEvents.h" // US-T72
@@ -1883,11 +1884,13 @@ namespace SpaceGod
 			return;
 		}
 		UpdatePossession(); // US-T446: what is held against last frame, the show's clock, the possessed view's ease
-		UpdateLights();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Lights); UpdateLights(); }
 		auto forward = SpaceCamera->Rotation * Vector3::forward();
 		double pixelsPerUnit = PixelsPerUnitAtUnitDistance();
 		double warp = Clock->Paused() ? 0 : Clock->Warp().SimSecondsPerSecond * Clock->Speed;
 
+		{
+		TRACE_CPUPROFILER_EVENT_SCOPE(SG_BodyViews);
 		for (int i = 0; i < Catalog()->Count(); i++)
 		{
 			// Body-fixed frame: IAU prime meridians, or 0° toward the parent for synchronous moons.
@@ -1900,6 +1903,7 @@ namespace SpaceGod
 				target == Selected || target == Hovered, forward);
 			bodyViews[i]->UpdateWeather(Clock->Jd, warp);
 			if (auto project = Core::Terraforming::Find(World(), i)) bodyViews[i]->SetTerraformed(static_cast<float>(project->Progress)); // US-T1238
+		}
 		}
 		if (IsSol() && AsteroidBelt != nullptr) AsteroidBelt->Render(Clock->Jd, Scale(), Relative(bodyScene[0]));
 
@@ -1931,9 +1935,11 @@ namespace SpaceGod
 				lodBudget.Add(i, px, rel.magnitude(), relevance, *Core::RenderLod::Ship());
 			}
 		}
-		lodBudget.Assign(UnityCamera != nullptr ? UnityCamera->farClipPlane : cs::Double::MaxValue);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_LodAssign); lodBudget.Assign(UnityCamera != nullptr ? UnityCamera->farClipPlane : cs::Double::MaxValue); }
 
 		int glowIndex = 0;
+		{
+		TRACE_CPUPROFILER_EVENT_SCOPE(SG_ShipViews);
 		for (int i = 0; i < shipViews.Count(); i++)
 		{
 			auto ship = Fleet()->Ships()[i];
@@ -2007,34 +2013,35 @@ namespace SpaceGod
 			double speed = unit != nullptr ? unit->Vel.Length() : shipStates[i].SpeedKmS;
 			shipViews[i]->Thrust(shipStates[i].Burning, speed, unit != nullptr || flown, flown && PilotDrifting() ? 1.0f : 0.6f, dt, Time::unscaledTime);
 		}
+		}
 		for (int g = glowIndex; g < entryGlows.Count(); g++) std::get<0>(entryGlows[g])->gameObject()->SetActive(false);
 
-		UpdatePlatforms();
-		laneView->Update(ShowLanes && PerceptionShown() < 0.5f); // US-T446: the lanes are the god's chart, not a pilot's view
-		gateView->Update(true, nearGate);
-		landingPadView->Update(); // US-T1230
-		fighterViews->Update();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Platforms); UpdatePlatforms(); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Lanes); laneView->Update(ShowLanes && PerceptionShown() < 0.5f); } // US-T446: the lanes are the god's chart, not a pilot's view
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Gates); gateView->Update(true, nearGate); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Pads); landingPadView->Update(); } // US-T1230
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_FighterViews); fighterViews->Update(); }
 		UpdatePilotRcs(dt); // US-T165: the flown hull's RCS jets, on its view (a ship's, or a seat craft's) as placed above
-		embeddedPods->Update();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_EmbeddedPods); embeddedPods->Update(); }
 		BeginWorldFx(dt); // US-T447: the effects' clock, before BattleFx hands over a fight's hits and kills
-		battleFx->Update();
-		debrisFields->Update();
-		podBeacons->Update();
-		bioMassView->Update();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_BattleFx); battleFx->Update(); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Debris); debrisFields->Update(); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PodBeacons); podBeacons->Update(); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_BioMass); bioMassView->Update(); }
 		UpdateCargoPodsView(); // US-T95: cargo pods and the tractor beam
 		UpdateEvaWorkerView(); // US-T158: the EVA worker held, on its hull's plating
 		UpdateMechView(); // US-T83: the mechs out in the fight, on the plating or in flight
 		if (embodiedShine) embodiedShine->Update(); // US-T136: other players' units shine
-		Structures->Update(true);
-		swarm->Update(ShowSatellites);
-		UpdateOrbitLines(dt);
-		discView->Update(ShowOrbits, orbitBattleFade);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_StructureViews); Structures->Update(true); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Swarm); swarm->Update(ShowSatellites); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_OrbitLines); UpdateOrbitLines(dt); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Disc); discView->Update(ShowOrbits, orbitBattleFade); }
 		if (graveyardView) graveyardView->Update(); // US-T131: graveyards
 		if (harvesterView) harvesterView->Update(); // US-T146: the gas works, and the player's contract with them
 		if (spaceFeaturesView) spaceFeaturesView->Update(); // US-T130: nebulae and ice fields
-		UpdatePathLine();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PathLine); UpdatePathLine(); }
 		UpdatePossessionFx(); // US-T446: the energy crossing to the hull and seeping into it
-		UpdateWorldFx(); // US-T447: exhaust clouds, vapour, venting, gate transits and drive flashes
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_WorldFx); UpdateWorldFx(); } // US-T447: exhaust clouds, vapour, venting, gate transits and drive flashes
 	}
 
 	void UnitySpaceApp::PlaceEntryGlow(int index, int ship, Vector3 rel, float heat, double pixelsPerUnit)

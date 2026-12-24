@@ -2,6 +2,7 @@
 // OnGUI, OnDestroy), system activation, commands and piloting. Lines 1471-end are UnitySpaceApp.Main2.cpp.
 
 #include "UnitySpaceApp.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "SpaceGodLog.h" // US-T940: AUDIT STEP marks
 #include "CaptureEvents.h" // US-T72
 #include "Audio/InterfaceSounds.h" // US-T1178: the focus sweep
@@ -542,7 +543,7 @@ namespace SpaceGod
 		if (hud != nullptr && hud->UpdateMechlabKeys(!cheatMenu->IsOpen && !commsOpen)) Input.Handover(); // US-T331: the Mechlab's arrows and Enter, on the frame pressed
 		if (hud != nullptr && hud->UpdateListKeys(!cheatMenu->IsOpen && !commsOpen)) Input.Handover(); // US-T393: the picker's and the save panel's Up / Down / Enter
 		if (UpdatePortKeys(!cheatMenu->IsOpen && !commsOpen)) Input.Handover(); // US-T335: the port screen's 1-9 / 0 tabs, on the frame pressed
-		UpdateInfluence(); // US-T140: the embody gate's world, this frame
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Influence); UpdateInfluence(); } // US-T140: the embody gate's world, this frame
 		if (Tour::ShowcaseTour::Update(*this, !cheatMenu->IsOpen)) Input.Handover(); // US-T147: the showcase tour has the keys while it runs
 		if (DevScene::DevScene::Update(*this, !cheatMenu->IsOpen)) Input.Handover(); // US-T1186: so does the Developer Scene
 		if (UpdateEncyclopediaKeys()) Input.Handover(); // US-T271: the Encyclopedia's search has the keys while typed in
@@ -562,20 +563,20 @@ namespace SpaceGod
 			SyncShipViews();
 			AnimateScale(dt);
 			AnimateSeatZoom(dt); // US-T434
-			Scale()->Layout(Ephemeris(), bodyScene);
-			UpdateRadii();
-			UpdateShips(dt);
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Layout); Scale()->Layout(Ephemeris(), bodyScene); }
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Radii); UpdateRadii(); }
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_UpdateShips); UpdateShips(dt); }
 			SettleHandOff(dt); // US-T481: a hand-off's jumps eased out, view only
-			Structures->Layout();
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_StructuresLayout); Structures->Layout(); }
 			if (!Travel->Active && !InFtlCruise())
 			{
 				KeepReoriented();
 				SpaceCamera->Update(dt, AtControls() || IsRiding() ? Input.ForChaseCamera() : Input);
 			}
 			UpdateClipPlanes(dt);
-			UpdateStreaming(dt);
-			Sky->Update(dt);
-			UpdateViews(dt);
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Streaming); UpdateStreaming(dt); }
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Sky); Sky->Update(dt); }
+			{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_UpdateViews); UpdateViews(dt); }
 			UpdateGodInterior(); // US-T442
 			ToastAge += dt;
 			return;
@@ -608,27 +609,27 @@ namespace SpaceGod
 
 		UpdateSeatTransition(dt); // US-T855: a seat change eases the clock's Speed down to a standstill and back
 		double raceSim = Race::Probe::Now(); // US-T46: the race's simulation time (docs/RACE.md)
-		CoopAdvance(dt); // US-T44: Clock->Advance(dt), in lockstep with the host in co-op
-		Galaxy->Update(Clock->Jd);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Advance); CoopAdvance(dt); } // US-T44: Clock->Advance(dt), in lockstep with the host in co-op
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Galaxy); Galaxy->Update(Clock->Jd); }
 		Race::Probe::SimMs += Race::Probe::Now() - raceSim; // US-T46
-		RefreshCharts();
-		UpdateSaves(dt);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Charts); RefreshCharts(); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Saves); UpdateSaves(dt); }
 		SyncShipViews();
 
 		AnimateScale(dt);
 		AnimateSeatZoom(dt); // US-T434: the world drawn round what this player inhabits
-		Scale()->Layout(Ephemeris(), bodyScene);
-		UpdateRadii();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Layout); Scale()->Layout(Ephemeris(), bodyScene); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Radii); UpdateRadii(); }
 		UpdateDogfightDemo(); // US-T88: the demo the game was launched for (-dogfight, the main menu's button)
 		UpdateNewGameStart(); // US-T247: the starting situation picked on the New Game setup page
 		CoopUpdatePiloting(dt); // US-T44 (US-T43): UpdatePiloting(dt), on the helm holder's frame of input on every peer in co-op
 		UpdateSeat(dt);
 		ShowLawNotices();
-		UpdateShips(dt);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_UpdateShips); UpdateShips(dt); }
 		SettleHandOff(dt); // US-T481: a hand-off's jumps eased out, view only
-		Structures->Layout();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_StructuresLayout); Structures->Layout(); }
 		raceSim = Race::Probe::Now(); // US-T46
-		CoopUpdateAdventures(!Travel->Active && !InFtlCruise()); // US-T44: was `if (that) World()->UpdateAdventures(Clock->Jd, PlayerHelioKm());`, the host's call in co-op
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Adventures); CoopUpdateAdventures(!Travel->Active && !InFtlCruise()); } // US-T44: was `if (that) World()->UpdateAdventures(Clock->Jd, PlayerHelioKm());`, the host's call in co-op
 		Race::Probe::SimMs += Race::Probe::Now() - raceSim; // US-T46
 
 		CoopShared([this] { DropLostTargets(); }); // US-T44 (US-T43): DropLostTargets(); a helm lost is lost on every peer
@@ -649,16 +650,16 @@ namespace SpaceGod
 		UpdateClipPlanes(dt);
 		// US-T724: the fleets' sim tiers measured from where the player watches. Solo only: co-op peers must sidestep alike.
 		if (Coop::CoopPeer::Current() == nullptr) Fleet()->ReportObservers(cs::List<DVec3>{ PlayerHelioKm() });
-		UpdateStreaming(dt);
-		Sky->Update(dt);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Streaming); UpdateStreaming(dt); }
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Sky); Sky->Update(dt); }
 		UpdateSkyTravel(dt); // US-T145
 		ReapplyHandOffSettle(); // US-T481: after any mid-frame UpdateShips(0)
-		UpdateViews(dt);
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_UpdateViews); UpdateViews(dt); }
 		UpdateOccluderGhost(); // US-T185: the model hiding the focused target is drawn as a ghost
 		UpdateGodInterior(); // US-T442: inside a body or a hull, the god view draws it from within
-		UpdateHover();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Hover); UpdateHover(); }
 		HandleSelectionClicks();
-		RadioTick(); // US-T656
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_Radio); RadioTick(); } // US-T656
 
 		ToastAge += dt;
 		bool lockCursor = (Input.LookHeld || (AtControls() && !ClickPanelOpen())) && !ModelViewer::CapturesInput() && !cheatMenu->IsOpen; // US-T126
@@ -668,7 +669,7 @@ namespace SpaceGod
 		if (HudMode && ShowHud && !ScreenCleared) lockCursor = false; // US-T439: so does the HUD mode (its drawers take clicks; a click fires only off them)
 		Cursor::lockState = lockCursor ? CursorLockMode::Locked : CursorLockMode::None;
 		Cursor::visible = !lockCursor;
-		RecordHoldRewind(dt); // US-T409: this frame's poses (and a resume point when due) for the hold rewind; read only
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_RecordHoldRewind); RecordHoldRewind(dt); } // US-T409: this frame's poses (and a resume point when due) for the hold rewind; read only
 	}
 
 	void UnitySpaceApp::FreeCursorForMenu()

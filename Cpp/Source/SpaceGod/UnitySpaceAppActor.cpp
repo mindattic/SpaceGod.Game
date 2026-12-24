@@ -1,4 +1,5 @@
 #include "UnitySpaceAppActor.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "DevScene/DevScene.h"
 #include "Audio/AmbientSounds.h" // US-T448
 #include "Audio/CombatSounds.h" // US-T241
@@ -161,7 +162,7 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 	}
 	SpaceGod::Voice::CommsVoice::Tick(); // US-T589: the next comms line on the Voice bus once the last has ended
 	// Unity's player loop: finished loads and particles first (UnityScene's BeginFrame), then every Update.
-	UnityScene::BeginFrame(Time::deltaTime);
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_BeginFrame); UnityScene::BeginFrame(Time::deltaTime); }
 
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
@@ -173,7 +174,7 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 		// A scene without the app: its own Update (the main menu's; its OnGUI runs in the GUI host's passes).
 		if (SceneUpdate) SceneUpdate();
 		Input::Gamepad::MenuMode = true; // US-T250: the menu's scene: the pad moves its focus
-		UnityScene::Sync();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_UnitySync); UnityScene::Sync(); }
 		Rendering::HullLighting::Tick(nullptr, RealDelta); // US-T172
 		Rendering::HyperspaceToll::Tick(nullptr, RealDelta); // US-T191
 		SpaceGod::Audio::Music::Poll(nullptr); // US-T243: the menu's score
@@ -183,7 +184,7 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 		SpaceGod::Audio::AmbientSounds::Poll(nullptr); // US-T448: no space here, every bed fades out
 		ApplyCamera();
 		ApplyCursor();
-		ApplyAudio();
+		{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_ApplyAudio); ApplyAudio(); }
 		return;
 	}
 
@@ -193,29 +194,29 @@ void AUnitySpaceAppActor::Step(float RealDelta)
 		CaptureStarted = true;
 		Capture->Start();
 	}
-	if (App->enabled) App->Update();
-	SpaceGod::Audio::InterfaceSounds::Poll(App.get()); // US-T244: panels, toasts, hails, comms, contracts and credits heard, on every peer
-	SpaceGod::Audio::Music::Poll(App.get()); // US-T243: the adaptive score follows the game (local to this peer; reads the app, never writes it)
-	SpaceGod::Audio::FlightSounds::Poll(App.get()); // US-T242: the craft flown's engine, thrusters, drives and alerts, and engines passing (local)
-	SpaceGod::Achievements::Poll(App.get()); // US-T1227
-	SpaceGod::Audio::SeatSounds::Poll(App.get()); // US-T1226: a mech's steps and jets, the repair torch, the crossing of a possession (local)
-	SpaceGod::Audio::CombatSounds::Poll(App.get()); // US-T241: every gun, launch, hit and blast of the fights the frame raised (local; the hook only listens)
-	SpaceGod::Audio::AmbientSounds::Poll(App.get()); // US-T448: the sound of space itself where the listener is, under the rest (local; reads the app, never writes it)
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_AppUpdate); if (App->enabled) App->Update(); }
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollInterface); SpaceGod::Audio::InterfaceSounds::Poll(App.get()); } // US-T244: panels, toasts, hails, comms, contracts and credits heard, on every peer
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollMusic); SpaceGod::Audio::Music::Poll(App.get()); } // US-T243: the adaptive score follows the game (local to this peer; reads the app, never writes it)
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollFlight); SpaceGod::Audio::FlightSounds::Poll(App.get()); } // US-T242: the craft flown's engine, thrusters, drives and alerts, and engines passing (local)
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollAchievements); SpaceGod::Achievements::Poll(App.get()); } // US-T1227
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollSeat); SpaceGod::Audio::SeatSounds::Poll(App.get()); } // US-T1226: a mech's steps and jets, the repair torch, the crossing of a possession (local)
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollCombat); SpaceGod::Audio::CombatSounds::Poll(App.get()); } // US-T241: every gun, launch, hit and blast of the fights the frame raised (local; the hook only listens)
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_PollAmbient); SpaceGod::Audio::AmbientSounds::Poll(App.get()); } // US-T448: the sound of space itself where the listener is, under the rest (local; reads the app, never writes it)
 	Input::Gamepad::MenuMode = App->PadMenusOpen(); // US-T250: the pad is the GUI's next frame while a menu or panel is up
 	// US-T44: the host's frame to its clients (the C# track's game mode Step: CoopPeer.HostEndUpdate after the Update).
 	if (Coop::CoopPeer* Peer = Coop::CoopPeer::Current(); Peer && Peer->IsHost()) Peer->HostEndUpdate(App.get());
 	if (Capture) Capture->Update();
 	// US-T72: the polled capture events, after every frame's update (Unity: UnitySpaceApp.LateUpdate).
-	CaptureEvents::Tick(App.get());
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_CaptureEvents); CaptureEvents::Tick(App.get()); }
 	// End of the frame (Unity's render): every renderer the views placed to its Unreal component.
-	UnityScene::Sync();
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_UnitySync); UnityScene::Sync(); }
 	// US-T172: the hulls' lights for what was just placed (eclipse, planetshine, shadow reach, nav lights, lamps).
-	Rendering::HullLighting::Tick(App.get(), RealDelta);
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_HullLighting); Rendering::HullLighting::Tick(App.get(), RealDelta); }
 	// US-T191: time in warp takes its toll on the view (the veins and darkness at the edges, drained colour).
 	Rendering::HyperspaceToll::Tick(App.get(), RealDelta);
 	ApplyCamera();
 	ApplyCursor();
-	ApplyAudio();
+	{ TRACE_CPUPROFILER_EVENT_SCOPE(SG_ApplyAudio); ApplyAudio(); }
 	Race::Probe::AppMs = Race::Probe::Now() - raceT0; // US-T46
 }
 

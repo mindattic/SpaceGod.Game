@@ -337,6 +337,24 @@ Hitches: the Shipping runs' 1.6 to 1.9 s single frames (game t=39, real t=26) di
 frames were in the app's tick too: game's 1080 ms in the first second of the launch, real's 156 ms at t=27. What caused the
 Shipping ones is not known.
 
+The largest cost, fixed (US-T898). Scopes added round the app's Update, view updates and end-of-frame sync (`SG_*`,
+kept) show that the tick's "own time" was mostly `UnityScene::Sync`, the copy of the scene to Unreal's components: 18.8 ms a
+frame in game scale, over the simulation and views (9.0 ms). Its largest part was line meshes (the trails' one list of some
+9700 vertices, the launch tube mouths, the deck lines): every change rebuilt the whole ribbon mesh and, for the component,
+a new scene proxy; only triangle meshes were rewritten in place (US-T62). Lines with unchanged indices are now rewritten in
+place too. Same build type, flags, resolution and run as above, over the 40 s watch:
+
+| Scale | Mean ms (fps) before (US-T1174) | Mean ms (fps) after | App tick ms before / after | Over 33.3 ms before / after |
+|---|---|---|---|---|
+| game | 34.33 (29.1) | 27.45 (36.4) | 27.7 / 22.4 | 547 of 1166 / 59 of 1458 |
+| real | 30.86 (32.4) | 22.72 (44.0) | 24.6 / 18.9 | 322 of 1297 / 29 of 1761 |
+
+A game-scale run with only the scopes added ran 35.09 ms a frame (tick 28.1 ms, `UnityScene::Sync` 18.8 ms); after the fix
+`UnityScene::Sync` is 13.3 ms (game) and 10.6 ms (real). The after runs had two exited game processes from earlier captures
+still held by Windows (idle, no CPU). Game scale's worst frame after was 1581.72 ms, in the launch's first two seconds
+(1080.47 before, 268.43 in the scopes-only run): the launch hitch is not addressed. Still in the sync: meshes whose vertex
+count changes (battle and world effects) are converted afresh.
+
 ## Settings this plan introduces
 
 | Setting | Default | Where |

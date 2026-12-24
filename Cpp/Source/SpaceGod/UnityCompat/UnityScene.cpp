@@ -77,8 +77,8 @@ namespace SpaceGod::UnityCompat
 			int SrcVertexCount = -1;
 			std::vector<UnityCompat::Mesh::SubMesh> SrcSubMeshes;
 			bool SrcExplicitBounds = false;
-			/// Only triangles and quads (points and lines make their own corners from the vertex values).
-			bool Refillable = false;
+			/// All triangles and quads, or all lines (points make their own corners from the vertex values).
+			bool Refillable = false, Lines = false;
 			/// This conversion's topology, unique across meshes (a renderer's component holds the one it was given).
 			uint64_t Topology = 0;
 			/// Whether Mesh holds the values of the mesh's EngineVersion (a refill reaches it only when it is copied).
@@ -287,14 +287,13 @@ namespace SpaceGod::UnityCompat
 			}
 		}
 
-		void AddSegment(Builder& b, const Mesh& mesh, int ia, int ib, int material)
+		/// The four corners of a line segment's ribbon (vertices a and b of the mesh, both valid).
+		void SegmentVertices(const Mesh& mesh, int ia, int ib, Builder::V (&out)[4])
 		{
-			int n = mesh.vertexCount();
-			if (ia < 0 || ib < 0 || ia >= n || ib >= n) return;
 			FVector3d pa = Local(mesh.Vertices[ia]), pb = Local(mesh.Vertices[ib]);
 			auto col = [&](int i) { Color c = i < static_cast<int>(mesh.Colors.size()) ? mesh.Colors[i] : Color::white(); return FVector4f(c.r, c.g, c.b, c.a); };
 			FVector3d dir = (pb - pa).GetSafeNormal();
-			auto add = [&](const FVector3d& p, const FVector3d& other, int src, float side)
+			auto corner = [&](const FVector3d& p, const FVector3d& other, int src, float side)
 			{
 				Builder::V v;
 				v.P = p;
@@ -303,9 +302,31 @@ namespace SpaceGod::UnityCompat
 				v.Uv[0] = Uv(mesh.Uv[0], src, true);
 				v.Uv[1] = FVector2f(static_cast<float>(other.X), static_cast<float>(other.Y));
 				v.Uv[2] = FVector2f(static_cast<float>(other.Z), side);
-				return b.Add(v);
+				return v;
 			};
-			int a0 = add(pa, pb, ia, -1), a1 = add(pa, pb, ia, 1), b0 = add(pb, pa, ib, 1), b1 = add(pb, pa, ib, -1);
+			out[0] = corner(pa, pb, ia, -1);
+			out[1] = corner(pa, pb, ia, 1);
+			out[2] = corner(pb, pa, ib, 1);
+			out[3] = corner(pb, pa, ib, -1);
+		}
+
+		/// Every segment of a Lines or LineStrip submesh whose ends are vertices of the mesh, in order.
+		template <class F> void ForEachSegment(const Mesh& mesh, const Mesh::SubMesh& sub, F&& segment)
+		{
+			int n = mesh.vertexCount();
+			size_t step = sub.Topology == MeshTopology::LineStrip ? 1 : 2;
+			for (size_t i = 0; i + 1 < sub.Indices.size(); i += step)
+			{
+				int ia = sub.Indices[i], ib = sub.Indices[i + 1];
+				if (ia >= 0 && ib >= 0 && ia < n && ib < n) segment(ia, ib);
+			}
+		}
+
+		void AddSegment(Builder& b, const Mesh& mesh, int ia, int ib, int material)
+		{
+			Builder::V v[4];
+			SegmentVertices(mesh, ia, ib, v);
+			int a0 = b.Add(v[0]), a1 = b.Add(v[1]), b0 = b.Add(v[2]), b1 = b.Add(v[3]);
 			// The ribbon's two edges: a vertex at A sees B as its other end, and B sees A, so B's side is mirrored.
 			b.Tri(a0, b0, b1, material);
 			b.Tri(a0, b1, a1, material);
@@ -322,10 +343,7 @@ namespace SpaceGod::UnityCompat
 				{
 					case MeshLayout::Points: BuildPoints(b, mesh, sub, material); break;
 					case MeshLayout::Lines:
-						if (sub.Topology == MeshTopology::LineStrip)
-							for (size_t i = 0; i + 1 < sub.Indices.size(); i++) AddSegment(b, mesh, sub.Indices[i], sub.Indices[i + 1], material);
-						else
-							for (size_t i = 0; i + 1 < sub.Indices.size(); i += 2) AddSegment(b, mesh, sub.Indices[i], sub.Indices[i + 1], material);
+						ForEachSegment(mesh, sub, [&](int ia, int ib) { AddSegment(b, mesh, ia, ib, material); });
 						break;
 					default:
 					{
@@ -350,9 +368,15 @@ namespace SpaceGod::UnityCompat
 				out.Src.push_back(-2);
 			}
 			// US-T62: what this topology was built from, for the frames that only move its vertices.
-			out.Refillable = true;
+			// US-T898: all triangles, or all lines (four vertices a segment, in order).
+			bool triangles = true, lines = !mesh.SubMeshes.empty();
 			for (const auto& sub : mesh.SubMeshes)
-				if (ShaderBinding::LayoutFor(sub.Topology) != MeshLayout::Triangles) out.Refillable = false;
+			{
+				if (ShaderBinding::LayoutFor(sub.Topology) != MeshLayout::Triangles) triangles = false;
+				if (ShaderBinding::LayoutFor(sub.Topology) != MeshLayout::Lines) lines = false;
+			}
+			out.Refillable = triangles || lines;
+			out.Lines = lines;
 			out.SrcVertexCount = mesh.vertexCount();
 			out.SrcExplicitBounds = mesh.ExplicitBounds;
 			if (out.Refillable) out.SrcSubMeshes = mesh.SubMeshes;
@@ -391,7 +415,25 @@ namespace SpaceGod::UnityCompat
 			auto* colors = attributes->PrimaryColors();
 			bool hasUv1 = !mesh.Uv[1].empty();
 			Bounds bb = mesh.bounds();
-			for (int k = 0; k < static_cast<int>(h.Src.size()); k++)
+			auto write = [&](int k, const Builder::V& v, bool uvsToo, bool normalsToo)
+			{
+				m.SetVertex(k, v.P);
+				if (uvsToo)
+					for (int l = 0; l < 4; l++) uv[l]->SetElement(k, v.Uv[l]);
+				if (normalsToo) normals->SetElement(k, v.N);
+				colors->SetElement(k, v.C);
+			};
+			// A ribbon's normals and uvs carry its ends, so they move with the positions.
+			int first = 0;
+			if (h.Lines)
+				for (const auto& sub : mesh.SubMeshes)
+					ForEachSegment(mesh, sub, [&](int ia, int ib)
+					{
+						Builder::V v[4];
+						SegmentVertices(mesh, ia, ib, v);
+						for (const auto& corner : v) write(first++, corner, true, true);
+					});
+			for (int k = first; k < static_cast<int>(h.Src.size()); k++)
 			{
 				int s = h.Src[k];
 				if (s < 0)
@@ -399,12 +441,7 @@ namespace SpaceGod::UnityCompat
 					m.SetVertex(k, Local(s == -1 ? bb.min() : bb.max()));
 					continue;
 				}
-				Builder::V v = TriangleVertex(mesh, s, hasUv1);
-				m.SetVertex(k, v.P);
-				if (writeUvs)
-					for (int l = 0; l < 4; l++) uv[l]->SetElement(k, v.Uv[l]);
-				if (writeNormals) normals->SetElement(k, v.N);
-				colors->SetElement(k, v.C);
+				write(k, TriangleVertex(mesh, s, hasUv1), writeUvs, writeNormals);
 			}
 		}
 
@@ -431,8 +468,8 @@ namespace SpaceGod::UnityCompat
 				{
 					h->Current = false;
 					h->MaskFrom = mesh.EngineVersion;
-					h->NormalsSame = SameBits(mesh.Normals, h->SnapNormals);
-					h->UvsSame = mesh.RawUv0 == h->SnapRawUv0;
+					h->NormalsSame = !h->Lines && SameBits(mesh.Normals, h->SnapNormals);
+					h->UvsSame = !h->Lines && mesh.RawUv0 == h->SnapRawUv0;
 					for (int l = 0; l < 4 && h->UvsSame; l++) h->UvsSame = SameBits(mesh.Uv[l], h->SnapUv[l]);
 					if (!h->NormalsSame) h->SnapNormals = mesh.Normals;
 					if (!h->UvsSame)
