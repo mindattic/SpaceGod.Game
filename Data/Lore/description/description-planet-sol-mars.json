@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-mars",
+  "kind": "description",
+  "key": "planet-sol-mars",
+  "version": 1,
+  "hash": "sha256:69e7a17b7e0d20df7bcf6e155e95fc5669f9f32efa2629c9b45a79ced5d1c3c9",
+  "about": [
+    "planet-sol-mars"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Red, cold and half-claimed: the first world humanity settled, and the last it stopped arguing over.",
+    "long": "Mars keeps its old wonders in plain sight: Olympus Mons climbing out of the air, Valles Marineris splitting a quarter of the planet open. Under the Sol Federation's flag it is a world of domes, dust and long memories, where every family can point to the crater their grandparents were promised and the court case that followed."
+  }
+}

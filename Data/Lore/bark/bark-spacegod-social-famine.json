@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-famine",
+  "kind": "bark",
+  "key": "spacegod/social-famine",
+  "version": 2,
+  "hash": "sha256:9d880f877e7b5940cd24a7c0217877d1be566e13b130efb11ce9cc5b0dc8e6c5",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: famine",
+    "lines": [
+      "Famine on {world}.",
+      "{world} goes hungry.",
+      "The hydroponics of {world} have failed.",
+      "Empty shelves and long queues on {world}.",
+      "{world} rations its last algae.",
+      "Hunger on {world}.",
+      "{world} is starving and the freighters are late.",
+      "The children of {world} go to bed hungry."
+    ]
+  }
+}

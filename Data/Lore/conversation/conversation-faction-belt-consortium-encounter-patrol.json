@@ -1,0 +1,237 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-belt-consortium-encounter-patrol",
+  "kind": "conversation",
+  "key": "faction-belt-consortium/encounter-patrol",
+  "version": 1,
+  "hash": "sha256:7f2faa358ef026749bdebf338bbd6d9e589e07862bde2d2edb7310c5ed21e4da",
+  "about": [
+    "faction-belt-consortium"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Consortium patrol",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "{my-ship}, Belt Consortium patrol {ship}. You're in our lanes at {range}. Ore haulers have right of way out here.",
+        "choices": [
+          {
+            "text": "What's the word between the rocks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Where are the havens running today?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Belt-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Just crossing the Belt.",
+            "next": "passing",
+            "tags": []
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "passing",
+        "speaker": "$them",
+        "line": "Then cross it. Keep clear of the haulers and don't drift near Psyche.",
+        "choices": [
+          {
+            "text": "What's the word between the rocks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Where are the havens running today?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Belt-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That's the Belt for you. Anything else? We've a convoy to watch.",
+        "choices": [
+          {
+            "text": "What's the word between the rocks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Where are the havens running today?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Belt-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "Not for free, and not to you.",
+        "choices": [
+          {
+            "text": "What's the word between the rocks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Where are the havens running today?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Belt-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "Fine. We're breaking off. The Consortium keeps accounts, {my-ship}."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "Pulling back. Ganymede will hear about this."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "You picked the wrong rock to start this on."
+      }
+    ]
+  }
+}

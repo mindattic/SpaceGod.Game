@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-quarantine",
+  "kind": "bark",
+  "key": "spacegod/social-quarantine",
+  "version": 2,
+  "hash": "sha256:384f9e911c9014bc9a8f983a0a665a905e5ac380ba62b0e33d92fd805a375b55",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: quarantine",
+    "lines": [
+      "{world} is sealed under quarantine.",
+      "No ships may dock at {world}: quarantine.",
+      "{world}'s locks are closed. Nobody in, nobody out.",
+      "Yellow flag over {world}.",
+      "Quarantine on {world}; traffic turned away.",
+      "{world} is cut off until the fever passes.",
+      "Patrol cutters ring {world}: no landings.",
+      "{world} waits behind sealed hatches."
+    ]
+  }
+}

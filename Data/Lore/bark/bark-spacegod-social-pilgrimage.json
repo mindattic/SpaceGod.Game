@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-pilgrimage",
+  "kind": "bark",
+  "key": "spacegod/social-pilgrimage",
+  "version": 2,
+  "hash": "sha256:4d312f3f3e1485c6f2980b9036b200ca6c5c1025132ea04b763cf0717eac5800",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: pilgrimage",
+    "lines": [
+      "Pilgrims of {org} travel to {world}.",
+      "{who} sets out on pilgrimage to {world}.",
+      "The faithful of {org} crowd the shuttles to {world}.",
+      "{world} fills with pilgrims in plain robes.",
+      "{who} makes the long journey to {world} on foot and freighter.",
+      "{org}'s holy road leads to {world}.",
+      "Prayer in the docks of {world}: the pilgrims of {org} arrive.",
+      "{who} walks {world}'s holy ground at last."
+    ]
+  }
+}

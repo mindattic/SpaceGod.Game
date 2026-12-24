@@ -1,0 +1,321 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-black-banner-encounter-pirate",
+  "kind": "conversation",
+  "key": "faction-black-banner/encounter-pirate",
+  "version": 1,
+  "hash": "sha256:317996c82430f4f055ad6bf1f731a2317a4f3381e797f13d520f1756afb46211",
+  "about": [
+    "faction-black-banner"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Under the Black Banner",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "You're flying under the Black Banner's nose, {my-ship}. Close enough to Deimos to smell it. Brave, or lost?",
+        "choices": [
+          {
+            "text": "What's Blackwater whispering?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Why would I trust anything you say?",
+            "next": "trust",
+            "tags": []
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "trust",
+        "speaker": "$them",
+        "line": "The Banner keeps its word. It's just that the word is usually 'pay'.",
+        "choices": [
+          {
+            "text": "What's Blackwater whispering?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That one's on the Banner. The next costs.",
+        "choices": [
+          {
+            "text": "What's Blackwater whispering?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traded",
+        "speaker": "$them",
+        "line": "Good. The Banner pays and gets paid. Remember who sold you that.",
+        "choices": [
+          {
+            "text": "What's Blackwater whispering?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "No deal. Shame. I was starting to like you.",
+        "choices": [
+          {
+            "text": "What's Blackwater whispering?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "All right! It's yours. The Banner won't forget the {my-ship}."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "Not today. Blackwater's waiting for us."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "Black Banner! Take them!"
+      }
+    ]
+  }
+}

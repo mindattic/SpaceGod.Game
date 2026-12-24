@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ganymede-union",
+  "kind": "description",
+  "key": "settlement-sol-ganymede-union",
+  "version": 1,
+  "hash": "sha256:c1de8711ab045bad000fa0f115491dc5e1184632e677c5647cb21a2b3ca34880",
+  "about": [
+    "settlement-sol-ganymede-union"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The capital of the Belt Consortium: 800,000 people, a shipyard and an elevator rising.",
+    "long": "Ganymede Union is the Belt Consortium's seat of government, home to some 800,000 people, a shipyard and two defence platforms. It trades alloys, machinery and food, and the Consortium's Ganymede Elevator is climbing into the sky above it."
+  }
+}

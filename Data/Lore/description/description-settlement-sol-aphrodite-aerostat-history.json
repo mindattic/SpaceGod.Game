@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-aphrodite-aerostat-history",
+  "kind": "description",
+  "key": "settlement-sol-aphrodite-aerostat/history",
+  "version": 1,
+  "hash": "sha256:f942d7dcaee38974f5ce5f305383510c7cc03fa81b61125438fed9cff3a911a1",
+  "about": [
+    "settlement-sol-aphrodite-aerostat"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The aerostat was floated as an experiment and kept afloat because Venus's air paid for it. It has been enlarged one envelope at a time, and its oldest sections are still the most expensive places to live. No one has ever left it except by ship."
+  }
+}

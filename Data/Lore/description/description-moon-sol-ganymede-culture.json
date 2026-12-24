@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-ganymede-culture",
+  "kind": "description",
+  "key": "moon-sol-ganymede/culture",
+  "version": 1,
+  "hash": "sha256:3e442cac7909df44dd93bfc190fc8fa8f864605f99c54c75ec3a479e58a2a107",
+  "about": [
+    "moon-sol-ganymede"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ganymedeans think of themselves as the grown-ups of the Belt: organised, committee-minded and proud of their yards. Union halls are where everything is decided and nothing is decided quickly. A Belter from Ceres will call them bureaucrats; a Ganymedean will call that a compliment."
+  }
+}

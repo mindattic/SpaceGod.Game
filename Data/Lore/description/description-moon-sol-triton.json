@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-triton",
+  "kind": "description",
+  "key": "moon-sol-triton",
+  "version": 1,
+  "hash": "sha256:2aaeee7828413c3e979b5b443d63ad169b1da167f7a1e128d467a59286f867bb",
+  "about": [
+    "moon-sol-triton"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A frozen moon orbiting backwards: a captured wanderer from the Kuiper belt.",
+    "long": "Triton orbits Neptune backwards, the sign of a Kuiper belt object captured long ago. Its surface is nitrogen ice, its gravity under a tenth of a g and its air too thin to matter. The Outer Reach Compact's Triton Station harvests nitrogen and helium-3 here."
+  }
+}

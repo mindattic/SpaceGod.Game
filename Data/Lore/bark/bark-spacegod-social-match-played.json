@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-match-played",
+  "kind": "bark",
+  "key": "spacegod/social-match-played",
+  "version": 2,
+  "hash": "sha256:5e7119b14442723c900e47523415cf0030fa19ff49163373c3c019b742dc8843",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: match played",
+    "lines": [
+      "{org} beats {otherorg}.",
+      "Result: {org} over {otherorg}.",
+      "{org} take the points from {otherorg}.",
+      "{otherorg} beaten by {org} in front of a full house.",
+      "Late winner: {org} edge {otherorg}.",
+      "{org} too strong for {otherorg}.",
+      "{otherorg} go home with nothing: {org} win.",
+      "Final whistle: {org} victorious, {otherorg} sore."
+    ]
+  }
+}

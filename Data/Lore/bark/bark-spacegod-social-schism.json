@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-schism",
+  "kind": "bark",
+  "key": "spacegod/social-schism",
+  "version": 2,
+  "hash": "sha256:eb2b7cd9e62e623da8ddd664c478fbde453b5f6336a27b40449da791b77594c7",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: schism",
+    "lines": [
+      "Schism: {otherorg} breaks from {org}.",
+      "{org} splits; the dissenters found {otherorg}.",
+      "The faithful divide: {org} and {otherorg} curse each other.",
+      "{otherorg} walks out of {org} over a point of doctrine.",
+      "Heresy, says {org}. Truth, says {otherorg}.",
+      "{org} is broken; {otherorg} takes half its congregation.",
+      "Two churches where there was one: {org} and {otherorg}.",
+      "{otherorg} rises from {org}'s quarrel."
+    ]
+  }
+}

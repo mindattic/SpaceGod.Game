@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-affair",
+  "kind": "bark",
+  "key": "spacegod/social-affair",
+  "version": 2,
+  "hash": "sha256:f6ab5b8d5a2f7659e318e040ea73477dc0dbbded27a52aa8fe2907392a10d594",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: affair",
+    "lines": [
+      "Meet me at the usual place, {whom}. Nobody needs to know.",
+      "{whom} - I can't stop thinking about you.",
+      "Same hotel, same room, {whom}. Don't be late.",
+      "{whom}, burn this message after you read it.",
+      "I told them I was on shift, {whom}. Come over.",
+      "Wear the blue one, {whom}. You know the one.",
+      "This is a mistake, {whom}. Let's make it again tonight.",
+      "Delete this channel, {whom}. I mean it. See you at eight."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-tourist-boom",
+  "kind": "bark",
+  "key": "spacegod/social-tourist-boom",
+  "version": 2,
+  "hash": "sha256:5544dfddba2d0fced4c21947c0ca41603c9d5b6298067cc9a1d359bbbf9d81a4",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: tourist boom",
+    "lines": [
+      "Visit {world}: see the wonders for yourself.",
+      "{world} - the trip of a lifetime.",
+      "{world}. You've seen the pictures. Now see the real thing.",
+      "Book your berth to {world} today.",
+      "Come for the view. Stay for {world}.",
+      "{world}: where the galaxy goes on holiday.",
+      "Low fares to {world} this season.",
+      "Nowhere is like {world}. Come and see."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-slanted-story",
+  "kind": "bark",
+  "key": "spacegod/social-slanted-story",
+  "version": 2,
+  "hash": "sha256:51a6500051e63c69e4df8fbdad7b9463d7cd512f367bf4e32d3b6a0c32a9d785",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: slanted story",
+    "lines": [
+      "{org} reports on {world}.",
+      "{org}: the real story on {world}.",
+      "What is really happening on {world}.",
+      "Our correspondent on {world} reports.",
+      "{world}: the facts they do not want you to hear.",
+      "Inside {world}, the truth at last.",
+      "Breaking from {world}.",
+      "{org} investigates events on {world}."
+    ]
+  }
+}

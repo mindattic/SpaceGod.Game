@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-syndicate-rises",
+  "kind": "bark",
+  "key": "spacegod/social-syndicate-rises",
+  "version": 2,
+  "hash": "sha256:12b90292d6905fb5a428355ea309117a0b08f86314816c33f22d76cd78a0c410",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: syndicate rises",
+    "lines": [
+      "{org} takes over the underworld of {world}.",
+      "A new syndicate, {org}, rules the back streets of {world}.",
+      "{org} owns {world}'s night now.",
+      "The old bosses of {world} are gone. {org} is the boss.",
+      "Pay {org}, or don't dock at {world}.",
+      "{org} carves up {world}'s rackets.",
+      "Every bar on {world} pays {org} now.",
+      "{org} rises on {world}, and the bodies in the reclaimers prove it."
+    ]
+  }
+}

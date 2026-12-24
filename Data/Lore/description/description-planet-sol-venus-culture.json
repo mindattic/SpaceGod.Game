@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-venus-culture",
+  "kind": "description",
+  "key": "planet-sol-venus/culture",
+  "version": 1,
+  "hash": "sha256:977d3dc9178681d4e55de3acb5cc1ff4ee97061431a43597c5c28a66e6910871",
+  "about": [
+    "planet-sol-venus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Venusians are cloud people: they speak of up and down as safe and fatal, they never drop anything, and a hull breach is a story told in whispers. The aerostat's crews are proud, a little superstitious about the wind, and quick to remind visitors that Venus is the only world where you can walk outside in shirtsleeves, if you can hold your breath."
+  }
+}

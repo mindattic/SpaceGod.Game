@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-earth",
+  "kind": "description",
+  "key": "planet-sol-earth",
+  "version": 1,
+  "hash": "sha256:3dd84d77b253fc571b69b3ff263694eca24c3e20487a6a1ec2cb1ecab367985f",
+  "about": [
+    "planet-sol-earth"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Home. Blue, crowded, and still the heart of everything in Sol.",
+    "long": "Earth is the yardstick every other world is measured against: one g, a thick blue sky, a day of 24 hours. The Sol Federation governs from Earth Orbital, the twelve-million-strong ring city above it, where the system's biggest shipyard turns out hulls and the defence platforms never sleep."
+  }
+}

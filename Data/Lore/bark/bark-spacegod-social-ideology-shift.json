@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-ideology-shift",
+  "kind": "bark",
+  "key": "spacegod/social-ideology-shift",
+  "version": 2,
+  "hash": "sha256:37ae498f7c6b40916df4173c1b6b485f91448ae288700b15f28f5d1ca187d4cf",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: ideology shift",
+    "lines": [
+      "{faction} turns hawkish: the war party has the upper hand.",
+      "The mood in {faction} shifts; its rulers change course.",
+      "{faction}'s council changes its tune.",
+      "New faces, new doctrine: {faction} changes course.",
+      "{faction} drifts, and its neighbours watch the drift.",
+      "The old line in {faction} is broken. A new one is drawn.",
+      "{faction} remakes its creed; the old guard is shown the door.",
+      "Policy reversed in {faction}: yesterday's heresy is today's law."
+    ]
+  }
+}

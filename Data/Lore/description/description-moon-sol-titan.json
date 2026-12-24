@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-titan",
+  "kind": "description",
+  "key": "moon-sol-titan",
+  "version": 1,
+  "hash": "sha256:628d9184b61c56922528c33636a7d10b96014fe5a6e0c48029796e1d7cef2040",
+  "about": [
+    "moon-sol-titan"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A moon with a sky: orange haze, methane lakes and the capital of the Outer Reach.",
+    "long": "Titan is the only moon with a thick atmosphere, an orange haze over methane lakes at its poles. Its gravity is about a seventh of a g. Kraken Port, half a million strong, is the Outer Reach Compact's capital and shipyard, and it is rich in hydrocarbons and nitrogen pulled from Titan's sky and seas."
+  }
+}

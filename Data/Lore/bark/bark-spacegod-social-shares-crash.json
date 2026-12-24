@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-shares-crash",
+  "kind": "bark",
+  "key": "spacegod/social-shares-crash",
+  "version": 2,
+  "hash": "sha256:bbcc4a9c62181fb263c16dc2d6d296043cfe67709e67e34ab8b14177af81d161",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: shares crash",
+    "lines": [
+      "Shares in {business} crash.",
+      "Panic selling: {business} loses half its value.",
+      "{business} on the floor: the market wants out.",
+      "Black day for {business}.",
+      "{business}'s stock goes into free fall.",
+      "Margin calls everywhere: {business} collapses on the exchange.",
+      "Sell! {business} is sinking.",
+      "{business} sheds its value by the hour."
+    ]
+  }
+}

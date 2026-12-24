@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-io",
+  "kind": "description",
+  "key": "moon-sol-io",
+  "version": 1,
+  "hash": "sha256:165f54a4290262322d71427d78e98cf294b2eefe32a7cf2e41166059c2c6b451",
+  "about": [
+    "moon-sol-io"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A yellow, volcanic hell where sulphur rains and copper pays.",
+    "long": "Io is the most volcanic body in the system, a sulphur-stained moon squeezed by Jupiter's tides until it bleeds lava. Its gravity is under a fifth of a g and its air is next to nothing. The Belt Consortium mines copper and zinc there from Loki Sulphide Works."
+  }
+}

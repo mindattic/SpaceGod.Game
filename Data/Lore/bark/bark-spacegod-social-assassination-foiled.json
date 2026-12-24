@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-assassination-foiled",
+  "kind": "bark",
+  "key": "spacegod/social-assassination-foiled",
+  "version": 2,
+  "hash": "sha256:750c0cb60af1d797698d30dc4a489e795e948501a060f8614fc8e33c80af40d3",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: assassination foiled",
+    "lines": [
+      "A plot against {who} is foiled on {world}.",
+      "{who} survives an attempt on their life.",
+      "Bodyguards save {who} on {world}; the killer is taken.",
+      "{who} lives. Someone on {world} wanted otherwise.",
+      "A bomb under {who}'s car on {world}, found in time.",
+      "{who} changed shuttles at the last minute. The first one blew.",
+      "Would-be assassin seized on {world}; {who} is unhurt.",
+      "{who} walks away from a killer's ambush on {world}."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-medicine-shortage",
+  "kind": "bark",
+  "key": "spacegod/social-medicine-shortage",
+  "version": 2,
+  "hash": "sha256:e6bd5cc2fdf74badc3031bb06f9ed6413f14e0997298129de5bc59bac63e2e04",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: medicine shortage",
+    "lines": [
+      "Medicine runs short on {world}.",
+      "Pharmacies empty on {world}.",
+      "{world}'s doctors ration the last of the drugs.",
+      "No antivirals left on {world}.",
+      "Black market pills on {world}, at ten times the price.",
+      "{world} waits for a medical freighter that does not come.",
+      "Shortages on {world}: bring your own bandages.",
+      "{world}'s hospitals turn people away."
+    ]
+  }
+}

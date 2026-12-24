@@ -1,0 +1,286 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-spacegod-encounter-trader",
+  "kind": "conversation",
+  "key": "spacegod/encounter-trader",
+  "version": 1,
+  "hash": "sha256:92d8237d9d4688b2368b1273c597894308d6a5c283ec5e19e85c7c8c0ba0a130",
+  "about": [],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "A working hull",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "This is the {ship}. We're a working hull on a working schedule, {my-ship}. What do you need?",
+        "choices": [
+          {
+            "text": "Heard anything worth hearing out here?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the lane like ahead of me?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the word in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "What are you selling, and what's it cost?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "I'll take a crate of that.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "How long have you been hauling, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Your cargo. All of it. Now.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Fly safe, {ship}.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That's what I've got. Anything else? The clock's running on this burn.",
+        "choices": [
+          {
+            "text": "Heard anything worth hearing out here?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the lane like ahead of me?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the word in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "What are you selling, and what's it cost?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "I'll take a crate of that.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "How long have you been hauling, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Your cargo. All of it. Now.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Fly safe, {ship}.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traded",
+        "speaker": "$them",
+        "line": "Credits cleared. Pleasure doing business, {my-ship}.",
+        "choices": [
+          {
+            "text": "Heard anything worth hearing out here?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the lane like ahead of me?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the word in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "What are you selling, and what's it cost?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "I'll take a crate of that.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "How long have you been hauling, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Your cargo. All of it. Now.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Fly safe, {ship}.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "Then there's nothing to settle. Anything else?",
+        "choices": [
+          {
+            "text": "Heard anything worth hearing out here?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the lane like ahead of me?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the word in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "What are you selling, and what's it cost?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "I'll take a crate of that.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "How long have you been hauling, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Your cargo. All of it. Now.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Fly safe, {ship}.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "All right! All right. It's yours. Just let us keep the air."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "Not today. Burning hard, {my-ship}. Don't follow."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "You want it, come and take it."
+      }
+    ]
+  }
+}

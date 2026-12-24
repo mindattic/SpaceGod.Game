@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-buyout",
+  "kind": "bark",
+  "key": "spacegod/social-buyout",
+  "version": 2,
+  "hash": "sha256:c7d6c6141633c3cf23c2cfe2d27a262eb50b27e67878feeedb7bdd392ad3b1e0",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: buyout",
+    "lines": [
+      "{business} is bought out by a rival on {world}.",
+      "{otherhouse} swallows {business}.",
+      "{business} changes hands: {otherhouse} has bought it whole.",
+      "Sold to {otherhouse}: {business} of {world}.",
+      "{otherhouse} adds {business} to its holdings on {world}.",
+      "New owners at {business}: the sign stays, {otherhouse} takes the till.",
+      "{business} is gone to {otherhouse} for a price nobody will name.",
+      "{world}'s market narrows by one: {otherhouse} buys {business}."
+    ]
+  }
+}

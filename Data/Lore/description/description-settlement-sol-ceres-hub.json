@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ceres-hub",
+  "kind": "description",
+  "key": "settlement-sol-ceres-hub",
+  "version": 1,
+  "hash": "sha256:1fc60f9f109025344762a8e2675b12616d72c78d784674ada22770ecd6cc14f2",
+  "about": [
+    "settlement-sol-ceres-hub"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Belt's crossroads: a shipyard town dug into Ceres, loud with haulers and louder with deals.",
+    "long": "Ceres Hub was a fuel stop once. Now the Belt Consortium runs it as the asteroid belt's front door: ore in, ships out, and everyone in between taking a cut. Its tunnels smell of hot metal and ice melt, and a pilot can buy a refit, a cargo or a rumour there before the next shift bell."
+  }
+}

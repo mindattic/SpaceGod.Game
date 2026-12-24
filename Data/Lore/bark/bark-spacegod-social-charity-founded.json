@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-charity-founded",
+  "kind": "bark",
+  "key": "spacegod/social-charity-founded",
+  "version": 2,
+  "hash": "sha256:04f217f88e74ef249b533a1a9f79c9f03ed2c0c3aaebebfb9183101d2fe041a1",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: charity founded",
+    "lines": [
+      "{house} founds {org} on {world}.",
+      "{org}, a new charity, opens on {world}.",
+      "{house} gives back: {org} is founded.",
+      "{org} opens a soup kitchen on {world}.",
+      "{world}'s poor have a friend: {org}.",
+      "Founded by {house}: {org}, for {world}.",
+      "{org} hands out its first relief packs on {world}.",
+      "{house} puts its name on {org}, and its money too."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-caloris-works-history",
+  "kind": "description",
+  "key": "settlement-sol-caloris-works/history",
+  "version": 1,
+  "hash": "sha256:9babf4d301c56bcc7239a378f0907e7f013742ba47de1b27723784fff16b4d2f",
+  "about": [
+    "settlement-sol-caloris-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Works began as a solar furnace and became the inner system's foundry. Its alloys built much of Earth Orbital and most of the Federation fleet. The crews like to say that every Federation warship has a little Mercury in it."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-bank",
+  "kind": "bark",
+  "key": "spacegod/names-bank",
+  "version": 2,
+  "hash": "sha256:1dfef866edd483d9a921c27641e090253ec8527a3f6e2d35b478dd341461f3da",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a bank organisation",
+    "lines": [
+      "Bank of {world}",
+      "{house} Savings & Loan",
+      "First Bank of {world}",
+      "{house} Trust",
+      "{house} & Sons",
+      "The {world} Mutual",
+      "{world} Credit Union",
+      "{house} Credit",
+      "The Orbital Exchange Bank of {world}",
+      "{house} Brothers",
+      "The Commercial Bank of {world}",
+      "Settlers' Bank of {world}",
+      "{house} Capital",
+      "The {world} Reserve"
+    ]
+  }
+}

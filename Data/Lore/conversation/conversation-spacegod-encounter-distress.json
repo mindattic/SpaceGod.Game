@@ -1,0 +1,319 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-spacegod-encounter-distress",
+  "kind": "conversation",
+  "key": "spacegod/encounter-distress",
+  "version": 1,
+  "hash": "sha256:db373c7034f525813d2bde3bba4cfa2a18475b0d8fc11b46e465a9848dde47a6",
+  "about": [],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Adrift",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "{my-ship}, thank God. This is the {ship}. We're in trouble and you're the first to answer.",
+        "choices": [
+          {
+            "text": "What happened to you?",
+            "next": "what",
+            "tags": []
+          },
+          {
+            "text": "What did you see out there?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "Have you heard anything? Anything at all?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Who's aboard with you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "I'll buy a crate. You'll need the credits.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "You're in no state to argue. Hand over the cargo.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "I can't help you. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "what",
+        "speaker": "$them",
+        "line": "Short version: we're drifting and we can't fix it from in here. Long version takes air we don't have.",
+        "choices": [
+          {
+            "text": "What did you see out there?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "Have you heard anything? Anything at all?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Who's aboard with you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "I'll buy a crate. You'll need the credits.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "You're in no state to argue. Hand over the cargo.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "I can't help you. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "Thank you. You've no idea how quiet it gets out here.",
+        "choices": [
+          {
+            "text": "What did you see out there?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "Have you heard anything? Anything at all?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Who's aboard with you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "I'll buy a crate. You'll need the credits.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "You're in no state to argue. Hand over the cargo.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "I can't help you. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traded",
+        "speaker": "$them",
+        "line": "Credits. Good. That might buy us a tow.",
+        "choices": [
+          {
+            "text": "What did you see out there?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "Have you heard anything? Anything at all?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Who's aboard with you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "I'll buy a crate. You'll need the credits.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "You're in no state to argue. Hand over the cargo.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "I can't help you. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "We can't. Not that. Please.",
+        "choices": [
+          {
+            "text": "What did you see out there?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "Have you heard anything? Anything at all?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Who's aboard with you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "I'll buy a crate. You'll need the credits.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "You're in no state to argue. Hand over the cargo.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "I can't help you. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "Take it. Take all of it. Just leave us the air."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "We'll burn the last of it before we let you near us."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "Then we go down swinging."
+      }
+    ]
+  }
+}

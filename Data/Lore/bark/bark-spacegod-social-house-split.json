@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-house-split",
+  "kind": "bark",
+  "key": "spacegod/social-house-split",
+  "version": 2,
+  "hash": "sha256:90a015b0d189cbdf54e0a9d326a9fa5f571fa10b70c911f948afc318e7925931",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: house split",
+    "lines": [
+      "{house} splits in two: {who} takes a share of {money} and founds {otherhouse}.",
+      "The {house} fortune is divided; {otherhouse} rises from the quarrel.",
+      "{who} walks out of {house} with {money} and a new name: {otherhouse}.",
+      "One family, two houses: {otherhouse} breaks from {house}.",
+      "{house} loses {money} and a branch: {otherhouse} is founded.",
+      "{who} will not bow to {house} any longer. Meet {otherhouse}.",
+      "A cadet line goes its own way: {otherhouse}, out of {house}.",
+      "{house} is halved. {who} takes the money and the grudge."
+    ]
+  }
+}

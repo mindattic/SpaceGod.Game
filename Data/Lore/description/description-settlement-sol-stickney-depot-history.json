@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-stickney-depot-history",
+  "kind": "description",
+  "key": "settlement-sol-stickney-depot/history",
+  "version": 1,
+  "hash": "sha256:e00fc8606e320f851d91ecdcfec73437e507683b94100c94dff443bac359e48a",
+  "about": [
+    "settlement-sol-stickney-depot"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Stickney was built as a fuel depot for Mars traffic and became a watchpost when the Black Banner took Deimos. Its crews have watched the haven grow next door for years, and they have opinions about why nobody has done anything about it."
+  }
+}

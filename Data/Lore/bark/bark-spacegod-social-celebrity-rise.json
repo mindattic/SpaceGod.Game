@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-celebrity-rise",
+  "kind": "bark",
+  "key": "spacegod/social-celebrity-rise",
+  "version": 2,
+  "hash": "sha256:196381c316ee07e4693fd6f6dfc0e8ffeed27c50e06ab724fc4cd142ae690674",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: celebrity rise",
+    "lines": [
+      "{who} is the name on every lip on {world}.",
+      "Everyone is talking about {who}.",
+      "{who}'s face is on every screen on {world}.",
+      "From nobody to everybody: {who} takes {world} by storm.",
+      "{world} can't get enough of {who}.",
+      "{who} signs autographs on the {world} concourse.",
+      "The galaxy's newest star: {who} of {world}.",
+      "Crowds follow {who} through {world}'s docks."
+    ]
+  }
+}

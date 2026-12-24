@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-wage-deal",
+  "kind": "bark",
+  "key": "spacegod/social-wage-deal",
+  "version": 2,
+  "hash": "sha256:4c8bba3553b9556e339d67b122175f6e75a323604c3cd982ffdf6eca5e01b9e7",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: wage deal",
+    "lines": [
+      "{org} wins a pay rise on {world}.",
+      "Wage deal on {world}.",
+      "{org} and {world}'s bosses shake on a new rate.",
+      "More pay, safer suits: {org} delivers on {world}.",
+      "{world}'s workers take home more, thanks to {org}.",
+      "Agreement on {world}: {org} accepts the offer.",
+      "{org} settles; {world} goes back to work.",
+      "A raise for {world}: {org}'s deal is signed."
+    ]
+  }
+}

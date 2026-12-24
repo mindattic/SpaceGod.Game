@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-jupiter",
+  "kind": "description",
+  "key": "planet-sol-jupiter",
+  "version": 1,
+  "hash": "sha256:a1d1b3f9f821c816b65fdcb679ae8965f1f731304064028029811e4d49af7eb0",
+  "about": [
+    "planet-sol-jupiter"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The king of the planets: banded, stormy and ringed by the Belt Consortium's moons.",
+    "long": "Jupiter outweighs every other planet put together and has no surface at all, only a gas giant's envelope pulling at more than two and a half g at the cloud tops. Its moons hold the Belt Consortium's heartland, and the Jupiter Gas Works skims its upper air with six platforms and a fleet of tankers."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-mercury-culture",
+  "kind": "description",
+  "key": "planet-sol-mercury/culture",
+  "version": 1,
+  "hash": "sha256:22857bf6795a9dc0ad89d3181b4a22172267c0dd9cc2ed3bbf7eec87951f3446",
+  "about": [
+    "planet-sol-mercury"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Mercury people live by the terminator: work in the shadow, sleep in the shadow, and never trust the dawn. They count shifts, not days, and they have a word for every kind of heat. Inner-system pilots say you can always tell a Caloris hand by the way they flinch at a bright window."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-centauri-accord",
+  "kind": "description",
+  "key": "faction-centauri-accord",
+  "version": 1,
+  "hash": "sha256:8f2f3a6d28b9f10e422987df08ab1af643d0b90213062b8dc53fae1f5459f629",
+  "about": [
+    "faction-centauri-accord"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Alpha Centauri, flying the prefix CAS.",
+    "long": "The Centauri Accord holds Alpha Centauri from New Kentaurus on Proxima b, and with it the four gates that meet there, to Sol, Barnard's Star, Luhman 16 and beyond. It is the nearest foreign power to Sol, and it contends with the Long Dark pirates in its own system."
+  }
+}

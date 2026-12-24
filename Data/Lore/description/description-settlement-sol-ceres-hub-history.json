@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ceres-hub-history",
+  "kind": "description",
+  "key": "settlement-sol-ceres-hub/history",
+  "version": 1,
+  "hash": "sha256:bfcae91089f748e993639fa21fa1dd4c9c924d3edd52809f835cc52b09050030",
+  "about": [
+    "settlement-sol-ceres-hub"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ceres Hub began as an ice depot where every hauler in the Belt stopped to refuel. The families who sold the ice organised, then incorporated, then became the Belt Consortium. The Hub built the Belt's first shipyard and is still its busiest port."
+  }
+}

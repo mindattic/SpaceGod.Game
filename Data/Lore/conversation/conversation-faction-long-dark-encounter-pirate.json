@@ -1,0 +1,321 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-long-dark-encounter-pirate",
+  "kind": "conversation",
+  "key": "faction-long-dark/encounter-pirate",
+  "version": 1,
+  "hash": "sha256:6790c1c689e56a0899e9ec2d0e189f6aae5715ff7b3402070b12c8351dabb4e6",
+  "about": [
+    "faction-long-dark"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Out of the Long Dark",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "Quiet out here, isn't it, {my-ship}? That's the Long Dark. We like it quiet.",
+        "choices": [
+          {
+            "text": "What does the Long Dark hear?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Why would I trust anything you say?",
+            "next": "trust",
+            "tags": []
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "trust",
+        "speaker": "$them",
+        "line": "You don't. Nobody trusts the dark. They just learn where it is.",
+        "choices": [
+          {
+            "text": "What does the Long Dark hear?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "Now you know something. Knowing things is dangerous out here.",
+        "choices": [
+          {
+            "text": "What does the Long Dark hear?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traded",
+        "speaker": "$them",
+        "line": "Pleasure. Don't tell the patrols where you got it.",
+        "choices": [
+          {
+            "text": "What does the Long Dark hear?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "No deal. Shame. I was starting to like you.",
+        "choices": [
+          {
+            "text": "What does the Long Dark hear?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "Fine. Keep your lights off on the way home."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "We'll find you again. The dark always does."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "Lights out."
+      }
+    ]
+  }
+}

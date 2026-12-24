@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-conamara-station-history",
+  "kind": "description",
+  "key": "settlement-sol-conamara-station/history",
+  "version": 1,
+  "hash": "sha256:3f338f75632da6d5e7a739a902dbad2639a4094a4d134dbc86291c675fc1b0a6",
+  "about": [
+    "settlement-sol-conamara-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Conamara was set down on the old chaos terrain where the ice was thinnest and the water closest. It has been the Consortium's reservoir ever since, and the drills have gone deeper every year. What they have found down there, the station does not discuss."
+  }
+}

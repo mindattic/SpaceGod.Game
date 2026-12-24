@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-slant-for",
+  "kind": "bark",
+  "key": "spacegod/social-slant-for",
+  "version": 2,
+  "hash": "sha256:6240e91ab808bc6ba811ba47c9f7e4b88cff06a47f428ae951f38f20248bc59c",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "an outlet's slant tail, appended to a story",
+    "lines": [
+      " A triumph for {faction}.",
+      " {faction} stands vindicated.",
+      " Good news for {faction}.",
+      " Once again, {faction} was right.",
+      " {faction}'s critics are silent tonight.",
+      " Proof, if any were needed, of {faction}'s strength.",
+      " {faction} delivers.",
+      " Another win for {faction}."
+    ]
+  }
+}

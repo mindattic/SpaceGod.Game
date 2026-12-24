@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-cured",
+  "kind": "bark",
+  "key": "spacegod/social-cured",
+  "version": 2,
+  "hash": "sha256:b94fa67be08133f13962680ab0f32d89d0653ae66a2ab4ec49fa63069f6b9f67",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: cured",
+    "lines": [
+      "{world} is free of the fever.",
+      "The quarantine on {world} lifts.",
+      "{world} reopens its docks: the fever is beaten.",
+      "No new cases on {world}.",
+      "{world}'s doctors declare the outbreak over.",
+      "The yellow flag comes down on {world}.",
+      "{world} counts its dead and opens its locks.",
+      "Healthy again: {world}."
+    ]
+  }
+}

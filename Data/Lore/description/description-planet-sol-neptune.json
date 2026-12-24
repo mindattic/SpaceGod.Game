@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-neptune",
+  "kind": "description",
+  "key": "planet-sol-neptune",
+  "version": 1,
+  "hash": "sha256:f73574511c12504d3fb60a93ed9b09ca3810177fad82af2b540cde9520c31977",
+  "about": [
+    "planet-sol-neptune"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The deep blue edge of the planets, with the fastest winds in the system.",
+    "long": "Neptune is the outermost planet, a deep blue giant whose winds pass 2,000 km/h. Its cloud tops pull at a little over one g. The Outer Reach Compact runs the Neptune Gas Works in its upper air and holds its great moon Triton."
+  }
+}

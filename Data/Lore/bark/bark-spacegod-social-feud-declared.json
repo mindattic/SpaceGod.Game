@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-feud-declared",
+  "kind": "bark",
+  "key": "spacegod/social-feud-declared",
+  "version": 2,
+  "hash": "sha256:1198c37ecf7b3f7e6ce4a854004712e13daaea08db9363821c60274a5d17d749",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: feud declared",
+    "lines": [
+      "{house} swears a feud against {otherhouse} on {world}.",
+      "Blood feud: {house} and {otherhouse} of {world} are at daggers drawn.",
+      "{house} has had enough of {otherhouse}. On {world}, the feud begins.",
+      "No more dinners: {house} and {otherhouse} are enemies now.",
+      "An old insult answered: {house} declares feud on {otherhouse}.",
+      "{world} picks sides as {house} and {otherhouse} go to war in the corridors.",
+      "{house} names {otherhouse} its enemy before all {world}.",
+      "The truce is dead: {house} and {otherhouse} of {world} are feuding."
+    ]
+  }
+}

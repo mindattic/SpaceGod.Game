@@ -1,0 +1,149 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-spacegod-encounter-surrender",
+  "kind": "conversation",
+  "key": "spacegod/encounter-surrender",
+  "version": 1,
+  "hash": "sha256:2197e920f3fbf176e26af6b63ff7e59203fb915b4465e4a8416e9da0d74090fb",
+  "about": [],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Colours struck",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "We've struck. You've won, {my-ship}. I'm asking for my crew's lives. Nothing else.",
+        "choices": [
+          {
+            "text": "Why should I spare you?",
+            "next": "plead",
+            "tags": []
+          },
+          {
+            "text": "We accept. Send over what you offered.",
+            "next": "$outcome",
+            "tags": [
+              "accept-surrender"
+            ]
+          },
+          {
+            "text": "We're coming aboard. Everything of value leaves with us.",
+            "next": "$outcome",
+            "tags": [
+              "plunder"
+            ]
+          },
+          {
+            "text": "Go. Get your people home.",
+            "next": "$outcome",
+            "tags": [
+              "let-go"
+            ]
+          },
+          {
+            "text": "No quarter.",
+            "next": "$outcome",
+            "tags": [
+              "refuse-surrender"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plead",
+        "speaker": "$them",
+        "line": "Because we stopped shooting. And because one day someone will ask what you did with us.",
+        "choices": [
+          {
+            "text": "We accept. Send over what you offered.",
+            "next": "$outcome",
+            "tags": [
+              "accept-surrender"
+            ]
+          },
+          {
+            "text": "We're coming aboard. Everything of value leaves with us.",
+            "next": "$outcome",
+            "tags": [
+              "plunder"
+            ]
+          },
+          {
+            "text": "Go. Get your people home.",
+            "next": "$outcome",
+            "tags": [
+              "let-go"
+            ]
+          },
+          {
+            "text": "No quarter.",
+            "next": "$outcome",
+            "tags": [
+              "refuse-surrender"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "We can't give you that. Not like this. Ask something we can give.",
+        "choices": [
+          {
+            "text": "We accept. Send over what you offered.",
+            "next": "$outcome",
+            "tags": [
+              "accept-surrender"
+            ]
+          },
+          {
+            "text": "We're coming aboard. Everything of value leaves with us.",
+            "next": "$outcome",
+            "tags": [
+              "plunder"
+            ]
+          },
+          {
+            "text": "Go. Get your people home.",
+            "next": "$outcome",
+            "tags": [
+              "let-go"
+            ]
+          },
+          {
+            "text": "No quarter.",
+            "next": "$outcome",
+            "tags": [
+              "refuse-surrender"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "surrender-taken",
+        "speaker": "$them",
+        "line": "It's yours. Thank you. We won't forget it."
+      },
+      {
+        "id": "plundered",
+        "speaker": "$them",
+        "line": "Take it, then. Leave us the lifeboats."
+      },
+      {
+        "id": "let-go",
+        "speaker": "$them",
+        "line": "The {ship} owes you. Remember that, if you're ever the one asking."
+      },
+      {
+        "id": "no-quarter",
+        "speaker": "$them",
+        "line": "Then we make it cost you."
+      }
+    ]
+  }
+}

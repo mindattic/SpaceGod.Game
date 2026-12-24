@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-earth-history",
+  "kind": "description",
+  "key": "planet-sol-earth/history",
+  "version": 1,
+  "hash": "sha256:90952c9a47985561875f0c2e940d734384a62bd14b023c92b9e99e5ff47b60fb",
+  "about": [
+    "planet-sol-earth"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Every history in Sol starts here, and most of them end with someone leaving. Earth sent out the crews who settled the Moon, Mars and the far moons, then governed them for as long as they let it. The Federation's claim to speak for all of humanity rests on Earth, and the Belt and the Outer Reach dispute that claim at every turn."
+  }
+}

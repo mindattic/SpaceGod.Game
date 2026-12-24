@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-aphrodite-aerostat",
+  "kind": "description",
+  "key": "settlement-sol-aphrodite-aerostat",
+  "version": 1,
+  "hash": "sha256:233088031734fce6de5c44f63cff78c952fa7760c6c4588d306c2b6e66be41a4",
+  "about": [
+    "settlement-sol-aphrodite-aerostat"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A floating city of 150,000 in the cloud deck of Venus.",
+    "long": "Aphrodite Aerostat is a Sol Federation station of about 150,000 people floating in the clouds of Venus, where the pressure and temperature are almost Earthlike. It harvests nitrogen and hydrocarbons from the air and ships them to the farms and refineries of the inner system."
+  }
+}

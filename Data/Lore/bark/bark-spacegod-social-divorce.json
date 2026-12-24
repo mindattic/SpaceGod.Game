@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-divorce",
+  "kind": "bark",
+  "key": "spacegod/social-divorce",
+  "version": 2,
+  "hash": "sha256:ab24dde8cb4e26bb4cca3b23695b7d86ef87f583bf94c40a61d26ae747451f8c",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: divorce",
+    "lines": [
+      "{who} and {whom} divorce, and {house} and {otherhouse} part on cold terms.",
+      "The marriage of {who} and {whom} is over.",
+      "{who} leaves {whom}; the lawyers of {house} and {otherhouse} sharpen their pens.",
+      "Split: {who} and {whom} call it quits.",
+      "{house} and {otherhouse} divide the furniture, the friends and the grudges.",
+      "{whom} moves out. {who} changes the locks.",
+      "It is over between {who} and {whom}, and both families are relieved.",
+      "Divorce papers filed: {who} versus {whom}."
+    ]
+  }
+}

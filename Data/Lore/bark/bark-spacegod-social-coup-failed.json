@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-coup-failed",
+  "kind": "bark",
+  "key": "spacegod/social-coup-failed",
+  "version": 2,
+  "hash": "sha256:c46f90a8bb56d60f75eb4ee0e4c2e109ec4fa6263fe179e1551eac987f4a926e",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: coup failed",
+    "lines": [
+      "A coup in {faction} is put down; {who} is arrested.",
+      "Plotters fail on {world}: {who}'s coup collapses.",
+      "{who} reached for {faction}'s throne and missed.",
+      "The guard stays loyal. {who} is in chains on {world}.",
+      "{faction} survives a night of guns on {world}.",
+      "{who}'s coup ends in a cell on {world}.",
+      "Failed putsch in {faction}: the ringleader {who} is taken.",
+      "{faction} hunts the last of {who}'s plotters on {world}."
+    ]
+  }
+}

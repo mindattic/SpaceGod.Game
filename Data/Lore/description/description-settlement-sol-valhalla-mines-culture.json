@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-valhalla-mines-culture",
+  "kind": "description",
+  "key": "settlement-sol-valhalla-mines/culture",
+  "version": 1,
+  "hash": "sha256:4444c13a2f51f328ff7eeb17b6be4520288f799149eab779af1e945d71c2b683",
+  "about": [
+    "settlement-sol-valhalla-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Valhalla miners are clannish and slow-spoken. Crews stay together for life, shafts are named after the dead and nobody whistles underground. They think Ceres Belters talk too much and Ganymedeans meet too much."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-io-culture",
+  "kind": "description",
+  "key": "moon-sol-io/culture",
+  "version": 1,
+  "hash": "sha256:cbdb466e14038ff6dc1694b162b8717593ef25b960cc6fc235515451a56b37d6",
+  "about": [
+    "moon-sol-io"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Io crews are hard, fatalistic and paid well enough to stay that way. They wear sulphur yellow as a badge, trust no surface for longer than a shift and drink to every quake that misses them. The rest of Jupiter's moons think they are mad, and they agree."
+  }
+}

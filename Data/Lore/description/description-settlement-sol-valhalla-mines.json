@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-valhalla-mines",
+  "kind": "description",
+  "key": "settlement-sol-valhalla-mines",
+  "version": 1,
+  "hash": "sha256:167faaf92c470ac824b972bf1b5df96bf32fa1a36b8162c5f2acc98c836384f0",
+  "about": [
+    "settlement-sol-valhalla-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Belt Consortium's great mine in Callisto's Valhalla basin.",
+    "long": "Valhalla Mines dig nickel-iron and titanium out of Callisto's largest impact basin. About 157,000 people work there for the Belt Consortium, behind one defence platform, far enough from Jupiter to be safe from its radiation."
+  }
+}

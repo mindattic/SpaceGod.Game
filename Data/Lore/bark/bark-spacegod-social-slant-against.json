@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-slant-against",
+  "kind": "bark",
+  "key": "spacegod/social-slant-against",
+  "version": 2,
+  "hash": "sha256:4341a9375f25e9e310de1d5688ab8d5bdef0084eb5970443d23ed5cba581b3e5",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "an outlet's slant tail, appended to a story",
+    "lines": [
+      " Another blow to {faction}.",
+      " Questions mount for {faction}.",
+      " {faction} has much to answer for.",
+      " Where was {faction}?",
+      " {faction}'s silence says everything.",
+      " Yet more failure from {faction}.",
+      " {faction} cannot hide from this one.",
+      " How much longer will {faction} get away with it?"
+    ]
+  }
+}

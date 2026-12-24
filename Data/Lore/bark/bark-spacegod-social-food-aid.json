@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-food-aid",
+  "kind": "bark",
+  "key": "spacegod/social-food-aid",
+  "version": 2,
+  "hash": "sha256:60c4eabc94c354c0177a1265f2979d33277414755b6317ce3c14dfc835875370",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: food aid",
+    "lines": [
+      "{faction} ships food to starving {world}.",
+      "Grain convoys reach {world}.",
+      "{faction}'s freighters bring bread to {world}.",
+      "Food for {world}: {faction} sends its stores.",
+      "The hungry of {world} are fed by {faction}.",
+      "Ration packs from {faction} land on {world}.",
+      "{world} eats again, thanks to {faction}.",
+      "{faction} breaks the famine on {world}."
+    ]
+  }
+}

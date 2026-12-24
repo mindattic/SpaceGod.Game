@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-earth-orbital-culture",
+  "kind": "description",
+  "key": "settlement-sol-earth-orbital/culture",
+  "version": 1,
+  "hash": "sha256:5dc47278bbbea55078deec3aea974ee9bca946eac26366647c44f582980d014c",
+  "about": [
+    "settlement-sol-earth-orbital"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Orbitals are urbane, busy and convinced they run the system, because mostly they do. Rank, accent and the deck you live on say everything about a person here. Every dock has a Navy recruiter, and every bar has someone explaining why the Outer Reach can't be trusted."
+  }
+}

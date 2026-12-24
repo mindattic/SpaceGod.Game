@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-world-devastated",
+  "kind": "bark",
+  "key": "spacegod/social-world-devastated",
+  "version": 1,
+  "hash": "sha256:29d9734e4bf3d738f4388e8a1e10664cee63f40fa21cc12e88ef1bc4adf0954f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: world devastated",
+    "lines": [
+      "{world} survives, barely. {amount} of its people do not.",
+      "The hospitals on {world} turn people away; there are too many.",
+      "{faction} sends what it can to {world}. It is not enough.",
+      "Searchers dig through {world}'s ruins for the missing.",
+      "Every street on {world} has a gap where a house stood.",
+      "{world}'s children draw the sky on fire.",
+      "{faction} counts its dead on {world}: {amount}, and still counting.",
+      "Ruin on {world}. The survivors start clearing the rubble by hand."
+    ]
+  }
+}

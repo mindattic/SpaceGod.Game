@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-saturn-history",
+  "kind": "description",
+  "key": "planet-sol-saturn/history",
+  "version": 1,
+  "hash": "sha256:5d3747be5d690e9d3397631ad79c428bcfa026d6faface1723a6a37187ad09e8",
+  "about": [
+    "planet-sol-saturn"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Saturn was too far for Earth to govern well, and the settlers of its moons stopped waiting for it to try. From Titan they built the Outer Reach Compact, and from Saturn's air they drew the fuel that made them independent. The Federation has never accepted the break."
+  }
+}

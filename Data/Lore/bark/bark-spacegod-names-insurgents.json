@@ -1,0 +1,30 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-insurgents",
+  "kind": "bark",
+  "key": "spacegod/names-insurgents",
+  "version": 2,
+  "hash": "sha256:8a0a16807f100368f2f81f4b36cf875aa5a38b8dbf5744d2b1fffdbf94714bf9",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a insurgents organisation",
+    "lines": [
+      "The Free {world} Front",
+      "Sons of {world}",
+      "The {world} Resistance",
+      "The {world} Liberation Army",
+      "Daughters of {world}",
+      "The {world} Movement",
+      "The Open Lock Brigade",
+      "The Red Dawn of {world}",
+      "The {world} Free Militia",
+      "The Unbowed",
+      "The {world} Popular Front",
+      "The Breath of {world}",
+      "The Hatch Brigade",
+      "The {world} Self-Rule Army"
+    ]
+  }
+}

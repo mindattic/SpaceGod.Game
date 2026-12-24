@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-ad-war",
+  "kind": "bark",
+  "key": "spacegod/social-ad-war",
+  "version": 2,
+  "hash": "sha256:a3b8b5b4d17f40b070b324133a1c9b80975409c2a8f29ac5482bd1f5f463db95",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: ad war",
+    "lines": [
+      "{business}: accept no imitations.",
+      "Why pay more? {business} beats the rest.",
+      "{business}: better than the other lot.",
+      "Switch to {business}. You'll thank us.",
+      "Still not with {business}? Ask yourself why.",
+      "{business}. Twice the quality, half the hype.",
+      "Compare. Then choose {business}.",
+      "The others copy. {business} leads."
+    ]
+  }
+}

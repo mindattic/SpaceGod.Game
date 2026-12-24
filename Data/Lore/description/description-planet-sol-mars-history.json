@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-mars-history",
+  "kind": "description",
+  "key": "planet-sol-mars/history",
+  "version": 1,
+  "hash": "sha256:3b098164ab084d5d98ff5ec0d36201e1e8b5196ab34e215079b1b7f894a03045",
+  "about": [
+    "planet-sol-mars"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Mars was the first planet settled for good: not a camp, not a base, but a place people meant to die in. The Federation planted Ares Prime and held it through dust, famine and the long legal wars over who owned which crater. Black Banner pirates have since dug into Deimos, in plain sight of the colony, and Mars has never forgiven the Navy for letting them."
+  }
+}

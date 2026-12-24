@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-ganymede",
+  "kind": "description",
+  "key": "moon-sol-ganymede",
+  "version": 1,
+  "hash": "sha256:0415afb1e98d1762a0d593e31a696dcfd542fe56d5ccfee1d91a588c75ac94c3",
+  "about": [
+    "moon-sol-ganymede"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The largest moon in the system and the capital of the Belt Consortium.",
+    "long": "Ganymede is bigger than Mercury, pulls at fifteen hundredths of a g and has no air to speak of. Ganymede Union, 800,000 strong, is the Belt Consortium's capital and shipyard, and above it the Consortium is raising the Ganymede Elevator, a space elevator meant to make the moon the gateway of the outer system."
+  }
+}

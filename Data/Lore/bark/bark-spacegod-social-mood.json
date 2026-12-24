@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-mood",
+  "kind": "bark",
+  "key": "spacegod/social-mood",
+  "version": 2,
+  "hash": "sha256:9d0819f5e703cc12f91a124dd7b7b8503a9530d1c2ef951376930ee7ec17ef65",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: mood",
+    "lines": [
+      "The mood on {world} turns against {faction}.",
+      "{world} grows restless under {faction}.",
+      "On {world} they curse {faction} in the ration queues.",
+      "Nobody on {world} cheers {faction}'s flag any more.",
+      "Sour faces on {world}: {faction} has worn out its welcome.",
+      "{faction} is losing {world}, one grumble at a time.",
+      "The walls of {world} have new slogans, none of them kind to {faction}.",
+      "{world} is quiet, and {faction} does not like that kind of quiet."
+    ]
+  }
+}

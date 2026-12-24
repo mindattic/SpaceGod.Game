@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-titan-culture",
+  "kind": "description",
+  "key": "moon-sol-titan/culture",
+  "version": 1,
+  "hash": "sha256:0e01e4eb448d75c2f57ce205636631fe470eb11d5d2c9da3626b27887369c6c4",
+  "about": [
+    "moon-sol-titan"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Titanians are the only people in Sol who fly in their own sky with wings, and they never let anyone forget it. They are proud, independent and slow to trust the inner worlds. In Kraken Port, a guest is fed first and questioned after, and a Federation accent gets you both, twice."
+  }
+}

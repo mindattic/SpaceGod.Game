@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-premiums-rise",
+  "kind": "bark",
+  "key": "spacegod/social-premiums-rise",
+  "version": 2,
+  "hash": "sha256:a4d3482303757fa791576c0f0af474e0cf077765e3563f617dd491cc753d857c",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: premiums rise",
+    "lines": [
+      "Shipping insurers raise premiums around {system}.",
+      "Piracy drives insurance costs up at {world}.",
+      "Cover for a run to {world} just doubled.",
+      "Underwriters mark {system} red.",
+      "Insuring a hull in {system} now costs a fortune.",
+      "{world}'s traders pay more to fly, and charge more to sell.",
+      "Too many losses in {system}: premiums climb.",
+      "Underwriters will not touch {world} without a convoy."
+    ]
+  }
+}

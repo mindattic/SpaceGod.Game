@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ganymede-union-history",
+  "kind": "description",
+  "key": "settlement-sol-ganymede-union/history",
+  "version": 1,
+  "hash": "sha256:978b69e1e5053196f81588d13b7364b045cc5272774d36490cd8f866514030be",
+  "about": [
+    "settlement-sol-ganymede-union"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Union was founded as a cooperative of mining crews who were tired of selling to Earth at Earth's prices. It grew into the Belt Consortium's capital, and its halls are where the Belt makes its treaties and its budgets. The elevator is its most ambitious work yet."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-ganymede-history",
+  "kind": "description",
+  "key": "moon-sol-ganymede/history",
+  "version": 1,
+  "hash": "sha256:bd97d7335c084e09a6d35beea0ed4bdd5eee1068999d69108227c288599b577e",
+  "about": [
+    "moon-sol-ganymede"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ganymede was where the Belt stopped being Earth's frontier and started being a nation. The Union was founded as a cooperative of mining crews and grew into the Belt Consortium's seat of government. The elevator rising over it is the Consortium's statement to the Federation: we build to last, too."
+  }
+}

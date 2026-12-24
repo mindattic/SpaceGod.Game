@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-blockade",
+  "kind": "bark",
+  "key": "spacegod/social-blockade",
+  "version": 1,
+  "hash": "sha256:6013935b32cce14ed7e9d7b5801a2e6e0d92cb1bebb5a3610e4f4531df7545aa",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: blockade",
+    "lines": [
+      "{rival} blockades {world}; the shelves are empty by the week's end.",
+      "No ship gets through to {world}. The markets sell what is left.",
+      "{world} watches {rival}'s warships overhead and rations its fuel.",
+      "Smugglers name their price for running {rival}'s blockade of {world}.",
+      "The pharmacies on {world} run low under the blockade.",
+      "{world}'s families send messages they know cannot leave.",
+      "{rival}'s blockade holds. On {world} they plant every scrap of soil.",
+      "Bread costs a day's wage on {world} now."
+    ]
+  }
+}

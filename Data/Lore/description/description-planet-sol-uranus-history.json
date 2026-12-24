@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-uranus-history",
+  "kind": "description",
+  "key": "planet-sol-uranus/history",
+  "version": 1,
+  "hash": "sha256:8215e986008ebde0f432979e229a3b4892f88be4e299c154b84dde5dc4177b1b",
+  "about": [
+    "planet-sol-uranus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Uranus was the Reach's second frontier, settled from Titan by crews who wanted helium-3 and solitude in equal measure. The Compact's Gertrude Base on Titania and its mine on Oberon hold the system, with a Consortium landing on Miranda that both sides tolerate."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-peace-made",
+  "kind": "bark",
+  "key": "spacegod/social-peace-made",
+  "version": 1,
+  "hash": "sha256:3f4ffe33b0151e02ddd7009fe01d17d69b7402964f58051212763a9c8f2e97f2",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: peace made",
+    "lines": [
+      "Peace between {faction} and {rival} after {amount} days. The streets fill with people who had forgotten how to celebrate.",
+      "The war between {faction} and {rival} is over. Families wait at the docks.",
+      "{amount} days of war end with a signature. Nobody quite believes it.",
+      "Peace. Recruiting posters come down; wedding banners go up.",
+      "The guns fall silent between {faction} and {rival}. The grieving start counting.",
+      "Peace with {rival}: {faction}'s soldiers start coming home.",
+      "After {amount} days, {faction} and {rival} call it done. The widows are not consulted.",
+      "Merchants line up their cargo for {rival}'s ports again."
+    ]
+  }
+}

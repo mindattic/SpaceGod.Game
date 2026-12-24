@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-takeover",
+  "kind": "bark",
+  "key": "spacegod/social-takeover",
+  "version": 2,
+  "hash": "sha256:92a8f879ec47ea0a819f5f9b401dbd432f1c545a9cbeb08a8d34c0faaf8e72db",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: takeover",
+    "lines": [
+      "Hostile takeover: {otherhouse} seizes control of {business}.",
+      "{business} falls to a raid on its shares.",
+      "{otherhouse} buys {business} out from under its board.",
+      "{business}'s founders wake to find {otherhouse} owns them.",
+      "A share raid on {business}; {otherhouse} wins it.",
+      "{otherhouse} takes {business}. The old board is out.",
+      "{business} changes masters overnight: {otherhouse}.",
+      "Raid complete: {otherhouse} controls {business}."
+    ]
+  }
+}

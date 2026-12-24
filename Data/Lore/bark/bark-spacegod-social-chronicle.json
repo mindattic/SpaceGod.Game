@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-chronicle",
+  "kind": "bark",
+  "key": "spacegod/social-chronicle",
+  "version": 2,
+  "hash": "sha256:6be63c99ff53651f71a6370f29ab14e754c0aac74e6d7e0af4919b25d0dd9d6f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: chronicle",
+    "lines": [
+      "Historians record what happened on {world}.",
+      "A chronicle of {world} is published.",
+      "{world}'s history, written down at last.",
+      "The archives of {world} open to the historians.",
+      "A new history of {world} is on every reader.",
+      "{world}'s chronicler finishes the account.",
+      "What really happened on {world}: a chronicle.",
+      "The record of {world} is set down for those who come after."
+    ]
+  }
+}

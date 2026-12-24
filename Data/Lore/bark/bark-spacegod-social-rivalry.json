@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-rivalry",
+  "kind": "bark",
+  "key": "spacegod/social-rivalry",
+  "version": 2,
+  "hash": "sha256:fba883d6cbc737ec342a8100bce01e2a95ccec27b705577863818e795e7fd460",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: rivalry",
+    "lines": [
+      "{who} and {whom} of {world} are no longer on speaking terms.",
+      "Bad blood on {world}: {who} and {whom} cross swords.",
+      "{who} will not share a lift with {whom}. {world} takes sides.",
+      "Everyone on {world} knows: {who} and {whom} cannot stand each other.",
+      "{who} has a new enemy on {world}, and it is {whom}.",
+      "It started with a dock fee. Now {who} and {whom} are at war on {world}.",
+      "{who} versus {whom}: the feud {world}'s bars talk about.",
+      "{whom} crossed {who} on {world}. {who} has not forgotten."
+    ]
+  }
+}

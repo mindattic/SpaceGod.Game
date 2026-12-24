@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ares-prime-history",
+  "kind": "description",
+  "key": "settlement-sol-ares-prime/history",
+  "version": 1,
+  "hash": "sha256:d642715a011f8cd0610b17c058a777b875a5b1173dec197274be146b452809ad",
+  "about": [
+    "settlement-sol-ares-prime"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ares Prime has outlived dust storms, famines and decades of court cases over who owned which crater. Its shipyard was built to free Mars from waiting on Earth Orbital's yards. The Black Banner haven overhead on Deimos is an insult the colony mentions in every petition to the Federation."
+  }
+}

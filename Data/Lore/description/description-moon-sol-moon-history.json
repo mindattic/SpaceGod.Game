@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-moon-history",
+  "kind": "description",
+  "key": "moon-sol-moon/history",
+  "version": 1,
+  "hash": "sha256:42a8d2ec6e489d6001531728b9b1262e8c6895e24d95307e162361748cc33baf",
+  "about": [
+    "moon-sol-moon"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Moon was humanity's first step and its first colony, and Tycho City is old enough that its first-born are now grey captains. The Federation built its early navy out of Lunar recruits, and many of its officers still give Tycho as their birthplace. A bad harvest under the domes is remembered for a generation."
+  }
+}

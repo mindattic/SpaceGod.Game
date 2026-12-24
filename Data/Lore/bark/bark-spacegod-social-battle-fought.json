@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-battle-fought",
+  "kind": "bark",
+  "key": "spacegod/social-battle-fought",
+  "version": 1,
+  "hash": "sha256:5251bdfccc2426034af207ed64f4b55b3dc5b8ccd4340ca819988e9373ee5e6b",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: battle fought",
+    "lines": [
+      "The news from {system}: {faction} against {rival}, {amount} hulls lost. Families wait for the lists.",
+      "Everyone in {system} saw the flashes in the sky.",
+      "{faction} claims {system}. {rival} claims it too. The families of the dead claim nothing.",
+      "The casualty lists from {system} go up. Crowds gather to read them.",
+      "{amount} ships lost at {system}; the shipyards are hiring.",
+      "Children in {system} collect the debris that falls as shooting stars.",
+      "{faction} and {rival} met at {system}. The taverns argue over who won.",
+      "Medals for {system}, and funerals."
+    ]
+  }
+}

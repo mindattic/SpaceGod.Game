@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-festival",
+  "kind": "bark",
+  "key": "spacegod/social-festival",
+  "version": 2,
+  "hash": "sha256:cfb4d7dcb017c0ca3857a29aeebee27e626e671a4d9fc391dfd36b55aea8a09a",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: festival",
+    "lines": [
+      "{world} celebrates its festival.",
+      "Festival season on {world}.",
+      "Lanterns in the dome: {world} is dancing.",
+      "Music in the ring corridors of {world} all night.",
+      "{world} puts on its best and drinks its stores dry.",
+      "Fireworks over {world}, briefly, in the thin air.",
+      "{world} closes the works for the festival.",
+      "A holiday on {world}: double rations and no curfew."
+    ]
+  }
+}

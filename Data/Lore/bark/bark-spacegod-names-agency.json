@@ -1,0 +1,32 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-agency",
+  "kind": "bark",
+  "key": "spacegod/names-agency",
+  "version": 2,
+  "hash": "sha256:be171ecdc62fd8753adfaa05aba40335a83d9ff70e518066b8b165f3cce0ee28",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a agency organisation",
+    "lines": [
+      "Bureau Nine",
+      "Directorate Zero",
+      "Section Twelve",
+      "Office Delta",
+      "Bureau Seven",
+      "Directorate Four",
+      "Office Echo",
+      "Section Nine",
+      "The Quiet Office",
+      "Bureau of Special Affairs",
+      "The Long Room",
+      "Section Zero",
+      "Directorate Twelve",
+      "Office of External Inquiry",
+      "The Annex",
+      "Bureau Delta"
+    ]
+  }
+}

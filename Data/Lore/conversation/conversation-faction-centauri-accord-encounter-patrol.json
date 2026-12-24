@@ -1,0 +1,237 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-centauri-accord-encounter-patrol",
+  "kind": "conversation",
+  "key": "faction-centauri-accord/encounter-patrol",
+  "version": 1,
+  "hash": "sha256:db979beacc7c8f705e3b44ca9772e252942937eacbd62740c56eacf277c59221",
+  "about": [
+    "faction-centauri-accord"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Accord patrol",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "{my-ship}, Centauri Accord, the {ship}. You're at {range} in Accord space. State your business at Alpha Centauri.",
+        "choices": [
+          {
+            "text": "Anything on the wire I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Any word on the Long Dark?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "How long have you flown this beat, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Bound through the gates. Nothing more.",
+            "next": "passing",
+            "tags": []
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "passing",
+        "speaker": "$them",
+        "line": "Four gates meet here. Every hull through them answers to the Accord. Proceed.",
+        "choices": [
+          {
+            "text": "Anything on the wire I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Any word on the Long Dark?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "How long have you flown this beat, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That's what the Accord shares. Fly straight.",
+        "choices": [
+          {
+            "text": "Anything on the wire I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Any word on the Long Dark?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "How long have you flown this beat, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "Request denied.",
+        "choices": [
+          {
+            "text": "Anything on the wire I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Any word on the Long Dark?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "How long have you flown this beat, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "Breaking off. The Accord will hear of it, {my-ship}."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "Disengaging. Your registry is logged."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "Weapons free. For the Accord."
+      }
+    ]
+  }
+}

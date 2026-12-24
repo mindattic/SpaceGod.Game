@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-saturn-culture",
+  "kind": "description",
+  "key": "planet-sol-saturn/culture",
+  "version": 1,
+  "hash": "sha256:fcb2996a2a55e1fafd06da7a818ec2dd6dee2d4ed85d8693a32118c28df2b564",
+  "about": [
+    "planet-sol-saturn"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Saturn is the Compact's banner and its calendar. Reachers mark the years by the tilt of the rings, name their children after its moons and talk about 'the inner worlds' the way Earthborn once talked about the provinces. Its rings are the most photographed thing in the system, and every Reacher pretends to be bored by them."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-titan-history",
+  "kind": "description",
+  "key": "moon-sol-titan/history",
+  "version": 1,
+  "hash": "sha256:9bad9d0658be50779ea03b60c8a0c1cf2cb883ebfcf5326d3ea5281ffbeb0cc5",
+  "about": [
+    "moon-sol-titan"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Titan was where the outer settlers found everything they needed in one place: air thick enough to fly in, fuel lying in lakes, and distance from Earth. Kraken Port, named for the great northern sea, grew into the seat of the Outer Reach Compact, and its raiders have been a thorn in the Federation's side ever since."
+  }
+}

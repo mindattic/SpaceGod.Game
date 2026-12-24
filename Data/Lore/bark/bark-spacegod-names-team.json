@@ -1,0 +1,33 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-team",
+  "kind": "bark",
+  "key": "spacegod/names-team",
+  "version": 2,
+  "hash": "sha256:0f757fd0e15d6e6a6fd3e0e3b4c0ffe023f57a8ab7371ed57d0808c3e72b0e95",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a team organisation",
+    "lines": [
+      "{world} Comets",
+      "{world} Corsairs",
+      "{world} Titans",
+      "{world} Meteors",
+      "{world} Wolves",
+      "{world} Drifters",
+      "{world} Rangers",
+      "{world} Hammers",
+      "{world} Strikers",
+      "{world} Nova",
+      "{world} Breakers",
+      "{world} Rockets",
+      "{world} Vipers",
+      "{world} Pioneers",
+      "{world} Rovers",
+      "{world} Flare",
+      "{world} Ironsides"
+    ]
+  }
+}

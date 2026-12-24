@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-enceladus-culture",
+  "kind": "description",
+  "key": "moon-sol-enceladus/culture",
+  "version": 1,
+  "hash": "sha256:9e01b518b7910a6410ac3a1dda9a9018c42f1712f74ea150aaafb8e23158f838",
+  "about": [
+    "moon-sol-enceladus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Life on Enceladus is light, cold and almost gentle. Its people move in long glides, keep their voices low around the vents and call the geysers 'breathing'. Reachers from Titan come here to rest, and the station folk are polite enough not to mention how loud they are."
+  }
+}

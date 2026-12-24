@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-outbreak",
+  "kind": "bark",
+  "key": "spacegod/social-outbreak",
+  "version": 2,
+  "hash": "sha256:6e32150dd5a7cc80e0762276f57549469927449f327eac94f4818a3b2f970c25",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: outbreak",
+    "lines": [
+      "Outbreak on {world}: a fever spreads.",
+      "Plague on {world}.",
+      "The clinics of {world} are full of coughing crews.",
+      "A new fever on {world}, and the doctors do not know it.",
+      "Sickness on {world}: the scrubbers can't keep up.",
+      "{world}'s hospitals overflow.",
+      "Fever on {world}. Masks on, hatches shut.",
+      "Something is killing people on {world}."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-pirate-raid",
+  "kind": "bark",
+  "key": "spacegod/social-pirate-raid",
+  "version": 1,
+  "hash": "sha256:d962ea28ccac9595c4436dc88c030749b5aa61afbba6cdf12c6a2379ffd461fa",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: pirate raid",
+    "lines": [
+      "Raiders of {rival} hit {faction}'s freighters off {world}. The crews' families wait for word.",
+      "{amount} hulls lost near {world}; the cargo prices jump.",
+      "Another raid off {world}. {faction}'s captains demand escorts.",
+      "{world}'s docks fill with salvage and shaken crews.",
+      "Freight to {world} costs more again: {rival}'s raiders are hungry.",
+      "A widow on {world} asks {faction} where the patrols were.",
+      "{rival}'s raiders strike near {world}, and the insurers raise their premiums.",
+      "{amount} ships gone off {world}. The harbour bars go quiet."
+    ]
+  }
+}

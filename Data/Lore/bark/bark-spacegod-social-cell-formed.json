@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-cell-formed",
+  "kind": "bark",
+  "key": "spacegod/social-cell-formed",
+  "version": 2,
+  "hash": "sha256:ffbfb91ccfc6071599d5f0af2e611928bf061b97375e081bfec7f5fb1dea1e67",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: cell formed",
+    "lines": [
+      "Rebels organise on {world}: {org} vows to throw off {faction}.",
+      "Whispers on {world} of an armed cell, {org}.",
+      "{org} is arming on {world}. {faction} has not noticed yet.",
+      "A new name on {world}'s walls: {org}.",
+      "{org} recruits in the lower decks of {world}.",
+      "{faction}'s informers report a cell on {world}: {org}.",
+      "Guns, maps and a manifesto: {org} forms on {world}.",
+      "{org} swears to free {world} from {faction}."
+    ]
+  }
+}

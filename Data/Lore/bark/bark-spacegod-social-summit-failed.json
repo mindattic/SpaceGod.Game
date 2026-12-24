@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-summit-failed",
+  "kind": "bark",
+  "key": "spacegod/social-summit-failed",
+  "version": 2,
+  "hash": "sha256:a279d93f8b847380b76af75bc5b66fef7a4e1b079a298f17fb06a25d052dd168",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: summit failed",
+    "lines": [
+      "Talks between {faction} and {rival} collapse on {world}.",
+      "No peace: the {world} summit breaks up in recriminations.",
+      "{rival}'s envoys walk out on {faction} at {world}.",
+      "The summit on {world} ends with no treaty and more threats.",
+      "{faction} and {rival} talked on {world}. The war goes on.",
+      "Failed: the {world} talks between {faction} and {rival}.",
+      "Doors slammed on {world}: no deal for {faction} and {rival}.",
+      "{faction} blames {rival}; {rival} blames {faction}; {world} counts the cost."
+    ]
+  }
+}

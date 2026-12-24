@@ -1,0 +1,32 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-syndicate",
+  "kind": "bark",
+  "key": "spacegod/names-syndicate",
+  "version": 2,
+  "hash": "sha256:9c56101f6d9e27a74dcb8803a62d5e9ba7638c6f0050530b2af32bb34a81b7be",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a syndicate organisation",
+    "lines": [
+      "The Black Ledger",
+      "The Velvet Knife",
+      "The Ninth Circle",
+      "The Grey Tide",
+      "The Silent Hand",
+      "The Iron Lotus",
+      "The Red Docks Crew",
+      "The Vacuum Kings",
+      "The Night Shift",
+      "The Golden Seal",
+      "The Cold Hand",
+      "The Airless",
+      "The Lockmen",
+      "The Undertow",
+      "The Sixth Ring",
+      "The Salt Brotherhood"
+    ]
+  }
+}

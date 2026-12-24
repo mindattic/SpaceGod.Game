@@ -49,7 +49,7 @@ committed `Data/Lore` files are what ships.
 | `Data/Prose/prose.config.json` | the kit config: consumer and universe `spacegod`, the mapper, the applier, the kinds SpaceGod uses (`description`, `book`, `bark`, `conversation`), the choice `tags` the game executes (section 5, "Encounters") | committed |
 | `Data/Prose/spacegod.universe.json` | the mapper's output | ignored (derived) |
 | `Data/Prose/pending/` | pulled `prose-text/1` texts waiting to be applied | ignored |
-| `Data/Prose/applied.jsonl` | one line per applied text `{id, version, hash, key, kind, status, appliedAt}`, written by the kit | committed (once there is one) |
+| `Data/Prose/applied.jsonl` | one line per applied text `{id, version, hash, key, kind, status, appliedAt}`, written by the kit | committed |
 | `Data/Prose/outbox.jsonl`, `Data/Prose/.kit/` | the drained Outbox journal; kit scratch (import exports, snapshots) | ignored |
 | `Data/Lore/<kind>/<id>.json` | the applied texts the game loads (`spacegod-text/1`, section 4) | committed |
 
@@ -486,13 +486,14 @@ their heads and famous members (`citizen-<name>-<id>`, `character`), every activ
 (`org-<kind>-<name>-<id>`, `faction`, with its `nameKey`), and one `concept` per event kind (`social-<slug>`, with its key
 and fallback lines) for Prose to draft from.
 
-**Drafted (US-T294)**: the 730-day galaxy (seed 1977, build `55291b2b0e21`: 146 houses, 153 citizens, 78
-organisations, 134 event concepts) is in Prose 'spacegod', and every pool above is drafted there for the owner to approve:
-all 134 `spacegod/social-<slug>` pools, both slant tails, the twelve `spacegod/names-<kind>` pools, and a description of
-each of the 78 organisations (keyed by its `org-...` id). Agents drafted them (`draftedBy` `claude-US-T294`, batches
-`social-v2-US-T294` and `social-witness-US-T294`); none is approved yet, so the game still words every event from the
-templates. `prose --texts-list spacegod --status draft` shows them; the owner approves with `--texts-approve-all spacegod
---kind bark --by <name> --dry-run` first.
+**Shipped (drafted US-T294, approved and applied US-T1247)**: every pool above is in `Data/Lore`: all 134
+`spacegod/social-<slug>` pools, both slant tails and the twelve `spacegod/names-<kind>` pools, so the game words events
+from them and falls back to the templates only where a pool has no line. Agents drafted them (`draftedBy`
+`claude-US-T294`, batches `social-v2-US-T294` and `social-witness-US-T294`).
+
+**Not shipped**: the 78 organisation descriptions approved with them. Their keys end in the serial number the
+organisation had in build `55291b2b0e21`'s 730-day galaxy; later simulation changes gave every organisation a new one, so
+the applier reports them as orphans and they stay pending until they are re-keyed in Prose.
 
 **What to write first**: the kinds the feed shows most (`birth`, `death`, `wedding`, `friendship`, `falling-out`,
 `board-post`, `protest`, `festival`, `match-played`, `trend-sweeps`, `rumour`, `propaganda`), then the notable ones the

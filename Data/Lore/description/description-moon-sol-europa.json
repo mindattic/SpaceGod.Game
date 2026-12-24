@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-europa",
+  "kind": "description",
+  "key": "moon-sol-europa",
+  "version": 1,
+  "hash": "sha256:906763919129a29b04493aa9b8275f4512115d051c53bb2867210ddbee465c69",
+  "about": [
+    "moon-sol-europa"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice shell over a hidden ocean, and the Belt's great reservoir.",
+    "long": "Europa's cracked white crust hides an ocean deeper than all of Earth's. Its gravity is just over a tenth of a g, with no air to speak of. The Belt Consortium's Conamara Station drills the ice there and holds the largest store of water in the system."
+  }
+}

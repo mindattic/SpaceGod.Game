@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-long-dark",
+  "kind": "description",
+  "key": "faction-long-dark",
+  "version": 1,
+  "hash": "sha256:04e65e733d03e347bddaa1b57fea8f96b91ca19e7bc5821997c8dfba3487da0a",
+  "about": [
+    "faction-long-dark"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A pirate clan of Alpha Centauri, haunting the dark between its stars.",
+    "long": "The Long Dark keeps its haven at Blackhollow in Alpha Centauri and strikes from the cold between the system's suns. It flies no prefix and likes no witnesses."
+  }
+}

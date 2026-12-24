@@ -1,0 +1,30 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-school",
+  "kind": "bark",
+  "key": "spacegod/names-school",
+  "version": 2,
+  "hash": "sha256:f679b9c87cc1b66cb334a4d36121bf4f3b1c48bb08960fcf0d7d65a3973c58f7",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a school organisation",
+    "lines": [
+      "{world} Academy",
+      "{world} University",
+      "{world} Institute",
+      "{world} College of Spaceflight",
+      "{world} Polytechnic",
+      "The {house} Academy",
+      "{world} Naval College",
+      "{world} School of Mines",
+      "The {world} Pilots' School",
+      "{world} Technical College",
+      "The {house} Institute of Engineering",
+      "{world} College of Medicine",
+      "{world} Free School",
+      "The {world} Conservatory"
+    ]
+  }
+}

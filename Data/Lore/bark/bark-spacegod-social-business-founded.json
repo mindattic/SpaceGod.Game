@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-business-founded",
+  "kind": "bark",
+  "key": "spacegod/social-business-founded",
+  "version": 2,
+  "hash": "sha256:1d1160999db194bbaeda03a16d52c8a207adb2185d727c379667c0c5742793b9",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: business founded",
+    "lines": [
+      "{business} opens its doors on {world}.",
+      "{house} founds {business} on {world}.",
+      "Now trading on {world}: {business}.",
+      "{house} puts its savings into {business}, the newest name on {world}'s concourse.",
+      "{business} hangs out its sign on {world}. The first customers are family.",
+      "New on {world}: {business}, a {house} venture.",
+      "{world} has one more shopfront: {business} is open.",
+      "Ribbon cut, lights on: {business} starts trading on {world}."
+    ]
+  }
+}

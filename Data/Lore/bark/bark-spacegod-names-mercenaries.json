@@ -1,0 +1,32 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-mercenaries",
+  "kind": "bark",
+  "key": "spacegod/names-mercenaries",
+  "version": 2,
+  "hash": "sha256:27e57eed535b394e3ea59923330df93185be98948ab16a80ae58dbccc7ef1017",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a mercenaries organisation",
+    "lines": [
+      "The Grey Lances",
+      "The Crimson Company",
+      "The Starborn Legion",
+      "The Lucky Seventh",
+      "The Broken Blades",
+      "The Free Rifles",
+      "The Iron Wardogs",
+      "The Black Comets",
+      "The Hollow Point Company",
+      "The Long Watch",
+      "The Seventh Lantern",
+      "The Vacuum Hussars",
+      "The Last Chance Legion",
+      "The Red Ledger Company",
+      "The Torchship Brigade",
+      "The Cold Iron Company"
+    ]
+  }
+}

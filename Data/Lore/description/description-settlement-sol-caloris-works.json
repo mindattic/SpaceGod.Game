@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-caloris-works",
+  "kind": "description",
+  "key": "settlement-sol-caloris-works",
+  "version": 1,
+  "hash": "sha256:533e7fdd5d05ce15a56bf225c6167df4bfdb94e81fda1b978ad97f67c58e5a9a",
+  "about": [
+    "settlement-sol-caloris-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation mining and smelting outpost in Mercury's Caloris basin.",
+    "long": "Caloris Works digs nickel-iron and copper out of Mercury's largest impact basin and smelts it into alloys with sunlight that is nearly free. About 100,000 people work here under Sol Federation rule, behind a single defence platform."
+  }
+}

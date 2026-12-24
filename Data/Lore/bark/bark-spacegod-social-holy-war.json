@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-holy-war",
+  "kind": "bark",
+  "key": "spacegod/social-holy-war",
+  "version": 2,
+  "hash": "sha256:e6b86a104ece53e7da24ab13b6295998bbd0faa762acc3bf450cd282aade201a",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: holy war",
+    "lines": [
+      "{org} preaches war against {rival}.",
+      "The faithful of {faction} call for war on {rival}.",
+      "{org} blesses the guns of {faction}.",
+      "Holy war: {org} names {rival} the enemy of heaven.",
+      "{org}'s preachers recruit for the war on {rival}.",
+      "Crusade: {faction} marches for {org} against {rival}.",
+      "{rival} is damned, says {org}, and {faction} agrees.",
+      "The pulpits of {org} ring with war against {rival}."
+    ]
+  }
+}

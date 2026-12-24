@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-assassination",
+  "kind": "bark",
+  "key": "spacegod/social-assassination",
+  "version": 2,
+  "hash": "sha256:6ffe3df14b53e0b599b0a9a53a7a6369092973c2f8c0958f0633d9f9e37da843",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: assassination",
+    "lines": [
+      "{who} is murdered on {world}; {house} is suspected.",
+      "Assassination on {world}: {who} is dead.",
+      "{who} is dead on {world}. The killers got away.",
+      "A shot in the dark on {world}: {who} is gone.",
+      "{who} killed on {world}. Eyes turn to {house}.",
+      "Poisoned at dinner: {who}, on {world}.",
+      "{who} stepped into an air lock on {world} and never stepped out.",
+      "Murder on {world}: {who}, and nobody saw a thing."
+    ]
+  }
+}

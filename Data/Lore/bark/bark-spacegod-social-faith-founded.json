@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-faith-founded",
+  "kind": "bark",
+  "key": "spacegod/social-faith-founded",
+  "version": 2,
+  "hash": "sha256:e8ab95a401f55eb64e543d6c0e29274245bb6cd6ec17d052f070e0fa74172ab1",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: faith founded",
+    "lines": [
+      "A new faith, {org}, is preached on {world}.",
+      "{who} founds {org} on {world}.",
+      "{who} has seen something in the dark, and {world} is listening.",
+      "{org} holds its first service in a cargo bay on {world}.",
+      "A prophet on {world}: {who} preaches {org}.",
+      "{org} is born on {world}, with {who} at the pulpit.",
+      "New believers gather on {world} around {who}.",
+      "{world} has a new church, and {org} is its name."
+    ]
+  }
+}

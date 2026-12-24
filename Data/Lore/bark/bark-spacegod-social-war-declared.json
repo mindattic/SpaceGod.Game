@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-war-declared",
+  "kind": "bark",
+  "key": "spacegod/social-war-declared",
+  "version": 1,
+  "hash": "sha256:7a67f01348fb2d5fd955ddaa7fc11cb00bf88af96baffe736555999eec04ef8d",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: war declared",
+    "lines": [
+      "War. {faction}'s newsrooms stop the presses: {rival} is the enemy now.",
+      "Queues outside the recruiting office on {world} by dawn.",
+      "Mothers on {world} watch the news and say nothing.",
+      "{faction} goes to war with {rival}; on {world} the price of bread doubles by evening.",
+      "{world}'s young volunteer for {faction}. Their parents pray.",
+      "The bars on {world} toast {faction}'s victory before the first shot.",
+      "Families with kin among {rival}'s people stay indoors on {world}.",
+      "{faction} declares war on {rival}. Somewhere a wedding is postponed."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-donation",
+  "kind": "bark",
+  "key": "spacegod/social-donation",
+  "version": 2,
+  "hash": "sha256:2b8c89f2536113e3ef8ca82df1b5c31d0c13f73ae5e9a590154c791f77561329",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: donation",
+    "lines": [
+      "{org} gives {money} to the poor of {world}.",
+      "{house} donates {money} through {org}.",
+      "{money} for {world}'s needy, from {org}.",
+      "{house}'s gift of {money} feeds {world}.",
+      "{org} funds {world}'s clinics with {money}.",
+      "Generosity on {world}: {house} gives {money}.",
+      "{org} pays {world}'s orphans' air bills: {money}.",
+      "{house} writes a cheque for {money}; {org} spends it on {world}."
+    ]
+  }
+}

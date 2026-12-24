@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-smuggling-run",
+  "kind": "bark",
+  "key": "spacegod/social-smuggling-run",
+  "version": 2,
+  "hash": "sha256:cffa846b2afd25a7ddc647bbc73f13201e0a8ec1f14dcc03bb6e7a818768ea0c",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: smuggling run",
+    "lines": [
+      "Smugglers slip past {faction}'s embargo into {world}.",
+      "Contraband pours into {world}.",
+      "Running dark into {world}: a hold full of what {faction} forbids.",
+      "Cheap stims and cheaper guns on {world} this week.",
+      "{faction}'s patrols miss another runner at {world}.",
+      "The back docks of {world} are busy tonight.",
+      "Something came in to {world} without a manifest.",
+      "{world} has goods {faction} never taxed."
+    ]
+  }
+}

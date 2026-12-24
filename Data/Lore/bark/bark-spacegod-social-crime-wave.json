@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-crime-wave",
+  "kind": "bark",
+  "key": "spacegod/social-crime-wave",
+  "version": 2,
+  "hash": "sha256:85f72bf7f21bdc5c7ee01c6edecd288babeab23dac00b9495e19a8037f8c5eaa",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: crime wave",
+    "lines": [
+      "Crime wave on {world}.",
+      "{world}'s streets are no longer safe.",
+      "Muggings in the ring corridors of {world}.",
+      "Lock the hatch on {world}. The gangs are out.",
+      "{world}'s cells are full and the corridors are worse.",
+      "Theft, extortion, murder: a bad season on {world}.",
+      "Nobody walks {world}'s lower decks after shift change.",
+      "{world}'s police are outnumbered."
+    ]
+  }
+}

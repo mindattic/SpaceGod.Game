@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-embargo",
+  "kind": "bark",
+  "key": "spacegod/social-embargo",
+  "version": 1,
+  "hash": "sha256:582ca50cabf9468dd6d4036f20b42b623a109b2f557f6943d0c8656012c623df",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: embargo",
+    "lines": [
+      "{faction} closes its ports to {rival}; traders scramble.",
+      "Embargo: {rival}'s ships sit idle outside {faction}'s ports.",
+      "{rival}'s goods vanish from {faction}'s markets overnight.",
+      "{faction}'s merchants protest the embargo; the government shrugs.",
+      "Under {faction}'s embargo the smugglers get rich.",
+      "Families with kin on {rival}'s worlds cannot send so much as a parcel.",
+      "{faction} turns {rival}'s freighters away at the gates.",
+      "The embargo bites: what came from {rival} now comes from nowhere."
+    ]
+  }
+}

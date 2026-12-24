@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-outer-reach-compact",
+  "kind": "description",
+  "key": "faction-outer-reach-compact",
+  "version": 1,
+  "hash": "sha256:469b81c82ca4d2e61cd84845f39bab8ea8f5627dc24b3e58a86b4c41e0a2a18c",
+  "about": [
+    "faction-outer-reach-compact"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The independent worlds beyond Jupiter, flying the prefix ORS, governed from Titan.",
+    "long": "The Outer Reach Compact holds Saturn, Uranus and Neptune and their moons from its capital at Kraken Port on Titan. It runs the gas works of all three giants, and its raiders and the Sol Federation's navy are openly hostile. The Reach calls itself free; the Federation calls it a rebellion."
+  }
+}

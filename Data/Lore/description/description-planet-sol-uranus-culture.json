@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-uranus-culture",
+  "kind": "description",
+  "key": "planet-sol-uranus/culture",
+  "version": 1,
+  "hash": "sha256:9a4591881cb43804237f25aa5fd3d0a7df738eee35957cfbeffab3f90503f334",
+  "about": [
+    "planet-sol-uranus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Out at Uranus, a season lasts a working lifetime. Its people speak of 'the long day' and 'the long night' and plan their lives around them. They are quieter even than other Reachers, and fonder of distance."
+  }
+}

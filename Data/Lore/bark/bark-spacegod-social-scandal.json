@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-scandal",
+  "kind": "bark",
+  "key": "spacegod/social-scandal",
+  "version": 2,
+  "hash": "sha256:a4d0cff4d79879588b5eeb842fb8d68fe3bb2e24effc570a30a600212c9ca0bc",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: scandal",
+    "lines": [
+      "Scandal on {world}: {who} took {money} from {business}.",
+      "{world}'s governor {who} is out over {business}'s bribes.",
+      "{who} caught with {money} of {business}'s money. {world} wants answers.",
+      "{business} paid {who} {money}, and now everyone on {world} knows.",
+      "The {business} affair: {who} resigns on {world}.",
+      "{money} in a numbered account. {who} of {world} cannot explain it.",
+      "Bribes on {world}: {who} and {business} named in the ledgers.",
+      "{who} is finished on {world}. {business}'s money was in the wrong pocket."
+    ]
+  }
+}

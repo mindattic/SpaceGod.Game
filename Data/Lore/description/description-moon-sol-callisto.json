@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-callisto",
+  "kind": "description",
+  "key": "moon-sol-callisto",
+  "version": 1,
+  "hash": "sha256:e4b0f7893ddbe221e612548c1409f8cee6068cb218297ba73702ea0e3bc8ef38",
+  "about": [
+    "moon-sol-callisto"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A dark, cratered moon at the edge of Jupiter's grip, dug for metal.",
+    "long": "Callisto is the most heavily cratered body in the system, an old dark moon at an eighth of a g with no air worth naming. It sits outside the worst of Jupiter's radiation, which made it safe to dig. The Belt Consortium works nickel-iron and titanium there from Valhalla Mines."
+  }
+}

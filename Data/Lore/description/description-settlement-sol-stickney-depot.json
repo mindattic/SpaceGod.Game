@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-stickney-depot",
+  "kind": "description",
+  "key": "settlement-sol-stickney-depot",
+  "version": 1,
+  "hash": "sha256:a945692e02037149aec07789832ec7d219b7138abf52d8676e12e05e20ead2ff",
+  "about": [
+    "settlement-sol-stickney-depot"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation fuel and supply depot dug into Phobos's great crater.",
+    "long": "Stickney Depot is a small Federation station of about 25,000 in the crater Stickney on Phobos, where gravity is barely a thousandth of a g. It stores water and hydrocarbons for ships working Mars space and keeps a defence platform watching Deimos."
+  }
+}

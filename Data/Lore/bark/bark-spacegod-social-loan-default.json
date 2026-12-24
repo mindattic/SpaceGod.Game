@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-loan-default",
+  "kind": "bark",
+  "key": "spacegod/social-loan-default",
+  "version": 2,
+  "hash": "sha256:54586476cde351532f8bd97c071679c7f1cd4833201a133c8f4450b7185edf71",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: loan default",
+    "lines": [
+      "{business} defaults on {money} owed to {org}.",
+      "{org} writes off {business}'s loans.",
+      "{business} cannot pay. {org} is out {money}.",
+      "{org} calls in {business}'s debts and gets nothing.",
+      "Default: {business} owes {org} {money}.",
+      "{org}'s books bleed: {business} has not paid.",
+      "{business} misses its payments to {org}. Again.",
+      "{money} lost: {org} learns {business} was a bad bet."
+    ]
+  }
+}

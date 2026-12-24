@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-enceladus-history",
+  "kind": "description",
+  "key": "moon-sol-enceladus/history",
+  "version": 1,
+  "hash": "sha256:2e7867ffa66143c969be52c566e1b26ceb6b8fe0bffb8f2dac1e89e5c48506a8",
+  "about": [
+    "moon-sol-enceladus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tiger Stripe was set down where the geysers made drilling unnecessary: the moon gives its water away. The Compact has kept it running as the Reach's water supply, and it has no defence platform of its own.Nobody has yet found a reason to fight over a fountain."
+  }
+}

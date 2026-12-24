@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-hospital-built",
+  "kind": "bark",
+  "key": "spacegod/social-hospital-built",
+  "version": 2,
+  "hash": "sha256:5dda8ad2abdcbc88a023a5c90bbe35126cc83a487073e8bcddb16ea833daa39c",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: hospital built",
+    "lines": [
+      "{world} opens a new hospital.",
+      "A hospital rises on {world}.",
+      "{world} gets beds, doctors and a surgery bay.",
+      "No more shipping the sick off {world}: a hospital opens.",
+      "The new infirmary on {world} takes its first patients.",
+      "{world}'s hospital is finished.",
+      "Medicine comes to {world}.",
+      "A clinic for every deck: {world}'s new hospital."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-war-weariness",
+  "kind": "bark",
+  "key": "spacegod/social-war-weariness",
+  "version": 2,
+  "hash": "sha256:8415f22048a1b7bf57474842ac7272bdd1411b08ab63ebfa6b313f5984b1fe66",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: war weariness",
+    "lines": [
+      "{world} is sick of {faction}'s war.",
+      "Enough: {world} wants the war over.",
+      "Another casualty list on {world}. Another reason to stop.",
+      "{world} has buried too many sons and daughters for {faction}.",
+      "Bring them home, says {world}.",
+      "Nobody on {world} believes {faction}'s victory reports any more.",
+      "The recruiting office on {world} stands empty.",
+      "{world} counts the dead and asks {faction} what for."
+    ]
+  }
+}

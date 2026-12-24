@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-cultural-drift",
+  "kind": "bark",
+  "key": "spacegod/social-cultural-drift",
+  "version": 2,
+  "hash": "sha256:ad4366937cc8190e1214c9f6a45d7312de57907e8c82d2e9a54bedae75d4867c",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: cultural drift",
+    "lines": [
+      "{world} drifts from {faction}'s ways.",
+      "On {world} they talk differently now.",
+      "{world}'s accent no longer sounds like {faction}.",
+      "{world} keeps its own holidays now, not {faction}'s.",
+      "The young of {world} have never seen {faction}'s homeworld.",
+      "{world} goes its own way, slowly.",
+      "{faction}'s customs fade on {world}.",
+      "A new dialect, new songs: {world} is becoming its own."
+    ]
+  }
+}

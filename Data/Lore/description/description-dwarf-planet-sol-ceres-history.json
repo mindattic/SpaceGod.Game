@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-dwarf-planet-sol-ceres-history",
+  "kind": "description",
+  "key": "dwarf-planet-sol-ceres/history",
+  "version": 1,
+  "hash": "sha256:5b595b2073d6ec1c8430a4e8871ae9ab8dd24ce68e732fa6673cc1752d77a969",
+  "about": [
+    "dwarf-planet-sol-ceres"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ceres was a fuel stop long before it was a city. Its ice made it the place every hauler crossing the Belt had to visit, and the people who sold that ice became the Belt Consortium. The bright salt of Occator crater is still the first thing a pilot sees on approach."
+  }
+}

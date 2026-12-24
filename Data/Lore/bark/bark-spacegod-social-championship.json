@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-championship",
+  "kind": "bark",
+  "key": "spacegod/social-championship",
+  "version": 2,
+  "hash": "sha256:40220f4fcb798b813ef52716e91d78e3980e444837b611197823f81de6daec49",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: championship",
+    "lines": [
+      "{org} are champions!",
+      "{world} celebrates as {org} win the league.",
+      "Champions of the system: {org}.",
+      "{org} lift the trophy; {world} goes wild.",
+      "Parade on {world} for {org}.",
+      "{org} win it all.",
+      "{world} has champions at last: {org}.",
+      "The title goes to {org}."
+    ]
+  }
+}

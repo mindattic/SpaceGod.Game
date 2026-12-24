@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-aphrodite-aerostat-culture",
+  "kind": "description",
+  "key": "settlement-sol-aphrodite-aerostat/culture",
+  "version": 1,
+  "hash": "sha256:1ecc1857b4c9f008ce8a03939d0e1966c5f53271567f9d1c6dd596067c3b010b",
+  "about": [
+    "settlement-sol-aphrodite-aerostat"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Aerostat folk are cloud people: careful, cheerful and terrified of dropping things. They speak of the surface the way other people speak of hell, and they never go to sleep without checking the envelope readings."
+  }
+}

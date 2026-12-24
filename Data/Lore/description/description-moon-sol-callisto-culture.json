@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-callisto-culture",
+  "kind": "description",
+  "key": "moon-sol-callisto/culture",
+  "version": 1,
+  "hash": "sha256:9c65514dd59f1583a87a4848ce1bb57b6d5a5137c255176eea7d367b20c7efb1",
+  "about": [
+    "moon-sol-callisto"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Callisto hands are miners first and Belters second. They are steady, clannish, and proud of working the one Jovian moon where the radiation won't kill you. Their songs are about the dark and the deep, and they sing them slowly."
+  }
+}

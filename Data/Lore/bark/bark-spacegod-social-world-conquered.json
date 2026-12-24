@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-world-conquered",
+  "kind": "bark",
+  "key": "spacegod/social-world-conquered",
+  "version": 1,
+  "hash": "sha256:7fc2f1edba095591d39439c69bd0d17c38be8ca4ee8b009b97fa9dce9d3971d6",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: world conquered",
+    "lines": [
+      "{world} wakes to {faction}'s flag over the port and {rival}'s in the gutter.",
+      "On {world} the shopkeepers take down {rival}'s portrait and wait to see whose goes up.",
+      "{faction}'s soldiers walk the streets of {world}. Nobody looks them in the eye.",
+      "The schools on {world} will teach {faction}'s history now.",
+      "A grandmother on {world} hides {rival}'s old flag under the floorboards.",
+      "{world}'s newsroom runs {faction}'s statement word for word. It has no choice.",
+      "Curfew on {world}: {faction} says it is for the people's safety.",
+      "{world} belonged to {rival} yesterday. Today its children ask what changed."
+    ]
+  }
+}

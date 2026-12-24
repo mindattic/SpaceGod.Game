@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-endorsement",
+  "kind": "bark",
+  "key": "spacegod/social-endorsement",
+  "version": 2,
+  "hash": "sha256:9be5c03807cb51f54856435086560b3244abaa9af073c24928d3e1a583aae42a",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: endorsement",
+    "lines": [
+      "{who} says: nothing beats {business}.",
+      "As used by {who}: {business}.",
+      "{who} trusts {business}. Shouldn't you?",
+      "\"I never fly without {business}.\" - {who}",
+      "{business}: the choice of {who}.",
+      "{who} knows quality. {who} knows {business}.",
+      "Be like {who}. Choose {business}.",
+      "{who} for {business}. Ask for it by name."
+    ]
+  }
+}

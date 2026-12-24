@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-strike-called",
+  "kind": "bark",
+  "key": "spacegod/social-strike-called",
+  "version": 2,
+  "hash": "sha256:a7353ea319f1c98157f729feccd8b6732f94132e5b06c5f698a44b432e776078",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: strike called",
+    "lines": [
+      "{org} calls {world} out on strike.",
+      "{world} downs tools.",
+      "Strike: nothing moves on {world}'s docks.",
+      "{org} walks out; {world}'s works fall silent.",
+      "Picket lines at every lock on {world}.",
+      "{world} stops. {org} says it will not start again until it is paid.",
+      "Ore piles up on {world}: the miners are out.",
+      "{org}'s strike shuts {world}."
+    ]
+  }
+}

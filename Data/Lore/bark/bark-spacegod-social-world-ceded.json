@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-world-ceded",
+  "kind": "bark",
+  "key": "spacegod/social-world-ceded",
+  "version": 1,
+  "hash": "sha256:ca713803a8707752fb8b8b6d467585ec13474a1ede18ede2386826cffaec8ec4",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: world ceded",
+    "lines": [
+      "A signature far away, and {world} belongs to {faction}.",
+      "{world} learns from the news that {rival} has signed it away.",
+      "Nobody on {world} voted for this. {faction} owns it now all the same.",
+      "The customs officers on {world} change uniforms overnight.",
+      "{rival}'s loyalists on {world} pack what they can carry.",
+      "On {world} they call it the treaty of strangers.",
+      "{faction}'s governor arrives on {world} to a silent crowd.",
+      "{world}'s old maps are wrong now. {rival} and {faction} drew the new ones without asking."
+    ]
+  }
+}

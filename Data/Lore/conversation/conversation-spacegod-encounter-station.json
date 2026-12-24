@@ -1,0 +1,234 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-spacegod-encounter-station",
+  "kind": "conversation",
+  "key": "spacegod/encounter-station",
+  "version": 1,
+  "hash": "sha256:778f2d32747ae5250510e631c7cf6b4efdf047f2a7734742fa2c293efed99048",
+  "about": [],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Traffic control",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "{my-ship}, {station} traffic. We have you at {range}. Keep to the approach lane and mind the queue.",
+        "choices": [
+          {
+            "text": "What's the talk on the docks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Anything out there I should watch for?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "Any chance of jumping the queue?",
+            "next": "queue",
+            "tags": []
+          },
+          {
+            "text": "What's the market paying today?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Copy, {station}. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "queue",
+        "speaker": "$them",
+        "line": "Everyone asks. Everyone waits. Anything else?",
+        "choices": [
+          {
+            "text": "What's the talk on the docks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Anything out there I should watch for?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the market paying today?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Copy, {station}. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "Anything else? I've got hulls stacked behind you.",
+        "choices": [
+          {
+            "text": "What's the talk on the docks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Anything out there I should watch for?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the market paying today?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Copy, {station}. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traded",
+        "speaker": "$them",
+        "line": "Logged. The dock crews will see to it.",
+        "choices": [
+          {
+            "text": "What's the talk on the docks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Anything out there I should watch for?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the market paying today?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Copy, {station}. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "Can't help you there, {my-ship}.",
+        "choices": [
+          {
+            "text": "What's the talk on the docks?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Anything out there I should watch for?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the market paying today?",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Copy, {station}. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

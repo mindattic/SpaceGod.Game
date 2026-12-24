@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-patent-stolen",
+  "kind": "bark",
+  "key": "spacegod/social-patent-stolen",
+  "version": 2,
+  "hash": "sha256:b7133d09be37d2a3942392239b73751162dfdb2f51e7ffdded44ca00dc435a34",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: patent stolen",
+    "lines": [
+      "{business}'s patent is stolen by rivals.",
+      "Industrial espionage: {business}'s secrets leak.",
+      "{business}'s invention turns up in a rival's catalogue.",
+      "Someone copied {business}. Badly, but quickly.",
+      "{business}'s plans walk out the door.",
+      "Knock-offs of {business}'s product flood the market.",
+      "{business} sues; the thieves are already shipping.",
+      "Stolen: {business}'s best idea."
+    ]
+  }
+}

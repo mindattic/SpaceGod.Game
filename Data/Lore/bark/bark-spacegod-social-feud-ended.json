@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-feud-ended",
+  "kind": "bark",
+  "key": "spacegod/social-feud-ended",
+  "version": 2,
+  "hash": "sha256:4863977ab07521a6d5ea2f9b5012795b273970ff476c94bf32ccc07965a3b828",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: feud ended",
+    "lines": [
+      "{house} and {otherhouse} make their peace on {world}.",
+      "The feud between {house} and {otherhouse} is over.",
+      "{house} and {otherhouse} shake hands on {world}. Nobody trusts it yet.",
+      "Peace in the corridors: {house} and {otherhouse} bury their feud.",
+      "A marriage, a payment, a promise: the {house}-{otherhouse} feud ends.",
+      "{world} breathes out. {house} and {otherhouse} call it done.",
+      "Old enemies {house} and {otherhouse} share a table on {world}.",
+      "{house} forgives {otherhouse}, or says it does."
+    ]
+  }
+}

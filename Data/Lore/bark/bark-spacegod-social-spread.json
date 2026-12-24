@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-spread",
+  "kind": "bark",
+  "key": "spacegod/social-spread",
+  "version": 2,
+  "hash": "sha256:7f1fcc23a6f3d054d88987f7e30ef0777412d9c2f065716cc1b6da7fd539ecc6",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: spread",
+    "lines": [
+      "The sickness reaches {world}.",
+      "The fever spreads to {world}.",
+      "First cases on {world}.",
+      "It came in on a freighter: {world} has the fever.",
+      "The plague jumps to {world}.",
+      "{world}'s doctors report the first deaths.",
+      "Quarantine came too late for {world}.",
+      "The fever finds {world}."
+    ]
+  }
+}

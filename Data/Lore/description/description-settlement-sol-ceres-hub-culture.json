@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ceres-hub-culture",
+  "kind": "description",
+  "key": "settlement-sol-ceres-hub/culture",
+  "version": 1,
+  "hash": "sha256:ff2c2f0f904ef7046ad1b8931b3bbbc09f28492544435403352bc0c71474fb74",
+  "about": [
+    "settlement-sol-ceres-hub"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ceres Hub is loud, crowded and run on deals. Belters here trade in water, ore and favours, and a handshake is a contract. They are tall, careful in gravity and suspicious of anyone who still says 'up' and means a planet's sky."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-moon-culture",
+  "kind": "description",
+  "key": "moon-sol-moon/culture",
+  "version": 1,
+  "hash": "sha256:056ce0b5cb8658023418f049209618516c9661d4db32fdfaadf6d48ec3429bf5",
+  "about": [
+    "moon-sol-moon"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Lunar people are practical, patient and slightly smug about it. They grew up in a sixth of a g with Earth hanging in the sky, close enough to visit, far enough to resent. 'Earthrise' on the Moon is a word for something you notice once, when you are young, and then never again."
+  }
+}

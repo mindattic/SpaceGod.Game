@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-wave-daughters",
+  "kind": "description",
+  "key": "faction-wave-daughters",
+  "version": 1,
+  "hash": "sha256:44ff343516adbefb33cbb19f77876ac4c870cc08f868f1d3c2304cfed959bb80",
+  "about": [
+    "faction-wave-daughters"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A pirate clan of Epsilon Eridani that speaks of the tide.",
+    "long": "The Wave Daughters keep their haven at Wavecrest in Epsilon Eridani. They fly no prefix, talk of tides and drowning, and take what the tide is owed."
+  }
+}

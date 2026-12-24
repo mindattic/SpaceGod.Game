@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-trial-opened",
+  "kind": "bark",
+  "key": "spacegod/social-trial-opened",
+  "version": 2,
+  "hash": "sha256:c435ce3a7e9d923e38c2e70f3bf89cad97edc4f751b2ca94ef0d1ced0d3cb108",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: trial opened",
+    "lines": [
+      "{who} goes on trial on {world}.",
+      "The case against {who} opens on {world}.",
+      "{who} in the dock on {world}.",
+      "{world}'s court hears the charges against {who}.",
+      "The prosecution of {who} begins on {world}.",
+      "{who} pleads not guilty on {world}.",
+      "Packed gallery on {world}: {who} faces the judge.",
+      "{who} answers to {world}'s law at last."
+    ]
+  }
+}

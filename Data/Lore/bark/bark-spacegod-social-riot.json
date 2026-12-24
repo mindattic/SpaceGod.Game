@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-riot",
+  "kind": "bark",
+  "key": "spacegod/social-riot",
+  "version": 2,
+  "hash": "sha256:8f865feaec65056e8a333132d95fe8b1a21d349b77f433058e191ad6a0b0926b",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: riot",
+    "lines": [
+      "Riots on {world}: shops burned, {faction}'s offices stormed.",
+      "{world} burns as protests turn to riots.",
+      "Smoke in the scrubbers: {world} riots.",
+      "{faction}'s police fall back from {world}'s concourse.",
+      "Looting on {world}; the air locks are sealed against the mob.",
+      "{world} tears itself apart. {faction} sends the marines.",
+      "Night of fire on {world}: {faction}'s flag is burned.",
+      "The crowd on {world} breaks the barricades, then the windows."
+    ]
+  }
+}

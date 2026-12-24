@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-callisto-history",
+  "kind": "description",
+  "key": "moon-sol-callisto/history",
+  "version": 1,
+  "hash": "sha256:bb9188fa91b0e0e708211add61cb964b4c1118cd054eb94a581ebcff63cb5d06",
+  "about": [
+    "moon-sol-callisto"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Valhalla Mines were dug into Callisto's great impact basin because nowhere else around Jupiter was quiet enough. The moon's ore built the Consortium's first hulls at Ganymede, and the mine shafts have been going down ever since."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-union-formed",
+  "kind": "bark",
+  "key": "spacegod/social-union-formed",
+  "version": 2,
+  "hash": "sha256:d960bf7a6ee5ff26c390e600a28bebfcfe099b56b3374f4a606a27f7c5e96ac6",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: union formed",
+    "lines": [
+      "The workers of {world} organise: {org} is born.",
+      "{org} signs up {world}'s dockers and miners.",
+      "{world}'s hands join {org}.",
+      "One voice for {world}'s workers: {org}.",
+      "{org} hands out cards on {world}'s shift lines.",
+      "The bosses of {world} have a new problem: {org}.",
+      "{org} is founded on {world}, and the foremen frown.",
+      "Organised at last: {world}'s workers form {org}."
+    ]
+  }
+}

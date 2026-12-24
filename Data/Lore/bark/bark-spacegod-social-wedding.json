@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-wedding",
+  "kind": "bark",
+  "key": "spacegod/social-wedding",
+  "version": 2,
+  "hash": "sha256:8aa9229bc59f006d550cd2cbe699576c778909a8d6794ae4cce40abd21f7b8fb",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: wedding",
+    "lines": [
+      "{who} weds {whom}, joining {house} and {otherhouse}.",
+      "{house} and {otherhouse} are joined: {who} marries {whom}.",
+      "Bells on the ring: {who} and {whom} are married.",
+      "{who} takes {whom}'s hand, and {house} takes {otherhouse}'s money with it.",
+      "A wedding for the gossip pages: {who} of {house} marries {whom} of {otherhouse}.",
+      "{house} and {otherhouse} drink to an alliance: {who} and {whom} are wed.",
+      "{who} and {whom} say their vows under the dome lights.",
+      "Two families, one table: {house} and {otherhouse} celebrate {who} and {whom}."
+    ]
+  }
+}

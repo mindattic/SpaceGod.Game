@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-relief",
+  "kind": "bark",
+  "key": "spacegod/social-relief",
+  "version": 2,
+  "hash": "sha256:1b420609c855821bd218bb67d04e1c436861d0ddd31e1cf1348393afd78233ec",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: relief",
+    "lines": [
+      "{faction} sends aid to stricken {world}.",
+      "Relief ships reach {world}.",
+      "Air, water, medicine: {faction}'s convoy lands on {world}.",
+      "{world} is not alone: {faction} sends help.",
+      "Rescue teams from {faction} arrive on {world}.",
+      "{faction}'s hospital ship stands off {world}.",
+      "Aid flows into {world}.",
+      "{faction} rebuilds {world}."
+    ]
+  }
+}

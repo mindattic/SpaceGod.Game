@@ -1,0 +1,237 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-sol-federation-encounter-patrol",
+  "kind": "conversation",
+  "key": "faction-sol-federation/encounter-patrol",
+  "version": 1,
+  "hash": "sha256:fadcaf9c1895ad12b1d536a1713e8dccec89996caaf7fa35ac7c97a4b729d674",
+  "about": [
+    "faction-sol-federation"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Federation patrol",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "{my-ship}, Sol Federation warship {ship}. You are in Federation space at {range}. State your business.",
+        "choices": [
+          {
+            "text": "What's the Navy hearing?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Anything moving out of Deimos I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Earthborn, {pilot}? Or Tycho?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Bound for the gates. Nothing more.",
+            "next": "passing",
+            "tags": []
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "passing",
+        "speaker": "$them",
+        "line": "The gates are Federation property and so is the traffic through them. Keep your papers ready.",
+        "choices": [
+          {
+            "text": "What's the Navy hearing?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Anything moving out of Deimos I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Earthborn, {pilot}? Or Tycho?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That's what I'm cleared to share. Fly straight.",
+        "choices": [
+          {
+            "text": "What's the Navy hearing?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Anything moving out of Deimos I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Earthborn, {pilot}? Or Tycho?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "Negative. That stays with the Navy.",
+        "choices": [
+          {
+            "text": "What's the Navy hearing?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "Anything moving out of Deimos I should know about?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Earthborn, {pilot}? Or Tycho?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "Breaking off. You've made an enemy of the Federation today, {my-ship}."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "Disengaging. Your registry goes to Earth Orbital."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "All hands, weapons free. For the Federation."
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-prisoners-exchanged",
+  "kind": "bark",
+  "key": "spacegod/social-prisoners-exchanged",
+  "version": 2,
+  "hash": "sha256:4be19e8ac6c677cdc76f8117e8645180bc7524763d9f24fe9c3d6325a99eea29",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: prisoners exchanged",
+    "lines": [
+      "{faction} and {rival} exchange {amount} prisoners.",
+      "Prisoners come home: {faction} and {rival} trade captives.",
+      "{amount} come home to {faction}, {amount} to {rival}.",
+      "A shuttle each way: {faction} and {rival} swap their captives.",
+      "Cells empty on both sides: {faction} and {rival} trade {amount} prisoners.",
+      "Families wait at the docks as {rival} returns {faction}'s captured crews.",
+      "{faction} and {rival} agree on one thing: the prisoners go home.",
+      "Exchange under truce: {amount} captives freed."
+    ]
+  }
+}

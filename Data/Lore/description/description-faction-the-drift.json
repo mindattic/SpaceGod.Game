@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-the-drift",
+  "kind": "description",
+  "key": "faction-the-drift",
+  "version": 1,
+  "hash": "sha256:6bd1be9e4f1f877af20e8e690ed8e7f77fa6ec9ccc8c9182bfa3bf10a8af1e44",
+  "about": [
+    "faction-the-drift"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A pirate clan of Barnard's Star that goes where the current takes it.",
+    "long": "The Drift keeps its haven at Slipstream in Barnard's Star, one gate from Sol. It flies no prefix, keeps few rules and preys on traffic between the Federation's gates."
+  }
+}

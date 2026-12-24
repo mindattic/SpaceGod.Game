@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-pact-leaked",
+  "kind": "bark",
+  "key": "spacegod/social-pact-leaked",
+  "version": 2,
+  "hash": "sha256:11a4ad9de26cc83e098f119ca7b3f5a9632888957dc511b53b882fd72b53624d",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: pact leaked",
+    "lines": [
+      "Leaked: {faction}'s secret dealings with {rival}.",
+      "Spies expose {faction}'s pact with {rival}.",
+      "{faction} swore it never spoke to {rival}. The leak says otherwise.",
+      "Secret clauses: what {faction} promised {rival}.",
+      "The {faction}-{rival} papers hit every feed.",
+      "{faction}'s allies read the leak and ask questions.",
+      "A deal in the dark between {faction} and {rival}, now in the light.",
+      "{faction} denies the {rival} pact. The signatures do not."
+    ]
+  }
+}

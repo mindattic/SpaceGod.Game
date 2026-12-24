@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-feud-sabotage",
+  "kind": "bark",
+  "key": "spacegod/social-feud-sabotage",
+  "version": 2,
+  "hash": "sha256:c2bb7389fceab332ff0d14c06ad618eb94a53688847f4cf8c941005fe1d0e63f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: feud sabotage",
+    "lines": [
+      "Fire at {business}: {house} blames {otherhouse}.",
+      "{business} is sabotaged on {world}; few doubt {otherhouse} is behind it.",
+      "Cut cables at {business}. {house} says {otherhouse} sent the knife.",
+      "{business} vents its stock to vacuum. {otherhouse} denies everything.",
+      "A pressure seal fails at {business}, and {house} knows who loosened it.",
+      "{otherhouse} strikes at {house}'s purse: {business} is wrecked on {world}.",
+      "Arson on {world}: {business} burns, and the feud burns hotter.",
+      "Somebody poisoned {business}'s water tanks. {house} blames {otherhouse}."
+    ]
+  }
+}

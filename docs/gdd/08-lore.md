@@ -103,9 +103,9 @@ From `docs/HISTORY.md` and the code:
 |---|---|---|---|
 | Encyclopedia | Shift+I; search; follow links | `Lore/Encyclopedia.h` (US-T271, T272, T288) | built |
 | Manual | Help (H or F1, main menu, Esc menu) | `GameManual.cpp`, `SpaceGod/UI/HelpScreen.cpp` | built |
-| Scan text | Scan a target | `Lore/ScanTabs` (US-T239) | built, no approved text |
+| Scan text | Scan a target | `Lore/ScanTabs` (US-T239) | built; text for some places and factions |
 | Books and logs | Shift+L | `LoreBooks` (US-T261) | built, no approved text |
-| Encounters | Answer a hail | encounter screen (US-T239) | built, no approved text |
+| Encounters | Answer a hail | encounter screen (US-T239) | built |
 | Barks and radio | Listen | `Radio/ChatterLines`; approved pools by situation and faction first (US-T1243) | built, no approved text |
 | Society news | Shift+G | Civilization Narrator | built |
 | Discoveries | Shift+O | DiscoveryLog (US-T259) | built |
@@ -157,12 +157,14 @@ Full reference: `docs/PROSE.md`.
 Schema `spacegod-text/1` has four kinds: description, book, bark, conversation. Debug commands: `sg.Lore`, `sg.LoreView`,
 `sg.ScanView`, `sg.EncounterView`.
 
-Today `Data/Lore` holds no approved texts, so every channel above that reads it shows its fallback.
+`Data/Lore` holds the owner's first approved texts (US-T1247): descriptions of some factions and
+settlements and of Sol's worlds, the encounter conversations and the society bark pools. There are no books, pilot barks
+or radio pools yet, and a key with no text shows its fallback.
 
-Status: built (pipeline), not built (content).
+Status: built (pipeline), partly built (content).
 
 ## Gaps
 
 | gap | what it should do (concrete enough to code from) | where in the code it would go | size |
 |---|---|---|---|
-| No approved lore ships | Owner approves the Prose drafts; pull and commit descriptions for every faction, settlement, system, hull and named body, books for ships and settlements, encounter and social bark pools | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |
+| Most entities have no lore | Draft in Prose, owner approves, pull and commit: descriptions for the remaining factions, settlements and named bodies and for every system, station and hull, books for ships and settlements, pilot and radio barks | `Data/Lore/<kind>/`, via `tools/prose_apply.py` | L |

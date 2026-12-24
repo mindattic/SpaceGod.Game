@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-triton-station-culture",
+  "kind": "description",
+  "key": "settlement-sol-triton-station/culture",
+  "version": 1,
+  "hash": "sha256:4db25fe537e87f38d1f09032f9b0235b8155c4342064935a052d5be318bea35b",
+  "about": [
+    "settlement-sol-triton-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tritonians are the hardiest of the Reach: patient, practical and wary of everyone. They name their nitrogen geysers, joke about living on a moon that goes the wrong way and greet every tanker crew as family."
+  }
+}

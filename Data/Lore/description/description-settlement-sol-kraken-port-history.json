@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-kraken-port-history",
+  "kind": "description",
+  "key": "settlement-sol-kraken-port/history",
+  "version": 1,
+  "hash": "sha256:7acb692a6ece3ccaacdb493b7caade2709387081a2445c00089fa91adf726523",
+  "about": [
+    "settlement-sol-kraken-port"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Kraken Port grew from a fuel camp on the shore of Titan's great northern sea into the seat of the Outer Reach Compact. It was here the Reach declared it would no longer wait for Earth, and here its raiders still fit out. To the Federation it is a pirate capital with a flag; to the Reach it is home."
+  }
+}

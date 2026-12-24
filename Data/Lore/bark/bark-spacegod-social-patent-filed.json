@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-patent-filed",
+  "kind": "bark",
+  "key": "spacegod/social-patent-filed",
+  "version": 2,
+  "hash": "sha256:a7e5e4f9a1199511198a1dfa5c3551207eb928bf72c84d3ea170384d691476d3",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: patent filed",
+    "lines": [
+      "{business} patents a new invention.",
+      "{business} files a breakthrough patent.",
+      "New from {business}: and nobody else may make it.",
+      "{business}'s engineers lodge a patent.",
+      "Patent granted: {business} owns the idea.",
+      "{business} protects its latest invention.",
+      "{business} is sitting on something big.",
+      "A clever thing from {business}, now patented."
+    ]
+  }
+}

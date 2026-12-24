@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-friendship",
+  "kind": "bark",
+  "key": "spacegod/social-friendship",
+  "version": 2,
+  "hash": "sha256:2b5b50bf61ccd7fa74dd6b51d2f97e66536e49b42c6f26bb38b8a5e6dfbfb32f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: friendship",
+    "lines": [
+      "Good to have met you, {whom}. Let's not leave it so long next time.",
+      "{whom}, you're a true friend. Drinks on me when I'm next on {world}.",
+      "{whom}! Saved you a seat at the bar on {world}. Don't make me drink alone.",
+      "Thanks for last night, {whom}. I owe you one.",
+      "{whom}, you're the only one on {world} who gets it. Talk soon.",
+      "Still laughing about the docks, {whom}. Next round's mine.",
+      "If you're ever stuck on {world}, {whom}, my door's open.",
+      "Glad our shifts lined up, {whom}. Same time next week?"
+    ]
+  }
+}

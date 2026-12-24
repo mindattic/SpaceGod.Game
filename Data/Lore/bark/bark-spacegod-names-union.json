@@ -1,0 +1,30 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-union",
+  "kind": "bark",
+  "key": "spacegod/names-union",
+  "version": 2,
+  "hash": "sha256:61ffad4fb33fb42ed19264711eb3613fef40e4887583140a2638fea37a1a93e0",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a union organisation",
+    "lines": [
+      "The {world} Dockers' Union",
+      "The {world} Miners' Federation",
+      "The {world} Spacers' Brotherhood",
+      "The {world} Workers' Guild",
+      "The {world} Labour Council",
+      "The Brotherhood of Lock and Hull",
+      "The {world} Hydroponic Workers",
+      "The Reactor Hands of {world}",
+      "The Haulers' Guild of {world}",
+      "The {world} Suit and Tether Union",
+      "The United Ice Cutters",
+      "The {world} Shipwrights' Society",
+      "The Free Workers of {world}",
+      "The Ring Riggers' Union"
+    ]
+  }
+}

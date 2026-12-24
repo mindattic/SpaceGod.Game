@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-stickney-depot-culture",
+  "kind": "description",
+  "key": "settlement-sol-stickney-depot/culture",
+  "version": 1,
+  "hash": "sha256:43e2c055527d07a092bc5c342cc7f46871590ad70afa0ee23b9df75fd9fc777a",
+  "about": [
+    "settlement-sol-stickney-depot"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Depot crews are Navy-adjacent: logistics officers, fuel handlers and a few gunners with very good eyesight. They live in almost no gravity, tether everything and keep a betting pool on what Blackwater will try next."
+  }
+}

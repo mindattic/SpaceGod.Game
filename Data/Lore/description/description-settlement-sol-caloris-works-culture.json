@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-caloris-works-culture",
+  "kind": "description",
+  "key": "settlement-sol-caloris-works/culture",
+  "version": 1,
+  "hash": "sha256:5085017c520f1f51b7061499e5451f59b2bf3a50d1450ab5d3fd261d143adedb",
+  "about": [
+    "settlement-sol-caloris-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Caloris hands work in shade and sleep in shade. They are blunt, hot-tempered and very good at what they do, and they go home to Earth with more money than they know how to spend and a lifelong dislike of sunrise."
+  }
+}

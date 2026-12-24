@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-election-rigged",
+  "kind": "bark",
+  "key": "spacegod/social-election-rigged",
+  "version": 2,
+  "hash": "sha256:0d80bd23e25f93ba6bcd01bddadeef6ae33e9b4fb4e9bb08a98b368fcbd32908",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: election rigged",
+    "lines": [
+      "Fraud alleged: {org}'s victory in {faction} was bought.",
+      "Ballots burned on {world}: {faction}'s election is called a sham.",
+      "{org} won {faction} with more votes than {world} has voters.",
+      "Stuffed boxes on {world}. {org} claims a clean win.",
+      "Observers walk out of {faction}'s count on {world}.",
+      "{org} wins; nobody on {world} believes it.",
+      "The polls closed on {world}; the fixers opened.",
+      "{faction}'s election is a farce, and {org} is its star."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-propaganda",
+  "kind": "bark",
+  "key": "spacegod/social-propaganda",
+  "version": 2,
+  "hash": "sha256:b36496258ea5c5a8dd8d1748a439718f8ebf439b067bdb1c05571edc57b74fed",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: propaganda",
+    "lines": [
+      "{faction} stands strong. {rival} lies.",
+      "Trust {faction}. Fear {rival}.",
+      "{rival} wants your world. {faction} keeps it safe.",
+      "Loyal citizens serve {faction}.",
+      "Report {rival}'s agents. {faction} is watching.",
+      "{faction}: order, bread, air.",
+      "Every lie of {rival} makes {faction} stronger.",
+      "Stand with {faction}. {rival} will not."
+    ]
+  }
+}

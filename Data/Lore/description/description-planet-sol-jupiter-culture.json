@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-jupiter-culture",
+  "kind": "description",
+  "key": "planet-sol-jupiter/culture",
+  "version": 1,
+  "hash": "sha256:455bff3608fd7dcd50ea4871731c028610e91a8fc2951cea3b3cfaad0e35c860",
+  "about": [
+    "planet-sol-jupiter"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Nobody lives on Jupiter, but everyone around it lives by it. The Galilean moons keep time by the giant's rise and its shadow, and Jovian pilots speak of 'the old man' the way sailors once spoke of the sea: with respect, and never with their backs to it."
+  }
+}

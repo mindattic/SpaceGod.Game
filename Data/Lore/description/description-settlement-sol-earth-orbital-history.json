@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-earth-orbital-history",
+  "kind": "description",
+  "key": "settlement-sol-earth-orbital/history",
+  "version": 1,
+  "hash": "sha256:945cb36912adacd62960e494c261e708ad0dd61744a7ccdc4c72461e4e092033",
+  "about": [
+    "settlement-sol-earth-orbital"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Earth Orbital grew ring by ring around the old launch yards until it outgrew the cities beneath it. Here the Federation drew up its charter, here its fleets are built, and here every treaty with the Belt and the Reach has been signed or torn up. Its people say the Federation was born in orbit, and only later landed."
+  }
+}

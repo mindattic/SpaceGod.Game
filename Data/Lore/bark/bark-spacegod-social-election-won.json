@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-election-won",
+  "kind": "bark",
+  "key": "spacegod/social-election-won",
+  "version": 2,
+  "hash": "sha256:6faed95b2d3d92a93bc2a823cf2163fad6b4d2dd8c932588b3ab122f0c306dba",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: election won",
+    "lines": [
+      "{org} wins {faction}'s election with {pct} of the vote.",
+      "Landslide in {faction}: {org} takes power.",
+      "{org} takes {faction} with {pct}.",
+      "The count is in: {org} governs {faction}.",
+      "{faction} chooses {org}. {pct} say yes.",
+      "Victory for {org}: {pct} of {faction} voted for them.",
+      "{org} forms {faction}'s new government.",
+      "{faction} has spoken, and it said {org}."
+    ]
+  }
+}

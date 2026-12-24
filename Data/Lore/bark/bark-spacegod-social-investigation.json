@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-investigation",
+  "kind": "bark",
+  "key": "spacegod/social-investigation",
+  "version": 2,
+  "hash": "sha256:83fce25383b6a3b6155a4faea59a8daf2b65b5b6457105ea2a9e1a4d8ad9ad0a",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: investigation",
+    "lines": [
+      "{org} investigates: {who} exposes the truth about {business}.",
+      "{who} of {org} digs into {business}.",
+      "{org} asks what {business} is hiding.",
+      "{who}'s report on {business} runs in {org} tonight.",
+      "{business} refuses to talk to {who} of {org}.",
+      "Documents seen by {org} show what {business} did.",
+      "{who} follows the money at {business}.",
+      "{org}'s exposé: {business} under the lens."
+    ]
+  }
+}

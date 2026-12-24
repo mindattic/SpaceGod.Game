@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-graduation",
+  "kind": "bark",
+  "key": "spacegod/social-graduation",
+  "version": 2,
+  "hash": "sha256:b74c2bfc40ac03fb58f344d02d331b743adf8f357031dfa877ee134a3323c14e",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: graduation",
+    "lines": [
+      "{who} of {house} graduates from {org}.",
+      "{org} sends {who} out into the galaxy with honours.",
+      "{who} walks the stage at {org}. {house} is proud.",
+      "Top of the class at {org}: {who}.",
+      "{who} finishes at {org} and is already signed to a ship.",
+      "Another graduate of {org}: {who}, of {house}.",
+      "{house} pays the last fee: {who} graduates from {org}.",
+      "{org} certifies {who}. The galaxy has one more qualified hand."
+    ]
+  }
+}

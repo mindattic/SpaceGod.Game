@@ -1,0 +1,32 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-faith",
+  "kind": "bark",
+  "key": "spacegod/names-faith",
+  "version": 2,
+  "hash": "sha256:0f1ae1329bedb482f281aad296fafde8b04ead22e58d781ae07ad17a3a9b4c13",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a faith organisation",
+    "lines": [
+      "The Church of the Long Dark",
+      "The Way of the Burning Star",
+      "The Covenant of First Light",
+      "The Silent Choir",
+      "The Children of the Tide",
+      "The Order of the Turning Wheel",
+      "The Assembly of the Last Shore",
+      "The Hollow Sun",
+      "The Watchers of the Deep Tide",
+      "The Church of the Unbroken Seal",
+      "The Fellowship of the Quiet Orbit",
+      "The Keepers of the Lamp",
+      "The Pilgrims of the Far Light",
+      "The Congregation of the Open Lock",
+      "The Brethren of the Cold Sleep",
+      "The Disciples of the Star That Waits"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-blight",
+  "kind": "bark",
+  "key": "spacegod/social-blight",
+  "version": 1,
+  "hash": "sha256:4b00eab992a1e0cba9c1efcf107300e4b3ba3bacd7da1bb66dca441a07fcc22f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: blight",
+    "lines": [
+      "Blight on {world}: the fields turn grey overnight.",
+      "{world}'s farmers burn their crops before the rot spreads.",
+      "The price of grain climbs on {world} as the blight takes hold.",
+      "The harvest fails on {world}. The granaries will not last.",
+      "{world}'s agronomists have no answer for the blight.",
+      "Families on {world} plant gardens in window boxes.",
+      "Blight on {world}; the bakers shorten their hours.",
+      "{world} watches the sky for the relief ships."
+    ]
+  }
+}

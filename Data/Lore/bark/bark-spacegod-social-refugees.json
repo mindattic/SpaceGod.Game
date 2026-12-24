@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-refugees",
+  "kind": "bark",
+  "key": "spacegod/social-refugees",
+  "version": 2,
+  "hash": "sha256:2857d94bd37fb4209e83633f71cb47792ac637acc48dbeef3e7c598b6ea0d2ff",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: refugees",
+    "lines": [
+      "{amount} refugees flee {world}.",
+      "Refugees from {world} crowd the docks of their neighbours.",
+      "Every hull leaving {world} is full.",
+      "{amount} people leave {world} with what they can carry.",
+      "The exodus from {world}: {amount} and counting.",
+      "Camps fill with the people of {world}.",
+      "{world} empties: {amount} refugees in transit.",
+      "Nobody stays on {world} who can afford a berth out."
+    ]
+  }
+}

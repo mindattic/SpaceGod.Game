@@ -1,0 +1,30 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-charity",
+  "kind": "bark",
+  "key": "spacegod/names-charity",
+  "version": 2,
+  "hash": "sha256:6206f22799041bd6d229baf59eb25e992310fd7dfe4db6afb1e6d27c49155e62",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a charity organisation",
+    "lines": [
+      "The {house} Foundation",
+      "The {house} Relief Fund",
+      "The {house} Mission",
+      "The {house} Trust",
+      "The {world} Orphans' Fund",
+      "The {house} Air Fund",
+      "Friends of {world}",
+      "The {world} Soup Kitchen",
+      "The {house} Hospital Trust",
+      "The Open Hand of {world}",
+      "The {house} Scholarship Fund",
+      "The {world} Benevolent Society",
+      "The {house} Water Charity",
+      "Spacers' Widows of {world}"
+    ]
+  }
+}

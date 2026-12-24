@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-dwarf-planet-sol-ceres-culture",
+  "kind": "description",
+  "key": "dwarf-planet-sol-ceres/culture",
+  "version": 1,
+  "hash": "sha256:1431489426c777f9bf82d29fe551926b4e5d10717ba2c56ca5dac84d8ffeaa38",
+  "about": [
+    "dwarf-planet-sol-ceres"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ceres belongs to Belters, and Belters belong to no planet. Life in almost no gravity has made them tall, careful and fond of handholds. They measure wealth in water and debts in favours, and they will tell anyone who listens that Earth is just a very large rock with bad weather."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-election-called",
+  "kind": "bark",
+  "key": "spacegod/social-election-called",
+  "version": 2,
+  "hash": "sha256:60bef78ca3ab48d954d81eb73e15e750d3aedc24142c1115802b5c54b0d65195",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: election called",
+    "lines": [
+      "{faction} goes to the polls.",
+      "An election is called in {faction}.",
+      "{faction} dissolves its council; the vote is set.",
+      "Ballots are printed across {faction}.",
+      "The campaign begins: {faction} will vote.",
+      "{faction}'s rulers ask the people. Or say they do.",
+      "Election season in {faction}: the posters go up.",
+      "{faction} sets the date. The parties start spending."
+    ]
+  }
+}

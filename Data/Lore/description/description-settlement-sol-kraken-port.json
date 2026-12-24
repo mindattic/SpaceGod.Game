@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-kraken-port",
+  "kind": "description",
+  "key": "settlement-sol-kraken-port",
+  "version": 1,
+  "hash": "sha256:b72f1129e562147b8513b9d93c8147cb4e8272ebc02f8e87cb24ae31defd89cd",
+  "about": [
+    "settlement-sol-kraken-port"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The capital of the Outer Reach Compact, on Titan's shores.",
+    "long": "Kraken Port is the Outer Reach Compact's capital, half a million people with a shipyard and two defence platforms on Titan. It is rich in hydrocarbons and nitrogen drawn from Titan's haze and seas, and its yards build the hulls the Compact sends against Federation shipping."
+  }
+}

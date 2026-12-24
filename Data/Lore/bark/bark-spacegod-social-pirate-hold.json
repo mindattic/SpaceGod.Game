@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-pirate-hold",
+  "kind": "bark",
+  "key": "spacegod/social-pirate-hold",
+  "version": 1,
+  "hash": "sha256:31a4790f16fcc89ed2ef1339ff8b015ea8a8d400680e5751cd8ad3745844aa08",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: pirate hold",
+    "lines": [
+      "Raiders of {faction} have dug in at {system}. The insurers raise their rates.",
+      "Captains whisper the name {system} and steer wide.",
+      "{faction}'s pirates hold {system}; honest freight goes the long way round.",
+      "Traders in {system} pay {faction}'s toll or do not trade.",
+      "Pirates hold a haven in {system}. The taverns there do a roaring trade.",
+      "Families with sons and daughters on the freighters dread news from {system}.",
+      "{system} is pirate country now, under {faction}'s black flag.",
+      "Parents in {system} warn their children off the docks: {faction}'s people are recruiting."
+    ]
+  }
+}

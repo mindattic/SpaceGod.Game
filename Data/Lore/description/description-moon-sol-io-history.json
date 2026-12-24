@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-io-history",
+  "kind": "description",
+  "key": "moon-sol-io/history",
+  "version": 1,
+  "hash": "sha256:60f0bb975c1408c8c6fdd6674a749b9a22df77ff64b3e2c49f44f559fb256ade",
+  "about": [
+    "moon-sol-io"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Io was the last of the Galilean moons the Consortium dared to settle, and the works there have been rebuilt more often than anyone admits. Every hand who has worked Loki knows someone who was standing in the wrong place when the ground moved."
+  }
+}

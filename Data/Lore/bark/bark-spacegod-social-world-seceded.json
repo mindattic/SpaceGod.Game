@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-world-seceded",
+  "kind": "bark",
+  "key": "spacegod/social-world-seceded",
+  "version": 1,
+  "hash": "sha256:da1d30fbbfc3220535fb130a90d4a65d3d62fa3f2d5b072f194112f10729d8f4",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: world seceded",
+    "lines": [
+      "{world} raises its own flag and dares {rival} to come and take it down.",
+      "Crowds on {world} burn their {rival} papers in the square.",
+      "{world} prints its own money tonight.",
+      "Independence day on {world}: nobody knows yet if it will last a year.",
+      "{world}'s new council meets in a schoolhouse. {rival} calls it treason.",
+      "On {world} they sing a song nobody knew a month ago.",
+      "{world} is on its own now, and it likes the sound of that.",
+      "Some on {world} cheer; others quietly book passage back to {rival}'s worlds."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-mercury-history",
+  "kind": "description",
+  "key": "planet-sol-mercury/history",
+  "version": 1,
+  "hash": "sha256:c623c0dd34bb15eb70971a0c9d093efc854c3fe88455b4a0ba9531371c2c093b",
+  "about": [
+    "planet-sol-mercury"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Mercury was the first world anyone mined for profit rather than survival. The Federation's crews came for the metal and the sunlight, and the cheap power of the inner system has run through Caloris Works ever since. Every crew that rotates out leaves its names scratched into the shade walls."
+  }
+}

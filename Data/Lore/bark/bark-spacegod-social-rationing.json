@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-rationing",
+  "kind": "bark",
+  "key": "spacegod/social-rationing",
+  "version": 1,
+  "hash": "sha256:f514d247fa07069b3bef423f344234d87a443492406b1bc6ccb4c92aeacc8bcf",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: rationing",
+    "lines": [
+      "{faction} hands out ration books. The queues start before dawn.",
+      "Ration day on {world}: everyone gets the same, and it is not much.",
+      "Under {faction}'s rationing, the black market on {world} is open all night.",
+      "{world}'s children learn to count coupons.",
+      "Rations on {world}; the cafes serve water and conversation.",
+      "{faction}'s people tighten their belts.",
+      "On {world} a grandmother remembers the last time {faction} rationed bread.",
+      "The ration lines on {world} are where the news gets passed now."
+    ]
+  }
+}

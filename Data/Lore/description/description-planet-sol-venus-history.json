@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-venus-history",
+  "kind": "description",
+  "key": "planet-sol-venus/history",
+  "version": 1,
+  "hash": "sha256:5baac8e6e5d7f3b7e141708f978ca17fbdb0084c870bdf11abd9f475ec54bbba",
+  "about": [
+    "planet-sol-venus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Nobody has ever lived on the surface of Venus, and nobody intends to. The aerostat was floated as a Federation experiment and stayed because the air paid: nitrogen for the farms of the inner system, carbon for everything else. Its people still say the city was launched, never built."
+  }
+}

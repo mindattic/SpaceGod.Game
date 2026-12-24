@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-mars-culture",
+  "kind": "description",
+  "key": "planet-sol-mars/culture",
+  "version": 1,
+  "hash": "sha256:cb4fdfbe31c2fc3b15b3222788c61e9939561f5da7d65e9bb713d46d8c60c5a9",
+  "about": [
+    "planet-sol-mars"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Martians are stubborn, litigious and fiercely loyal to their crater. At four tenths of a g they are lighter than Earthborn and heavier than Belters, and they consider that a moral position. A Martian will argue the deed to a hectare of dust for three generations and then give the whole thing to a stranger in trouble."
+  }
+}

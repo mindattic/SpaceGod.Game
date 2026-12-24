@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-dwarf-planet-sol-pluto-history",
+  "kind": "description",
+  "key": "dwarf-planet-sol-pluto/history",
+  "version": 1,
+  "hash": "sha256:3cac7863c3211d50f5e48fea89ae737fb40509008fc24c97d47ced29433ce731",
+  "about": [
+    "dwarf-planet-sol-pluto"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Pluto Landing exists mainly so the Federation can say it holds the far edge of the planets. The Compact's outpost on Charon, less than twenty thousand kilometres away, exists for much the same reason. The two have stared at each other across the gap for a long time."
+  }
+}

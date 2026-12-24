@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-coup",
+  "kind": "bark",
+  "key": "spacegod/social-coup",
+  "version": 2,
+  "hash": "sha256:3433a6789ee32b79fc9e56b8963a81008a830ff0703522ae7160f0f662cbd0a9",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: coup",
+    "lines": [
+      "Coup in {faction}: {who} seizes power on {world}.",
+      "{faction}'s government falls to the guns of {who}.",
+      "Marines in the council chamber: {who} rules {faction} now.",
+      "{who} takes {faction} in a night.",
+      "The comms go dark on {world}; when they return, {who} is in charge.",
+      "{faction} wakes to a new master: {who}.",
+      "Tanks on the concourse, {who} on every screen: a coup in {faction}.",
+      "{who} suspends {faction}'s constitution from {world}."
+    ]
+  }
+}

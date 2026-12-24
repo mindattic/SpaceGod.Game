@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-triton-station-history",
+  "kind": "description",
+  "key": "settlement-sol-triton-station/history",
+  "version": 1,
+  "hash": "sha256:2fd788c44fafa7bea8622e6bc82810d04c4e33e8017aeefbad9cb1fb01a9a79e",
+  "about": [
+    "settlement-sol-triton-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Triton Station was built to fuel the long tanker run between Neptune and Titan. It has been raided, cut off and nearly abandoned more than once, and each time the Reach has answered by sending more people. Its survival is a point of pride across the Compact."
+  }
+}

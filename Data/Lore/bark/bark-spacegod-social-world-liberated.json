@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-world-liberated",
+  "kind": "bark",
+  "key": "spacegod/social-world-liberated",
+  "version": 1,
+  "hash": "sha256:b85ff4e2a86fcb3ba2950eeeb20e74ec80d813cce255fd6e4a2a85c9ff809244",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: world liberated",
+    "lines": [
+      "Bells ring across {world}: {faction} is back.",
+      "On {world} they tear {rival}'s posters from the walls and dance on the scraps.",
+      "Families on {world} hang {faction}'s colours from every window.",
+      "{world}'s exiles start booking passage home.",
+      "Strangers embrace in the squares of {world}. {rival} is gone.",
+      "The first free paper on {world} in years sells out by noon.",
+      "{world} counts what {rival} took, and starts again under {faction}.",
+      "Children on {world} learn {faction}'s anthem from their parents, who never forgot it."
+    ]
+  }
+}

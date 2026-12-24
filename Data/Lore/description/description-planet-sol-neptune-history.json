@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-neptune-history",
+  "kind": "description",
+  "key": "planet-sol-neptune/history",
+  "version": 1,
+  "hash": "sha256:edd19e6aeed52526e7e7175178a6e2fd6e1063f9d4dbadee2aabd2f99971915e",
+  "about": [
+    "planet-sol-neptune"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Neptune is the last stop before the long dark beyond the planets, and the Compact holds it as its farthest gas field. Tankers have run between Neptune and Titan for as long as the Reach has existed, and most of them have stories about the storms."
+  }
+}

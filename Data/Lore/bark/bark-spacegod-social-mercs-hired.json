@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-mercs-hired",
+  "kind": "bark",
+  "key": "spacegod/social-mercs-hired",
+  "version": 2,
+  "hash": "sha256:2545d637a12a8bbd2d77b2135c25900e5e2f77e702d5d6ba0cc130e1f9e04ff2",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: mercs hired",
+    "lines": [
+      "{org} is hired by {house} for {money}.",
+      "{faction} hires {org} for its war.",
+      "{org} takes {money} and a contract.",
+      "Guns for hire: {org} signs with {faction}.",
+      "{org}'s ships fly under {faction}'s colours now, for a fee.",
+      "{house} buys a war: {org}, {money}.",
+      "{org} paints over the old insignia and takes {faction}'s pay.",
+      "{faction} cannot spare the crews. It rents {org}."
+    ]
+  }
+}

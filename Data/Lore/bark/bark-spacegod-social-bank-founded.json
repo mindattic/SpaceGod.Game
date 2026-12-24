@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-bank-founded",
+  "kind": "bark",
+  "key": "spacegod/social-bank-founded",
+  "version": 2,
+  "hash": "sha256:f5f6c0c1cb1f88ca6e045ece9d654cb54bb774272356081e0ffa4f5e542e5292",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: bank founded",
+    "lines": [
+      "{org} opens its doors on {world}.",
+      "{world} has a new bank: {org}.",
+      "{org} takes its first deposits on {world}.",
+      "Credit comes to {world}: {org} opens its doors.",
+      "{org}'s vault is built on {world}.",
+      "Need a loan? {org} is open on {world}.",
+      "{world}'s money has a new home: {org}.",
+      "Chartered on {world}: {org}."
+    ]
+  }
+}

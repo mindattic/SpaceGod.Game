@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-admiral-rises",
+  "kind": "bark",
+  "key": "spacegod/social-admiral-rises",
+  "version": 2,
+  "hash": "sha256:2d6b10f2d2e30f6c3badc67c51a1681d2e3c339b28ec34dc272f099760f741c9",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: admiral rises",
+    "lines": [
+      "{who} is made admiral of {faction}'s fleet.",
+      "{faction}'s hero {who} takes command.",
+      "Admiral {who} takes command of {faction}'s fleet.",
+      "{faction} puts its hopes in Admiral {who}.",
+      "{who} gets the flag, and {faction}'s rivals get nervous.",
+      "Promoted: {who}, now first in {faction}'s navy.",
+      "{who} rises from the bridge to the admiralty of {faction}.",
+      "A new admiral for {faction}: {who}, who has never lost a fleet."
+    ]
+  }
+}

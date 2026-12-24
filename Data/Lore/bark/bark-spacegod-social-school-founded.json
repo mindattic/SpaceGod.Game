@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-school-founded",
+  "kind": "bark",
+  "key": "spacegod/social-school-founded",
+  "version": 2,
+  "hash": "sha256:cc45d260c8bb4683be123aafd69373574f22e671a2790c1b0d93876166656c62",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: school founded",
+    "lines": [
+      "{org} opens on {world}.",
+      "{world} has a new academy: {org}.",
+      "Doors open at {org}: {world}'s children no longer have to ship out to learn.",
+      "{org} enrols its first class on {world}.",
+      "A school for {world}: {org} is founded.",
+      "{org} hangs its charter on {world}. Applications open.",
+      "{world} invests in its young: {org} is built.",
+      "New on {world}: {org}, with a simulator bay and a waiting list."
+    ]
+  }
+}

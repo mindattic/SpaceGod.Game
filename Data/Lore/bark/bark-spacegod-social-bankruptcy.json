@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-bankruptcy",
+  "kind": "bark",
+  "key": "spacegod/social-bankruptcy",
+  "version": 2,
+  "hash": "sha256:e3e5436aea5be79b0dd4354481ea99537470f5fa0462d9b774efa72539806456",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: bankruptcy",
+    "lines": [
+      "{business} goes to the wall on {world}.",
+      "{business} of {world} is wound up, its creditors unpaid.",
+      "The lights go out at {business}. {world}'s bailiffs move in.",
+      "{business} is bust. Its stock goes at auction on {world}.",
+      "Closed for good: {business}, {world}.",
+      "{business} files for ruin on {world}; the suppliers want their money.",
+      "Shutters down on {world}: {business} could not pay its air bill.",
+      "{business} folds. On {world}, nobody is surprised."
+    ]
+  }
+}

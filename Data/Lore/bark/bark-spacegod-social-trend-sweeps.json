@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-trend-sweeps",
+  "kind": "bark",
+  "key": "spacegod/social-trend-sweeps",
+  "version": 2,
+  "hash": "sha256:e7ba2b3a624704fba410269348fa035c73cdac6ee0912ba34604f93a78f9bad9",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: trend sweeps",
+    "lines": [
+      "Everyone on {world} is wearing it.",
+      "The new craze sweeps {world}.",
+      "If you're not doing it on {world}, you're nobody.",
+      "{world} can't stop humming that song.",
+      "Mirrored visors are back on {world}.",
+      "Every kid on {world} wants one.",
+      "{world}'s latest obsession is on every corner.",
+      "It started on {world}. It's spreading."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-blackwater",
+  "kind": "description",
+  "key": "settlement-sol-blackwater",
+  "version": 1,
+  "hash": "sha256:7b9332157e629bd71aa82fbbe19c0becb69ccf332ff44b7e9bdeb0d6bfe185e1",
+  "about": [
+    "settlement-sol-blackwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Black Banner pirate haven on Deimos, in sight of Mars.",
+    "long": "Blackwater is the Black Banner's capital: some 15,000 pirates, fences and hangers-on dug into Deimos, a moon so small its gravity barely registers. It answers to no law but the Banner's, in plain sight of Ares Prime, and the best place in inner Sol to sell what you should not have."
+  }
+}

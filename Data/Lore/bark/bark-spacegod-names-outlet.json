@@ -1,0 +1,32 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-outlet",
+  "kind": "bark",
+  "key": "spacegod/names-outlet",
+  "version": 2,
+  "hash": "sha256:0cdb965332851b248a29b69924d2c85036176d58cc9dea84adb8a1f251946acf",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a outlet organisation",
+    "lines": [
+      "The {world} Herald",
+      "{world} Signal",
+      "The {world} Clarion",
+      "{world} Dispatch",
+      "The {world} Observer",
+      "The {world} Courier",
+      "{world} Broadcast",
+      "{world} Tonight",
+      "The {house} Bulletin",
+      "The Ring Gazette",
+      "{world} Open Channel",
+      "The {world} Ledger",
+      "{world} Wire",
+      "The Daily {world}",
+      "{world} Nightly",
+      "The {world} Lantern"
+    ]
+  }
+}

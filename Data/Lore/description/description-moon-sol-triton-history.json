@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-triton-history",
+  "kind": "description",
+  "key": "moon-sol-triton/history",
+  "version": 1,
+  "hash": "sha256:6c1b1598631ceb957c964f8ba097f139213c1953df7dfe531e6279c2d477a3ec",
+  "about": [
+    "moon-sol-triton"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Triton Station is the Compact's outermost permanent post among the planets, built to fuel tankers on the long run home from Neptune. It has been raided, starved and nearly abandoned, and every time the Reach has sent more people instead of fewer."
+  }
+}

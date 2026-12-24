@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-blackwater-culture",
+  "kind": "description",
+  "key": "settlement-sol-blackwater/culture",
+  "version": 1,
+  "hash": "sha256:82a95ad87fb530fecfd8c9e31d13ad1019815b845c4a7f119ba0785e550b1d7c",
+  "about": [
+    "settlement-sol-blackwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Blackwater runs on the Banner's word and the Banner's cut. Federation law stops at the docks; the Banner's rules begin there: pay yourdues, settle your debts, don't bring trouble home. Its people are cheerful, violent and generous, and the Banner's red flies over every dock."
+  }
+}

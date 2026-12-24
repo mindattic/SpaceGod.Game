@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-rumour",
+  "kind": "bark",
+  "key": "spacegod/social-rumour",
+  "version": 2,
+  "hash": "sha256:f8382fad7a52d7e796b7cb78c8fdcc1627d82dd6b06598bb28047e562d12baf4",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: rumour",
+    "lines": [
+      "They say {who} is ruined. You heard it here first.",
+      "Word is {faction} is about to fall.",
+      "Heard it from a dock hand: {who} is finished.",
+      "{faction}'s fleet is half crewed. Pass it on.",
+      "Don't tell anyone, but {who} has debts everywhere.",
+      "Rumour says {faction} is broke.",
+      "My cousin on a freighter says {who} skipped the system.",
+      "{faction} is hiding something. Everyone knows."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-pact-signed",
+  "kind": "bark",
+  "key": "spacegod/social-pact-signed",
+  "version": 1,
+  "hash": "sha256:2096fb6078783b710e6360df0d15a4d040c72e1997e2fc189577151f0b084e1e",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: pact signed",
+    "lines": [
+      "{faction} and {rival} shake hands. The markets breathe.",
+      "A new pact binds {faction} and {rival}; the pundits argue over who gave more.",
+      "Traders cheer the pact between {faction} and {rival}.",
+      "{faction} signs with {rival}. Old soldiers on both sides grumble.",
+      "Friends now, says {faction} of {rival}. The cartoonists are not convinced.",
+      "{faction} and {rival} put old grudges in a drawer.",
+      "The pact is signed; students of {faction} and {rival} can cross the border again.",
+      "{faction} and {rival}: allies on paper, wary everywhere else."
+    ]
+  }
+}

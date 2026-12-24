@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-spy-caught",
+  "kind": "bark",
+  "key": "spacegod/social-spy-caught",
+  "version": 2,
+  "hash": "sha256:f209ee9742d20a1c0b0e57fd9b3b90c97d85d65fa617d4ca36371d96adf5f901",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: spy caught",
+    "lines": [
+      "A spy for {rival} is caught on {world}.",
+      "{faction} unmasks an agent of {rival}: {who}.",
+      "{who}, a clerk on {world}, was working for {rival}.",
+      "Arrested on {world}: {who}, with {rival}'s codes in a boot heel.",
+      "{rival}'s man on {world} is taken: {who}.",
+      "{faction} expels {rival}'s envoys after the arrest of {who}.",
+      "Counter-intelligence on {world} catches {who} red-handed.",
+      "{who} sold {faction}'s secrets to {rival}. Sold, and was caught."
+    ]
+  }
+}

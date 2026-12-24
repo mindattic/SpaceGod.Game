@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-mercury",
+  "kind": "description",
+  "key": "planet-sol-mercury",
+  "version": 1,
+  "hash": "sha256:a531b833776080071c8878fc70ef4ef10a5643a2536237c70f40bc0a38a7a19d",
+  "about": [
+    "planet-sol-mercury"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A scorched iron world where the Sun fills the sky and the night lasts three months.",
+    "long": "Mercury pulls at a third of a g and has no air to speak of: one side bakes, the other freezes, and a solar day runs 176 Earth days. The Sol Federation works it from Caloris Works, digging nickel-iron and smelting alloys close enough to the Sun that the power is nearly free and the shielding never is."
+  }
+}

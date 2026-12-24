@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-match-rigged",
+  "kind": "bark",
+  "key": "spacegod/social-match-rigged",
+  "version": 2,
+  "hash": "sha256:7c56a07709c53551b19890d79c1249afc576f6fd7af3e0bf8a8f0a9bb960b3e8",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: match rigged",
+    "lines": [
+      "Match-fixing: {org}'s win over {otherorg} was bought.",
+      "Betting scandal engulfs {org}.",
+      "{otherorg} lost on purpose, and someone got rich.",
+      "The bookmakers knew: {org}'s win was fixed.",
+      "{org} under investigation for buying the {otherorg} game.",
+      "Fixed: {org} versus {otherorg}.",
+      "Players of {otherorg} paid to lose to {org}.",
+      "{org}'s fans demand answers after the fixing scandal."
+    ]
+  }
+}

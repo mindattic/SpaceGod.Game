@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-tech-stolen",
+  "kind": "bark",
+  "key": "spacegod/social-tech-stolen",
+  "version": 2,
+  "hash": "sha256:8a92b90914ae0da16fbed20be1c58e23a2bafb9797ffb5ab06eeac453b0d7313",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: tech stolen",
+    "lines": [
+      "{rival}'s agents steal {faction}'s research.",
+      "Plans stolen: {faction}'s labs breached by {rival}.",
+      "{faction}'s drive designs turn up in {rival}'s yards.",
+      "A data core walks out of {faction}'s lab. {rival} has it now.",
+      "Years of {faction}'s work, copied by {rival} in a night.",
+      "{rival} flies {faction}'s technology. {faction} wants it back.",
+      "{faction} seals its labs too late: {rival} has the blueprints.",
+      "Industrial espionage: {rival} raids {faction}'s research."
+    ]
+  }
+}

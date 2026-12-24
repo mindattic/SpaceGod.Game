@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-earth-culture",
+  "kind": "description",
+  "key": "planet-sol-earth/culture",
+  "version": 1,
+  "hash": "sha256:666e846a9ce6a791e1548d6674d9d6c4dc2d34d9f86e5a6db0f6cae506d4f212",
+  "about": [
+    "planet-sol-earth"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Earthborn are the only people in Sol who grew up under an open sky, and the rest of the system never lets them forget it. They are called soft by Belters, arrogant by the Reach and simply 'home' by everyone who left. On Earth Orbital, a window with a view of the planet costs more than the room behind it."
+  }
+}

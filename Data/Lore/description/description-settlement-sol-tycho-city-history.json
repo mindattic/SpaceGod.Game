@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-tycho-city-history",
+  "kind": "description",
+  "key": "settlement-sol-tycho-city/history",
+  "version": 1,
+  "hash": "sha256:ade5da04cc5a3bce5a8ba90745e78a61293cf7c035227ef5ece132a442b5b34d",
+  "about": [
+    "settlement-sol-tycho-city"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tycho City was the first settlement off Earth to grow beyond a base, and it has never let anyone forget that either. It has known bad harvests and good ones, and its recruiters have learned to work the docks in the lean years. Many of the Navy's captains were born under its domes."
+  }
+}

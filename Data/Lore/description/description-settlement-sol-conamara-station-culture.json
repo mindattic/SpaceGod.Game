@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-conamara-station-culture",
+  "kind": "description",
+  "key": "settlement-sol-conamara-station/culture",
+  "version": 1,
+  "hash": "sha256:a5189988e21863e10abcde9cd81ee52feb223a1ead89758533186bf607f81dcd",
+  "about": [
+    "settlement-sol-conamara-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Conamara folk are quiet and inward-looking. They chalk the ice for luck, tell stories about the dark ocean below and do not like questions about the deep drills. Water is cheap here; trust takes longer."
+  }
+}

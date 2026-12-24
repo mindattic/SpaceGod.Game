@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-mercs-turned",
+  "kind": "bark",
+  "key": "spacegod/social-mercs-turned",
+  "version": 2,
+  "hash": "sha256:54724aae246ed4cb8e4943c93a5ee7a7a93aea4345b29f298aa2956b40e58a82",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: mercs turned",
+    "lines": [
+      "{org} changes sides, bought by {rival}.",
+      "Betrayal: {org} turns its guns on {faction}.",
+      "{rival} paid more. {org} switched.",
+      "{org} breaks its contract with {faction} mid-battle.",
+      "{faction} learns what loyalty costs: {org} serves {rival} now.",
+      "Turncoats: {org} flies for {rival}.",
+      "{org} takes {faction}'s money, then {rival}'s.",
+      "The hired guns of {org} point the other way."
+    ]
+  }
+}

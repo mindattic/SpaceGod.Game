@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-smuggler-caught",
+  "kind": "bark",
+  "key": "spacegod/social-smuggler-caught",
+  "version": 2,
+  "hash": "sha256:bfac171706cd62ec129d0cc80a738be72c05a36baa01e45570cddfcc383736c0",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: smuggler caught",
+    "lines": [
+      "Smugglers seized at {world}.",
+      "{faction} catches a smuggling ring at {world}.",
+      "Customs at {world} find a false bulkhead and a fortune behind it.",
+      "{faction}'s cutters run down a smuggler off {world}.",
+      "Cargo seized, crew arrested at {world}.",
+      "{faction} impounds a runner at {world}.",
+      "The smuggling run ends in a cell at {world}.",
+      "{world}'s customs make an example of a smuggler crew."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-dwarf-planet-sol-pluto-culture",
+  "kind": "description",
+  "key": "dwarf-planet-sol-pluto/culture",
+  "version": 1,
+  "hash": "sha256:cbc6e18141d7cabd13e9571031064297e02874bfccfbd96af39958f40bb70480",
+  "about": [
+    "dwarf-planet-sol-pluto"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Pluto is a posting, not a home. Its five thousand people are Federation volunteers, convicts serving out contracts and a few who simply like the quiet. They are friendly with the Charon crews in private and hostile on the record, which is how everyone prefers it."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-falling-out",
+  "kind": "bark",
+  "key": "spacegod/social-falling-out",
+  "version": 2,
+  "hash": "sha256:42b7715e1447bc200d77a738d1e56046108e091baa9cb9cc05d89f83dd3d5e0f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: falling out",
+    "lines": [
+      "Don't write to me again, {whom}.",
+      "After what you did, {whom}, we're finished.",
+      "I trusted you, {whom}. My mistake.",
+      "{whom}, keep your apologies. I'm done.",
+      "You know what you said, {whom}. Don't pretend you don't.",
+      "Lose my channel, {whom}.",
+      "I covered for you, {whom}. Never again.",
+      "We had a good run, {whom}. It's over."
+    ]
+  }
+}

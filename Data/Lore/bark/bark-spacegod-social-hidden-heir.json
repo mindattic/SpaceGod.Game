@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-hidden-heir",
+  "kind": "bark",
+  "key": "spacegod/social-hidden-heir",
+  "version": 2,
+  "hash": "sha256:10238b7aef4609cffd021345cb178bfa23da7ea21d3b17087deff8d1ac952d1e",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: hidden heir",
+    "lines": [
+      "A secret child of {house} comes forward on {world}: {who}.",
+      "{who} claims to be the hidden heir of {house}.",
+      "{who} has the {house} eyes and a gene test to prove it.",
+      "{house}'s old secret walks into the light on {world}: {who}.",
+      "An heir nobody counted on: {who}, child of {house}.",
+      "{world} gossips: is {who} really of {house}? The test says yes.",
+      "{house} must make room at the table for {who}.",
+      "{who} arrives on {world} with a birth record {house} tried to bury."
+    ]
+  }
+}

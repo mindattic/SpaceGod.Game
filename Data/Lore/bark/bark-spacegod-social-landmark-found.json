@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-landmark-found",
+  "kind": "bark",
+  "key": "spacegod/social-landmark-found",
+  "version": 2,
+  "hash": "sha256:55ba73b9a0dece18f1830fdcf89323eda09a4757215a32ca59bbd245cf8d5c1b",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: landmark found",
+    "lines": [
+      "{world} becomes famous for its sights.",
+      "The wonders of {world} draw travellers.",
+      "Everyone wants to see {world}'s view.",
+      "A sight worth the trip: {world}.",
+      "{world} is on every traveller's list now.",
+      "Photographers flock to {world}.",
+      "{world} has something nobody else has.",
+      "Guidebooks add a new page: {world}."
+    ]
+  }
+}

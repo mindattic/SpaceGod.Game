@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-judge-bribed",
+  "kind": "bark",
+  "key": "spacegod/social-judge-bribed",
+  "version": 2,
+  "hash": "sha256:9a800dc641091fb239efa57c28a4bf678835eda9903a9c8bb99f36a1b5560341",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: judge bribed",
+    "lines": [
+      "{who} walks free on {world}; the judge's new villa raises eyebrows.",
+      "Acquitted: {who}. Some say the verdict was bought.",
+      "{who} is cleared on {world}. The evidence went missing.",
+      "Not guilty, says {world}'s judge, with a new ship in the dock.",
+      "{who} smiles on the court steps. {world} does not.",
+      "Justice for sale on {world}: {who} paid the price.",
+      "{who} is free. The witnesses have all moved off {world}.",
+      "The case against {who} collapses on {world}, and so does faith in the bench."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-party-founded",
+  "kind": "bark",
+  "key": "spacegod/social-party-founded",
+  "version": 2,
+  "hash": "sha256:2caab9a582381de591a13b33230e76d2a1ffce4fd246338d0e8864787df52db2",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: party founded",
+    "lines": [
+      "{org} is founded on {world} to fight for the vote.",
+      "A new party, {org}, enters {faction}'s politics.",
+      "{org} holds its first rally on {world}.",
+      "{world} has a new voice in {faction}: {org}.",
+      "{org} registers with {faction}'s electoral board.",
+      "Founded on {world}: {org}, and it wants your vote.",
+      "{org} promises {world} cheaper air and honest rulers. They all do.",
+      "{faction}'s politics get crowded: {org} is born on {world}."
+    ]
+  }
+}

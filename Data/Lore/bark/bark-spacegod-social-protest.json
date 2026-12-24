@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-protest",
+  "kind": "bark",
+  "key": "spacegod/social-protest",
+  "version": 2,
+  "hash": "sha256:31404d30e722f319ce558730fe0ac3112f6e9f7d718914ee554cdba5e5383a30",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: protest",
+    "lines": [
+      "Crowds fill the streets of {world} against {faction}.",
+      "Protest on {world}.",
+      "{world} marches on {faction}'s offices.",
+      "Banners in the ring corridors of {world}: down with {faction}.",
+      "Thousands sit down on {world}'s concourse and will not move.",
+      "{world} shouts, and {faction} pretends not to hear.",
+      "The dock workers of {world} walk out to march against {faction}.",
+      "Placards and pots and pans: {world} protests."
+    ]
+  }
+}

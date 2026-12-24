@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-prison-opened",
+  "kind": "bark",
+  "key": "spacegod/social-prison-opened",
+  "version": 2,
+  "hash": "sha256:8710ab18536ef92524c163f9d5bd7c6055aa02e87e72dcb8482b788d29129df6",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: prison opened",
+    "lines": [
+      "{faction} opens a penal colony at {world}.",
+      "Convicts are shipped to {world}.",
+      "{world} gets a prison and a thousand unwilling settlers.",
+      "{faction}'s new penal works on {world}: hard labour, no parole.",
+      "The first prison barge docks at {world}.",
+      "{faction} sends its criminals to {world}. {world} was not asked.",
+      "Walls and wire on {world}: a penal colony opens.",
+      "{world}'s mines will be worked by {faction}'s convicts."
+    ]
+  }
+}

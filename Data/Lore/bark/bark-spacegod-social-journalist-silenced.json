@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-journalist-silenced",
+  "kind": "bark",
+  "key": "spacegod/social-journalist-silenced",
+  "version": 2,
+  "hash": "sha256:0429d0105591cd930a033871f48a0a67fc94e339ff89e98a706dd381005a1ba1",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: journalist silenced",
+    "lines": [
+      "Journalist {who} found dead on {world}.",
+      "{who}, who was investigating {business}, has vanished.",
+      "{who}'s story on {business} will never run.",
+      "{who} stopped filing from {world}. Nobody has seen them since.",
+      "A reporter dead on {world}: {who}.",
+      "{who}'s notes on {business} are missing too.",
+      "{world}'s press mourns {who}.",
+      "{who} asked about {business}. Then {who} disappeared."
+    ]
+  }
+}

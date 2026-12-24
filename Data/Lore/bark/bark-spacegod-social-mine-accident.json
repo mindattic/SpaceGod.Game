@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-mine-accident",
+  "kind": "bark",
+  "key": "spacegod/social-mine-accident",
+  "version": 1,
+  "hash": "sha256:63c805ff49a528140b7586fe1a2da26cfe26e0c4d08c74d2565ea2db28a17f12",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: mine accident",
+    "lines": [
+      "Sirens on {world}: a shaft has collapsed.",
+      "Families gather at the pithead on {world} and wait.",
+      "Miners trapped deep under {world}. The rescuers dig through the night.",
+      "On {world} the mining company says it is too early to name the dead.",
+      "{world}'s miners down tools to look for their own.",
+      "Another accident in {world}'s mines. Another inquiry promised.",
+      "Lamps lit in every window on {world} for the crews below.",
+      "The mine on {world} reopens; the miners' families do not forgive."
+    ]
+  }
+}

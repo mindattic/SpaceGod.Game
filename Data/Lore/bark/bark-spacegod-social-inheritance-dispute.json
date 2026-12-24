@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-inheritance-dispute",
+  "kind": "bark",
+  "key": "spacegod/social-inheritance-dispute",
+  "version": 2,
+  "hash": "sha256:5a871c88a35ff7e9e36df246733e7f47c4f9c3fd0d0cd4c50d3286d8f5e5cf25",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: inheritance dispute",
+    "lines": [
+      "{who} contests the will of {house}: the family fights over {money}.",
+      "{house} is torn over who inherits.",
+      "{money} and a contested will: {house} goes to court.",
+      "{who} says the will was forged. {house} says {who} was never family.",
+      "The {house} fortune, {money}, is frozen while the heirs fight.",
+      "{who} sues the rest of {house} for a share of {money}.",
+      "Lawyers circle {house}: the will is read, and nobody likes it.",
+      "{house} buries its head, then starts on its heirs."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-belt-consortium",
+  "kind": "description",
+  "key": "faction-belt-consortium",
+  "version": 1,
+  "hash": "sha256:74294d8daf15af98fafc89d867a3ea4a23ac260b592ffa20eeee0a67573bc769",
+  "about": [
+    "faction-belt-consortium"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The asteroid belt's own state, flying the prefix BCS, governed from Ganymede.",
+    "long": "The Belt Consortium grew from the ice sellers of Ceres and the mining cooperatives of Ganymede into a state with its own navy. It holds the Belt, Jupiter's moons and the Trojan diggings, runs the Jupiter Gas Works and is building both the Ganymede Elevator and the Helios Swarm."
+  }
+}

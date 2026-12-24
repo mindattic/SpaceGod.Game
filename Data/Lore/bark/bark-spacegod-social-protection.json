@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-protection",
+  "kind": "bark",
+  "key": "spacegod/social-protection",
+  "version": 2,
+  "hash": "sha256:71fd8622a0477471dc2f16dc30df2344f6ee69703db9eba093e48103e5c91b9d",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: protection",
+    "lines": [
+      "{business} pays {org} for 'protection'.",
+      "{org} squeezes {business} on {world}.",
+      "Nice shop, {business}. Shame if it lost pressure. Regards, {org}.",
+      "{business} hands {org} an envelope every week.",
+      "{org}'s collectors visit {business} on {world}.",
+      "{business} pays, or {business} burns. {org} is clear.",
+      "{world}'s traders pay {org} before they pay the air tax.",
+      "{business} has a new partner on {world}. Its name is {org}."
+    ]
+  }
+}

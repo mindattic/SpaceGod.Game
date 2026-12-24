@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-valhalla-mines-history",
+  "kind": "description",
+  "key": "settlement-sol-valhalla-mines/history",
+  "version": 1,
+  "hash": "sha256:b38a24b747a7bcd7896b099dde154953f62e09ca62934c705d9699ea4f84126c",
+  "about": [
+    "settlement-sol-valhalla-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The mines were sunk into Valhalla because Callisto was the only Jovian moon quiet enough to dig in safety. Their ore built the first Consortium hulls at Ganymede, and the shafts are now the deepest in the system."
+  }
+}

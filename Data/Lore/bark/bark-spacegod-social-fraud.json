@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-fraud",
+  "kind": "bark",
+  "key": "spacegod/social-fraud",
+  "version": 2,
+  "hash": "sha256:ec171e16a0e8b15b17ea034fbc69704f621280f22a182cf8b1a365d30aeba591",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: fraud",
+    "lines": [
+      "{business} reports record profits.",
+      "{business}: never a better time to invest.",
+      "Returns guaranteed with {business}.",
+      "{business} doubles its dividend. Again.",
+      "Get in early: {business} is going places.",
+      "{business}. Safe as reactor shielding.",
+      "Everyone's buying {business}. Are you?",
+      "{business} posts another perfect quarter."
+    ]
+  }
+}

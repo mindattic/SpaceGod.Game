@@ -1,0 +1,237 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-outer-reach-compact-encounter-patrol",
+  "kind": "conversation",
+  "key": "faction-outer-reach-compact/encounter-patrol",
+  "version": 1,
+  "hash": "sha256:c1e771b12070b7dc8acda622efa8f99429b6fddbaa03bf4a9b1478dcee35fa68",
+  "about": [
+    "faction-outer-reach-compact"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "Compact patrol",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "{my-ship}, Outer Reach Compact, the {ship}. You're a long way out at {range}. Out here we ask why.",
+        "choices": [
+          {
+            "text": "What's the Compact heard?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's moving out past Saturn?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Titan-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Just passing through the Reach.",
+            "next": "passing",
+            "tags": []
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "passing",
+        "speaker": "$them",
+        "line": "Nobody just passes through the Reach. But go on. Mind the gas works and the tankers.",
+        "choices": [
+          {
+            "text": "What's the Compact heard?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's moving out past Saturn?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Titan-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That's what the Reach knows. Anything else? We burn slow and we watch everything.",
+        "choices": [
+          {
+            "text": "What's the Compact heard?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's moving out past Saturn?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Titan-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "No. Not to a stranger, and not with Federation ears about.",
+        "choices": [
+          {
+            "text": "What's the Compact heard?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's moving out past Saturn?",
+            "next": "$outcome",
+            "tags": [
+              "advice"
+            ]
+          },
+          {
+            "text": "What's the news in {system}?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Titan-born, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Break off, or I open fire.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "Understood. {my-ship} out.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "We're standing off. The Reach remembers names, {my-ship}."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "Breaking off. Kraken Port will know your hull."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "Then the Reach answers."
+      }
+    ]
+  }
+}

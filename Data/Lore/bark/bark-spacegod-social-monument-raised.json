@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-monument-raised",
+  "kind": "bark",
+  "key": "spacegod/social-monument-raised",
+  "version": 2,
+  "hash": "sha256:05d27ce1b58185b9a85e55f9de88e00597549ff25624bbeeace898c9be04967f",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: monument raised",
+    "lines": [
+      "{world} raises a monument.",
+      "A monument stands on {world} to remember.",
+      "Stone and steel on {world}: a memorial is unveiled.",
+      "{world} carves its history into the rock.",
+      "{world} unveils its monument to a crowd in silence.",
+      "The names are cast in bronze on {world}.",
+      "A new landmark on {world}, built to outlast it.",
+      "{world} will not forget: a monument rises."
+    ]
+  }
+}

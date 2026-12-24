@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-bank-run",
+  "kind": "bark",
+  "key": "spacegod/social-bank-run",
+  "version": 2,
+  "hash": "sha256:d302d18e6c752d3213e96a30cf043b84b078b20fd509b84e5b4e8fabb3fbfbc2",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: bank run",
+    "lines": [
+      "Run on {org}: depositors besiege its doors.",
+      "{org} fails; savers lose everything.",
+      "Queues around the ring at {org}.",
+      "{org} shuts its doors on its own customers.",
+      "Withdraw while you can: {org} is in trouble.",
+      "{org}'s vault is empty by noon.",
+      "Panic at {org}: the money is gone.",
+      "{org} collapses; its savers want blood."
+    ]
+  }
+}

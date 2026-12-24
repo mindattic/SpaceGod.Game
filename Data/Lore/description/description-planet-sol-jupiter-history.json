@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-jupiter-history",
+  "kind": "description",
+  "key": "planet-sol-jupiter/history",
+  "version": 1,
+  "hash": "sha256:926fd124df1ddb65bf4edd5291130c3f8166487326b98d8b62dd4f04b7d0bb13",
+  "about": [
+    "planet-sol-jupiter"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Jupiter was the barrier the Belt had to cross to become more than a mining frontier. The Consortium took its moons one by one, Ganymede first, and made the giant's gravity well its fortress. The Gas Works that circle it today paid for the Consortium's navy."
+  }
+}

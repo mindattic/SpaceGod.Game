@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-moon",
+  "kind": "description",
+  "key": "moon-sol-moon",
+  "version": 1,
+  "hash": "sha256:9536a11949b6eccf72b05b03531676b6ebad5f3370f779b53470a536f14e429e",
+  "about": [
+    "moon-sol-moon"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Earth's grey companion and the oldest port of call off the homeworld.",
+    "long": "Tidally locked and airless, the Moon keeps one face turned to Earth and pulls at a sixth of a g. Tycho City, half a million strong under Sol Federation rule, sits in its great southern crater and digs titanium and water ice from the regolith around it."
+  }
+}

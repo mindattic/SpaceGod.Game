@@ -1,0 +1,321 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "conversation-faction-the-drift-encounter-pirate",
+  "kind": "conversation",
+  "key": "faction-the-drift/encounter-pirate",
+  "version": 1,
+  "hash": "sha256:a0dd3777763c9cd1973b23c1c59901a1e8aa5598e0808f76eb78e903e1e32884",
+  "about": [
+    "faction-the-drift"
+  ],
+  "speakers": [
+    "$them",
+    "$player"
+  ],
+  "payload": {
+    "title": "The Drift",
+    "start": "open",
+    "nodes": [
+      {
+        "id": "open",
+        "speaker": "$them",
+        "line": "Hail, {my-ship}. You've drifted into the Drift. Happens to everyone eventually.",
+        "choices": [
+          {
+            "text": "What's moving through Barnard's Star?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Why would I trust anything you say?",
+            "next": "trust",
+            "tags": []
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "trust",
+        "speaker": "$them",
+        "line": "Trust? We go where the current goes. Today it goes past you. Maybe.",
+        "choices": [
+          {
+            "text": "What's moving through Barnard's Star?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talked",
+        "speaker": "$them",
+        "line": "That's free. Like the current. The cargo isn't.",
+        "choices": [
+          {
+            "text": "What's moving through Barnard's Star?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "traded",
+        "speaker": "$them",
+        "line": "Pleasure. Don't tell the patrols where you got it.",
+        "choices": [
+          {
+            "text": "What's moving through Barnard's Star?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "refused",
+        "speaker": "$them",
+        "line": "No deal. Shame. I was starting to like you.",
+        "choices": [
+          {
+            "text": "What's moving through Barnard's Star?",
+            "next": "$outcome",
+            "tags": [
+              "rumours"
+            ]
+          },
+          {
+            "text": "What's the news, then?",
+            "next": "$outcome",
+            "tags": [
+              "news"
+            ]
+          },
+          {
+            "text": "Maybe we do business instead.",
+            "next": "$outcome",
+            "tags": [
+              "trade"
+            ]
+          },
+          {
+            "text": "Name your price for what's in your hold.",
+            "next": "$outcome",
+            "tags": [
+              "buy"
+            ]
+          },
+          {
+            "text": "Who are you, {pilot}?",
+            "next": "$outcome",
+            "tags": [
+              "story"
+            ]
+          },
+          {
+            "text": "Turn around, or I'll make a wreck of you.",
+            "next": "$outcome",
+            "tags": [
+              "threaten"
+            ]
+          },
+          {
+            "text": "We're done talking.",
+            "next": "$end",
+            "tags": [
+              "sign-off"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "complied",
+        "speaker": "$them",
+        "line": "Easy. We'll drift on. You'll see us again."
+      },
+      {
+        "id": "ran",
+        "speaker": "$them",
+        "line": "The current's turned. Off we go."
+      },
+      {
+        "id": "fought",
+        "speaker": "$them",
+        "line": "Hard about! Teeth out!"
+      }
+    ]
+  }
+}

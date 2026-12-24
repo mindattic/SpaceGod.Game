@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-europa-culture",
+  "kind": "description",
+  "key": "moon-sol-europa/culture",
+  "version": 1,
+  "hash": "sha256:f448f8302be39242fa1cbf3f77b89f65c48380940494b6c20a6ae4eddf2deb79",
+  "about": [
+    "moon-sol-europa"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Conamara folk are quiet, inward people who live above an ocean they will never swim in. They tell stories about the dark water, mark the ice with chalk for luck and dislike outsiders who ask what the drills have found. Water is cheap on Europa, and silence is cheaper."
+  }
+}

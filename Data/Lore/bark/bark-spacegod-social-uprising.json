@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-uprising",
+  "kind": "bark",
+  "key": "spacegod/social-uprising",
+  "version": 2,
+  "hash": "sha256:c172f6bd257b2dc87f4938c6ee76d8f550ff747361f3baf6d18741b658ee98ce",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: uprising",
+    "lines": [
+      "{world} rises against {faction}.",
+      "Uprising on {world}: {org} takes the streets.",
+      "{world} throws {faction}'s governor out of the air lock. Figuratively, so far.",
+      "{org} holds the docks of {world}. {faction} holds its breath.",
+      "Revolt: {world} is no longer {faction}'s.",
+      "{world} under the flag of {org}.",
+      "{faction}'s garrison on {world} surrenders to {org}.",
+      "Barricades on {world}: the uprising has begun."
+    ]
+  }
+}

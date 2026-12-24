@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-sabotage",
+  "kind": "bark",
+  "key": "spacegod/social-sabotage",
+  "version": 2,
+  "hash": "sha256:616eefdb7004c4f6f1c6141cfd7f9952b62e4077f063a8b1c17e2de9ffb9538e",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: sabotage",
+    "lines": [
+      "Bomb on {world}: {org} strikes at {faction}.",
+      "Sabotage on {world}; {org} claims it.",
+      "{faction}'s depot on {world} goes up in flames. {org} sends its regards.",
+      "A reactor scram on {world}: {org} cut the coolant.",
+      "{org} blows the rail on {world}; {faction}'s convoys stop.",
+      "{faction} counts the damage on {world}. {org} counts a victory.",
+      "Explosion at {faction}'s yard on {world}. {org} signs it.",
+      "{org} wrecks {faction}'s comms relay at {world}."
+    ]
+  }
+}

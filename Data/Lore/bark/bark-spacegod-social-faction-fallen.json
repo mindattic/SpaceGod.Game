@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-faction-fallen",
+  "kind": "bark",
+  "key": "spacegod/social-faction-fallen",
+  "version": 1,
+  "hash": "sha256:5e9c4af5df720cc66429fb7f93bdaf5e67326b617e83e411d746258f5aebd4f1",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: faction fallen",
+    "lines": [
+      "{faction} is gone. Its last flag is folded by {rival}'s hand.",
+      "The end of {faction}. Its people are {rival}'s subjects now.",
+      "Old soldiers of {faction} weep in the streets.",
+      "{faction}'s anthem is sung one last time, quietly, behind closed doors.",
+      "The archives of {faction} pass to {rival}'s clerks.",
+      "Nobody born today will remember {faction}.",
+      "{rival} takes the last of {faction}. The history books will need a new chapter.",
+      "Exiles of {faction} scatter across the stars."
+    ]
+  }
+}

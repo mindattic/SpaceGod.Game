@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-europa-history",
+  "kind": "description",
+  "key": "moon-sol-europa/history",
+  "version": 1,
+  "hash": "sha256:0268bf4b8be82d8e2af46dc238cca1edd944ecfef8b72247902b46dea82d9e8b",
+  "about": [
+    "moon-sol-europa"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Europa's ice was always more valuable than its metal. Conamara Station was set down over the old chaos terrain to tap it, and it grew into the Consortium's water tap for the whole of Jupiter. People still argue about what lives in the ocean below, and the station's drillers have stopped answering."
+  }
+}

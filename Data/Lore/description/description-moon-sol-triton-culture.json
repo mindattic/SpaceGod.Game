@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-triton-culture",
+  "kind": "description",
+  "key": "moon-sol-triton/culture",
+  "version": 1,
+  "hash": "sha256:b333bef6bdab47a1d3e7fdecb24e895a8788fd5c4fd433e656596e1bc5c34c4f",
+  "about": [
+    "moon-sol-triton"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tritonians joke that they live on a moon that went the wrong way, and that suits them fine. They are the hardiest of the Reach: patient, practical, wary of everyone. Their nitrogen geysers are the closest thing the station has to weather, and they name each one."
+  }
+}

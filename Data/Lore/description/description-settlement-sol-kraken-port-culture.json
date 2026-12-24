@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-kraken-port-culture",
+  "kind": "description",
+  "key": "settlement-sol-kraken-port/culture",
+  "version": 1,
+  "hash": "sha256:26100dc24af4f1cc47fa97b7dd569de9812a7e4205f46bed9e894ccaaab64acc",
+  "about": [
+    "settlement-sol-kraken-port"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Kraken Porters are proud, hospitable and slow to forgive. They feed a guest before asking questions, fly in Titan's thick air for fun and keep long lists of the Federation's wrongs. A Federation accent in a Kraken Port bar gets you a drink and a lecture, in that order."
+  }
+}

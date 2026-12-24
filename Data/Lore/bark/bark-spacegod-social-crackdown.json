@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-crackdown",
+  "kind": "bark",
+  "key": "spacegod/social-crackdown",
+  "version": 2,
+  "hash": "sha256:4999930cbd271b4ec26638e8050f10d5efd89a8144e46d945d62e447a12ec002",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: crackdown",
+    "lines": [
+      "{faction} cracks down on crime on {world}.",
+      "Police sweep {world}'s underworld.",
+      "Curfew on {world}: {faction}'s marines patrol the decks.",
+      "Doors kicked in across {world}.",
+      "{faction} cleans up {world}, one cell at a time.",
+      "Mass arrests on {world}.",
+      "The gangs of {world} go to ground as {faction} moves in.",
+      "{faction} declares war on {world}'s syndicates."
+    ]
+  }
+}

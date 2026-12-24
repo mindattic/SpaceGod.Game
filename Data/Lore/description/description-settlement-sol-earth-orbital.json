@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-earth-orbital",
+  "kind": "description",
+  "key": "settlement-sol-earth-orbital",
+  "version": 1,
+  "hash": "sha256:3c759111318b37df19fa8770040a162cb9b385d64a96562ea94bdf4844d975e2",
+  "about": [
+    "settlement-sol-earth-orbital"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Sol Federation's capital: a ring city of twelve million above Earth.",
+    "long": "Earth Orbital is the biggest port in the system and the Federation's seat of government: twelve million people, the busiest shipyard in Sol and four defence platforms that never stand down. Food, water and nitrogen come up from the planet below; electronics, machinery and warships go out."
+  }
+}

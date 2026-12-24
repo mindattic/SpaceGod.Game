@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-conamara-station",
+  "kind": "description",
+  "key": "settlement-sol-conamara-station",
+  "version": 1,
+  "hash": "sha256:d80848dc8e688a5014c64450435d388d6cce2974372c5cbf0365ee50bcf265dc",
+  "about": [
+    "settlement-sol-conamara-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Belt Consortium's water tap on Europa, sitting on the system's biggest reservoir.",
+    "long": "Conamara Station drills Europa's ice for the Belt Consortium. Some 120,000 people live there, and its tanks hold more water than any other port in the system. Haulers come from all over Jupiter space to fill up."
+  }
+}

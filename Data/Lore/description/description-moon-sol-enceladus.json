@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-enceladus",
+  "kind": "description",
+  "key": "moon-sol-enceladus",
+  "version": 1,
+  "hash": "sha256:332c4742a34ee7e463214699c3832e88c74a7b37a1831b2956c82c523082d975",
+  "about": [
+    "moon-sol-enceladus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small white moon spraying its ocean into space through tiger stripes.",
+    "long": "Enceladus is a bright ice moon barely 250 km in radius, where a person weighs about a hundredth of what they would on Earth. Geysers along its southern tiger stripes vent its hidden ocean into space. The Outer Reach Compact's Tiger Stripe station harvests that water."
+  }
+}

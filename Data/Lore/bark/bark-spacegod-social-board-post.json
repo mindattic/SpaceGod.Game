@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-board-post",
+  "kind": "bark",
+  "key": "spacegod/social-board-post",
+  "version": 2,
+  "hash": "sha256:d2a411081352ff576121004720c2da2d77406b69129b15c0398ae2869168c2b2",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: board post",
+    "lines": [
+      "Can't believe what's happening on {world}.",
+      "Anyone else on {world} fed up?",
+      "Stay safe out there, {world}.",
+      "Selling: one pressure suit, barely breathed in. {world} docks.",
+      "Lost cat on {world}, ring three. Answers to Kepler.",
+      "Air tax up again on {world}. Who voted for this?",
+      "Is the shuttle to {world} running today or not?",
+      "Shift swap wanted, {world} works, nights for days."
+    ]
+  }
+}

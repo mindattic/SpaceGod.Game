@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ares-prime",
+  "kind": "description",
+  "key": "settlement-sol-ares-prime",
+  "version": 1,
+  "hash": "sha256:e6c64fff15e52165216fbb41f85eea182ca166991a3016a4a3b01e9a3657aee4",
+  "about": [
+    "settlement-sol-ares-prime"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The capital of Mars: a million and a half people, a shipyard and a long memory.",
+    "long": "Ares Prime is the Federation's great Martian colony, a million and a half strong with a shipyard and three defence platforms. It trades water, nickel-iron and alloys, and from its domes the lights of Blackwater on Deimos are visible on a clear night."
+  }
+}

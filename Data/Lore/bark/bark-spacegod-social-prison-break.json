@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-prison-break",
+  "kind": "bark",
+  "key": "spacegod/social-prison-break",
+  "version": 2,
+  "hash": "sha256:613e10a50c0f2c9be283b9c5c3e5b7bcd9c5a5876c6d9cbbf311d6bc320938ae",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: prison break",
+    "lines": [
+      "Mass breakout at {world}: {amount} convicts escape.",
+      "Prison break on {world}.",
+      "{amount} prisoners loose on {world}.",
+      "The cells on {world} are empty and so is a freighter's hold.",
+      "Guards overpowered on {world}; {amount} convicts gone.",
+      "{world}'s prison fails: the inmates steal a shuttle.",
+      "Lock your doors on {world}: {amount} escapees.",
+      "A tunnel, a bribe, a stolen ship: breakout on {world}."
+    ]
+  }
+}

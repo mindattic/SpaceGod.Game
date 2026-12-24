@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-peace-summit",
+  "kind": "bark",
+  "key": "spacegod/social-peace-summit",
+  "version": 2,
+  "hash": "sha256:5b947a4d6cce6c7fc6a922e07e4c86ccfe1a06e2df9612a0ff0419421d8c1328",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: peace summit",
+    "lines": [
+      "Peace: {faction} and {rival} sign at a summit on {world}.",
+      "Leaders of {faction} and {rival} meet on {world} and end their war.",
+      "The guns go quiet: {faction} and {rival} make peace on {world}.",
+      "Signed on {world}: peace between {faction} and {rival}.",
+      "{faction} and {rival} shake hands on {world}.",
+      "A treaty on {world}: {faction} and {rival} stand down.",
+      "After the summit on {world}, {faction} and {rival} are at peace.",
+      "{world} hosts the peace that {faction} and {rival} could not find in battle."
+    ]
+  }
+}

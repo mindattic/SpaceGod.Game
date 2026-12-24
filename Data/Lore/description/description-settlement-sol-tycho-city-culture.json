@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-tycho-city-culture",
+  "kind": "description",
+  "key": "settlement-sol-tycho-city/culture",
+  "version": 1,
+  "hash": "sha256:7c210b84230bcfce78ce78d788ad6fc12393584c0d65ae1a2eb5af4276ef0d81",
+  "about": [
+    "settlement-sol-tycho-city"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tycho people are dry, proud and Federation to the bone. They are the most loyal citizens the Federation has, and its harshest critics. On Tycho, joining the Navy is what you do when the harvest fails, and nearly every family has someone in uniform."
+  }
+}

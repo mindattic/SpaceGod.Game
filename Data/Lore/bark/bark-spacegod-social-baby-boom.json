@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-baby-boom",
+  "kind": "bark",
+  "key": "spacegod/social-baby-boom",
+  "version": 2,
+  "hash": "sha256:f14f399abb4d6aed0ae4ebe5b653eefb0dd2eb0c7f9a01b133eee23a73e9b3ff",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: baby boom",
+    "lines": [
+      "Peace brings a baby boom to {world}.",
+      "{world}'s nurseries overflow.",
+      "Peace, and babies: {world}'s maternity wards overflow.",
+      "{world} has more children than it has schools.",
+      "The cradles of {world} are full.",
+      "{world} is a young world now.",
+      "A generation is born on {world}.",
+      "Prams in every corridor on {world}."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-saturn",
+  "kind": "description",
+  "key": "planet-sol-saturn",
+  "version": 1,
+  "hash": "sha256:b53b99f6612a18bcb33dfc150ea44a1d2c58ec46755a5448326c7c143e3c8e62",
+  "about": [
+    "planet-sol-saturn"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The ringed giant, lighter than water, heart of the Outer Reach.",
+    "long": "Saturn is a gas giant less dense than water, with rings 270,000 km across and only about ten metres thick. Its cloud tops pull at a little over one g. The Outer Reach Compact holds its moons and runs the Saturn Gas Works in its upper air."
+  }
+}

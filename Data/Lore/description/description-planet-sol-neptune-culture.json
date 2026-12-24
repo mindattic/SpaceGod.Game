@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-neptune-culture",
+  "kind": "description",
+  "key": "planet-sol-neptune/culture",
+  "version": 1,
+  "hash": "sha256:c42b35059549556c1b390270a27e78996742509006cc5ec6e6e7a1488bc48cd2",
+  "about": [
+    "planet-sol-neptune"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Neptune hands are proud of being the farthest out of anyone with a steady job. They talk about the wind as if it were alive, and the Gas Works crews keep a running wager on which storm will be the next to swallow a platform."
+  }
+}

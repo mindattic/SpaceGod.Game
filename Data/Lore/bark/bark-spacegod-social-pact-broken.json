@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-pact-broken",
+  "kind": "bark",
+  "key": "spacegod/social-pact-broken",
+  "version": 1,
+  "hash": "sha256:2fee4d7ca89b4588f0d56814694da23d994864bdafa7a7e420cc23a0abc6b60d",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: pact broken",
+    "lines": [
+      "The pact between {faction} and {rival} lies in pieces. Nobody is surprised.",
+      "{faction} and {rival} tear up their pact; the shares fall at once.",
+      "Betrayal, say {faction}'s papers. Betrayal, say {rival}'s.",
+      "Families split across {faction} and {rival} worry what comes next.",
+      "The pact is dead, and the old maps come back out of the drawers.",
+      "Traders recall their ships as {faction} and {rival} part ways.",
+      "{faction} and {rival}: friends last week, strangers today.",
+      "Embassy lights go dark as {faction} and {rival} break faith."
+    ]
+  }
+}

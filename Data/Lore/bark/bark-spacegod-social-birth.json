@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-birth",
+  "kind": "bark",
+  "key": "spacegod/social-birth",
+  "version": 2,
+  "hash": "sha256:969731186c4a78f4c2fe3dfd1550851b0535140618c34d89c892f126d3c12075",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: birth",
+    "lines": [
+      "{house} welcomes a child on {world}.",
+      "A child is born to {house} of {world}.",
+      "{house} has a new mouth to feed and a new name for the air roll on {world}.",
+      "First cry in the {world} nursery: {house} grows by one.",
+      "{world}'s registry adds a name: another child of {house}.",
+      "Born on {world} to {house}, in a ward kept at a spin of one gee.",
+      "{house} hands round cigars on {world}. Mother and child doing well.",
+      "One more for {house}: a child born on {world}, and the family's luck with it."
+    ]
+  }
+}

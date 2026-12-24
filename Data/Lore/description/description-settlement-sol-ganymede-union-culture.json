@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-ganymede-union-culture",
+  "kind": "description",
+  "key": "settlement-sol-ganymede-union/culture",
+  "version": 1,
+  "hash": "sha256:b3e53a486d751b0601fd6a8eaca3fe0e49f9f1e495032cab0f037a9cc7762658",
+  "about": [
+    "settlement-sol-ganymede-union"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ganymedeans are organised, sober and proud of it. They love committees, take minutes of everything and settle quarrels by vote. They see themselves as the Belt's conscience and its accountants, and they don't think those are different jobs."
+  }
+}

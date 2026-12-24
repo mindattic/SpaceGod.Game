@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-conscription",
+  "kind": "bark",
+  "key": "spacegod/social-conscription",
+  "version": 2,
+  "hash": "sha256:e8fb076032db1dcc3601bebe26bdc0d8a4c231165fa33d7d9afa85384a1a0ec6",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: conscription",
+    "lines": [
+      "{faction} calls up its reserves; {world} sends its young to war.",
+      "Conscription on {world}.",
+      "Call-up papers on {world}: every hand between eighteen and forty.",
+      "{faction} empties {world}'s schools into its fleet.",
+      "{world}'s young queue at the shuttle gates in borrowed uniforms.",
+      "The draft reaches {world}.",
+      "{faction} needs crews. {world} gives them up.",
+      "Mothers at the docks on {world}, waving the transports off."
+    ]
+  }
+}

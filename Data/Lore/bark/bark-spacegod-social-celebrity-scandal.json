@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-celebrity-scandal",
+  "kind": "bark",
+  "key": "spacegod/social-celebrity-scandal",
+  "version": 2,
+  "hash": "sha256:0a4ad437ad5480a7c2268cecb7c414cb98e1d748e969cf53567f0d0881491a53",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: celebrity scandal",
+    "lines": [
+      "{who} falls from grace on {world}.",
+      "The fans turn on {who}.",
+      "{who}'s sponsors drop them overnight.",
+      "Caught on camera: {who}, and {world} saw everything.",
+      "{who} cancels the tour. {world} is not sorry.",
+      "Once adored, {who} cannot walk {world}'s concourse now.",
+      "{who}'s apology goes down badly on {world}.",
+      "The idol cracks: {who} disgraced on {world}."
+    ]
+  }
+}

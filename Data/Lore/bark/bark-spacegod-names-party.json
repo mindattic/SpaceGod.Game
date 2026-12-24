@@ -1,0 +1,34 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-names-party",
+  "kind": "bark",
+  "key": "spacegod/names-party",
+  "version": 2,
+  "hash": "sha256:6b0e1745d3ad6e503679a5ed55d1c5a5f9d22d78a19279c2be9b833a1704915b",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$namer",
+    "context": "names for a party organisation",
+    "lines": [
+      "The Free {world} Party",
+      "The People's Front",
+      "The Concord Movement",
+      "The Iron Line",
+      "The Open Sky League",
+      "The Commonwealth Party",
+      "The Homeworld First Alliance",
+      "The Lantern Party",
+      "The Air and Water League",
+      "The Frontier Party",
+      "The {world} Workers' Party",
+      "The Union of the Rings",
+      "The Clear Sky Movement",
+      "The Vanguard of {world}",
+      "The Spacers' Party",
+      "The New Settlement League",
+      "The Order and Progress Party",
+      "The Sunward Alliance"
+    ]
+  }
+}

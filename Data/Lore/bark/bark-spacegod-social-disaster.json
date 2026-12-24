@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-disaster",
+  "kind": "bark",
+  "key": "spacegod/social-disaster",
+  "version": 2,
+  "hash": "sha256:807c6143ae1cb785eb40c3e0b30ed2fc301cddf0c997f5f7e7e5c4d25411dbcc",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: disaster",
+    "lines": [
+      "Disaster strikes {world}.",
+      "Catastrophe on {world}.",
+      "A hull breach on {world}: whole decks lost.",
+      "{world} shakes, and something breaks.",
+      "Blowout on {world}. The death toll is rising.",
+      "{world}'s reactor fails; the lights go out.",
+      "Rescue crews dig through the wreckage on {world}.",
+      "A dark day for {world}."
+    ]
+  }
+}

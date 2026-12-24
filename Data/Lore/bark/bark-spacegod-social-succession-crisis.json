@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-succession-crisis",
+  "kind": "bark",
+  "key": "spacegod/social-succession-crisis",
+  "version": 2,
+  "hash": "sha256:ad9ca41a264850ee1c6c2343b89f4a7979dce5033c3606a0e984648ee214928a",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: succession crisis",
+    "lines": [
+      "{faction} is leaderless: rival claimants circle the seat.",
+      "Succession crisis in {faction}.",
+      "Who rules {faction}? Three claimants, no answer.",
+      "{faction}'s chair stands empty, and every faction wants it.",
+      "{faction} is split over its next leader.",
+      "No heir, no vote, no peace: {faction} in crisis.",
+      "The old ruler of {faction} is dead; the knives are out.",
+      "{faction} waits for a ruler while its rivals wait for weakness."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-venus",
+  "kind": "description",
+  "key": "planet-sol-venus",
+  "version": 1,
+  "hash": "sha256:54c1e3b23c09b3d6777d0ca2a09cd27cb79353312a17dbc71f1eb5299fab49d0",
+  "about": [
+    "planet-sol-venus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hothouse wrapped in 92 bars of cloud, where people live in the sky.",
+    "long": "Venus spins backwards under a thick carbon dioxide sky that hides its surface from every camera. At nine tenths of Earth's gravity it feels almost like home, if home were an oven. The Sol Federation keeps Aphrodite Aerostat afloat in the cloud deck, harvesting nitrogen and hydrocarbons out of the air itself."
+  }
+}

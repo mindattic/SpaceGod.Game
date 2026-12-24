@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-poll-published",
+  "kind": "bark",
+  "key": "spacegod/social-poll-published",
+  "version": 2,
+  "hash": "sha256:d568fe6495995fed68022f75194b0b7459335232c70306291b0e82c5ed39e345",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: poll published",
+    "lines": [
+      "Poll: {pct} of {world} back {faction}.",
+      "Latest survey: {faction}'s approval on {world} stands at {pct}.",
+      "{faction} polls {pct} on {world}.",
+      "Asked on {world}, {pct} still trust {faction}.",
+      "New numbers from {world}: {faction} at {pct}.",
+      "{pct}: {faction}'s rating on {world} this week.",
+      "The pollsters say {pct} of {world} stand with {faction}.",
+      "{faction} watches the numbers on {world}: {pct}."
+    ]
+  }
+}

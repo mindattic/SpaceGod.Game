@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-tycho-city",
+  "kind": "description",
+  "key": "settlement-sol-tycho-city",
+  "version": 1,
+  "hash": "sha256:4b28ca4955c681caa2ab11ec8f21d2d01f04fd1454e52cacba3a69a2c8eb2e4f",
+  "about": [
+    "settlement-sol-tycho-city"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Half a million people under the domes of the Moon's great southern crater.",
+    "long": "Tycho City is the Moon's capital and the Federation's oldest colony: half a million people, two defence platforms and no shipyard of its own. It exports titanium, rare earths and water ice, and it sends the Federation Navy more recruits than anywhere but Earth."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-world-fallen",
+  "kind": "bark",
+  "key": "spacegod/social-world-fallen",
+  "version": 1,
+  "hash": "sha256:2ce4b69f61956d828b6fc4ad8f5e545b20c35f295fb192652498a0ef7375ebbc",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: world fallen",
+    "lines": [
+      "{world} is gone. {faction} begins to read the names of {amount} people and cannot finish.",
+      "{faction} flies its flags at half mast for {world}.",
+      "Every family in {faction} knows someone who was on {world}.",
+      "{world}'s relays have gone quiet. The messages keep arriving there anyway.",
+      "{amount} people of {world}, and no one left to bury them.",
+      "{faction}'s newsrooms run a black page for {world}.",
+      "Survivors from {world} tell of the last broadcast.",
+      "Candles on every doorstep of {faction}: {world} is lost."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-sol-uranus",
+  "kind": "description",
+  "key": "planet-sol-uranus",
+  "version": 1,
+  "hash": "sha256:38f3212a422db97b38d283ace5ee65f08f5fe62f602ce976b8b5612735e6ee54",
+  "about": [
+    "planet-sol-uranus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A pale blue giant rolling around the Sun on its side.",
+    "long": "Uranus lies tipped over, with an axial tilt of 98 degrees, so each pole spends decades in daylight and then decades in dark. Its gas giant envelope pulls at about nine tenths of a g. The Outer Reach Compact runs the Uranus Gas Works there, and its moons host Compact and Consortium outposts alike."
+  }
+}

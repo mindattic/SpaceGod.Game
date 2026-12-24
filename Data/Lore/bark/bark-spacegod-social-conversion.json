@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-conversion",
+  "kind": "bark",
+  "key": "spacegod/social-conversion",
+  "version": 2,
+  "hash": "sha256:548e761d3b0613708a257d2e1d060ab4a67d35ec75d2cec320f07bad7b5f6c70",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: conversion",
+    "lines": [
+      "{org} wins converts on {world}.",
+      "{world} turns to {org}.",
+      "The faithful of {org} grow on {world}.",
+      "{org}'s preachers fill {world}'s halls.",
+      "On {world}, more pray with {org} every week.",
+      "{org} spreads through {world}'s lower decks.",
+      "{world}'s old shrines empty; {org}'s fill.",
+      "Another crowd baptised in {world}'s reclaimed water: {org} grows."
+    ]
+  }
+}

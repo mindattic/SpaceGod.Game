@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-haven-stormed",
+  "kind": "bark",
+  "key": "spacegod/social-haven-stormed",
+  "version": 1,
+  "hash": "sha256:91e2eef92bf651ec4014d7e10571d536dc98c703b83d16282bb9ff12288e0cf9",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: haven stormed",
+    "lines": [
+      "{rival}'s haven at {world} burns. Traders in {system} buy rounds for strangers.",
+      "The pirate nest at {world} is gone; {system}'s lanes are open again.",
+      "Captains in {system} sleep easy for the first time in years.",
+      "{world}'s dockworkers watch {rival}'s prisoners led away.",
+      "The insurers in {system} quietly cut their rates.",
+      "On {world} the pawnshops fill with loot nobody will claim.",
+      "{rival} is broken at {world}. Its families are left to fend for themselves.",
+      "{system} breathes again. The songs about {rival} turn to songs about its fall."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-verdict",
+  "kind": "bark",
+  "key": "spacegod/social-verdict",
+  "version": 2,
+  "hash": "sha256:1373a71783e31af4c08e487924e47703941fd080040c224d92e915793a050673",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: verdict",
+    "lines": [
+      "{who} is found guilty on {world}.",
+      "Verdict on {world}: {who} will serve time.",
+      "Guilty: {who}.",
+      "{world}'s court convicts {who}.",
+      "{who} is led down from the dock on {world}.",
+      "The jury is out no longer: {who} is guilty.",
+      "{who} goes to the cells; {world} goes back to work.",
+      "Sentence passed on {who}, {world}."
+    ]
+  }
+}

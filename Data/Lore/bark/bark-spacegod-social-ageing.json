@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-ageing",
+  "kind": "bark",
+  "key": "spacegod/social-ageing",
+  "version": 2,
+  "hash": "sha256:5495c03e1d129c89d350dff733a92038ba999280aede8e495e4d4c808a640f38",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: ageing",
+    "lines": [
+      "{world} grows old: more retire than are born.",
+      "An ageing {world} worries for its future.",
+      "{world} is growing old; its young have gone.",
+      "More funerals than christenings on {world}.",
+      "{world}'s schools close; its care homes fill.",
+      "Grey heads on {world}'s shift lines.",
+      "{world} needs young hands, and has none.",
+      "The young left {world}. The old stayed."
+    ]
+  }
+}

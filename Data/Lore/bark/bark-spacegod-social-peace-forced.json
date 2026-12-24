@@ -1,0 +1,24 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "bark-spacegod-social-peace-forced",
+  "kind": "bark",
+  "key": "spacegod/social-peace-forced",
+  "version": 2,
+  "hash": "sha256:7bba91301ab92af4b749b92bf8b98c9e225ce35c54d0456334c7b53fe8f8439a",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "speaker": "$feed",
+    "context": "the galaxy's feed: peace forced",
+    "lines": [
+      "Under pressure from home, {faction} sues {rival} for peace.",
+      "War-weary {faction} makes peace with {rival}.",
+      "{faction} could not keep fighting, and {rival} knew it.",
+      "{faction} signs {rival}'s terms. The people wanted it over.",
+      "Peace without victory: {faction} and {rival} lay down arms.",
+      "{faction}'s war ends not with a battle but a vote.",
+      "{rival} wins the peace; {faction} only wanted it to stop.",
+      "The front goes quiet: {faction} accepts peace with {rival}."
+    ]
+  }
+}
