@@ -393,6 +393,25 @@ positions only (the trails' 9126 vertices take 2.36 ms, the hyperlanes' 22 000 t
 uvs every frame; the split between the rewrite and `FastNotifyPositionsUpdated` was not timed. That split is the next
 thing to measure, since it also decides what the trails cost.
 
+The upload, split (US-T1286). Temporary timers, game scale, one 40 s run, ms a frame: `Refill` 0.89 and
+`FastNotifyPositionsUpdated` 4.18, so the engine's upload was the cost, not the rewrite. By mesh (`Refill` / upload):
+trails 0.45 / 2.44 (about 10 000 line vertices, 34 000 render vertices), hyperlanes 0.27 / 0.43, the two decks' lines
+0.06 / 0.64 (5 vertices a mesh, some 28 rewrites a frame), launch tube mouths 0.07 / 0.36. A component with one material
+has one render buffer, which the engine rewrites on the game thread alone; several buffer sets it rewrites in parallel
+(the bounds task it also waits on ran 0.12 ms a frame in all). A mesh of more than 2048 triangles rewritten in place now
+has its buffers split into sets of that many (`SplitRenderBuffers`, `UnityScene.cpp`): the trails' upload is then 0.50 and
+the hyperlanes' 0.13, all uploads 1.82. Same build type, flags, resolution and 40 s run as above, three captures a side,
+the before ones being those of the table above (e49bd371):
+
+| Value (three captures) | Game before | Game after | Real before | Real after |
+|---|---|---|---|---|
+| Mean ms | 26.60, 25.91, 26.17 | 23.74, 24.14, 23.08 | 24.25, 23.16, 24.90 | 20.72, 21.65, 21.80 |
+| `UnityScene::Sync` ms | 12.42, 12.19, 12.40 | 10.13, 10.25, 9.97 | 11.02, 10.40, 11.12 | 8.69, 8.93, 9.15 |
+| App tick ms | 21.51, 21.13, 21.27 | 18.58, 19.00, 18.10 | 19.62, 18.49, 19.36 | 16.28, 16.71, 17.19 |
+| Frames over 33.3 ms | 45, 57, 51 | 42, 41, 28 | 48, 36, 44 | 30, 25, 26 |
+
+Left as they are: the small meshes' fixed cost a rewrite, and the effects meshes, whose count changes.
+
 ## Settings this plan introduces
 
 | Setting | Default | Where |

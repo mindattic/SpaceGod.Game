@@ -5,6 +5,7 @@
 #include "SpaceGodLog.h"
 
 #include "Components/DynamicMeshComponent.h"
+#include "Components/MeshRenderDecomposition.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -129,6 +130,8 @@ namespace SpaceGod::UnityCompat
 			uint64_t DrawnVersion = 0;
 			/// The MeshHandle::Topology the component's mesh has (US-T62).
 			uint64_t DrawnTopology = 0;
+			/// The topology the component's render buffers are split for (US-T1286); 0 while it has one buffer.
+			uint64_t SplitTopology = 0;
 			bool Visible = false;
 			std::vector<ExitSafeStrong<UMaterialInstanceDynamic>> BlockMids;
 			std::vector<std::pair<const Material*, uint64_t>> BlockPushed;
@@ -711,6 +714,32 @@ namespace SpaceGod::UnityCompat
 			return lit;
 		}
 
+		/// The most triangles in one render buffer set of a split mesh (US-T1286).
+		constexpr int TrianglesPerBufferSet = 2048;
+
+		/// Splits the component's render buffers into sets, which a fast update rewrites in parallel (one buffer is
+		/// rewritten on the game thread alone). The sets hold their materials, so again when those or the topology change.
+		void SplitRenderBuffers(UDynamicMeshComponent& dm, const FDynamicMesh3& mesh)
+		{
+			auto split = MakeUnique<FMeshRenderDecomposition>();
+			const auto* materials = mesh.Attributes() ? mesh.Attributes()->GetMaterialID() : nullptr;
+			int group = INDEX_NONE, current = INDEX_NONE;
+			for (int tid : mesh.TriangleIndicesItr())
+			{
+				int material = materials ? materials->GetValue(tid) : 0;
+				if (group == INDEX_NONE || material != current || split->GetGroup(group).Triangles.Num() >= TrianglesPerBufferSet)
+				{
+					group = split->AppendGroup();
+					current = material;
+					split->GetGroup(group).Material = dm.GetMaterial(material);
+					split->GetGroup(group).Triangles.Reserve(TrianglesPerBufferSet);
+				}
+				split->GetGroup(group).Triangles.Add(tid);
+			}
+			if (group == INDEX_NONE) split->AppendGroup();
+			dm.SetExternalDecomposition(MoveTemp(split));
+		}
+
 		void SyncRenderer(AActor* host, Renderer& r)
 		{
 			auto mesh = r.DrawnMesh();
@@ -741,10 +770,13 @@ namespace SpaceGod::UnityCompat
 				else h->Component = MakeComponent<UDynamicMeshComponent>(host);
 				h->Imported = imported;
 				h->DrawnTopology = 0; // a new component has no mesh yet (US-T62)
+				h->SplitTopology = 0;
 			}
 			UMeshComponent* c = h->Component.Get();
 
 			int sections = 1;
+			const MeshHandle* dynamic = nullptr;
+			bool refilled = false, rebound = false;
 			if (imported)
 			{
 				auto* sm = static_cast<UStaticMeshComponent*>(c);
@@ -767,6 +799,7 @@ namespace SpaceGod::UnityCompat
 			{
 				auto* dm = static_cast<UDynamicMeshComponent*>(c);
 				auto* converted = Converted(*mesh);
+				dynamic = converted;
 				if (h->Drawn != mesh.get() || h->DrawnVersion != mesh->Version)
 				{
 					// US-T62: the component already has this topology (the same mesh, rebuilt with the same triangles):
@@ -781,6 +814,7 @@ namespace SpaceGod::UnityCompat
 						bool normals = !(fromLast && converted->NormalsSame), uvs = !(fromLast && converted->UvsSame);
 						Refill(*mesh, *converted, *drawn, normals, uvs);
 						dm->FastNotifyPositionsUpdated(normals, true, uvs);
+						refilled = true;
 					}
 					else
 					{
@@ -836,7 +870,15 @@ namespace SpaceGod::UnityCompat
 				{
 					c->SetMaterial(i, bind);
 					h->Bound[i] = bind;
+					rebound = true;
 				}
+			}
+			// US-T1286: a large mesh rewritten every frame gets its buffers split, once its materials are bound.
+			if (dynamic && (h->SplitTopology ? rebound || h->SplitTopology != dynamic->Topology
+				: refilled && dynamic->Mesh.TriangleCount() > TrianglesPerBufferSet))
+			{
+				SplitRenderBuffers(*static_cast<UDynamicMeshComponent*>(c), dynamic->Mesh);
+				h->SplitTopology = dynamic->Topology;
 			}
 			if (block)
 			{
