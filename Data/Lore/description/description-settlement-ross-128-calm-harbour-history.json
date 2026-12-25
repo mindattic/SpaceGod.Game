@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-ross-128-calm-harbour-history",
+  "kind": "description",
+  "key": "settlement-ross-128-calm-harbour/history",
+  "version": 1,
+  "hash": "sha256:02b2c2a25e8e2624d8018a2c8160b80392bbb922f10fc5584de1703282284dc8",
+  "about": [
+    "settlement-ross-128-calm-harbour"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The first settlers met every tenth day at the landing field to share out dome space, and in 2756 the meeting became the Ross Landing Council. It is still held every tenth day. Quiet Star Freight was founded in 2770 and took its name from the sun."
+  }
+}

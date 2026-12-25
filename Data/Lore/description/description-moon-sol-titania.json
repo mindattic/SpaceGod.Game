@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-titania",
+  "kind": "description",
+  "key": "moon-sol-titania",
+  "version": 1,
+  "hash": "sha256:b907fd83ea41e1736631a01be0536f5609924370096886bc32392e4c299a2c6b",
+  "about": [
+    "moon-sol-titania"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The largest of Uranus's moons, grey, cratered and older than its quarrels.",
+    "long": "Titania is a moon of ice and rock some 790 km in radius, cut by canyons hundreds of kilometres long. It pulls at under four hundredths of a g and has no air to speak of. The Outer Reach Compact's Gertrude Base draws helium-3, nitrogen and water here, and is the largest Compact town on the moons of Uranus."
+  }
+}

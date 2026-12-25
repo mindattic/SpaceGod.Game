@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-courier-orbital-bus",
+  "kind": "description",
+  "key": "ship-design-courier-orbital-bus",
+  "version": 1,
+  "hash": "sha256:bc139c0012246d063897f5de7ba858c0b190b4a389f8328da8b0697459f2d272",
+  "about": [
+    "ship-design-courier-orbital-bus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A forty-seat bus on a fixed line between one planet's ports.",
+    "long": "The orbital bus runs a line of up to four stops round a single planet, over and over, with forty seats and a crew of three. It is 60 metres long, unarmed and in no hurry. No great yard lists it in its catalogue. Ask anyone who grew up in orbit, though, and they can tell you which seat has the window."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-firefly-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-firefly/log",
+  "version": 1,
+  "hash": "sha256:7995fce7f95061431de8fd5acb813a80dbe20f7f0dfc2cc38049b1a9fd00a7b1",
+  "about": [
+    "ship-sol-bcs-firefly"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Firefly",
+    "author": "Pilot's book",
+    "pages": [
+      "Launched from Tycho Ascendant at first bell. Two of us in a hull with less room in it than her smallest lift. The gunner sits with his back to mine, and in all our flying together I have seldom seen his face. I would know his breathing anywhere.",
+      "Night patrol ahead of the carrier. Ran with lamps out for four hours, as ordered. Coming home, the gunner asked if I would put the landing lights on early. No reason. So we came in blinking, and somebody on the flight deck blinked a hand torch back.",
+      "All the flight deck does it now, for everybody. The deck officer has forbidden it twice. Last night, late and low on fuel, with the approach beacon out, we looked for the carrier and could not find her. Then we could. She was twinkling from one end to the other. The deck officer had a torch in each hand."
+    ]
+  }
+}

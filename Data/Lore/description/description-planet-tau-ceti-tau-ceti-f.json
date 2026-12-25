@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-f",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-f",
+  "version": 1,
+  "hash": "sha256:44886741d926605aa4e5f7010ff1ad531cd6ed369a34d5c08f9b1b79b87914c6",
+  "about": [
+    "planet-tau-ceti-tau-ceti-f"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A big, cold world on the frozen side of comfort.",
+    "long": "Tau Ceti f is a large world pulling at about one and a fifth g, with no air to speak of and a surface some seventy degrees below freezing. Its year is a little shorter than Mars's. The Ceti Federation's Frostfall mines water ice, nitrogen, titanium and rare earths from it."
+  }
+}

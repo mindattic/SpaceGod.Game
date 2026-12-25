@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-ross-128-ross-128-b-culture",
+  "kind": "description",
+  "key": "planet-ross-128-ross-128-b/culture",
+  "version": 1,
+  "hash": "sha256:1e30619318f5b994c23e0ed74938b5b936358a077bc57a8b7e2e44cdb3ed72e4",
+  "about": [
+    "planet-ross-128-ross-128-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Calm Harbour has little patience for drama. People arrive on time, speak in turn and expect the same from ships. Anyone may talk at the tenth-day meeting for as long as they can hold one breath, a rule from the days when air was counted, and the best speakers are the divers."
+  }
+}

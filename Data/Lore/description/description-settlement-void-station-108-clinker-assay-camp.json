@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-108-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-108-clinker-assay-camp",
+  "version": 2,
+  "hash": "sha256:661f0dc54ea5223afebf4bc0d78cc6c302511c8f26ab58b9d35a3aaeb3f55fed",
+  "about": [
+    "settlement-void-station-108-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp in a storm sky, a little too near the Cinder Pall.",
+    "long": "Clinker Assay Camp stands on the largest rock of the metal-rich Clinker Reef, at Void Station 108, with purple storms for weather. Its 5,100 people buy zinc, nickel-iron and ice. Sensors see nothing in the Cinder Pall, and the camp has noticed that ships which go in for a closer look seldom report back."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-sirius",
+  "kind": "description",
+  "key": "system-sirius",
+  "version": 1,
+  "hash": "sha256:655a7279b9edf4b9ba9a8f11be5d47fd91bd65c4c6e751de2700a6f82dfb6ab4",
+  "about": [
+    "system-sirius"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The brightest star in Earth's sky, and not one world to stand on.",
+    "long": "Sirius A burns some twenty-five times as bright as the Sun, and its companion is a white dwarf smaller than Earth. There are no planets, only stations, and every one of them lives on that light. The Sirian Directorate, at Canicula, decides who may stand in whose. Canis Major Foundries smelts rubble beside the white dwarf at Pup Forge. All the food arrives by gate."
+  }
+}

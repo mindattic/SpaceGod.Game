@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-115-diamond-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-115-diamond-assay-camp",
+  "version": 1,
+  "hash": "sha256:8d585f64d442420633095dc105f7cb494f8d0b0fb712a73be51cd0e72053f7e4",
+  "about": [
+    "settlement-void-station-115-diamond-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice camp in empty black, with one green light to steer by.",
+    "long": "Diamond Assay Camp is the only bustle at Void Station 115, on the link between Mothallah and Hamal. About 8,400 people live on the biggest chunk of its ice field and buy nitrogen, ice and nickel-iron. Outside there is nothing but dark and the Lantern, a rock that glows a steady green for reasons the camp will invent on request."
+  }
+}

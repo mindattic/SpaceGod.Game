@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-frigate",
+  "kind": "description",
+  "key": "ship-class-frigate",
+  "version": 1,
+  "hash": "sha256:09f87dca6c8259fe5384140bec5d1ceaa8108175e45342f4f6d8d11a0c55a87f",
+  "about": [
+    "ship-class-frigate"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A fast missile and torpedo boat that empties her racks in one pass and runs.",
+    "long": "A frigate is mostly engine and magazine. She burns in, looses everything in a single volley, flips end over end and burns out again before the reply arrives. She has thin armour and no FTL drive, so she crosses between stars by the gates or clamped to a carrier's hull. Her crews measure safety in distance."
+  }
+}

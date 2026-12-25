@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-luhman-16-scree",
+  "kind": "description",
+  "key": "station-luhman-16-scree",
+  "version": 1,
+  "hash": "sha256:51539cbe46fc2d7d118be35a05dec2329fd6411ef697aee7b5686721525f6eef",
+  "about": [
+    "station-luhman-16-scree"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Cloudline Extraction's rubble works, on a captured swarm of rock.",
+    "long": "Scree grinds through a swarm of captured rock, well out from the two brown dwarfs of Luhman 16. Fewer than 4,000 people run it for Cloudline Extraction, sorting copper, zinc and a little platinum from the gravel. The dwarfs give almost no light at this distance, and there is very little law either."
+  }
+}

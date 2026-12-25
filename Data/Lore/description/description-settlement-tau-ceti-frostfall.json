@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-frostfall",
+  "kind": "description",
+  "key": "settlement-tau-ceti-frostfall",
+  "version": 1,
+  "hash": "sha256:5d19c719722cd21940311cfdfce7266fb6567a04573d7f675d3e734e43f9c88c",
+  "about": [
+    "settlement-tau-ceti-frostfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Ceti Federation's cold outpost on Tau Ceti f, drilling water, nitrogen and titanium.",
+    "long": "Frostfall is a Ceti Federation mining outpost of about 20,000 people on Tau Ceti f, a heavy, airless world just beyond the warmth of its star. Water pays the wages; titanium and a little rare earth fill the rest of the holds. One defence platform keeps watch, and gravity a fifth stronger than Earth's keeps everyone tired."
+  }
+}

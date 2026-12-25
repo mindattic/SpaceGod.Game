@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-d",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-d",
+  "version": 1,
+  "hash": "sha256:6ef235d718b44d4989b577a438de2ea66bbe6e04f0982b672df5fbcda154270f",
+  "about": [
+    "planet-gj-1061-gj-1061-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The coolest of three quick worlds, and the seat of the people who set the clock.",
+    "long": "GJ 1061 d takes thirteen days to circle its star with one face always lit, cold on average but bearable along the line between day and night. It pulls at about one and a fifth g and has no air to speak of. Tidewater, the Horologe Council's colony, is home to some 33,000 people, a shipyard and the system's official time."
+  }
+}

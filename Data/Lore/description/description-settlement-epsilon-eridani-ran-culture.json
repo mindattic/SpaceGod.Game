@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-ran-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-ran/culture",
+  "version": 1,
+  "hash": "sha256:1a7ddf8dec2d84024de00f2d256db5cfab6fd41b828f00fd7ad610803e07b024",
+  "about": [
+    "settlement-epsilon-eridani-ran"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "In the old stories Ran is the sea giant's wife, who gathers the drowned in her net, and the miners are fond of her. A net hangs over the main lock and every shift touches it going out. They are a loud, open-handed crowd who settle their debts the same day."
+  }
+}

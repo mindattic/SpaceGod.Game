@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-64-hailstone-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-64-hailstone-assay-camp",
+  "version": 1,
+  "hash": "sha256:10ef0effd5656575a1ebb64c46463861d470c0e9062bb51cbdb60ff74eab91a8",
+  "about": [
+    "settlement-void-station-64-hailstone-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 8,900, dwarfed by the Beehold's 404,000.",
+    "long": "By the measure of assay camps Hailstone Assay Camp is large, with 8,900 people buying platinum, nickel-iron and ice from Hailstone Swarm. By the measure of Void Station 64 it is a porch light: the Beehold, next door, holds 404,000. The camp keeps its own pride, its own scales, and the better view of the Glowworm."
+  }
+}

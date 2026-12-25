@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-bear-skimmer-culture",
+  "kind": "description",
+  "key": "settlement-lalande-21185-bear-skimmer/culture",
+  "version": 1,
+  "hash": "sha256:a178ec126788780e9ae267f1dfbad3b6d9267d4e66058e7d34c8a4f8095fd8d5",
+  "about": [
+    "settlement-lalande-21185-bear-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The crews call the planet the Bear and speak well of it within its hearing. They are big eaters, good singers and hard to hurry. The laboratory people keep to their own deck, wear white and are suspected of thinking themselves clever, which they do."
+  }
+}

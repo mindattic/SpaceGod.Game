@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-127-gravel-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-127-gravel-assay-camp",
+  "version": 2,
+  "hash": "sha256:6927cfc0c7465120658f0e745dc690d987aa35a9fdad48d6bab5b581f5476c21",
+  "about": [
+    "settlement-void-station-127-gravel-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp with good rocks and doubtful company.",
+    "long": "Gravel Assay Camp keeps about 4,000 people on Gravel Shoal at Void Station 127, between Mothallah and Algol. A dozen rocks here are worth a claim, and titanium runs through them. The Ember Bloom looks beautiful from the canteen window. Regulars will tell you to enjoy it from there, and will not be drawn on the reason."
+  }
+}

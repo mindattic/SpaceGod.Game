@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-c-history",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-c/history",
+  "version": 1,
+  "hash": "sha256:02dce94f306f343066768861abb181ac27d4a8d9b84689dbe4b9503ed7f7ddf9",
+  "about": [
+    "planet-alpha-centauri-proxima-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Proxima c was claimed in 2020 and argued over for years afterwards. Lantern's people settled the matter by looking. Far Reach was put there for the helium-3, and as the last lamp on the Proxima side before the long empty stretch to the two bright stars."
+  }
+}

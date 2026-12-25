@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-61-slag-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-61-slag-assay-camp",
+  "version": 1,
+  "hash": "sha256:2c356216e7d0f6d0c1d2dc1b3d5f3a045dfd4b9a51e6b6fb0022a0aad9092dd3",
+  "about": [
+    "settlement-void-station-61-slag-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp beside the Tenement Ring, between Wolf 1069 and Gliese 777.",
+    "long": "Slag Assay Camp buys rare earths, nickel-iron and ice from Slag Shoal. The Tenement Ring, with 175,000 people, is the big place at Void Station 61, but the ore stops here first, and the camp's 7,900 people like it that way. Six hulks drift in the Hulk Reach. They have been there longer than most of the arguments about them."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-aurora-skimmer-culture",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-aurora-skimmer/culture",
+  "version": 1,
+  "hash": "sha256:71592e33a7f2432cd17b59936d73e73da00969317b23637f7e487b8fb3cbfa02",
+  "about": [
+    "settlement-alpha-centauri-aurora-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Aurora crews are gas people, patient and unhurried, who judge a day by the colour of the cloud tops. They keep a copy of the old telescope image in the mess and toast it on slow shifts. Everyone there has an opinion about the lease and nobody has seen the paperwork."
+  }
+}

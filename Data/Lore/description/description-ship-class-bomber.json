@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-bomber",
+  "kind": "description",
+  "key": "ship-class-bomber",
+  "version": 1,
+  "hash": "sha256:0723cced63b124c25e1aa79f24a5ced4cc4d4a9d266cf66ae22e1261160bc9e1",
+  "about": [
+    "ship-class-bomber"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A slow, sturdy torpedo carrier for killing capital ships.",
+    "long": "A bomber exists to put torpedoes into something much larger than itself. It waits for a capital's shields to fail, because that is when a torpedo does its worst, and then flies a straight line nobody sensible would choose. It cannot outrun a fighter, so it goes in with an escort or does not go."
+  }
+}

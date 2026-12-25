@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-138-rime-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-138-rime-assay-camp",
+  "version": 1,
+  "hash": "sha256:107b19bd6d6554539886dadf1a8442a816d2a86ff67a99e106f4af37aa44f717",
+  "about": [
+    "settlement-void-station-138-rime-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A nitrogen camp on the cold road from Menkent to Gacrux.",
+    "long": "Rime Assay Camp has about 5,500 people on the Rime Ice Field at Void Station 138, in a blue-white glow with frost adrift in it. It buys nitrogen, ice and nickel-iron. Pilots waiting on their drives fly out to dare the Frozen Fountain, and the camp's repair shed is thoughtfully placed on the way back."
+  }
+}

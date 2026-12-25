@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-lalande-21185-ursa-station-records",
+  "kind": "book",
+  "key": "settlement-lalande-21185-ursa-station/records",
+  "version": 1,
+  "hash": "sha256:96baf6763efef4cce701c004b43c874da8a126eb5a49e6f84966cdf0dc1f38b9",
+  "about": [
+    "settlement-lalande-21185-ursa-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ursa Station Dock Assembly Minutes",
+    "author": "Minute Taker, Ursa Commonwealth",
+    "pages": [
+      "All persons on the dock at the time of the bell may vote, including you. Do not be alarmed. It is usually about the drains. A raised hand counts once, however large. Visitors leaving for Wolf 359 or Ross 128 may vote on their way past, but are asked to slow down.",
+      "Motion: that the dock clock be put right. It has been four minutes slow since the station was a carriers' port. For the motion, that it is wrong. Against, that everyone knows it is wrong and allows for it. Lost by a wide margin. A second motion, that the minutes be kept by some other clock, was not seconded.",
+      "In 2922 the settlers were asked if they would have another charter, and this station's slips were counted aloud on this dock. An old carrier who had been hauling all her life asked for hers to be read out by name. It said: No, thank you. The slip is framed by the lift. People touch the glass when they are nervous."
+    ]
+  }
+}

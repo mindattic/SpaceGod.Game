@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-160-rust-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-160-rust-assay-camp",
+  "version": 2,
+  "hash": "sha256:ec968f76db22e9d2be3bcc8f02055585b4912fc0fb319a83c57aa8c344afcd41",
+  "about": [
+    "settlement-void-station-160-rust-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of the smallest assay camps, buying platinum at Void Station 160.",
+    "long": "Only 2,600 people live at Rust Assay Camp, though 490,000 live a short flight away in the Beehold. They buy platinum, nickel-iron and ice from Rust Rubble at Void Station 160 and rent suits for the Prism, a moonlet of crystal that throws slow rainbows. Everyone at the camp has a story about the Cinder Haze, and none of them went in."
+  }
+}

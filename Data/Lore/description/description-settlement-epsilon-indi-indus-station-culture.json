@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-indus-station-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-indus-station/culture",
+  "version": 1,
+  "hash": "sha256:7cc6126e002cdb9be1d9f21512233a2b23ed5b56b47db218d13cfedb7270f983",
+  "about": [
+    "settlement-epsilon-indi-indus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Indus people are friendly, blunt and slow to put a weapon away. Visitors are told the rules once, politely, and given a drink. Children paint their first ship at school, usually as a peacock, and the guns are fired every founding day whether or not there is anything to shoot at."
+  }
+}

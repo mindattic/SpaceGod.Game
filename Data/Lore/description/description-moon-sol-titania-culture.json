@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-titania-culture",
+  "kind": "description",
+  "key": "moon-sol-titania/culture",
+  "version": 1,
+  "hash": "sha256:619e9c4399d563f9dca22b51fb7d43c674f02aa60b07c07fd538f529ea6fdaa8",
+  "about": [
+    "moon-sol-titania"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "A season on Titania lasts twenty years, and most people at Gertrude Base see each one once. They date their lives by them: born in the dark, married in the spring. When the light turns, the whole base goes up to look, and the ones who remember the last time are given the front row."
+  }
+}

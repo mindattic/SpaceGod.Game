@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-14-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-14-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:4bde4b1b52889d40739cab5e23632e42052bc97398c55dfe472b56d60663aa14",
+  "about": [
+    "settlement-void-station-14-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp 17.7 light-years out, beside the Breakers' Field.",
+    "long": "Pumice Assay Camp stands on the biggest rock of the Pumice Swarm at Void Station 14, between Gliese 832 and Gliese 783. About 4,600 people live there, buying platinum, nickel-iron and ice. Old hulls lie in the Breakers' Field nearby, and the camp's walls, doors and most of its chairs began life aboard ships."
+  }
+}

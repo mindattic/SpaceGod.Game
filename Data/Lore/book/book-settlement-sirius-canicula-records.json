@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sirius-canicula-records",
+  "kind": "book",
+  "key": "settlement-sirius-canicula/records",
+  "version": 1,
+  "hash": "sha256:14831f4b4214ea641f9c204bb14533af8734ed7cfa472fe2c2658d5399728a5f",
+  "about": [
+    "settlement-sirius-canicula"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Canicula Shade Court Record",
+    "author": "Clerk to the Shade Court, Sirian Directorate",
+    "pages": [
+      "Masters are to berth so that their shadow falls on nobody's panels. A chart is supplied at the lock. A ship that shades a neighbour for less than a minute owes an apology, and for longer than that owes the light. This court sits daily and has never lacked for business.",
+      "Heard today. The machine works against a freighter named Patient Lucy, for nineteen minutes of shade at noon. The master said that he had been told noon does not exist here. The court agreed that it does not. It then asked him to explain where the nineteen minutes had come from. Settled for a sack of flour.",
+      "Most of what you see on a plate here came through a gate, in the hold of someone who could have carried a better paying load. It is therefore the custom to stand when the supply crews come in to dinner. The clerk has seen a judge do it with her mouth full."
+    ]
+  }
+}

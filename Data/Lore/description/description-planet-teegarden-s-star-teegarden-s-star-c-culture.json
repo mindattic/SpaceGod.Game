@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-c-culture",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-c/culture",
+  "version": 1,
+  "hash": "sha256:81218de2a66ba8ce0af6a83d66756fd1ccb71f90245fc2e24fc31d811c94c058",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ramshorn blows a horn at shift change, a real one, brought from Earth by a founder and mended many times. The miners are gruff, musical and well fed. They built most of Golden Fleece and visit it like landlords, tapping the walls and remarking on how it has been kept."
+  }
+}

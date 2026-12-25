@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-b",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-b",
+  "version": 1,
+  "hash": "sha256:c2a8d31610976d80569ad7abab1b09979a79d33f82f2c91e9af507f4c2c5477a",
+  "about": [
+    "planet-alpha-centauri-proxima-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The first world settled under another sun, and still the best known.",
+    "long": "Proxima b pulls at almost exactly one g and holds a real atmosphere, though people live under domes all the same. It keeps one face to its small red star, circling it every eleven days. The Centauri Accord's capital, New Kentaurus, stands here with some 400,000 people, a shipyard and the Sol lane's traffic to feed."
+  }
+}

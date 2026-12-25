@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-70-spindrift-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-70-spindrift-assay-camp",
+  "version": 1,
+  "hash": "sha256:f3bc1799304aee174712c8bcb9b8866676d61d9cf52b7f3c4f4b72700f8469f9",
+  "about": [
+    "settlement-void-station-70-spindrift-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of the smallest camps, buying nitrogen between Zeta Herculis and Rasalhague.",
+    "long": "Spindrift Assay Camp has 2,500 people and one trade, which is frozen nitrogen and water ice from Spindrift Ice Field. Air is made of it, as they will tell you. Couples crossing by way of Void Station 70 like to fly through the Wedding Ring together, and the camp will hold a dinner for them at short notice, with whoever is in."
+  }
+}

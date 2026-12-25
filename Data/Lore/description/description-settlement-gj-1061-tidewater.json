@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-tidewater",
+  "kind": "description",
+  "key": "settlement-gj-1061-tidewater",
+  "version": 1,
+  "hash": "sha256:4a1f07ea04b2a1fc2ceced15b1e917a81bc77865a59270d540c5ba1bdfdb8cee",
+  "about": [
+    "settlement-gj-1061-tidewater"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The seat of the Horologe Council, on the mildest world of GJ 1061.",
+    "long": "Tidewater is a colony on GJ 1061 d, which gets a little over half the sunlight Earth does and has a year of thirteen days. The Horologe Council meets here. The town grows food, draws water, nitrogen and hydrocarbons, and keeps the system's one shipyard."
+  }
+}

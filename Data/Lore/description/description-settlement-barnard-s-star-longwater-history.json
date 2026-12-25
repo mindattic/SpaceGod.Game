@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-longwater-history",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-longwater/history",
+  "version": 1,
+  "hash": "sha256:79ff636b27fff8154843ea20741eac68fd588da94aafaf4af2f84d5bff3ef351",
+  "about": [
+    "settlement-barnard-s-star-longwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Federation built Longwater so that its new province would not have to buy its ice from Sol. There is no belt here to speak of, only comets that wandered in and stayed, and the station has shifted its attention from one to the next as each was used up."
+  }
+}

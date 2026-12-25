@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-ramshorn-culture",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-ramshorn/culture",
+  "version": 1,
+  "hash": "sha256:bfbdebf6647719537a3a2cb522f17160da2f3d1f45e01ae78dd3949145ca5ba5",
+  "about": [
+    "settlement-teegarden-s-star-ramshorn"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ramshorn miners are loud, thrifty and proud of having built somebody else's city. Point at anything metal in Golden Fleece and they will name the seam it came from. They have weight like Earth's, a third of its sunlight and a firm belief that the Aries Settlement Board still owes them a dinner."
+  }
+}

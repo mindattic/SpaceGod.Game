@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-tiger-stripe-culture",
+  "kind": "description",
+  "key": "settlement-sol-tiger-stripe/culture",
+  "version": 1,
+  "hash": "sha256:87b5037c852e619ddf5f99538cba2b24844097bfd25e68a077e9a14329d9c881",
+  "about": [
+    "settlement-sol-tiger-stripe"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Stripers are gentle, unhurried and proud of their water, which they will serve you before anything stronger and expect you to praise. They can tell the vents apart by the feel of the floor. When one falls quiet they find a reason to stay up until it starts again."
+  }
+}

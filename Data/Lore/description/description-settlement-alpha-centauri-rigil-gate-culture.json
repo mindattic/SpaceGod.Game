@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-rigil-gate-culture",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-rigil-gate/culture",
+  "version": 1,
+  "hash": "sha256:c1c7560aa781b97b8f1877c0cbe6a9b025de12d0024c67b2f93322e774931840",
+  "about": [
+    "settlement-alpha-centauri-rigil-gate"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Rigil people talk prices the way others talk weather. They are quick, well dressed and impossible to embarrass over money, and they will sell to an Accord captain and a Combine rival at the same table. The one thing they won't discuss is the lease, unless you are buying."
+  }
+}

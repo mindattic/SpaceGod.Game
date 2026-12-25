@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-balance-wheel",
+  "kind": "description",
+  "key": "settlement-gj-1061-balance-wheel",
+  "version": 1,
+  "hash": "sha256:b853c43e14f3c16c20d796e8e45b012e9232608c669e8e920a5eb940616507cf",
+  "about": [
+    "settlement-gj-1061-balance-wheel"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Clockwork Metals' mine and head office on the middle world of GJ 1061.",
+    "long": "Balance Wheel is a mining outpost on GJ 1061 c, a heavy, warm world whose year lasts less than seven days. It digs nickel-iron, copper, titanium and zinc for Clockwork Metals, and gathers a little helium-3 from the ground."
+  }
+}

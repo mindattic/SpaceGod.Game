@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-113-shiver-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-113-shiver-assay-camp",
+  "version": 2,
+  "hash": "sha256:c8a17d735878710957059dd1e7254b88d41613210ee6d27259fd36fa201c73de",
+  "about": [
+    "settlement-void-station-113-shiver-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A nitrogen camp in the lee of a city of half a million.",
+    "long": "Shiver Assay Camp cuts and buys nitrogen, ice and nickel-iron on the Shiver Ice Field, at Void Station 113. Some 6,300 people live there, and 514,000 more in the Beehold nearby. Blue nebula reefs stand all round and sensors are no use in them, so ice convoys leave in company and count themselves on arrival."
+  }
+}

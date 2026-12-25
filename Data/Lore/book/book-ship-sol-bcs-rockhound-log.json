@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-rockhound-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-rockhound/log",
+  "version": 1,
+  "hash": "sha256:a98710cff4186c7a71c4d3bbec5b1704587e84f14ba54cce4c78b6c65932df74",
+  "about": [
+    "ship-sol-bcs-rockhound"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Rockhound",
+    "author": "Ship's geologist",
+    "pages": [
+      "We carry a geologist, whose advice is taken, and a dog, whose advice is taken first. The dog sits down on ore. Nobody taught her to do it. The geologist has written a paper in which the dog is described as 'a secondary method'.",
+      "Bad day. The dog sat down on three rocks and there was nothing in any of them. The geologist said that every prospector has a run like that. She said it several times, down on the deck plates, holding the dog's face in both hands.",
+      "Ceres. Found the trouble: the dog has a sore paw, and has been sitting down because she was tired. The dock vet took out a splinter of nickel-iron the size of a grain of rice. Good grade. The geologist has had it assayed and it has gone on the collar."
+    ]
+  }
+}

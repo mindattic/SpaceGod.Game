@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-commandcruiser-command-cruiser",
+  "kind": "description",
+  "key": "ship-design-commandcruiser-command-cruiser",
+  "version": 1,
+  "hash": "sha256:6b7baeb2bb222509746e270bf30b6140f56f4393534f632fdea253110a75b835",
+  "about": [
+    "ship-design-commandcruiser-command-cruiser"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 1.6-kilometre battlecruiser with two reactors and a crew of 1,400.",
+    "long": "The standard command cruiser needs a second reactor to feed her sensors, signals and targeting computers. Her guns are no more than a cruiser's, two laser turrets and two missile launchers on a ship a third longer, but she has four point-defence mounts and the shields to match her importance. Of 1,400 aboard, a good many never touch a weapon."
+  }
+}

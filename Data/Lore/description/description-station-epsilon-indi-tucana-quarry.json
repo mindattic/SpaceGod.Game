@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-indi-tucana-quarry",
+  "kind": "description",
+  "key": "station-epsilon-indi-tucana-quarry",
+  "version": 1,
+  "hash": "sha256:cfa212c46b58be1e46f24a58f96d6c6fe9914981a536864259d852b1d764c2f5",
+  "about": [
+    "station-epsilon-indi-tucana-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Indus Gas and Ore's quarry, on captured rock at Epsilon Indi.",
+    "long": "Tucana Quarry breaks up a captured swarm of rock well outside the warm part of Epsilon Indi. Around 19,000 people dig nickel-iron, titanium and copper here for Indus Gas and Ore, which has worked this star's rubble since 2838. One defence platform stands by, on Protectorate principle."
+  }
+}

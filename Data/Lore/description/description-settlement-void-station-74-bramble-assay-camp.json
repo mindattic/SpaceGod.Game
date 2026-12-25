@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-74-bramble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-74-bramble-assay-camp",
+  "version": 1,
+  "hash": "sha256:0cd91ee1e2688bd93935ecb8d727865167f25e06c971bb6f563bb82069b492e4",
+  "about": [
+    "settlement-void-station-74-bramble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 7,100 with a frozen comet and a glowing rock.",
+    "long": "Bramble Assay Camp buys copper, nickel-iron and ice from the wide-flung rocks of Bramble Swarm. It is the only settlement at Void Station 74, and its 7,100 people have divided the visitors sensibly: pilots go to the Standing Plume, passengers go to see Saint Elmo's Rock, and engineers are given a chair and left alone with the drive."
+  }
+}

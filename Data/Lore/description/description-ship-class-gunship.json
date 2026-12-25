@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-gunship",
+  "kind": "description",
+  "key": "ship-class-gunship",
+  "version": 1,
+  "hash": "sha256:4210b9fe4d1312619af2ad4c46ef40950277f9fcb15af4cab541e46e3f7797eb",
+  "about": [
+    "ship-class-gunship"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The heavy fighter: armour, crewed turrets and a gun down the spine.",
+    "long": "A gunship is a fighter that decided to stop dodging. Her crew work turrets on every side while the pilot aims the spinal gun with the whole ship, and she is plated well enough to take on a corvette. Patrols and escorts put her where they expect the fight to start."
+  }
+}

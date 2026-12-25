@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-miranda-landing-culture",
+  "kind": "description",
+  "key": "settlement-sol-miranda-landing/culture",
+  "version": 2,
+  "hash": "sha256:0cf6959051868e4dee569a9800228b2d1ea708da10a41eb06da51f99afd7e57a",
+  "about": [
+    "settlement-sol-miranda-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Landers are newcomers and still deciding who they are. They argue about it over shared suppers, in whatever accents they brought with them. On Miranda a dropped cup takes its time to fall, and the young have found that the great cliffs are taller than any sensible person would jump from. They jump."
+  }
+}

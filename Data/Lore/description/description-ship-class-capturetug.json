@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-capturetug",
+  "kind": "description",
+  "key": "ship-class-capturetug",
+  "version": 1,
+  "hash": "sha256:3425cd2b1ed7efb396e50577a6e7ef7c7a0f7b7e4be7093238f8125c8996d30d",
+  "about": [
+    "ship-class-capturetug"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A nimble claw boat that brings small asteroids in to a belt works.",
+    "long": "A capture tug is an ore tug's machinery on a lighter frame. She flies out from her refinery, matches the tumble of a rock not much bigger than she is, takes hold and brings it in for the grinders. Then she goes back for the next one. It is a trade of small corrections, thousands of them to a shift."
+  }
+}

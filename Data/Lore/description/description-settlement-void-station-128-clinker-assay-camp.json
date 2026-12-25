@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-128-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-128-clinker-assay-camp",
+  "version": 2,
+  "hash": "sha256:3aae372ebb4c57b8323f1df38bc5a8df1de7edba985161274f40a9940eb735f5",
+  "about": [
+    "settlement-void-station-128-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Three thousand people, a metal reef and a tower called Ossuary.",
+    "long": "Clinker Assay Camp is a small camp on the biggest rock of the Clinker Reef, at Void Station 128. Its 3,000 people buy titanium, nickel-iron and ice while violet storms crackle outside. Ossuary Tower, home to 180,000, is nearby and livelier than it sounds. The Amber Pall is quieter, and the camp does not care for the quiet."
+  }
+}

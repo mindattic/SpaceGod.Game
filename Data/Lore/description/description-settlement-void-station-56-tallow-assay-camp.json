@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-56-tallow-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-56-tallow-assay-camp",
+  "version": 1,
+  "hash": "sha256:ce656789b890917e0930134344aa23e45d58880ceb97b15cf81535a7d0d37a01",
+  "about": [
+    "settlement-void-station-56-tallow-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of the smallest assay camps, buying copper between Wolf 1069 and Alderamin.",
+    "long": "Only 2,600 people live at Tallow Assay Camp. They buy copper, nickel-iron and ice from Tallow Reef, and make up the difference renting suits for the Glass Moonlet. The five hulks of the Breakers' Field hang nearby in a cold haze. In so small a camp everyone takes a turn at the scales, and everyone remembers who argued."
+  }
+}

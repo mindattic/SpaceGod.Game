@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-90-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-90-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:bf5d87d961b00b09d4f06cb3c8b81356bb85bf5ba1c0bfffb9f4339972b3cc41",
+  "about": [
+    "settlement-void-station-90-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small copper camp of 2,800 with six hulks across the way.",
+    "long": "Burr Assay Camp buys copper, nickel-iron and ice from Burr Shoal. It is a thin living, and its 2,800 people are careful with everything, air most of all. Six ships lie in the Wrack at Void Station 90, not yet quite cold. The glow of Saint Elmo's Rock is kinder to look at, and the camp's bunks face that way."
+  }
+}

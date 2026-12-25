@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-78-tumbler-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-78-tumbler-assay-camp",
+  "version": 1,
+  "hash": "sha256:8b83daf983a2efbb0ebfa746421b71ce1c858e99ccf9962561ee68964028cf5e",
+  "about": [
+    "settlement-void-station-78-tumbler-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp beside a tower city, between Gliese 176 and Aldebaran.",
+    "long": "Tumbler Assay Camp buys rare earths, nickel-iron and ice from Tumbler Shoal. Void Station 78 is a crowded stop, with 338,000 people in the Tenement Ring, six hulks in the graveyard and the Jade Murk over everything. The camp's 6,800 people keep to the scales. For peace and quiet they go and sit with the Long Sleep."
+  }
+}

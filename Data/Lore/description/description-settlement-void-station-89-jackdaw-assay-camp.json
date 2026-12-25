@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-89-jackdaw-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-89-jackdaw-assay-camp",
+  "version": 1,
+  "hash": "sha256:a0ff2477cfe30822c78fc57886f833d344a2e0cbb06e0ae1815c568630884b94",
+  "about": [
+    "settlement-void-station-89-jackdaw-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 6,500, found by the light of the Lantern.",
+    "long": "Jackdaw Assay Camp buys rare earths, nickel-iron and ice from Jackdaw Drift, on the stop between Errai and Caph. The Lantern's steady green glow can be seen from its canteen, and its 6,500 people tell the time by whose turn it is to explain it. Void Station 89 has no other settlement and no other explanation."
+  }
+}

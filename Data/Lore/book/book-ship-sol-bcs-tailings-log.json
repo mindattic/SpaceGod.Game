@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-tailings-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-tailings/log",
+  "version": 1,
+  "hash": "sha256:f87f22361acc5cbc04e2afdd2980cfcbce2ffb7a386fdeb8e7c384452851ec22",
+  "about": [
+    "ship-sol-bcs-tailings"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Tailings",
+    "author": "The mate",
+    "pages": [
+      "Tailings are what is left when the good has been taken out. The Vesta company named ten years of ships in one afternoon, and by the end of it somebody wanted their dinner. We have no complaint. Nobody has ever tried to steal a ship called Tailings.",
+      "Worked over a heap at an old Belt claim which another ship had finished with, and took out more titanium than she did. This is no credit to us. She was after gold, and she was in a hurry. Half of mining is going back to look at what somebody else has thrown down.",
+      "New hand joined at Ceres, let go by two ships before us. Slow, says his paper. He is slow. He has checked every seal on the starboard side twice, and found the one that would have killed him, the mate and the cook. The mate has torn up the paper."
+    ]
+  }
+}

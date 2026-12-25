@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-toliman-forge",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-toliman-forge",
+  "version": 1,
+  "hash": "sha256:1d4a34f11f052e55c4923d05ba386a54013ef331237fe8607edc28a27c55fddb",
+  "about": [
+    "settlement-alpha-centauri-toliman-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Toliman Combine's foundry and shipyard, orbiting Alpha Centauri B.",
+    "long": "Toliman Forge is an orbital foundry and shipyard in the temperate orbit of Alpha Centauri B, home to about 119,000 people. It takes in nickel-iron, titanium and rare metals from the rock around B and turns out alloys, machinery and hulls. Few yards beyond Sol are better known."
+  }
+}

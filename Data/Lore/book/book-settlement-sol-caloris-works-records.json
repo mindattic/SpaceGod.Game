@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-caloris-works-records",
+  "kind": "book",
+  "key": "settlement-sol-caloris-works/records",
+  "version": 1,
+  "hash": "sha256:995833fc2819ad14d0c326ee950da1c9ec04e75a3868d4a5cd1ad2cdc2d760e1",
+  "about": [
+    "settlement-sol-caloris-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Caloris Works Shift Record",
+    "author": "Furnace Superintendent",
+    "pages": [
+      "The sun does the smelting here and sends no bill. Everything else costs. We dig nickel-iron and copper out of the basin, melt it under mirrors and ship it as alloy. There is ore on the floor for years to come. There is never enough hydrocarbon, so if your tanks carry any to sell, see me before you see the canteen.",
+      "Standing order, repeated because it was needed again: check your suit seals in shade. Metal left in daylight will burn through a glove before you feel it. New hands always believe this is a story we tell new hands.",
+      "A Navy cruiser berthed and her captain asked to see where her plates came from. We showed him the pit. He stood there some time, then asked if he might keep a pebble. Issued: one pebble, nickel-iron. No charge."
+    ]
+  }
+}

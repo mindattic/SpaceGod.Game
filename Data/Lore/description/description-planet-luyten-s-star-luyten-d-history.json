@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-d-history",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-d/history",
+  "version": 1,
+  "hash": "sha256:59a3da9601ad0d6e2bc6728d9bcc79c615c5969800ed7833b3ecd074c060c8d9",
+  "about": [
+    "planet-luyten-s-star-luyten-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Luyten d was only a maybe in the catalogues of 2019. The skimmer proved it by filling a tank. Canis Minor Mining named the station Reply to please the Sonar Assembly, whose licence it needed, and the Assembly, which knew exactly why, granted it and read the letter aloud."
+  }
+}

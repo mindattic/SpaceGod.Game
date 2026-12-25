@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-151-knuckle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-151-knuckle-assay-camp",
+  "version": 2,
+  "hash": "sha256:dff9ec0ecc24a0f77180a565d4494b62bdace91629a3be60cfb1e6de35dbd25b",
+  "about": [
+    "settlement-void-station-151-knuckle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Rare earth buyers at Void Station 151, a crowded stop between Mizar and Eta Draconis.",
+    "long": "Knuckle Assay Camp buys rare earths, the best-paid ore a crew is likely to find while a drive cools. Its 6,800 people work the dense metal rocks of Knuckle Reef at Void Station 151, with the 321,000 of the Warrens on one side and a graveyard of four hulks on the other. No state holds any of it."
+  }
+}

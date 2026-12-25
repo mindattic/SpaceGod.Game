@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-157-dross-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-157-dross-assay-camp",
+  "version": 1,
+  "hash": "sha256:8d540c852ab2dd29bc0ca79d188fbaf3685e6c0754e80b126abfa08424c97cab",
+  "about": [
+    "settlement-void-station-157-dross-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 5,300 beside the Saffron Smoke.",
+    "long": "Ships crossing between Ankaa and Diphda cool their drives at Void Station 157, and Dross Assay Camp buys what their crews mine in the meantime: copper, nickel-iron and ice from Dross Shoal. Suits can be rented for the Chandelier, a moonlet covered in crystal. Few people rent anything for a trip into the Saffron Smoke."
+  }
+}

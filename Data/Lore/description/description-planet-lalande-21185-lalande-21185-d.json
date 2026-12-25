@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-d",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-d",
+  "version": 1,
+  "hash": "sha256:8b7eea920b2accb5b85c901280ef27b0e0aa4df53ceb795e8d13ab596b06424e",
+  "about": [
+    "planet-lalande-21185-lalande-21185-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A cold middle world with rich ground, thin company and long shifts.",
+    "long": "Lalande 21185 d is a large, airless world pulling at about one and a fifth g, more than a hundred degrees below freezing. A year here lasts some seven months. The Hearthstone Combine's Polaris Diggings takes out rare earths and platinum-group metals, along with the ice that keeps its people alive."
+  }
+}

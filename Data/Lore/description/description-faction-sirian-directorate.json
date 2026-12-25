@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-sirian-directorate",
+  "kind": "description",
+  "key": "faction-sirian-directorate",
+  "version": 1,
+  "hash": "sha256:77cd5577b8ef31e2151b491c995f8ab81504c9692687144b28fb030d2e8f38e5",
+  "about": [
+    "faction-sirian-directorate"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Sirius, flying the prefix SDR.",
+    "long": "Sirius has no worlds, only stations, and every one of them lives on the light of the same star. The Sirian Directorate was founded at Canicula in 2760 to share it out, and it still decides who may stand in whose light. It holds Canicula and Frostline, and answers to nobody about shade."
+  }
+}

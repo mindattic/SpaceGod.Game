@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-spacegod-assay-camp-records",
+  "kind": "book",
+  "key": "spacegod/assay-camp/records",
+  "version": 1,
+  "hash": "sha256:3fe316f412c9278d07a888d45d67dd9623624f69cfb97f55feb072b2d85c08cb",
+  "about": [],
+  "speakers": [],
+  "payload": {
+    "title": "The Assay Camps' Common Book",
+    "author": "The camp clerks, in turn",
+    "pages": [
+      "Every assay camp at every void station keeps a copy of this book, and the copies are meant to agree. If you have read it at another camp you may skip to the scales. You are at a relay in open space. There is no star here and no planet, only a generator holding some rocks together, and us on the biggest one.",
+      "How it works. This rock is the camp's. The others belong to whoever stakes a claim on them. Cut your ore, bring it in, and we weigh it and buy it. Every camp digs nickel-iron and water, and one better thing besides. The clerk will tell you what the better thing is here. The clerk will tell you at length.",
+      "Most of you did not come to see us. You came because your drive is hot and has to cool before the next jump. We know. We have had crews apologise for it. Sit down, earn the price of the stop, and don't stare at the drive gauge. It does not go faster.",
+      "No state holds a void station, so there is nobody to complain to but the clerk. Some stations have a nebula, and at those we ask you to say when you mean to be back before you fly into it. We write the time down. Not every line in that column has a second time beside it.",
+      "Last page, for clerks only, though we know you are reading it. Test the scales each morning with the camp's own weight. If a miner says the scales are wrong, test them again while the miner watches. It takes four minutes. It is the only law we have out here, and it has done very well."
+    ]
+  }
+}

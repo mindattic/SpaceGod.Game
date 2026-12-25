@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-interceptor",
+  "kind": "description",
+  "key": "ship-class-interceptor",
+  "version": 1,
+  "hash": "sha256:fee3ad3c37942cd8567256cd9df41b3bb6b3526d5ae7789d4b85adce85d7a50a",
+  "about": [
+    "ship-class-interceptor"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The fastest, sharpest strike craft on the deck, built to kill fighters.",
+    "long": "An interceptor is a pilot, an engine and just enough gun. Carriers launch it to reach enemy fighters before they reach anything that matters, and to keep them off the bombers. There is no armour to speak of. A pilot who needs it has already made the mistake."
+  }
+}

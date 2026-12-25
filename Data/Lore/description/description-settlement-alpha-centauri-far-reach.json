@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-far-reach",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-far-reach",
+  "version": 1,
+  "hash": "sha256:e350cd912dec27ce958b637c8f394d3003ee9a08160506b6519fa03665d3c138",
+  "about": [
+    "settlement-alpha-centauri-far-reach"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Centauri Accord's cold outpost at Proxima c, last stop before the dark.",
+    "long": "Far Reach is an Accord station of about 21,000 at Proxima c, a cold super-Earth that takes more than five years to go round its star. It harvests water, nitrogen and a little helium-3, and its tanks are the reserve New Kentaurus hopes never to need."
+  }
+}

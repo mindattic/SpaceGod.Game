@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-81-flint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-81-flint-assay-camp",
+  "version": 1,
+  "hash": "sha256:a8d9d0a744c2fa733edef169ac05d309f90bfc22366621b5e4749e5429957637",
+  "about": [
+    "settlement-void-station-81-flint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 3,600 under the cranes of Gantry City.",
+    "long": "Gantry City holds 590,000 people, and Flint Assay Camp holds 3,600. The camp buys rare earths, nickel-iron and ice from Flint Rubble, and is the first stop at Void Station 81 for any crew with ore to sell and a wish not to be hurried. The Icicle stands off to one side, where both places can bet on it."
+  }
+}

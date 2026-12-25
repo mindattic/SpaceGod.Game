@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-ironside-history",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-ironside/history",
+  "version": 1,
+  "hash": "sha256:4bce5d01c839f106ca3f7a29e0147a008d7c212b3ce1d675b6d943c431f68e47",
+  "about": [
+    "settlement-barnard-s-star-ironside"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Arrowhead Metals was founded in 2824, with a charter that gave it the star's hot mining worlds for a hundred years. In 2924 the Federation paid to have them back and left the company to get on with it. The older shafts are still marked with the date the charter ended."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-163-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-163-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:7953813225885aa9c68fced8fdec015e8b29303e6251776a994a807816a7a8b7",
+  "about": [
+    "settlement-void-station-163-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 5,600, living beside the half million of the Warrens.",
+    "long": "The Warrens house 503,000 people at Void Station 163; Burr Assay Camp houses 5,600 and buys the zinc. Its rock is the largest of Burr Reef, on the link between Ankaa and Diphda, and nickel-iron and ice come over the same scales. Crews who have sold their load go through the Keyhole for luck before they jump."
+  }
+}

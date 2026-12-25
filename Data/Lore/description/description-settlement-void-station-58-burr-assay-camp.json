@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-58-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-58-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:7f8f46e90ba41ed3acd5eb4fede459dffc63a38c80a0e1cafbc27b5f14043539",
+  "about": [
+    "settlement-void-station-58-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp of 8,600, large for its kind and well supplied with sights.",
+    "long": "Burr Assay Camp buys titanium, nickel-iron and ice from the crowded rubble of Burr Drift. Its 8,600 people look after crews crossing between Zeta Herculis and Rasalhague, and send the idle ones to the Frozen Fountain or through the Gate That Isn't. Five hulks lie in the Hulk Reach. The camp's advice about them is to check your seals."
+  }
+}

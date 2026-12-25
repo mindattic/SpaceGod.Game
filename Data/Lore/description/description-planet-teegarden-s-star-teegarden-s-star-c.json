@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-c",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-c",
+  "version": 1,
+  "hash": "sha256:2ccda29826e339f8e13e1017015e67ee9747fc473fa395a99018c498c42971ba",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A cold world in soft red light, dug to build its neighbour.",
+    "long": "Teegarden's Star c is close to Earth in size and pull, with no air to speak of and a year of eleven days. One side always faces its star and even that side is far below freezing. Ramshorn Mining works it from Ramshorn, digging and smelting iron, titanium and rarer metals and turning them into machinery."
+  }
+}

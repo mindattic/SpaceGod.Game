@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-indi-indus-station-records",
+  "kind": "book",
+  "key": "settlement-epsilon-indi-indus-station/records",
+  "version": 1,
+  "hash": "sha256:5052a80aab5b65c952c7211771620185316f711c79cec5444f1aa4cec9fa54a2",
+  "about": [
+    "settlement-epsilon-indi-indus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Indus Station Gun and Guest Book",
+    "author": "Officer of the Gate Watch, Indus Protectorate",
+    "pages": [
+      "There are three rules. Do not bring your war here. Do not point anything at the station. Do not touch the paint on a Peacock ship until you are told that it is dry. You have been told once and nobody will nag you. Your drink is on the table.",
+      "A Federation courier and a Compact courier were in port on the same day. They were seated at the same table, since it was the only one free. Neither would speak first. The officer of the watch asked them to judge the school's ship-painting contest between them. They took two hours and they were unanimous.",
+      "Founding day. Guns fired, all of them, on an empty piece of sky chosen by lot. The last charge is always pulled by the youngest gunner, and before it is pulled the old request of 2912 is read, all of it. It says: please go home. The crowd says the first word with her. It is very loud."
+    ]
+  }
+}

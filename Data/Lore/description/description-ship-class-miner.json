@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-miner",
+  "kind": "description",
+  "key": "ship-class-miner",
+  "version": 1,
+  "hash": "sha256:7796687c294a2cd4c552e194a149f9084d58b86af92527d7f94f7335a6c467af",
+  "about": [
+    "ship-class-miner"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A working hull that digs a rock and carries away what it dug.",
+    "long": "An ore hauler is mine and freighter in one. She lies alongside a rock until her hold is full, then takes it to a smelter at the pace of a loaded barge. Her plate is for flying gravel and the odd misjudged approach. It will stop a few shots too, which is lucky, since she has no way to answer them."
+  }
+}

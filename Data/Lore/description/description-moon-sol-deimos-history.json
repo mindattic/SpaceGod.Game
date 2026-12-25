@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-deimos-history",
+  "kind": "description",
+  "key": "moon-sol-deimos/history",
+  "version": 1,
+  "hash": "sha256:0632f5c7612debacdce531180d65a47098b62650b9a9e01925806155952f1eab",
+  "about": [
+    "moon-sol-deimos"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Deimos was mined, emptied and forgotten before the Black Banner took it. Blackwater has been a haven since 2861. Nobody has managed to keep it closed: tunnels marked as sealed on one chart turn up in use on the next. No complete map of the moon's inside is known to exist, though several are for sale."
+  }
+}

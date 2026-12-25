@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-gertrude-base-culture",
+  "kind": "description",
+  "key": "settlement-sol-gertrude-base/culture",
+  "version": 1,
+  "hash": "sha256:71c5214db90f38c5faa01fc64a8b66bd8ba48fa05d5c1a620e4e77755f4d35b9",
+  "about": [
+    "settlement-sol-gertrude-base"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Base people put on plays. It began as a joke about the map and became the winter's entertainment, and since winter at Uranus lasts for decades there has been time to get good. They are dry-humoured, hospitable and inclined to finish your quotation for you."
+  }
+}

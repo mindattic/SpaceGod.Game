@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-b-history",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-b/history",
+  "version": 1,
+  "hash": "sha256:f323a71f9db611e389cfbac16c595fbf98fbc93821baf00ba4905421e0c7d73e",
+  "about": [
+    "planet-alpha-centauri-proxima-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Lantern's children founded the first settlement round Proxima in the 2640s, in domes made from her stripped hull. For seventy years their messages home took four years each way. The gate opened in 2709, the Accord was signed at New Kentaurus in 2716, and the people of Proxima b have been polite to visitors, in a certain tone, ever since."
+  }
+}

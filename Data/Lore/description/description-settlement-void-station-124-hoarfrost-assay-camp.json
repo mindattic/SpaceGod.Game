@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-124-hoarfrost-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-124-hoarfrost-assay-camp",
+  "version": 1,
+  "hash": "sha256:4fc3fa0fc4e555fb0973c6d450735253d1eaa8727fec1f4ca480fc8d0be4b11b",
+  "about": [
+    "settlement-void-station-124-hoarfrost-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small hydrocarbon camp under a burning sky.",
+    "long": "Hoarfrost Assay Camp is about 3,500 people sitting on ice in front of a wall of red gas, at Void Station 124. It buys hydrocarbons, ice and nickel-iron, and sends most of its young people to the Beehold, where 543,000 others have had the same idea. The Prism, a crystal moonlet, pays for the camp's one good restaurant."
+  }
+}

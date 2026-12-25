@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-63-hailstone-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-63-hailstone-assay-camp",
+  "version": 1,
+  "hash": "sha256:875330e2485df451fa668a04e9451bf9ea81c446351e6e26f7ba878e6246d79a",
+  "about": [
+    "settlement-void-station-63-hailstone-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 3,500 between Gliese 176 and Capella, next to a field of hulks.",
+    "long": "Hailstone Assay Camp stands on dense, dark metal in Hailstone Drift and buys zinc, nickel-iron and ice. Of the sights at Void Station 63, its 3,500 people recommend the Glass Moonlet, for which they rent the suits. They do not recommend the Hulk Reach, four dead ships and a dead station, for which they have more than once sent the rescue boat."
+  }
+}

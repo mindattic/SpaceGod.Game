@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-luhman-16-cloudbreak-records",
+  "kind": "book",
+  "key": "settlement-luhman-16-cloudbreak/records",
+  "version": 1,
+  "hash": "sha256:193bd2cb27b4f6ab108ed77bf99fde316470ce148724da7f2a2d4156adc4c7c4",
+  "about": [
+    "settlement-luhman-16-cloudbreak"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Cloudbreak Lamp Register",
+    "author": "Lamp Office, Twin Dark Authority",
+    "pages": [
+      "Every lamp on this station is entered here, with who tends it. Visitors are lent one at the lock. Carry it, hang it outside the room you sleep in, and give it back when you go. If you see a door with no lamp, knock. Someone inside has had bad news, or has only gone to buy a new one. Either way, knock.",
+      "No worlds, no ground, no sunrise. What we have is a failed star near enough to keep the deck warm, and clouds enough to fill any tank you bring. Skimmer berths are on the lower ring. Crews from brighter systems should wait an hour by the lock until they can see. They always say that they are fine. They always walk into the bollard.",
+      "A child was brought to the lamp office by her class and asked how many lamps there are. The register gives the number each night. She asked who counts the ones that ships carry away by mistake. Nobody had. There is now a separate page for them, headed 'Out travelling'. It is a long page."
+    ]
+  }
+}

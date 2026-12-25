@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-void-base-1",
+  "kind": "description",
+  "key": "system-void-base-1",
+  "version": 1,
+  "hash": "sha256:c95f7d89417dada78ff93f1fba82bcebeede9d2b13cc5d303c98f3eb4eae38e6",
+  "about": [
+    "system-void-base-1"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A relay in empty space, joining Luhman 16 to Wolf 359.",
+    "long": "There is no star at Void Base 1. A machine the crews call a black hole in a bottle supplies the gravity, and three tiny suns, each a few kilometres across, circle it for light. The base exists because Luhman 16 and Wolf 359 are too far apart for one gate. Traffic for Ross 128 and Lalande 21185 comes this way too, stops for as long as it must, and leaves."
+  }
+}

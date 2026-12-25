@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-wolf-359-wolf-359-b-history",
+  "kind": "description",
+  "key": "planet-wolf-359-wolf-359-b/history",
+  "version": 1,
+  "hash": "sha256:1e1ad455c379093d93767de5bc0f1ccca3a56dd8716f22658d22582d20dc0b6b",
+  "about": [
+    "planet-wolf-359-wolf-359-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Wolf 359 b was a doubtful entry in the catalogues from 2019 until people came to look. It mattered little until 2783, when the great flare made distance from the star worth paying for. Howling Deep holds spare shelters for the whole system, and the Accord inspects them every year without fail."
+  }
+}

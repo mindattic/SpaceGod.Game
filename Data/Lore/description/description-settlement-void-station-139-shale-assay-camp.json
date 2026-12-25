@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-139-shale-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-139-shale-assay-camp",
+  "version": 1,
+  "hash": "sha256:9c7ac2ed58fea40899d8afe149ba09eadeebefae36086e1c5833cb37aab8970c",
+  "about": [
+    "settlement-void-station-139-shale-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp living off the appetite of Babel Stack.",
+    "long": "Shale Assay Camp is about 4,800 people on the largest rock of Shale Shoal, at Void Station 139. It buys zinc, nickel-iron and ice, and 583,000 people in Babel Stack next door use up most of it. Lightning is constant. So is the traffic, and the camp has better scales than manners."
+  }
+}

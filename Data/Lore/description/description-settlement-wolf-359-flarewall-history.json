@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-flarewall-history",
+  "kind": "description",
+  "key": "settlement-wolf-359-flarewall/history",
+  "version": 1,
+  "hash": "sha256:4aa5fb3b2c266752093c945f84b64b8b638e2b37a95f1c4ec879a73dbc26d08e",
+  "about": [
+    "settlement-wolf-359-flarewall"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "In 2783 a flare killed four hundred people at Wolf 359, whose shelters belonged to four different owners. The agreement signed the next year put all the shelters under one rule, and it needed somebody to inspect them, then somebody to pay the inspectors, then ships. By then it was a government, and Flarewall was its seat."
+  }
+}

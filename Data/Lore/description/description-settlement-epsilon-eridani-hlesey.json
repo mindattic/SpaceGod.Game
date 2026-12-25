@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-hlesey",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-hlesey",
+  "version": 1,
+  "hash": "sha256:037f1cb4371ec83b08952ac7d4a9b8fe41ff50d6b89463cd6f53621ce6b28f37",
+  "about": [
+    "settlement-epsilon-eridani-hlesey"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice station of Aegir Deepworks, far out in the belt of Epsilon Eridani.",
+    "long": "Hlesey is a small Aegir Deepworks station in the cold outer belt of Epsilon Eridani, well beyond the giant AEgir. It melts belt ice into water, nitrogen and hydrocarbons, and the company's mines at Ran are its best customer."
+  }
+}

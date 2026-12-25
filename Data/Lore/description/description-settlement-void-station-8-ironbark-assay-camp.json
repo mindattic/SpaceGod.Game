@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-8-ironbark-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-8-ironbark-assay-camp",
+  "version": 1,
+  "hash": "sha256:5e7f4374d17a84f81bf9d9fefe8b5ed2055bb5a1bcd8513fd248649a948a5005",
+  "about": [
+    "settlement-void-station-8-ironbark-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A large platinum camp, less than sixteen light-years from Sol.",
+    "long": "Ironbark Assay Camp has 8,700 people, and platinum to keep them. They buy it with nickel-iron and ice from Ironbark Swarm, ten rocks of heavy dark metal on the stop between Ross 614 and Gliese 229. Visitors to Void Station 8 go to see the Wanderer Hulk, come back quieter, and fly the Keyhole before they leave."
+  }
+}

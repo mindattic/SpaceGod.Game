@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-c-culture",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-c/culture",
+  "version": 1,
+  "hash": "sha256:49fc09badc32635ea78a5bf3167d379af725a81ab1fe06ac5788a9ae763fbb15",
+  "about": [
+    "planet-gj-1061-gj-1061-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "A year is a week at Balance Wheel, so people here have a birthday every week and make nothing of it. What they do mark is the tenth anniversary of a job, by the Council's calendar, with a watch. The watches are made locally, and are very good, and are never quite right for anywhere else."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-fighter-fighter",
+  "kind": "description",
+  "key": "ship-design-fighter-fighter",
+  "version": 1,
+  "hash": "sha256:f652073fb956685253782c3e7609eaefe81c5ae2cc4c08ea2c3a975006a4e88d",
+  "about": [
+    "ship-design-fighter-fighter"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A two-seat fighter with twin autocannon and a missile launcher.",
+    "long": "The standard fighter carries two crew, two autocannon and a missile launcher on a hull 100 metres long. A light skin of armour and a pair of shield generators forgive one mistake, sometimes two. It does nothing best and nothing badly, and pilots who have flown everything else tend to speak well of it."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-commandcruiser",
+  "kind": "description",
+  "key": "ship-class-commandcruiser",
+  "version": 1,
+  "hash": "sha256:b5e6ccb3a34f734de53a6f3d192ee8bc8ed7df7e78461591b7e0d42317430049",
+  "about": [
+    "ship-class-commandcruiser"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A battlecruiser that gives up guns to lead every ship around her.",
+    "long": "A command cruiser carries the fleet's senior officers, a wide sensor array and the computers to lay a whole line's guns. Ships in her reach share one picture of the fight, shoot straighter and fall on the same target. Lose her and they are each alone again for a while, all at once. Every gunner on the other side has been told so."
+  }
+}

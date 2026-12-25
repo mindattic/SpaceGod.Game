@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-eridani-ran-records",
+  "kind": "book",
+  "key": "settlement-epsilon-eridani-ran/records",
+  "version": 1,
+  "hash": "sha256:d3a54938a7cd6d29cc3136b84d2d037e6b895740110c92151eb64ef217ab76e8",
+  "about": [
+    "settlement-epsilon-eridani-ran"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ran Net Book",
+    "author": "Lock Keeper, Aegir Deepworks, Ran",
+    "pages": [
+      "There is a net over the main lock. Touch it going out. It costs you nothing and it saves the lock keeper from having to discuss it. In the old story Ran's net gathers those lost at sea. Here, we like to have shaken hands with her first.",
+      "Accounts settle the same day in this port. If you owe, pay before the last bell. If you are owed, be here to take it. Ore haulers for the smelters berth inside, and anybody who only wants a drink berths outside. The keeper has noticed that the haulers all seem to want a drink.",
+      "The net was mended this week. It is done by whoever has been longest away and come back. This time that was a driller who had been nineteen days in a pocket of the belt, with a dead radio and a live heater. She would not talk about it. She tied her knots and tested each one, and then went over and touched it like everybody else."
+    ]
+  }
+}

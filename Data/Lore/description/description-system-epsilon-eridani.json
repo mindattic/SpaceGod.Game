@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-epsilon-eridani",
+  "kind": "description",
+  "key": "system-epsilon-eridani",
+  "version": 2,
+  "hash": "sha256:ec8c1a8fa10f2efd1beb1f03ab13c6f93e7c8e8233adde1609d260ad24d428da",
+  "about": [
+    "system-epsilon-eridani"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A young orange star with a storm giant, two belts and a long memory for who was left behind.",
+    "long": "Epsilon Eridani is a cool orange star ringed by rubble and ice, with one great planet between. The sleeper ship Wayfarer's Rest arrived in 2697, and her people's council became the Eridani Union, seated at Eridanus. Aegir Deepworks mines the inner belt from Ran. The Wave Daughters, descended from crews stranded when the Gate War ended, raid the system's shipping. The lanes to Tau Ceti, GJ 1061 and Teegarden's Star all start here."
+  }
+}

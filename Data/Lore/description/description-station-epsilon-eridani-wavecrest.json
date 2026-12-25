@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-eridani-wavecrest",
+  "kind": "description",
+  "key": "station-epsilon-eridani-wavecrest",
+  "version": 2,
+  "hash": "sha256:962f1eb2540843f5143c6a2c292dea1199be7533dd586b974ffc7a0c9ce9ca19",
+  "about": [
+    "station-epsilon-eridani-wavecrest"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hard place to find, in the dust of the outer belt.",
+    "long": "Wavecrest is hard to find. Crews of both fleets were stranded at Epsilon Eridani when the Gate War ended and nobody sent for them; in 2876 they became the Wave Daughters. Where they went is not a thing to ask out here, and spacers still talk of the tide."
+  }
+}

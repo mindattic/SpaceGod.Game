@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-55-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-55-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:8c235829a2c1d99df94212404a65152a0af202c32d5524d69efadcfc16c64bfa",
+  "about": [
+    "settlement-void-station-55-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 5,700 between a crystal moonlet and the Rust Tide.",
+    "long": "Platinum pays the bills at Pumice Assay Camp, where 5,700 people weigh what the claims on Pumice Reef bring in. Visitors to Void Station 55 come for the Chandelier, a moonlet grown over with crystals as long as an arm. Four hulks lie in the Rust Tide on the other side, and the camp does not sell tickets to those."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-aegir-deepworks",
+  "kind": "description",
+  "key": "faction-aegir-deepworks",
+  "version": 1,
+  "hash": "sha256:ee13ae86bff748202714d5f685129d05dd83849b95aeaca75ae38ed53511456f",
+  "about": [
+    "faction-aegir-deepworks"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company of Epsilon Eridani, flying the prefix ADW.",
+    "long": "Aegir Deepworks was founded in 2835 to skim the planet AEgir and mine the inner belt, and holds the works at Ran and the station at Hlesey. Company and planet spell the name differently and neither will give way. It gets on no better with the Eridani Union."
+  }
+}

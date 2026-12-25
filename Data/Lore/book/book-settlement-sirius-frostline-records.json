@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sirius-frostline-records",
+  "kind": "book",
+  "key": "settlement-sirius-frostline/records",
+  "version": 1,
+  "hash": "sha256:edf3b77ef3af16f5875d3b42b1e312c2a481ef0ade29565af650b1a6caba6baf",
+  "about": [
+    "settlement-sirius-frostline"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Frostline Ice Watch",
+    "author": "Ice Watch, Frostline",
+    "pages": [
+      "The rule is simple. Keep the ice behind something. Keep yourself behind the ice. The star is hotter here than at Canicula, and there is no second chance at a comet. If you see steam where there was none on your last round, do not write it down. Shout. Then write it down.",
+      "Lost, from the sunward face: eleven tonnes, while two hands argued over which of them had left the shade sheet unpinned. Both had. The watch has sentenced them to pin it together every day until they are friends. The present estimate is a long time.",
+      "A guest from the Directorate wished to know why our bill for sunshades is so high when sunlight is free. We gave him a glass with a sliver of the comet in it and took him to stand at the edge of the sheet, where he could feel the light on one hand and the cold on the other. He signed the bill. He asked if he might have the glass."
+    ]
+  }
+}

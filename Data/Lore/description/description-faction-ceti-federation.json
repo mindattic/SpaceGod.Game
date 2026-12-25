@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-ceti-federation",
+  "kind": "description",
+  "key": "faction-ceti-federation",
+  "version": 1,
+  "hash": "sha256:698717d97fe7af61d3dd53a655ecc1bb5ec8596e9aa5c0239d55e1c428150a61",
+  "about": [
+    "faction-ceti-federation"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Tau Ceti, flying the prefix CTF.",
+    "long": "The sleeper ship Whale Song reached Tau Ceti in 2708, a year before the first gate opened, and her people learned that home was now two days away. They founded the Ceti Federation in 2766, modelled on the one in Sol, corrected. It governs from Cetus Station, holds Frostfall, and has a navy to match its opinion of itself."
+  }
+}

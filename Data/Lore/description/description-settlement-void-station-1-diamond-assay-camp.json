@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-1-diamond-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-1-diamond-assay-camp",
+  "version": 1,
+  "hash": "sha256:f409dd0d0c74d71716255ff644915b02e4bc9b1f039840770fe20ab0c27f12f0",
+  "about": [
+    "settlement-void-station-1-diamond-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice camp under a frozen comet, 10.8 light-years from Sol.",
+    "long": "Diamond Assay Camp is home to about 2,500 people on the biggest chunk of the Diamond Ice Field, at Void Station 1 between Ross 154 and Lacaille 8760. It buys nickel-iron, ice and helium-3 from anyone with a claim and a hold to empty. The Standing Plume hangs nearby, and the camp has pulled more than one daring pilot out of it."
+  }
+}

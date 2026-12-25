@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-survey-service",
+  "kind": "description",
+  "key": "faction-survey-service",
+  "version": 1,
+  "hash": "sha256:559a24fa547b4ead4f9cd78040b4dee9da98bc1a23499da5ed07623c7a610776",
+  "about": [
+    "faction-survey-service"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The keepers of the gates between the settled stars, flying the prefix SSV.",
+    "long": "The Survey Service keeps the gates at the four Void Bases, the empty waypoints where long lanes are broken. Through them run the ways from Luhman 16 to Wolf 359 and Sirius, from Sirius to Epsilon Eridani, and from Alpha Centauri to Epsilon Indi. There are no towns there, and the gates stand unguarded."
+  }
+}

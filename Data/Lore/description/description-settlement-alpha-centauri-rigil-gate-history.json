@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-rigil-gate-history",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-rigil-gate/history",
+  "version": 1,
+  "hash": "sha256:41f40bd40f470282c327f8d219a4834c681d12dce3be064262dc1b65cb11255a",
+  "about": [
+    "settlement-alpha-centauri-rigil-gate"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Rigil Gate grew where the Combine's lanes crossed, first as a transfer dock and then as a town around it. The Accord leased the stations of A and B to the Combine because it needed gates and hulls and could pay for them only in leases. The lease ends in 3033, and Rigil Gate is where people come to bet on what happens next."
+  }
+}

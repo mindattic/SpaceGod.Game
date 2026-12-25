@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-barnard-s-star-crucible-records",
+  "kind": "book",
+  "key": "settlement-barnard-s-star-crucible/records",
+  "version": 1,
+  "hash": "sha256:c0ef36140d59151cfcbbb4a1dcd59f0a0cc73ec0f53b187726a7cacd8a8f291f",
+  "about": [
+    "settlement-barnard-s-star-crucible"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Crucible Assay Bench Notes",
+    "author": "Assayer, Crucible",
+    "pages": [
+      "Sample from the lower gallery: platinum present, rare earths present, copper as expected. Weighed twice, then weighed by somebody else. You can hold a week's best work from this place in two hands. The assayer does not advise it, since it is generally still hot.",
+      "Helium-3 is baked out of the soil in the long ovens. The star has been blowing it into this ground for longer than there have been people, and we get it back at a few grams for a great deal of digging. A visiting engineer worked out how slowly it is replaced. He asked if we were worried. We told him we close at six.",
+      "Reported by the night gang, in full: 'Small fire. Out now. Nobody hurt. Kettle lost.' The assayer has read many reports from many mines and wishes to record that this is the finest one she has seen. A new kettle has been asked for from Ironside, under jewellery."
+    ]
+  }
+}

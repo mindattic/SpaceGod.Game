@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-130-glint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-130-glint-assay-camp",
+  "version": 2,
+  "hash": "sha256:5529747f635329a0ccbd5994e9fe6c669a1b2f2c54b07c69ba2689e95897e841",
+  "about": [
+    "settlement-void-station-130-glint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A crowded ice camp with everything nearby, good and bad.",
+    "long": "Glint Assay Camp is about 8,800 people on the Glint Ice Field at Void Station 130. It buys hydrocarbons, ice and nickel-iron. Within a short flight are Babel Stack, with 206,000 residents, a crystal moonlet, an unclaimed generation ship, a graveyard and a nebula that pilots go the long way round. Nobody here has ever been bored, and several have asked to be."
+  }
+}

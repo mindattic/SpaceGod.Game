@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-99-cinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-99-cinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:c508bec5470d88e62ab6ad71323700839ba48b704fd300e707ce17069ad67763",
+  "about": [
+    "settlement-void-station-99-cinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small zinc camp near the Hive of Ninefold, far out from Sol.",
+    "long": "Cinder Assay Camp buys zinc, nickel-iron and ice from Cinder Shoal, more than fifty-two light-years from Sol. The Hive of Ninefold has 206,000 people and this camp 2,900, who all know one another's business. They rent suits for the Chandelier, wave crews through the Gate That Isn't, and lock up early when the Amber Haze is thick."
+  }
+}

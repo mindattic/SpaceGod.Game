@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-28-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-28-scree-assay-camp",
+  "version": 1,
+  "hash": "sha256:5c4a40e4a9899a21c25ee9a26b8effde1f68bb1752bbeff48bd1360dbc183a35",
+  "about": [
+    "settlement-void-station-28-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small platinum camp overlooked by the 496,000 people of Concourse.",
+    "long": "Scree Assay Camp has 3,500 people; Concourse, the tower city sharing Void Station 28, has 496,000. The camp keeps to its rock on Scree Rubble and buys platinum, nickel-iron and ice. Crews with a load sold and a drive nearly cool like to finish with a pass through the Halo Stone, for a safe jump."
+  }
+}

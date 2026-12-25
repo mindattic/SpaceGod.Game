@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-4-jackdaw-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-4-jackdaw-assay-camp",
+  "version": 1,
+  "hash": "sha256:af5a85c8436fa86e07b7a9dc54e7b42a0216eb35f21a6204df4282fef13db24b",
+  "about": [
+    "settlement-void-station-4-jackdaw-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 3,800 close to Sol, near the Drowned Fleet.",
+    "long": "Jackdaw Assay Camp lies twelve light-years from Sol, on the stop between Lalande 21185 and Gliese 412. Its 3,800 people buy zinc and nickel-iron from Jackdaw Shoal, whose rocks are dark, dense metal. Four hulks called the Drowned Fleet hang in an orange haze at Void Station 4, and the Long Sleep drifts apart from them, lit and empty."
+  }
+}

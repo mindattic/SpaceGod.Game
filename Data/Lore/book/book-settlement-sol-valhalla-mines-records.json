@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-valhalla-mines-records",
+  "kind": "book",
+  "key": "settlement-sol-valhalla-mines/records",
+  "version": 1,
+  "hash": "sha256:66d5b10aac5e035bc00dd0d52b480c0fb1d91e26588dfb1487ffdcb8499db27b",
+  "about": [
+    "settlement-sol-valhalla-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Valhalla Mines Pit Book",
+    "author": "Pit Captain, Valhalla",
+    "pages": [
+      "Callisto is quiet ground, and quiet ground is why we are here. Closer in, Jupiter's radiation would do the digging for us and take the diggers as well. Here a shaft stays where you put it. Ours are the deepest in the system.",
+      "Raised this shift: nickel-iron, a little titanium, one drill head we had written off. The old hands say that metal from these shafts went into the first Consortium hulls at Ganymede. The old hands also say that the ore was better then. Both have been entered as heard.",
+      "The bottom gallery has a rule older than this book. Whoever comes up last writes the count of lamps on the wall. If the count matches, the lift is locked. If it does not, nobody goes home. It has matched today. We write that down too."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-phobos",
+  "kind": "description",
+  "key": "moon-sol-phobos",
+  "version": 1,
+  "hash": "sha256:7b2ac38f2fc74c8b300a8eed9f0af64d80afe7a917bbb37d2f2b8c4dbf3c0878",
+  "about": [
+    "moon-sol-phobos"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A dark lump of a moon that crosses the Martian sky faster than Mars can turn.",
+    "long": "Phobos is barely 11 km in radius and orbits so low that it circles Mars in under eight hours, rising in the west and setting in the east. A person weighs less there than their gloves do on Earth. The Sol Federation keeps Stickney Depot in its largest crater, storing water and fuel for Mars traffic and watching Deimos."
+  }
+}

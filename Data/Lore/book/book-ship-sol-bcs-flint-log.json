@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-flint-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-flint/log",
+  "version": 2,
+  "hash": "sha256:c77ce84cdb56da10471b63be85ccc589945015d2633d978904bfd460d3b071f1",
+  "about": [
+    "ship-sol-bcs-flint"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Flint",
+    "author": "Watch log, destroyer Flint",
+    "pages": [
+      "Of all the carrier's screen, only the fighters are smaller than we are, and they get to go home for supper. Ran out ahead, ran back, ran round behind. A destroyer on escort covers the same road as a carrier, four times over, and arrives at the same dock with a quarter of the welcome.",
+      "Fighter overdue. Went down the reciprocal of her last heading with every lamp lit and found her in two hours, out of fuel, the gunner asleep and the pilot doing sums on the canopy in grease pencil. The sums were correct. They would have drifted home to Ceres in eleven years.",
+      "Towed them back. The pilot asked us not to put it in the log. It is in the log. He has sent a crate of oranges to the mess, and we have agreed to write that he was calm. He was calm."
+    ]
+  }
+}

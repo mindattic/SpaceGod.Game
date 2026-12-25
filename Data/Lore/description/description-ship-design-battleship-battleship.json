@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-battleship-battleship",
+  "kind": "description",
+  "key": "ship-design-battleship-battleship",
+  "version": 1,
+  "hash": "sha256:259b35fd9374d6dde7de5a78eae93086c8a31b1fb7010103c1a1317bcbc3b879",
+  "about": [
+    "ship-design-battleship-battleship"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 2.4-kilometre battleship with spinal guns, three heavy lasers and thick plate.",
+    "long": "The standard battleship mounts a railgun and a coilgun along her spine, three heavy lasers and a battery of turrets, missiles and torpedoes round them. Eight shield generators stand in front of armour few other hulls can match. She carries 2,400 crew and 260 marines, and she turns about as fast as that suggests."
+  }
+}

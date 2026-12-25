@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-cetus-free-traders",
+  "kind": "description",
+  "key": "faction-cetus-free-traders",
+  "version": 1,
+  "hash": "sha256:bb1ee4af81330eaea7dccaf508ed0e14b008c725bdde2fba66e7a9750058ae08",
+  "about": [
+    "faction-cetus-free-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free traders of Tau Ceti, flying the prefix CFT.",
+    "long": "The Cetus Free Traders were founded at Cetus Station in 2780 by crews who learned to fly among Tau Ceti's comets. After that, they say, a trade lane is a rest. They answer to no company and keep no ports."
+  }
+}

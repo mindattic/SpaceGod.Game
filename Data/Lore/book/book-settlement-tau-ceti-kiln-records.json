@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-tau-ceti-kiln-records",
+  "kind": "book",
+  "key": "settlement-tau-ceti-kiln/records",
+  "version": 1,
+  "hash": "sha256:61d2bb45d315241b75941755b773d87747c46732ffe53aa2783775179c5c2270",
+  "about": [
+    "settlement-tau-ceti-kiln"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Kiln Deep Quarter Allocations",
+    "author": "Quarters Office, Whale Road Mining, Kiln",
+    "pages": [
+      "Rooms are given out by depth. The deeper, the cooler, the longer the wait. Visitors have the upper level, where it is warm and where the bread is proved. Do not put your boots against the outer wall overnight. We have a box of single boots, if anybody can use one.",
+      "The company notes that a miner has asked for a long service award on the ground that he has worked here for two hundred and ten years. The year at Kiln is forty-nine days and his sum is correct. The award has been granted. It is a cold drink. Thirty more claims have come in since.",
+      "Old Mother Teague gave up her room today. It was the lowest and coolest in the town, and she had waited half her life for it. She gave it to a couple with a baby born on the smelter level, who had never known the child to sleep through. The office pointed out that there is a list for these things. She said yes, and asked to be put at the bottom of it."
+    ]
+  }
+}

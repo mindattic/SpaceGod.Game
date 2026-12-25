@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-66-diamond-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-66-diamond-assay-camp",
+  "version": 1,
+  "hash": "sha256:64b0b1d3eeefc7aa50b4e45fefe78e82b694dc022c59e97519bb8c0d84977933",
+  "about": [
+    "settlement-void-station-66-diamond-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A large camp on the ice, buying helium-3 between 61 Virginis and Menkent.",
+    "long": "There are no diamonds at Diamond Assay Camp, only 8,400 people, some very clear ice and the helium-3 frozen into it. They buy both from the claims on Diamond Ice Field and sell full tanks to ships stopped at Void Station 66. The Icicle hangs nearby, and first-time visitors are told politely that it is not for sale by the piece."
+  }
+}

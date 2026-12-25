@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-c",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-c",
+  "version": 1,
+  "hash": "sha256:81ac17eadca3287935fddd668c8c68d8a1d5f67cf62919e77eb947b27cdb9807",
+  "about": [
+    "planet-alpha-centauri-proxima-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A cold, heavy world that astronomers once doubted and a station now calls home.",
+    "long": "Proxima c is a big planet on a slow orbit of about five years, far enough from its dim star to sit below minus two hundred. The pull at its surface is more than two and a half g, so nobody stands on it for pleasure. The Centauri Accord's station, Far Reach, brings up helium-3, water and nitrogen."
+  }
+}

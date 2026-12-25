@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-pup-forge-history",
+  "kind": "description",
+  "key": "settlement-sirius-pup-forge/history",
+  "version": 1,
+  "hash": "sha256:af656642f8de405ddb8e364e87a47001c67ea3c458da846c31dee7ee42b4e001",
+  "about": [
+    "settlement-sirius-pup-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Canis Major Foundries was founded in 2831 on a simple sum: the light of a white dwarf costs nothing and never goes out. The rubble had to be gathered piece by piece, and still does. The furnaces have been fed from the same star since the day they were lit."
+  }
+}

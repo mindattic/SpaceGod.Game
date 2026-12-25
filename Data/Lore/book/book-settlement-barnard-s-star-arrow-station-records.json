@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-barnard-s-star-arrow-station-records",
+  "kind": "book",
+  "key": "settlement-barnard-s-star-arrow-station/records",
+  "version": 1,
+  "hash": "sha256:1033df29845746c6bd1fa5ca2bca68ea3cb7f1f5833a59aa018aec24e20b082d",
+  "about": [
+    "settlement-barnard-s-star-arrow-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Arrow Station Provincial Day Book",
+    "author": "Office of the Provincial Clerk, Arrow Station",
+    "pages": [
+      "Welcome to the Province of Barnard's Star. All arrivals are to complete Form Two. If you have come through the gate from Sol you may have completed Form Two already, at the far side. That was a different Form Two. This office regrets it and has written to Earth Orbital, on the correct form.",
+      "Open file, carried forward: survey ship Kittiwake, held in quarantine since 2734. Status, not cleared. Reason, clearance requires the signature of an officer who retired in 2741. Every clerk who takes this desk is shown the file and resolves to close it. Every clerk leaves a note for the next one.",
+      "Visitors sometimes ask to be shown where the boat was lost. There is nothing there to see. We give the bearing to anyone who wants it, and most of them go to the outer gallery and look along it for a minute or two. Then they come back in and ask where they can eat."
+    ]
+  }
+}

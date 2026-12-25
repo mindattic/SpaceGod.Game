@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-queta-camp-history",
+  "kind": "description",
+  "key": "settlement-sol-queta-camp/history",
+  "version": 1,
+  "hash": "sha256:b655979898c7ea713a5bc14214e58dd2d52a83dc8bcccc1af2cb1e15400349ba",
+  "about": [
+    "settlement-sol-queta-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The camp is named after Queta, the one-kilometre moon that circles the rock overhead. A probe from Earth flew past in 2027, took its pictures and went on, and it was a very long time before anyone followed. The Consortium's miners came for the rare earths and kept the word 'camp' so that nobody would expect too much."
+  }
+}

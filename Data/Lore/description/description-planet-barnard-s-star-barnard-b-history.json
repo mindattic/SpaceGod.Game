@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-b-history",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-b/history",
+  "version": 1,
+  "hash": "sha256:2e1b70273b26ecdeef28523e7a1ec14a72e79eaf08c5e6482a822f957e30f7f7",
+  "about": [
+    "planet-barnard-s-star-barnard-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Barnard b was the first of the four to be confirmed, in 2024, sixty-odd years after the first false report of a planet at Barnard's Star. The honour did it no good. Prospectors went over it in the charter years and found nothing that Barnard c did not have in cooler ground."
+  }
+}

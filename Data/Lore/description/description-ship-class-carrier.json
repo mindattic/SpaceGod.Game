@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-carrier",
+  "kind": "description",
+  "key": "ship-class-carrier",
+  "version": 1,
+  "hash": "sha256:5d7494f4927f400cb3e947847bc95b724b800b221410b841e7087ceca3dd5ff8",
+  "about": [
+    "ship-class-carrier"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The capital ship a fleet is built round, fighting with the squadrons it launches.",
+    "long": "Navies turned to carriers in the 2900s, once it was plain that a gate fight is decided in its first few minutes. A carrier puts fighters, interceptors, bombers and recon craft through the ring faster than any gun line can form up. She is slow to turn and poor in a brawl, so she fights from behind her escorts and lives by who comes back."
+  }
+}

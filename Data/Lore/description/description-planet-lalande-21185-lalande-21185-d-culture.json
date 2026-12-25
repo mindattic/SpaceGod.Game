@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-d-culture",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-d/culture",
+  "version": 1,
+  "hash": "sha256:f06c7a1d881a4170bfe21feb814adcc6f7adfe8deb8192e477091cf25899c1e9",
+  "about": [
+    "planet-lalande-21185-lalande-21185-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "About 12,000 people live at Polaris Diggings, and by the end of a first winter a newcomer has met the lot. They are paid by the kilo and share by the pot. There is no pole star in this sky that anyone can agree on, and the name is an old joke about a surveyor who was lost."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-109-snowblind-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-109-snowblind-assay-camp",
+  "version": 1,
+  "hash": "sha256:66782b79c3fe45e3a989b829c832d89f31c16b17b64f71a68468f904e29dc73f",
+  "about": [
+    "settlement-void-station-109-snowblind-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Eight thousand people selling nitrogen in a dust-gold sky.",
+    "long": "Snowblind Assay Camp is one of the larger camps, about 8,300 people on the Snowblind Ice Field at Void Station 109. Amber dust turns the ice gold and ruins the sensors. The camp buys nitrogen, ice and nickel-iron, sells air to the Warrens' 307,000 residents and advises every pilot to fly once through the Halo Stone for luck."
+  }
+}

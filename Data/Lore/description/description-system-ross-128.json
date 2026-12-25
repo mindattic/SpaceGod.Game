@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-ross-128",
+  "kind": "description",
+  "key": "system-ross-128",
+  "version": 1,
+  "hash": "sha256:5c3abbd130f75c7101c33e9bd2ee1d2d7d595a0971b8623a33999d1bcdf3adbb",
+  "about": [
+    "system-ross-128"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A quiet star, one good world, and a council that still meets every tenth day.",
+    "long": "Ross 128 is a red dwarf that seldom flares, which is most of the reason people came. Nearly all of them live at Calm Harbour, on the system's one known planet, under the Ross Landing Council. Virgo Quarrying cuts metal at Ross Quarry to keep the builders supplied. Lanes run to Wolf 359 and Lalande 21185, and visitors from Wolf 359 are said to sleep for the first two days."
+  }
+}

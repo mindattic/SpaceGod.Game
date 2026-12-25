@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-144-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-144-clinker-assay-camp",
+  "version": 1,
+  "hash": "sha256:42476f3e4ddf687d49aecc7e9d394633f13daf934b7ce75f6f8177f878a629d6",
+  "about": [
+    "settlement-void-station-144-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp against a red wall of gas.",
+    "long": "Clinker Assay Camp stands on the largest rock of the Clinker Drift, at Void Station 144 between HD 10647 and Ankaa. About 6,400 people share six good rocks, so half of them mine titanium and the other half argue about boundaries. Lost pilots are told to look for the green light of Saint Elmo's Rock, then for the shouting."
+  }
+}

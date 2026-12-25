@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-motherlode-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-motherlode/log",
+  "version": 1,
+  "hash": "sha256:a3028868a8751301afcc4e94cd058c6823f86c9d8b4b06761dada305d09521b3",
+  "about": [
+    "ship-sol-bcs-motherlode"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Motherlode",
+    "author": "Shift boss",
+    "pages": [
+      "Every ship in the Belt has an uncle aboard who once saw the motherlode, a rock as big as a town, solid metal, and lost the position. Ours is in the pump room. The position gets better each time. By now he has it down to three figures and a feeling.",
+      "Off watch, so we ran down the uncle's position. Thirty hands at the ports. There was a rock, just where he said it would be, and as big as he said it was. It is ice, all through. He looked at it for a while. Then he said, well, it was dark.",
+      "Told the company that we had surveyed a new source of water and sold them the claim. It is a fair price, and it was split in thirty. The uncle has bought a hat. He has begun to tell people about another rock."
+    ]
+  }
+}

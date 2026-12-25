@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-earth-orbital-records",
+  "kind": "book",
+  "key": "settlement-sol-earth-orbital/records",
+  "version": 1,
+  "hash": "sha256:3cb231fb43933f0cd8fec5e453e23e39728998feeaa332265330f2243d1486cf",
+  "about": [
+    "settlement-sol-earth-orbital"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Earth Orbital: Notes for Arriving Masters",
+    "author": "Office of the Port Registrar",
+    "pages": [
+      "You are docked at the largest city in human space. Twelve million people live on this ring and most of them are in a hurry. State who you are, where you are and what you want, in that order. The order was fixed in 2146 by a shipping lawyer named Lindqvist, and nobody has improved on it.",
+      "The ring was not planned. It began as separate habitats, factories and depots around Earth in the 2190s and grew together one connection at a time. This is why the corridor numbers jump, why two decks are both called Four, and why your berth clerk will offer to walk you out. Accept.",
+      "Once a year this office reads out the arrival dates of three sleeper ships: Evensong, Halcyon and Patience. None of them ever called. A channel is kept clear for each. If you hear traffic on one, do not answer it. Tell us at once, and tell us exactly what it said."
+    ]
+  }
+}

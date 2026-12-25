@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-arrowhead-metals",
+  "kind": "description",
+  "key": "faction-arrowhead-metals",
+  "version": 1,
+  "hash": "sha256:3bdada0bf9e4d36527da340912ca50040c807449f5d350aaa283542baf919a1f",
+  "about": [
+    "faction-arrowhead-metals"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company of Barnard's Star, flying the prefix AHM.",
+    "long": "Arrowhead Metals won the hot mining worlds of Barnard's Star under the Frontier Charter in 2824, to hold for a century. When the century was up the Sol Federation bought out the charter and kept the company. It still works Ironside and Crucible, close in to the star, where the metal is good and the shade is better."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-kiln-culture",
+  "kind": "description",
+  "key": "settlement-tau-ceti-kiln/culture",
+  "version": 1,
+  "hash": "sha256:1a0fcac7d143cb15f4e5b76c2c8424c87bf24f4fcbd74f7417eb6bbabbee6395",
+  "about": [
+    "settlement-tau-ceti-kiln"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Kiln is a company town and does not pretend otherwise. Shifts are named for the ore they dig, the best quarters are the deepest and coolest, and a year lasts forty-nine days, so everybody claims to be several hundred years old. Complaining about the heat marks you as new."
+  }
+}

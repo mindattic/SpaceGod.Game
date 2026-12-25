@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-d-history",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-d/history",
+  "version": 1,
+  "hash": "sha256:e4cc339de364f5503db0cba4fc0606676b4fe1025f9ab7cfa3563076a4496425",
+  "about": [
+    "planet-barnard-s-star-barnard-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Barnard d was confirmed in 2025, along with two of its neighbours, after a century in which planets were announced round this star and then taken back. Arrowhead's charter of 2824 covered it with the rest. The company surveyed it, priced the shielding and put its towns farther out."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-frostfall-history",
+  "kind": "description",
+  "key": "settlement-tau-ceti-frostfall/history",
+  "version": 1,
+  "hash": "sha256:62cf66d5f5817b35a05c465bbc947a74c2c4e9f45d97887782bc96b4bd9c6b56",
+  "about": [
+    "settlement-tau-ceti-frostfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The people of Tau Ceti came on the sleeper ship Whale Song and learned early not to depend on a distant home. Frostfall is that lesson with drills. The Ceti Federation keeps it for water it does not have to ask anyone for, and the titanium turned out to be worth staying for."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-tycho-city-records",
+  "kind": "book",
+  "key": "settlement-sol-tycho-city/records",
+  "version": 1,
+  "hash": "sha256:8582814fcb69293dc8997953b7b61fdbc419b496cc05a89ccd2b670fb3bb853a",
+  "about": [
+    "settlement-sol-tycho-city"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Tycho City Dock Book",
+    "author": "Harbour Office, Tycho City",
+    "pages": [
+      "Founded 2204, and the first town on the Moon that was drawn before it was dug. Visitors are asked not to call it a base. Visitors who do will be corrected by the dock crew, then by the customs desk, then by whoever is next to them at the bar.",
+      "Outbound today, as most days: titanium, rare earths, water ice. Inbound: everything we cannot grow. In a good year the farms feed the city. In a poor one the Navy recruiters move their table closer to the arrivals gate, and we note for the record that they do not need to be told.",
+      "Found property, held at this office: eleven left gloves, one wedding ring, a child's drawing of rain signed by someone who has plainly never seen any. The drawing has been claimed twice. Both claimants were told it stays on the wall."
+    ]
+  }
+}

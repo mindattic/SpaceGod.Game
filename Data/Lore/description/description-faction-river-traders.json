@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-river-traders",
+  "kind": "description",
+  "key": "faction-river-traders",
+  "version": 1,
+  "hash": "sha256:36aa7f51f9cfafc10d263bd949edbecab36d5887c3acf67f5c8f37e2b7f4d2c1",
+  "about": [
+    "faction-river-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free traders of Epsilon Eridani, flying the prefix RVT.",
+    "long": "The River Traders were founded at Eridanus in 2749 by the first pilots to run the lanes from the gate to both of Epsilon Eridani's belts. The star is named for a river, and so are they. They own no ports along it."
+  }
+}

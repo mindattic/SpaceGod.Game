@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-d-culture",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-d/culture",
+  "version": 1,
+  "hash": "sha256:2bdec947625e15eeaf613ea0a45f4477703fa6ba2fae0c4a3e995166049103d9",
+  "about": [
+    "planet-alpha-centauri-proxima-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ember hands listen for the flare siren the way other people listen for rain. When it sounds they walk to shelter, never run, and somebody always brings the cards. They call New Kentaurus 'up the hill' and think its people have gone soft on air."
+  }
+}

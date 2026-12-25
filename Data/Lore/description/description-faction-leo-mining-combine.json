@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-leo-mining-combine",
+  "kind": "description",
+  "key": "faction-leo-mining-combine",
+  "version": 1,
+  "hash": "sha256:7f32aa0e9f6c3a1ed68dcebd2f8cd327be2698775d66c15c3df15fa0f2c91928",
+  "about": [
+    "faction-leo-mining-combine"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company of Wolf 359, flying the prefix LMC.",
+    "long": "The Leo Mining Combine was put together in 2829 from the claims at Cinderfall, each of them too poor to work alone. Together they make a living. Cinderfall is all it owns, and it argues with the Wolf Flare Accord over most of what happens there."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-79-glint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-79-glint-assay-camp",
+  "version": 1,
+  "hash": "sha256:1dbcc848d8a78a2699f0ac17f890e98652974589f375dac918ba0ff273d9076b",
+  "about": [
+    "settlement-void-station-79-glint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A large hydrocarbon camp on the ice, lit by the Glowworm.",
+    "long": "Glint Assay Camp buys frozen hydrocarbons and water ice from Glint Ice Field, and its 8,400 people make a sound living from ships crossing between Zeta Herculis and Rasalhague. The Glowworm marks the way in to Void Station 79 and the Keyhole is for luck on the way out. Of the Orchid Veil they say only that it is best kept on the far side of the ship."
+  }
+}

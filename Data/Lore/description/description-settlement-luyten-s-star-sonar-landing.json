@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luyten-s-star-sonar-landing",
+  "kind": "description",
+  "key": "settlement-luyten-s-star-sonar-landing",
+  "version": 1,
+  "hash": "sha256:e2e9c27eaa40d269bc3d4bb9417cd54707a0e772a8b2054bd64d747b05184de6",
+  "about": [
+    "settlement-luyten-s-star-sonar-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The colony on the world that Earth once wrote to, and seat of the Sonar Assembly.",
+    "long": "Sonar Landing is a colony on Luyten b, a super-Earth on an eighteen-day orbit. The Sonar Assembly governs Luyten's Star from here. The town draws its own water and nitrogen, grows its own food and keeps a small shipyard."
+  }
+}

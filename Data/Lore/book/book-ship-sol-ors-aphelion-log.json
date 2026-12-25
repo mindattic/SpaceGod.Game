@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-aphelion-log",
+  "kind": "book",
+  "key": "ship-sol-ors-aphelion/log",
+  "version": 1,
+  "hash": "sha256:894393b101e513a7aa4a1de4339820097e5ddf65263be121e749557d05c7cb55",
+  "about": [
+    "ship-sol-ors-aphelion"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Aphelion",
+    "author": "Navigating officer",
+    "pages": [
+      "Aphelion is the far point of an orbit, where a thing goes slowest before it turns for home. The Compact names its cruisers for the cold parts of the sky and then wonders that its crews are solemn. In company with Endurance, Rime and Hoarfrost. Bound for Titan.",
+      "Federation battle group on the long plot, far sunward. They held their course and we held ours, and for nine hours two crews who had never met sat at their guns and did not eat. Then the range opened. The cook had kept everything warm. No one had told him to.",
+      "The navigating officer began this war with a chart covered in other people's place names. He has been writing in ours. There is a stretch between Triton and Titan now marked 'where Hoarfrost told the joke'. The chart office has queried it. The entry stands."
+    ]
+  }
+}

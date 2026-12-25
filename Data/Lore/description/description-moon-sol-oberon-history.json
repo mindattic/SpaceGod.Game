@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-oberon-history",
+  "kind": "description",
+  "key": "moon-sol-oberon/history",
+  "version": 1,
+  "hash": "sha256:887b7e6094b7f9da0cb559c6d1c6520ecf448585556b71b0fd0f9a629ab0da7d",
+  "about": [
+    "moon-sol-oberon"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Oberon Deep was sunk because the Reach was tired of buying its metal from the Belt. It has been dug downward ever since, and the oldest galleries are now used for storage, housing and one very cold theatre. The Compact's war with the Federation has made its titanium matter more than its owners ever expected."
+  }
+}

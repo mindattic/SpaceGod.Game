@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-great-bear-carriers",
+  "kind": "description",
+  "key": "faction-great-bear-carriers",
+  "version": 1,
+  "hash": "sha256:ac09819868a5394774b1971c9366d1c59698276cb57f56634505361c1a4a4655",
+  "about": [
+    "faction-great-bear-carriers"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free haulers of Lalande 21185, flying the prefix GBC.",
+    "long": "The Great Bear Carriers were founded at Ursa Station in 2850, when the Hearthstone Combine still ruled Lalande 21185, to carry what the Combine would not. They have outlasted its rule by a century. They still ask fewer questions than a company would."
+  }
+}

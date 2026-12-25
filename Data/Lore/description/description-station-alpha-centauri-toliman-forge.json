@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-alpha-centauri-toliman-forge",
+  "kind": "description",
+  "key": "station-alpha-centauri-toliman-forge",
+  "version": 1,
+  "hash": "sha256:90796b0383962ea3892a090fa902fc97565ed95865c14015634a492398ff9edd",
+  "about": [
+    "station-alpha-centauri-toliman-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Toliman Combine's foundry and shipyard, in orbit of Alpha Centauri B.",
+    "long": "Toliman Forge pours nickel-iron and lays down hulls in the orange light of Alpha Centauri B. Its yard owners founded the Toliman Combine in 2733, when the Centauri Accord needed gates and ships and could pay only in leases. Some 119,000 people live on the station now, behind three defence platforms."
+  }
+}

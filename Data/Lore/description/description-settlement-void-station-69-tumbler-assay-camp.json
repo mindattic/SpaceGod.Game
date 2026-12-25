@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-69-tumbler-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-69-tumbler-assay-camp",
+  "version": 1,
+  "hash": "sha256:d217c416ca67a9a3b77293c72856f17110c10fc44650ef2ae80fdff5bbc1e09b",
+  "about": [
+    "settlement-void-station-69-tumbler-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 5,100 with a green light and a boneyard.",
+    "long": "Tumbler Assay Camp buys copper, nickel-iron and ice from the six rocks of Tumbler Reef. Pilots find it by the glow of Saint Elmo's Rock, which is as well, because the other marks at Void Station 69 are the Orchid Shroud and a boneyard of six hulks and a dead station. The 5,100 people here leave a lamp lit too."
+  }
+}

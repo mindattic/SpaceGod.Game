@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-alpha-centauri",
+  "kind": "description",
+  "key": "system-alpha-centauri",
+  "version": 1,
+  "hash": "sha256:f456efe3f3f1d401c455f6e233edf04a2d25f6818b761d0f3ac4ca12c40d9078",
+  "about": [
+    "system-alpha-centauri"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Three suns, one state, and the first place anyone reached.",
+    "long": "Two Sun-like stars swing round each other here while Proxima, a small red flare star, keeps its distance far out in the dark. The sleeper ship Lantern arrived in 2611, and her people's descendants govern as the Centauri Accord from New Kentaurus on Proxima b. The Toliman Combine holds the stations of the two bright stars on a lease that runs until 3033, and the Long Dark hides at Blackhollow. Four gates meet here."
+  }
+}

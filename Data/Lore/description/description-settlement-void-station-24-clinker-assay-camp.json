@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-24-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-24-clinker-assay-camp",
+  "version": 1,
+  "hash": "sha256:a7df7c3f180000591fddd0f332fb869cbe2f81ae423d27d5502d8b5ae5f9a5d7",
+  "about": [
+    "settlement-void-station-24-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Rare earth buyers of 6,700 on the link between Gliese 229 and Gliese 250.",
+    "long": "Clinker Assay Camp pays for rare earths, which makes Clinker Swarm at Void Station 24 a popular place to cool a drive. The camp's 6,700 people take nickel-iron and ice as well, and keep no law but their own scales. Those who linger can fly the Standing Plume; those who go into the Cinder Smoke are asked to pay first."
+  }
+}

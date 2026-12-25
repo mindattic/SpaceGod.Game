@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-slow-boat-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-slow-boat/log",
+  "version": 1,
+  "hash": "sha256:5026d382fcb443ea62adee222f293e7315e617fd4a3b05c702b4b83d7ae1b6c7",
+  "about": [
+    "ship-sol-sfs-slow-boat"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Slow Boat",
+    "author": "Officer of the watch",
+    "pages": [
+      "Overtaken by a courier, a patrol, a bus and a gentleman out for the day in his own boat, who waved. We waved. The Slow Boat is no slower than any other freighter of her class. She is only the one who admits it.",
+      "The Federation is at war, and the convoy office wished to know our best speed. Told them. They wished to know our best speed in an emergency. Told them the same number, in a firmer voice. They have put us in the middle, where the others can keep an eye on us.",
+      "Made port in the middle of the night, by the clock there. The whole berth crew had stayed up. Someone had put a lamp out. Late, says the arrivals board, in red. Under it, in chalk, someone has written: but here."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-polaris-diggings",
+  "kind": "description",
+  "key": "settlement-lalande-21185-polaris-diggings",
+  "version": 1,
+  "hash": "sha256:939af9ce6493a63395ca46e98c53d71b7bf64b39e24976d557146c018a1f88ba",
+  "about": [
+    "settlement-lalande-21185-polaris-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small Hearthstone Combine mine on the cold world Lalande 21185 d.",
+    "long": "Polaris Diggings mines rare earths and platinum metals on Lalande 21185 d, a cold world between the Commonwealth's hub and the Neptune beyond. The outpost melts its own water from the ice, and has some over to sell."
+  }
+}

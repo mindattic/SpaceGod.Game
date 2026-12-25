@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-oretug-ore-tug",
+  "kind": "description",
+  "key": "ship-design-oretug-ore-tug",
+  "version": 1,
+  "hash": "sha256:212ff280ad2e9853b507cfea1802e1b9b6c8350a4abfd24d36295a59c4c13f13",
+  "about": [
+    "ship-design-oretug-ore-tug"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 200-metre tug with three engines, thick plate and a crew of 12.",
+    "long": "The standard ore tug is three engines, a reactor and a set of claws, with rooms for 12 people fitted in between. Her plate is heavier than an ore hauler's because she spends her life pressed against rock. Off the leash and unloaded she is still slow. She was never built to go anywhere alone."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-c-history",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-c/history",
+  "version": 1,
+  "hash": "sha256:053e37806712757a4bfce6ff63b6871df429e2f8551e44662050a123aecd7d5e",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ramshorn Mining was founded in 2848 because Golden Fleece wanted more domes and metal from Epsilon Eridani cost more to haul than to buy. The mine has supplied every dome since. It sits a few light-seconds farther from its star than Golden Fleece does, and is proud of the difference."
+  }
+}

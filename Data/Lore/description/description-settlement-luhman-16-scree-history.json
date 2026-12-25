@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-scree-history",
+  "kind": "description",
+  "key": "settlement-luhman-16-scree/history",
+  "version": 1,
+  "hash": "sha256:d31d2067746a9860bac78978b8538aef37212bfc8812ee0456930df61c1758d6",
+  "about": [
+    "settlement-luhman-16-scree"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The dredges at Ironrain bring up iron and titanium but not much else, so Cloudline went looking for the rest in the rubble. It opened Scree and never quite got round to policing it. The Twin Dark Authority has written to the company about this many times and has a drawer of courteous replies."
+  }
+}

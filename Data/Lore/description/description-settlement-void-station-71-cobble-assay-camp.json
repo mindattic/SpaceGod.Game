@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-71-cobble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-71-cobble-assay-camp",
+  "version": 1,
+  "hash": "sha256:e54df9e3f63b51da52c359c74549b7693e7e0bccefc3ecdcff674176a1c74e75",
+  "about": [
+    "settlement-void-station-71-cobble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 3,800 on the road to Arcturus.",
+    "long": "Cobble Assay Camp buys platinum, nickel-iron and ice from the tight rubble of Cobble Drift. Its 3,800 people are the only ones settled at Void Station 71, the stop between Arcturus and Tau Boötis. They rent suits for Crystal Palace, sell shards of it that were lately a galley window, and point the superstitious to the Keyhole."
+  }
+}

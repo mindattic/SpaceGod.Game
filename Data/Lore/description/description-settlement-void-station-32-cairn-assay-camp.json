@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-32-cairn-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-32-cairn-assay-camp",
+  "version": 1,
+  "hash": "sha256:920c3471c848d436316d79e2dc959d394b916d16ca4ff200648e54df1a461201",
+  "about": [
+    "settlement-void-station-32-cairn-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 3,800 on a lonely stretch of the void.",
+    "long": "Cairn Assay Camp buys rare earths, nickel-iron and ice from Cairn Drift at Void Station 32, on the crossing between Pi³ Orionis and Gliese 176. Some 3,800 people live here, and for company they have the Long Sleep, a dark generation ship with its running lights on. The camp will sell you a tour, and an opinion on who built her."
+  }
+}

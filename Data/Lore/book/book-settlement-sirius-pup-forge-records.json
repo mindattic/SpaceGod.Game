@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sirius-pup-forge-records",
+  "kind": "book",
+  "key": "settlement-sirius-pup-forge/records",
+  "version": 1,
+  "hash": "sha256:7bf7711a591be92913807dd9524485b4077ba46ef56f55e03c78d3fb52776761",
+  "about": [
+    "settlement-sirius-pup-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Pup Forge Pour Record",
+    "author": "Pourmaster, Canis Major Foundries",
+    "pages": [
+      "First pour clean. Second pour clean. Third pour clean, and the howl was heard in the shipyard, who sent to ask if we would keep it down. We howled at them. Alloys for sale by the tonne. Buyers may watch from behind the yellow line. Buyers who howl will be given a cup of something.",
+      "The light that melts our metal comes from a star that finished burning before there were people. It is about as big as a world and has nothing left to do but cool. The sum on the wall says that it will be hot enough to work by for longer than anyone can use. Below it some hand has chalked: so take your break.",
+      "Relined the oldest mirror. On the back we found the scratches of everyone who has polished it, going down to 2831, and no room left for ours. The gang talked about it through a whole meal. They have started on the frame."
+    ]
+  }
+}

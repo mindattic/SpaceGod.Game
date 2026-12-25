@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-alpha-centauri-aurora-skimmer-records",
+  "kind": "book",
+  "key": "settlement-alpha-centauri-aurora-skimmer/records",
+  "version": 1,
+  "hash": "sha256:ea721177e4dac7e8672e87b26472178810d9efe44b2198e3857d409a146e8aec",
+  "about": [
+    "settlement-alpha-centauri-aurora-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Aurora Skimmer Cloud Watch",
+    "author": "Second Watch, Aurora Skimmer",
+    "pages": [
+      "Bands steady. Intakes clear. Tops the colour of weak tea, which the old hands call a good sign and the older hands call Tuesday. Hydrocarbons and helium-3 drawn to quota. Ships for Rigil Gate and the Forge load at the lower arm. Mind the arm. It minds nobody.",
+      "The giant goes round its sun on a steep slant, so the light comes at us from places where newcomers do not expect it. If you wake in your bunk and there is sunrise coming through the floor, you have not been drinking, or not only that.",
+      "For the visitors' page. A woman came aboard who studies old telescopes. She stood at the rail a long while and then took out a print of the first picture ever made of this world, a grey smudge with a circle drawn round it. She held it up against the view. Then she asked us which bit was the circle."
+    ]
+  }
+}

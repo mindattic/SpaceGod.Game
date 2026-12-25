@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-luyten-s-star-reply-skimmer-records",
+  "kind": "book",
+  "key": "settlement-luyten-s-star-reply-skimmer/records",
+  "version": 1,
+  "hash": "sha256:3421cd92f954425f8fca9417bdbe45986e809bb5899be2cdd3374c75b63b17e6",
+  "about": [
+    "settlement-luyten-s-star-reply-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Reply Skimmer Kite Log",
+    "author": "Weather Officer, Reply Skimmer",
+    "pages": [
+      "Kite Nine flown from the lower rail for thirty-one minutes. Wind from the usual side. Kite Nine lost. This log is sent every month to the company as weather research. The company has never questioned it. It did once send string.",
+      "Visitors with mail go to the head of every queue, to the best chair and to the last slice. Visitors without mail are also welcome but may notice a certain look. We sell hydrocarbons, nitrogen and such helium-3 as we have. If today happens to be somebody's birthday, there will be cake.",
+      "The settlers used to say that this was the planet that had not answered. The weather officer thinks about that on the late watch, when the clouds below are lit from inside by storms with no sound to them. Kite Ten went up tonight with a small lamp tied on. It stayed up until morning. Nothing happened. It was logged as a reply."
+    ]
+  }
+}

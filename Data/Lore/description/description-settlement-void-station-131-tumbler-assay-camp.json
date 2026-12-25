@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-131-tumbler-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-131-tumbler-assay-camp",
+  "version": 2,
+  "hash": "sha256:7b5f30c8d02391a8a992030263e366c53ad80c883cc281aa34fe5e29986eafe4",
+  "about": [
+    "settlement-void-station-131-tumbler-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small titanium camp off the Violet Smoke.",
+    "long": "Tumbler Assay Camp has about 3,000 people on the largest rock of the metal-rich Tumbler Shoal, at Void Station 131. It buys titanium, nickel-iron and ice. Its guards watch the Violet Smoke in shifts, and will tell you that they are only admiring the colour."
+  }
+}

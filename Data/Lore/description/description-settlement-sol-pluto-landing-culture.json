@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-pluto-landing-culture",
+  "kind": "description",
+  "key": "settlement-sol-pluto-landing/culture",
+  "version": 2,
+  "hash": "sha256:af23d12e550068faa4c1540fc58779428d461301106df50112857c1a7e85e7d4",
+  "about": [
+    "settlement-sol-pluto-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "People at the Landing are volunteers, contract hands and lovers of quiet, and after a year it is hard to tell which was which. They are kind to newcomers and vague about their pasts. A year here lasts 248 of the usual kind, so nobody has seen a whole one, and the promise to stay until New Year is an old joke by now."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-loki-sulphide-works-records",
+  "kind": "book",
+  "key": "settlement-sol-loki-sulphide-works/records",
+  "version": 1,
+  "hash": "sha256:ec186345513d9b29e5f4a526a5b05e6e66032fa652df6fdc0b7b99ee0008f193",
+  "about": [
+    "settlement-sol-loki-sulphide-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Loki Sulphide Works Ground Report",
+    "author": "Ground Watch, Loki",
+    "pages": [
+      "Io moves. Read this before you leave the dock. The ground that was here last year may be somewhere else and it may be on fire. We mine copper and zinc between eruptions and we watch the ground the way sailors once watched the sky.",
+      "Colour chart for visitors. Yellow ground is old. White ground is frost. Orange ground, ask first. Black ground is new, and if you can see it shine you are already too close. Do not lick the frost. This line was added after an incident.",
+      "Medicines are short and the dose badges are not decoration. Any ship with medical stores to sell will be met at the lock by the doctor in person. She does not haggle well. We would ask you, as neighbours, not to take advantage of it."
+    ]
+  }
+}

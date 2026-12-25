@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-sirius-frostline",
+  "kind": "description",
+  "key": "station-sirius-frostline",
+  "version": 1,
+  "hash": "sha256:f5131b3e90ac3e53dd4c4998fea552df9e99a3f17019d076c011aa02fd78260e",
+  "about": [
+    "station-sirius-frostline"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice station working comets in the glare of Sirius A.",
+    "long": "Frostline has the wrong name for its weather. It mines a swarm of comets closer to Sirius A than Canicula itself, where an unshaded hull runs hot enough to melt tin. Some 11,000 people work for the Sirian Directorate here, getting the ice in and under cover before the star takes it."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-void-base-3",
+  "kind": "description",
+  "key": "system-void-base-3",
+  "version": 1,
+  "hash": "sha256:ecadac100e90ff8fcda17749bb4e89cd9d3b37e7732ea86227981d535a5b64b9",
+  "about": [
+    "system-void-base-3"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The narrow point on the long road from Sirius to Epsilon Eridani.",
+    "long": "Void Base 3 joins Sirius to Epsilon Eridani, two stars too far apart for a single gate. Everything bound onward to Tau Ceti, GJ 1061 or Teegarden's Star crosses it first. Three little suns circle the dark machine at its centre and make the place look cheerful. It has no law, no navy and no reason to stay, and pilots who know it keep their engines warm."
+  }
+}

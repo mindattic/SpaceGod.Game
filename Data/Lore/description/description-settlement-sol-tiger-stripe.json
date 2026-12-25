@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-tiger-stripe",
+  "kind": "description",
+  "key": "settlement-sol-tiger-stripe",
+  "version": 1,
+  "hash": "sha256:b656df7ae602c724834a523b217561b96b44a78a2450e5c60a4b8ce77bfe9666",
+  "about": [
+    "settlement-sol-tiger-stripe"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Compact's water station by the geysers of Enceladus.",
+    "long": "Tiger Stripe sits near the southern vents of Enceladus, where a buried ocean blows itself out into space. The Outer Reach Compact's 40,000 people here catch the water, draw off a little of its hydrocarbons and fill the tanks of ships on the Saturn run."
+  }
+}

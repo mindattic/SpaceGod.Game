@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-sirius-pup-forge",
+  "kind": "description",
+  "key": "station-sirius-pup-forge",
+  "version": 1,
+  "hash": "sha256:a8cb48621ad833d6d09bc87abf4a78f0fdb2f744a990a8e6df553bffd9386dde",
+  "about": [
+    "station-sirius-pup-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A foundry and shipyard working rubble by the light of a white dwarf.",
+    "long": "Pup Forge smelts captured rock beside Sirius B, the small white star old pilots call the Pup. Canis Major Foundries set up here in 2831 because the light costs nothing and never goes out. About 24,000 people turn nickel-iron, copper and titanium into alloys, and the yard next door turns the alloys into ships."
+  }
+}

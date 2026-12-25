@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-indus-station",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-indus-station",
+  "version": 1,
+  "hash": "sha256:72aa6719e1d0469eb963e35aea4c9fe1f4dc66003165747718ab61b166c776e4",
+  "about": [
+    "settlement-epsilon-indi-indus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The well-armed seat of the Indus Protectorate.",
+    "long": "Indus Station is the Protectorate's hub in the temperate orbit of Epsilon Indi. The lanes of the system meet at its docks beside a shipyard and a munitions works, and the painted ships of the Peacock Free Traders make it one of the brightest ports on the frontier."
+  }
+}

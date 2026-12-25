@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-dwarf-planet-sol-eris",
+  "kind": "description",
+  "key": "dwarf-planet-sol-eris",
+  "version": 1,
+  "hash": "sha256:68fbea0ea039d0e357946d6baa7ec7f8537b8e68d3d1f2c876cb18c694a5a21d",
+  "about": [
+    "dwarf-planet-sol-eris"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A bright, frozen world so far out that the Sun is only the best of the stars.",
+    "long": "Eris is a dwarf planet almost exactly Pluto's size, sheathed in pale methane frost. Its long, tilted orbit takes more than five and a half centuries and carries it from beyond Neptune to nearly a hundred times Earth's distance from the Sun. It pulls at about a twelfth of a g. Nobody lives here."
+  }
+}

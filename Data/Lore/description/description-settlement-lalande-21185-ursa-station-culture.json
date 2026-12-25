@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-ursa-station-culture",
+  "kind": "description",
+  "key": "settlement-lalande-21185-ursa-station/culture",
+  "version": 1,
+  "hash": "sha256:0cb6b38eca3ad0a3dd9e018df45cf7bff4094af4c952f9e72cebcaf29733268a",
+  "about": [
+    "settlement-lalande-21185-ursa-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ursans vote on everything and enjoy it. A lift can be delayed by a show of hands, and a stranger who stands still too long will be asked for an opinion. They are warm, noisy and quick to suspect anyone who says a thing has already been decided."
+  }
+}

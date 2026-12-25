@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-11-slag-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-11-slag-assay-camp",
+  "version": 1,
+  "hash": "sha256:966eb5a875bbc32bec6c29279b617ccdb779e241f6dcdf05f4a1d35506352982",
+  "about": [
+    "settlement-void-station-11-slag-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp among the rubble, 16.9 light-years from Sol.",
+    "long": "Slag Assay Camp houses about 5,800 people on the biggest rock of the Slag Rubble, at Void Station 11 between Gliese 674 and 36 Ophiuchi. There are a dozen rocks here worth a claim, and copper in most of them. Find it by the Glowworm, the green-lit rock that every pilot on this link steers by."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-frostfall-culture",
+  "kind": "description",
+  "key": "settlement-tau-ceti-frostfall/culture",
+  "version": 1,
+  "hash": "sha256:ab5660a95b215f287c3d4788db701e780c7b5da91b5e4445586c7272b2c26c59",
+  "about": [
+    "settlement-tau-ceti-frostfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Frostfallers walk slowly, sit often and distrust anyone who bounces. Everything here weighs a fifth more than it should, so nobody carries what a cart can carry and no one is thought rude for eating lying down. They call a warm room 'indoors' and every other room 'nearly'."
+  }
+}

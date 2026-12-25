@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-void-base-4",
+  "kind": "description",
+  "key": "system-void-base-4",
+  "version": 1,
+  "hash": "sha256:c85c9964e964f17b88fadbabede7f1e7ed38de779ca95254d31aafbd27429f45",
+  "about": [
+    "system-void-base-4"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The one door to Epsilon Indi, standing in the middle of nowhere.",
+    "long": "Void Base 4 has two gates: one to Alpha Centauri, one to Epsilon Indi. A bottled singularity gives it a down, and three tiny suns give it a day of sorts, far too short to live by. No flag flies over it. The Indus Protectorate would like that to stay true, since any fleet that meant to visit would have to come through here."
+  }
+}

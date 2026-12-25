@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luyten-s-star-sonar-landing-culture",
+  "kind": "description",
+  "key": "settlement-luyten-s-star-sonar-landing/culture",
+  "version": 1,
+  "hash": "sha256:20a847ac03534ae37f2de0821132a33461d7791fed24850b0d2d93a776c629d8",
+  "about": [
+    "settlement-luyten-s-star-sonar-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Landing people answer every letter. They are attentive, talkative and unable to leave a question alone, and it is an honour to be asked to write the Assembly's reply. The Signal Free Traders, founded in 2801, carry their mail for nothing and hear all the gossip in return."
+  }
+}

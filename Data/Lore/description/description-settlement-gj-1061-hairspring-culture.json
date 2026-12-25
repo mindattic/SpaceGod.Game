@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-hairspring-culture",
+  "kind": "description",
+  "key": "settlement-gj-1061-hairspring/culture",
+  "version": 1,
+  "hash": "sha256:997fed742f9e4feea6a82d53fe020153273cddec209ade498e41da54c4ada671",
+  "about": [
+    "settlement-gj-1061-hairspring"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Hairspring crews are few enough to know each other's coughs. They work short shifts in heavy suits and spend the rest of the time playing cards for stakes that would alarm their employer. The place has a reputation for nerves, which is unfair, and for luck, which they encourage."
+  }
+}

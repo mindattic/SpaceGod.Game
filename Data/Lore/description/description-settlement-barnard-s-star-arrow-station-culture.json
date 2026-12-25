@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-arrow-station-culture",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-arrow-station/culture",
+  "version": 1,
+  "hash": "sha256:3e30bf0397fa8400b00d30de8878db96d579b6c19e807082dbc629e6d0013e76",
+  "about": [
+    "settlement-barnard-s-star-arrow-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Arrow people are provincials and know it. They follow Earth Orbital's fashions a season late, quote the regulations at each other and stand a little straighter when a Navy ship docks. They will also tell any visitor, unprompted, that it was a boat out here that got eaten."
+  }
+}

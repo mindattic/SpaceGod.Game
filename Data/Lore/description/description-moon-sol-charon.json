@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-charon",
+  "kind": "description",
+  "key": "moon-sol-charon",
+  "version": 2,
+  "hash": "sha256:ddc3c11baddeda69781e3fa525ffeb21837279c742ab157efc84b91d2cafdca3",
+  "about": [
+    "moon-sol-charon"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Pluto's other half, red at the pole and locked face to face with its neighbour.",
+    "long": "Charon is half as wide as Pluto and so close to it that the two always show each other the same face, turning together once in a little over six days. A rust-red stain covers its north pole. Gravity is about three hundredths of a g. The Outer Reach Compact's Charon Outpost digs water ice and nitrogen here, with Pluto always overhead."
+  }
+}

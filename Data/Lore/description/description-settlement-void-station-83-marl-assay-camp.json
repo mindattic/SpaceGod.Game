@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-83-marl-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-83-marl-assay-camp",
+  "version": 1,
+  "hash": "sha256:615aba798f54e9d7de2a3db85c993e7c6c72b43f1d87e69c9eb6ff20b4a3eda7",
+  "about": [
+    "settlement-void-station-83-marl-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A large platinum camp on the road to Arcturus, beside the Rust Tide.",
+    "long": "Marl Assay Camp buys platinum, nickel-iron and ice from the wide metal swarm of Marl Shoal. Its 8,700 people do well at Void Station 83, the stop between Arcturus and Tau Boötis, and show visitors both Crystal Palace and Saint Elmo's Rock. Six hulks drift in the Rust Tide, still faintly warm, and nobody shows visitors those."
+  }
+}

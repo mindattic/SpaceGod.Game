@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-ironside",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-ironside",
+  "version": 1,
+  "hash": "sha256:f5fb3f8f05ff26802cfbb622427b83f049ae6af6d971bf809991ce78b09e658d",
+  "about": [
+    "settlement-barnard-s-star-ironside"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Arrowhead Metals' company town, dug into the night side of Barnard e.",
+    "long": "Ironside is the seat of Arrowhead Metals and the biggest mine at Barnard's Star. Its galleries run under the night side of Barnard e, the coolest of the four planets and still far too warm to stand on by day. Nickel-iron and titanium come up, and alloys and hulls go out."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-recon-recon",
+  "kind": "description",
+  "key": "ship-design-recon-recon",
+  "version": 1,
+  "hash": "sha256:a9fe731d38e839a77a55aa9b9100341b55e778bfb7a8d09b50f7c9915339b5f4",
+  "about": [
+    "ship-design-recon-recon"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An 80-metre, two-seat scout with one autocannon and a hull full of electronics.",
+    "long": "The standard recon fighter seats two: one to fly and one to work the jammers. Everything else in its 80 metres is sensors, tanks and engine. A single autocannon is fitted, and crews who come home having fired it are asked what went wrong."
+  }
+}

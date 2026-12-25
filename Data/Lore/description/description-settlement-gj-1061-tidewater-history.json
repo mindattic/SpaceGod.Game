@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-tidewater-history",
+  "kind": "description",
+  "key": "settlement-gj-1061-tidewater/history",
+  "version": 1,
+  "hash": "sha256:8721afe1c5a05903b8a93debf0ecdb788fe0e24c2d94965c29368b023da126c4",
+  "about": [
+    "settlement-gj-1061-tidewater"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The three mining worlds of GJ 1061 have years of three, seven and thirteen days, and for a while nobody could agree when wages were due. In 2868 they founded the Horologe Council and settled the calendar before anything else. The Escapement Carriers began running the short hops between the worlds four years later."
+  }
+}

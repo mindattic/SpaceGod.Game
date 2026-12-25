@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-88-shale-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-88-shale-assay-camp",
+  "version": 1,
+  "hash": "sha256:9c2d2617248e34e8182415aad93ac7ff721ff869a65c184627a3652ecf9f163f",
+  "about": [
+    "settlement-void-station-88-shale-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 6,900 on the crossing from HD 40307 to Beta Pictoris.",
+    "long": "Shale Assay Camp buys copper, nickel-iron and ice from the dark metal of Shale Shoal. Its 6,900 people are the only living company at Void Station 88; the Long Sleep, with its lights on and its bulkheads sealed, is the other kind. The camp sets a place for it at the midwinter table, and has never been able to say who began that."
+  }
+}

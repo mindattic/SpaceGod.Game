@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-battleship",
+  "kind": "description",
+  "key": "ship-class-battleship",
+  "version": 1,
+  "hash": "sha256:5802b8888b99a830e5ecf01998dd47ef92756c30223338ea643ad9cb4d64e07a",
+  "about": [
+    "ship-class-battleship"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The heaviest gun line in space, built to stand and trade broadsides.",
+    "long": "A battleship carries spinal guns along her keel and the heaviest broadside afloat. She was the great ship of the navies before carriers, and she is still what a commander wants in the middle of the line. Nothing about her is quick. She does not chase; she arrives, and the other side has to decide what to do about it."
+  }
+}

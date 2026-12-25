@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-ember-station-culture",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-ember-station/culture",
+  "version": 1,
+  "hash": "sha256:5d46dd5667fede6f0e62a6603863ccaeba837cbc4639690899e876f6ac8e0e4b",
+  "about": [
+    "settlement-alpha-centauri-ember-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ember people count years by the planet, so a child has had a birthday before it is a week old. They are sunburnt in jokes only, since nobody there goes near a window. They think New Kentaurus is cold, soft and full of politicians, and they send their children to school there anyway."
+  }
+}

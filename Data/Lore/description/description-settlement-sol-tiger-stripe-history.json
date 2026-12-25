@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-tiger-stripe-history",
+  "kind": "description",
+  "key": "settlement-sol-tiger-stripe/history",
+  "version": 1,
+  "hash": "sha256:a12d91f937de70a2ce1a624bcba4aee4f54024b311309efb0718e533301a8c3a",
+  "about": [
+    "settlement-sol-tiger-stripe"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The station was named for the long cracks the geysers rise from. No shaft had to be sunk, since the moon does the lifting itself, and the first crews filled their tanks almost as soon as they had landed. The Reach has drunk from Enceladus ever since, through wars and treaties alike."
+  }
+}

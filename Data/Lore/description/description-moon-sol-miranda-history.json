@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-miranda-history",
+  "kind": "description",
+  "key": "moon-sol-miranda/history",
+  "version": 2,
+  "hash": "sha256:72c8802e57494857e99c02ab65cbfb27a625900aa69ec37f473636b3645d280b",
+  "about": [
+    "moon-sol-miranda"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "A probe photographed Miranda in 1986, and people have been arguing ever since over how a moon comes to look like that. When Uranus was settled the crews went to Titania and Oberon, which had more ground and fewer surprises. For a long time the only visitors here were survey parties and pilots who wanted to see the cliff."
+  }
+}

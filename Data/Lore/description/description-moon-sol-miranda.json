@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-miranda",
+  "kind": "description",
+  "key": "moon-sol-miranda",
+  "version": 2,
+  "hash": "sha256:3a9e65a5f300b0abc17ac298c4efccec893b0d8376ea6c2fbca9a8b82916fcd8",
+  "about": [
+    "moon-sol-miranda"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small, broken-looking moon with a cliff you could fall down for ten minutes.",
+    "long": "Miranda is under 240 km in radius and looks as if it were assembled in the dark: ridges, scars and grooved ovals that do not match at the edges. Verona Rupes, its great cliff, drops for kilometres. Gravity is less than a hundredth of a g. There is water ice, nitrogen and hydrocarbons in the ground for anyone who comes to dig."
+  }
+}

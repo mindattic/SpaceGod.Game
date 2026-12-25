@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-ross-128-ross-128-b-history",
+  "kind": "description",
+  "key": "planet-ross-128-ross-128-b/history",
+  "version": 1,
+  "hash": "sha256:a8889751db11cc23b2d63f9faaab068edb1911ad36c71a9105941af93f4e4850",
+  "about": [
+    "planet-ross-128-ross-128-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The first settlers put down on one landing field and met every tenth day, once each orbit, to share out dome space. That meeting became the Ross Landing Council in 2756. The domes have long since spread past the field, which is kept clear, unused and swept, in case anyone should need to land."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-indi-indus-station",
+  "kind": "description",
+  "key": "station-epsilon-indi-indus-station",
+  "version": 1,
+  "hash": "sha256:abaca371e848758c6a73fba42c22a578bbd9e06122983a04136b8695fabdb2d2",
+  "about": [
+    "station-epsilon-indi-indus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Indus Protectorate's hub, in the temperate light of Epsilon Indi.",
+    "long": "Indus Station is the seat of the Indus Protectorate. In 2912 the three settlements of Epsilon Indi asked the Federation and the Compact to leave, and built enough guns that both agreed. Some 29,000 people live here now, with a shipyard, a defence platform and deep tanks of hydrocarbons."
+  }
+}

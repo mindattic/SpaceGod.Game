@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-arrow-station-history",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-arrow-station/history",
+  "version": 1,
+  "hash": "sha256:f95461eefbae888f32a3930adad031e0a9ec00163a47f10e52f42f14631b5e23",
+  "about": [
+    "settlement-barnard-s-star-arrow-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "A survey ship at this star met the Biomass in 2734, the first anyone had seen of it, and small traders were already making a living supplying Arrow Station. In 2742 the Federation made Barnard's Star a province. It has run the system from this deck ever since."
+  }
+}

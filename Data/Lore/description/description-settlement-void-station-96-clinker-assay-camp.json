@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-96-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-96-clinker-assay-camp",
+  "version": 1,
+  "hash": "sha256:0cfad76b0f0d4fe224f1435e817c9e71cea4834b506770d3aae0a0e483874b7e",
+  "about": [
+    "settlement-void-station-96-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Rare earth buyers at a lonely stop between 47 Ursae Majoris and Zosma.",
+    "long": "Clinker Assay Camp buys rare earths, nickel-iron and ice from Clinker Shoal. There is nobody else at Void Station 96, unless someone is behind the sealed bulkheads of the Lamplit Wreck, and the camp's guides like to leave that open. Its 6,800 people rent suits for Crystal Palace too, for visitors who want to sleep that night."
+  }
+}

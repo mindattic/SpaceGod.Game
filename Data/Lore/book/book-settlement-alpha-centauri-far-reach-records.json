@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-alpha-centauri-far-reach-records",
+  "kind": "book",
+  "key": "settlement-alpha-centauri-far-reach/records",
+  "version": 1,
+  "hash": "sha256:a66224973061f983135c54a27a11804699acdee8aa7a74c65556bfd725885e0c",
+  "about": [
+    "settlement-alpha-centauri-far-reach"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Far Reach Tank and Lamp Log",
+    "author": "Lamp Watch, Far Reach",
+    "pages": [
+      "Purpose of this station, for those who ask: we hold water and nitrogen in case New Kentaurus should ever need them in a hurry. It has not. The tanks are sounded every watch all the same. It is hard to explain to a visitor how pleasing it is to write 'full, not wanted' year after year.",
+      "Lamp lit for a hauler nine days late. On the tenth day a drive was seen, far out, and the lamp was kept lit until it went by. It was not her. It showed no name and did not answer. The watch noted the bearing, sent it to New Kentaurus and trimmed the lamp again.",
+      "Hauler in on the fourteenth day, short of one engine and in good spirits. Her master had seen our lamp from farther off than he had believed possible. He asked what we burned in it. It is an ordinary lamp. There is simply nothing else out here to look at."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-phobos-history",
+  "kind": "description",
+  "key": "moon-sol-phobos/history",
+  "version": 1,
+  "hash": "sha256:4d99cf33604a5613d60719e950a6d9d5097eac7f56845ef2361d42e552d64aec",
+  "about": [
+    "moon-sol-phobos"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Stickney Depot went into the great crater in the 2370s, when Mars had passed a million people and needed a fuel port that sat above its gravity. Phobos has been hollowed, braced and refilled ever since. It is spiralling slowly down towards Mars, and will be for millions of years yet, which every new hand is told on the first day and without the second half."
+  }
+}

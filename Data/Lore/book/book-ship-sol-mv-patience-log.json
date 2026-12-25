@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-patience-log",
+  "kind": "book",
+  "key": "ship-sol-mv-patience/log",
+  "version": 1,
+  "hash": "sha256:e8eca58e3a8d74cc3c00da8b826b486a9f2675e1318ec845b71e6ea7b3297c48",
+  "about": [
+    "ship-sol-mv-patience"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Patience",
+    "author": "Radio officer",
+    "pages": [
+      "There was another Patience once. She left for the stars with a full crew of sleepers and never called. One day a year, at Earth Orbital, they read out the date she should have arrived. On that day this ship does not use her name on the air. We give our registry number, and the traffic desk understands.",
+      "Long lane, nothing on the plot. The new hand asked the radio officer why he leaves one receiver set to a channel with no traffic on it. He said that it was not doing any harm there. She has taken to dusting it.",
+      "Docked, unloaded, turned round, undocked. Forty of us aboard and all forty answered to their names. It is a dull entry. The radio officer has written a great many like it, and he underlines every one."
+    ]
+  }
+}

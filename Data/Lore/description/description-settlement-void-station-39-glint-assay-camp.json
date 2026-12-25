@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-39-glint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-39-glint-assay-camp",
+  "version": 1,
+  "hash": "sha256:7ae04199beaca4dc96343626c5f75a2105bc385efb603f06a0e66c6b0347eacf",
+  "about": [
+    "settlement-void-station-39-glint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A helium-3 camp of 6,600, beside the 594,000 of Lantern Spire.",
+    "long": "Lantern Spire is the great city of Void Station 39, with 594,000 people; Glint Assay Camp, with 6,600, digs the ice. It buys helium-3 and water from Glint Ice Field on the link between Gliese 357 and GJ 367. Crews on their way to the city stop to sell a claim, and often leave with a shard of the Glass Moonlet that was once a bottle."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-40-cobble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-40-cobble-assay-camp",
+  "version": 1,
+  "hash": "sha256:d064f8117c1a6773a33bd6aad92824209406224957a89ec2af72ec4c30a3a38d",
+  "about": [
+    "settlement-void-station-40-cobble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Platinum buyers of 8,200, working beside the Silent Armada.",
+    "long": "Cobble Assay Camp is a large camp for its kind: 8,200 people buying platinum, nickel-iron and ice from the twelve rocks of Cobble Swarm. Across Void Station 40 lies the Silent Armada, six hulks and a derelict station in a cold haze. The camp gets on with its weighing and leaves the Armada's story to the visitors."
+  }
+}

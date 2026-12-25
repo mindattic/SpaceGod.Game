@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-oberon-culture",
+  "kind": "description",
+  "key": "moon-sol-oberon/culture",
+  "version": 1,
+  "hash": "sha256:47ab1f0a2ccf89efe8aa61775b49dd3295abf874c592106eff723ff6bf3b1ca5",
+  "about": [
+    "moon-sol-oberon"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Oberon miners work in the deep and live in the deep, and some go a year without seeing a star. They name galleries after people they miss. Newcomers are asked what they can cook before they are asked what they can dig, and the answer decides where they sleep."
+  }
+}

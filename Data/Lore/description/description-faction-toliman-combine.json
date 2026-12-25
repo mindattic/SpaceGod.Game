@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-toliman-combine",
+  "kind": "description",
+  "key": "faction-toliman-combine",
+  "version": 1,
+  "hash": "sha256:41f01f29b9953e9c5277826b920eea07b31d23ab23f9ca7d1092ed0bd1bee9a6",
+  "about": [
+    "faction-toliman-combine"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The yard owners' company of Alpha Centauri A and B, flying the prefix TCV.",
+    "long": "The Toliman Combine was founded in 2733 by the yard owners of Toliman Forge, when the Centauri Accord needed gates and hulls and could pay only in leases. The lease still stands: the Combine holds Toliman Forge, Rigil Gate, the Aurora Skimmer and the gas works at Alpha Centauri Ab. It runs out in 3033, and both sides have begun counting."
+  }
+}

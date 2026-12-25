@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-87-ember-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-87-ember-assay-camp",
+  "version": 1,
+  "hash": "sha256:0891b8d95f35f69b3f01263b13bd8a30020163d4a7de1364100c9d08f71c5cf8",
+  "about": [
+    "settlement-void-station-87-ember-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 6,500 with two bright sights to sell.",
+    "long": "Ember Assay Camp buys rare earths, nickel-iron and ice from the scattered metal of Ember Scatter at Void Station 87. When the ore is slow its 6,500 people sell postcards of the Glowworm, which is green, and rent suits for the Prism, which is every colour. The children of the camp are said to be hard to impress."
+  }
+}

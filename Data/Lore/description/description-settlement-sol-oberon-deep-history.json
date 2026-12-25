@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-oberon-deep-history",
+  "kind": "description",
+  "key": "settlement-sol-oberon-deep/history",
+  "version": 1,
+  "hash": "sha256:6250e146489323c62cedf45fb3f429deed111495c01fc77688692562e3fe4115",
+  "about": [
+    "settlement-sol-oberon-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Compact had ice and gas in plenty and had to buy its rare metals from people it was apt to quarrel with. It sank the Deep into Oberon to change that. The shafts have been driven further whenever trade with the inner system has failed, so the town's best years have been everybody else's worst."
+  }
+}

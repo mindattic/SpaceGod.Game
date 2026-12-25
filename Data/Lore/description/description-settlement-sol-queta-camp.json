@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-queta-camp",
+  "kind": "description",
+  "key": "settlement-sol-queta-camp",
+  "version": 1,
+  "hash": "sha256:07130d78a2c37b0fbab87ad7d0712b9dd1c1301571d93b5928f1c8f17d574297",
+  "about": [
+    "settlement-sol-queta-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small Consortium mining camp on the Trojan asteroid Eurybates.",
+    "long": "Queta Camp is a Belt Consortium outpost of under 13,000 people on Eurybates, a grey Trojan rock some sixty kilometres across that runs ahead of Jupiter. It digs nickel-iron and rare earths, with enough ice to keep itself in water."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-161-hailstone-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-161-hailstone-assay-camp",
+  "version": 1,
+  "hash": "sha256:b21b388c36804724fef87c35028c84b593979cc874307ac3d06416c9156b5a65",
+  "about": [
+    "settlement-void-station-161-hailstone-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A busy rare earth camp on the loose rocks of Hailstone Swarm.",
+    "long": "Twelve rocks circle Void Station 161, and Hailstone Assay Camp has the biggest. Its 8,100 people buy rare earths, nickel-iron and ice from anyone with a claim on the others. With no other settlement on this stop between Algol and Ruchbah, the camp is also the only place to spend the money."
+  }
+}

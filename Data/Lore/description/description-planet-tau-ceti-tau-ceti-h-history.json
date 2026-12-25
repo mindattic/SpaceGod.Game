@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-h-history",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-h/history",
+  "version": 1,
+  "hash": "sha256:f6df950c12c16f43ee877fdb34bca8913a2e0e53aec56e6f882a3940392f553a",
+  "about": [
+    "planet-tau-ceti-tau-ceti-h"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Whale Road Mining was founded at Kiln in 2827, one of many companies born in the rush after the Frontier Charter. The Ceti Federation let it in because Tau Ceti had ice in every direction and almost no metal in hand. Cetus Station's newer decks are mostly Kiln steel, and Kiln has never let it forget."
+  }
+}

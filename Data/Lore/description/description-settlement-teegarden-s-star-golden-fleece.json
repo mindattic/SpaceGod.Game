@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-golden-fleece",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-golden-fleece",
+  "version": 1,
+  "hash": "sha256:1651eb3dc5fd9646b24840974b657f3aac884fc5b1095db25551a235a1cd6b93",
+  "about": [
+    "settlement-teegarden-s-star-golden-fleece"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Aries Settlement Board's capital, under domes on Teegarden's Star b.",
+    "long": "Golden Fleece is the capital of the Aries Settlement Board, close to 30,000 people on a world about as heavy as Earth and nearly as warm, with no air worth the name. Water is its great export and it keeps a small shipyard and one defence platform. The settlers were promised a new Earth, and they will tell you which parts arrived."
+  }
+}

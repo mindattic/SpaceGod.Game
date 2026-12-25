@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-margin-of-error-log",
+  "kind": "book",
+  "key": "ship-sol-mv-margin-of-error/log",
+  "version": 1,
+  "hash": "sha256:c7834e9da03c63ec2153aefc1984f37cf6d3be6aee4f37f9f3aa12f15d79c1e3",
+  "about": [
+    "ship-sol-mv-margin-of-error"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Margin of Error",
+    "author": "Supercargo",
+    "pages": [
+      "Manifest says one hundred and fifty-three tonnes of titanium. The dock scale says one hundred and fifty-two and a half. The captain says that this is the reason we named her. The harbour office did not laugh. They have now heard it at every port between Venus and Triton.",
+      "Weighed the cargo again. Weighed the scale. Weighed the supercargo, who would rather that had been left out. The missing half tonne turned out to be the dock's own forklift, which had been sitting on the scale when it was set to zero, since spring.",
+      "The harbour office has sent an apology and a list of every ship that has been charged short since. They want us to help them work it out. We are staying two days. There are four marines aboard this ship to guard the cargo, and all four can do long division."
+    ]
+  }
+}

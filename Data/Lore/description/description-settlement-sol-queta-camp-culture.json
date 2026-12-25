@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-queta-camp-culture",
+  "kind": "description",
+  "key": "settlement-sol-queta-camp/culture",
+  "version": 1,
+  "hash": "sha256:53ecd374777a5684af446d04e21e432d0afeeff275c35a2fb86a1a1d3dcc5cb4",
+  "about": [
+    "settlement-sol-queta-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Queta people are campers by conviction. They could have built bigger and prefer not to. Meals are shared, doors are left open and everyone knows how much air is in the tanks. The little moon is the camp clock, the camp mascot and the subject of all the bad songs."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-d-culture",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-d/culture",
+  "version": 1,
+  "hash": "sha256:00075f6e5bd793a151e9289832a6797bdb892b20356d64d8d45e8d8d7937452d",
+  "about": [
+    "planet-gj-1061-gj-1061-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "There is no tide at Tidewater and no water that has not been paid for. The name is thought to be optimism. People are exact without being unkind: a guest who is two minutes late will be forgiven, and told that it was two minutes. The noon bell is rung by hand, and the ringer's post runs in families."
+  }
+}

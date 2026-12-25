@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-hamal-ice-history",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-hamal-ice/history",
+  "version": 1,
+  "hash": "sha256:1436be34fc04a62fd7a4a6db16a658322fc3844b22de17730803e5083deb85b1",
+  "about": [
+    "settlement-teegarden-s-star-hamal-ice"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Settlers need water, air and something to burn, and the Aries Settlement Board found all three frozen on the farthest world it had. Hamal Ice was put there to dig them out. It is still the Board's own, unlike Ramshorn next door, and still makes the unglamorous half of what keeps people alive around Teegarden's Star."
+  }
+}

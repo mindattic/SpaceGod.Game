@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-119-icicle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-119-icicle-assay-camp",
+  "version": 1,
+  "hash": "sha256:73c10093d92f464bacbf96a90ce1c8cc9021a2ec94a1803c47467e01d078fc84",
+  "about": [
+    "settlement-void-station-119-icicle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hydrocarbon camp on the ice, in a rose-coloured sky.",
+    "long": "Icicle Assay Camp keeps about 4,800 people on the Icicle Ice Field at Void Station 119, washed in magenta gas. It buys hydrocarbons, ice and nickel-iron from anyone who claims a piece of the field. Its favourite landmark is the Gate That Isn't, a stone hoop which has disappointed a great many hopeful navigators."
+  }
+}

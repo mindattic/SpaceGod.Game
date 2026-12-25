@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-corvette",
+  "kind": "description",
+  "key": "ship-class-corvette",
+  "version": 1,
+  "hash": "sha256:4c3b63eb652e4e4ca612bdc4aa70a39c74f0df2434f4dbcbead3d29ddb498bce",
+  "about": [
+    "ship-class-corvette"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A system's own patrol ship: police work, customs hails and pirate chasing.",
+    "long": "A corvette never leaves home. She has no FTL drive, and the weight saved has gone into deep tanks, a search suite and a brawler's guns. She works the hyperlanes of a single system from a single port, hailing traffic, scanning holds and running down smugglers. Regulars on her beat know her captain by voice."
+  }
+}

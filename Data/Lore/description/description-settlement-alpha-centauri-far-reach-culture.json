@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-far-reach-culture",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-far-reach/culture",
+  "version": 1,
+  "hash": "sha256:9bfd20d9309caf600ac91849fc7801734a4e34ad86bb55ce75c5a3623b316fad",
+  "about": [
+    "settlement-alpha-centauri-far-reach"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Far Reach folk are watchful and fond of their own company. They play long games by message with friends at New Kentaurus, one move a day, and leave a lamp burning for any ship that is overdue. The station's toast is to the planet that wasn't there."
+  }
+}

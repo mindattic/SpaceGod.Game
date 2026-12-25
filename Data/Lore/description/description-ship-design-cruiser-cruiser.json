@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-cruiser-cruiser",
+  "kind": "description",
+  "key": "ship-design-cruiser-cruiser",
+  "version": 1,
+  "hash": "sha256:45e71020f8b05894af6062286724ec934261cfe5ef492c6a3060034fef0d2773",
+  "about": [
+    "ship-design-cruiser-cruiser"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 1.2-kilometre cruiser: lasers, missiles, a torpedo tube and 900 crew.",
+    "long": "The standard cruiser spreads her weight evenly: two laser turrets, two missile launchers, a torpedo tube, two point-defence mounts and six shield generators. Four engines push her and 900 people run her, with 140 marines aboard for boarding or being boarded. No one part of her is remarkable, and yards have never found much to change."
+  }
+}

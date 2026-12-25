@@ -3,14 +3,14 @@
   "id": "description-faction-sol-federation",
   "kind": "description",
   "key": "faction-sol-federation",
-  "version": 1,
-  "hash": "sha256:e399db0636b662cfbd805bd095afe4ffbc02091d6a4de769cbf53cc24786f678",
+  "version": 2,
+  "hash": "sha256:5eedd36083b1a4782663ca157df3b41f124853c73264c8bc1a3f4d989b4edfe0",
   "about": [
     "faction-sol-federation"
   ],
   "speakers": [],
   "payload": {
     "short": "The government of Earth and the inner system, flying the prefix SFS.",
-    "long": "The Sol Federation rules from Earth Orbital and holds the inner system, from Mercury to Mars, with a foothold on Pluto. It owns Sol's three jump gates, to Alpha Centauri, Barnard's Star and Luhman 16, and holds Barnard's Star itself. Its navy is the largest in the system, and its bitterest rival is the Outer Reach Compact."
+    "long": "The Sol Federation rules from Earth Orbital and holds the inner system, from Mercury to Mars. It owns Sol's three jump gates, to Alpha Centauri, Barnard's Star and Luhman 16, and holds Barnard's Star itself. Its navy is the largest in the system, and its bitterest rival is the Outer Reach Compact."
   }
 }

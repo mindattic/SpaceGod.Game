@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-ross-128-ross-128-b",
+  "kind": "description",
+  "key": "planet-ross-128-ross-128-b",
+  "version": 1,
+  "hash": "sha256:9f7e6f812595b4e4945b3436452d6f46c3c67b47a6d1a41870ce9ca2b591ce07",
+  "about": [
+    "planet-ross-128-ross-128-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A temperate world under a star that keeps its temper.",
+    "long": "Ross 128 b is a rocky planet a little larger than Earth, with slightly more pull and no air to speak of. It circles its star every ten days with one face always lit, and along the edge of the light the ground is merely warm. The Ross Landing Council's colony, Calm Harbour, holds some 75,000 people under its domes."
+  }
+}

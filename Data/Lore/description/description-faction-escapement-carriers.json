@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-escapement-carriers",
+  "kind": "description",
+  "key": "faction-escapement-carriers",
+  "version": 1,
+  "hash": "sha256:e91aef766a5dbe4b0273309772d04f38a39946a5c232ad51da74321976f60825",
+  "about": [
+    "faction-escapement-carriers"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free haulers of GJ 1061, flying the prefix ESC.",
+    "long": "The Escapement Carriers have run the short hops between GJ 1061's three worlds since 2872. They are some of the fastest regular runs in human space, and a late ship is talked about for a week, which on the innermost world is two years."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-b-history",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-b/history",
+  "version": 1,
+  "hash": "sha256:998ffd742922e2414935c0ba8cb16d9cdcbd112720e7a7de1e97e691da187a0d",
+  "about": [
+    "planet-luyten-s-star-luyten-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "In 2017 radio telescopes on Earth sent a message to this planet, with music in it. It arrived in 2030 and nobody was home. Settlers founded Sonar Landing and the Assembly in 2797 and were the first to receive it, some centuries late, from the records. The Assembly has opened every session since by reading out a reply."
+  }
+}

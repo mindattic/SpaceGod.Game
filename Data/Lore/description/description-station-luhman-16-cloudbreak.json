@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-luhman-16-cloudbreak",
+  "kind": "description",
+  "key": "station-luhman-16-cloudbreak",
+  "version": 1,
+  "hash": "sha256:49f551e3d0743b5fdafb6aec12dd37c34076d640d4188defe59b7847f8391b8d",
+  "about": [
+    "station-luhman-16-cloudbreak"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Twin Dark Authority's skimmer hub, low over the larger of two brown dwarfs.",
+    "long": "Cloudbreak rides less than a million kilometres from Luhman 16A, near enough for a failed star to keep it warm. Its skimmer crews founded the Twin Dark Authority in 2771, and since nobody else wanted a system without worlds, nobody objected. About 35,000 people live here, with a shipyard and one defence platform."
+  }
+}

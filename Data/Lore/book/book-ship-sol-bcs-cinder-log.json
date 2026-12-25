@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-cinder-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-cinder/log",
+  "version": 1,
+  "hash": "sha256:fcfb2481db0a16add96f65d4c1efbe50ea68feee234baa504bdd8cbc8f9432c7",
+  "about": [
+    "ship-sol-bcs-cinder"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Cinder",
+    "author": "Flight engineer's notes",
+    "pages": [
+      "Port engine runs hot. It has always run hot. Replaced the liner, the pump, the sensor, and the second sensor that was fitted to watch the first. Runs hot. The pilot says that she likes her that way. The pilot does not have to touch the cowling.",
+      "Escort station on Tycho Ascendant, Cinder to port and Firefly to starboard. Firefly's crew sing. We do not sing. We have been asked to by the squadron, and we have declined, and we are told that our declining is now sung as well. It has a chorus.",
+      "Port engine ran cold today. Every number in the green for the first time in her life. The pilot turned straight round and landed her. She was right. The coolant valve had stuck open and would have frozen solid within the hour. Valve replaced. Runs hot. All well."
+    ]
+  }
+}

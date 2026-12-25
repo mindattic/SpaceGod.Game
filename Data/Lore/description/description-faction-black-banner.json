@@ -3,14 +3,14 @@
   "id": "description-faction-black-banner",
   "kind": "description",
   "key": "faction-black-banner",
-  "version": 1,
-  "hash": "sha256:9553e8b74d38098dced774d245ab8657ec6210d23f3c21bd8c2578f8c4748d48",
+  "version": 2,
+  "hash": "sha256:2990c9482471e97fb5dd13e0c23bafe7936bdeae46c45c3c7390c9042c707544",
   "about": [
     "faction-black-banner"
   ],
   "speakers": [],
   "payload": {
     "short": "Sol's pirate clan, raiding from Deimos and the asteroid belt.",
-    "long": "The Black Banner flies no prefix and needs none: its red flag is known from Mars to the Trojans. It rules Blackwater on Deimos and keeps havens on Psyche, Lutetia, Ida and Patroclus, and it preys on whatever crosses the Belt."
+    "long": "The Black Banner flies no prefix and needs none: its red flag is known from Mars to the Trojans. It rules Blackwater on Deimos, and it preys on whatever crosses the Belt."
   }
 }

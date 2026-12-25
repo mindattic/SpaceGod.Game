@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-ursa-station",
+  "kind": "description",
+  "key": "settlement-lalande-21185-ursa-station",
+  "version": 1,
+  "hash": "sha256:aceb0b152a8ada2200146bebe637dc3201f4d1b0ec794644b58a31e2bea4d9d8",
+  "about": [
+    "settlement-lalande-21185-ursa-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The seat of the Ursa Commonwealth, where the settlers voted themselves free.",
+    "long": "Ursa Station holds the Commonwealth's assembly, its shipyard and the busiest docks at Lalande 21185. It sits in the star's temperate orbit, between the hot mines of Hearthstone and the cold worlds outside, with gates in the system to Wolf 359 and Ross 128."
+  }
+}

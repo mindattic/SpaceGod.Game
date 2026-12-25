@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-tau-ceti-driftglass",
+  "kind": "description",
+  "key": "station-tau-ceti-driftglass",
+  "version": 1,
+  "hash": "sha256:0f79f2ff764d5d67f834509fe6d772fb5a5a6c0dc6f2ea0af7e97b6167dcf80c",
+  "about": [
+    "station-tau-ceti-driftglass"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hollow comet deep in Tau Ceti's debris disc, dark and empty.",
+    "long": "Driftglass is a comet with a space inside it large enough for a station and nobody in it. It drifts thirty times as far from Tau Ceti as Earth is from the Sun, lost among a disc full of others just like it. Honest crews have no reason to come. A raider clan would find it roomy."
+  }
+}

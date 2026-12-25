@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-polaris-diggings-history",
+  "kind": "description",
+  "key": "settlement-lalande-21185-polaris-diggings/history",
+  "version": 1,
+  "hash": "sha256:7fcf8b3e38f274648542e44cf31f0084e56745cfb8189a8722a84076e987f4da",
+  "about": [
+    "settlement-lalande-21185-polaris-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Astronomers had only a faint, repeating signal to say that Lalande 21185 d existed, and the Hearthstone Combine staked its claim on the strength of it. The planet was there and so was the metal. When the Combine lost the system in 2922 it held on to the Diggings."
+  }
+}

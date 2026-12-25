@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-alpha-centauri-toliman-forge-records",
+  "kind": "book",
+  "key": "settlement-alpha-centauri-toliman-forge/records",
+  "version": 1,
+  "hash": "sha256:bf28c6eed0a1984d74485b6d5b827c5faa4c4373ebe0c9cd3fb41c4b39c52478",
+  "about": [
+    "settlement-alpha-centauri-toliman-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Toliman Forge Slipway Book",
+    "author": "Yardmaster, Toliman Forge",
+    "pages": [
+      "Hull on the slip: frames up, plating to the third deck. Launch when she is ready and not before, whatever has been promised by people at Rigil Gate. The yard does not post launch dates where visitors can see them. We found that visitors wrote them down.",
+      "Weld refused, aft bulkhead, port side. The welder said that it would hold. The yardmaster agreed that it would hold. It was then cut out and done again. The welder is on her second year and is expected to be very good. The yardmaster was told the same thing once, on just such a bulkhead.",
+      "An old Bulk freighter came in to be broken. Behind a frame in her engine room the crew found the marks of the gang that built her: eleven names, a drawing of a duck and the words 'she pulls to port'. We asked her master. He said that he had fought that wheel for thirty years and nobody had ever believed him."
+    ]
+  }
+}

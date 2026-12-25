@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-corvette-corvette",
+  "kind": "description",
+  "key": "ship-design-corvette-corvette",
+  "version": 1,
+  "hash": "sha256:c8c576e6aa9c4999a044c9cbcea176e257ed6a3b55183c1912032e1b696b58ff",
+  "about": [
+    "ship-design-corvette-corvette"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 220-metre patrol ship with a light railgun, laser turrets and 70 crew.",
+    "long": "The standard corvette carries as much propellant as she weighs dry, which is how she stays out on her beat so long. A light railgun, two laser turrets, a missile launcher and two point-defence mounts settle most arguments. Seventy crew stand the watches, and most smugglers would sooner meet them at a dock."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-eridani-hlesey-records",
+  "kind": "book",
+  "key": "settlement-epsilon-eridani-hlesey/records",
+  "version": 1,
+  "hash": "sha256:b1ee4edc458861f348a5a24480dff5905510425297c6f29b2dfa02e819a0f9d3",
+  "about": [
+    "settlement-epsilon-eridani-hlesey"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Hlesey Kitchen and Ice Ledger",
+    "author": "The Cook, Hlesey",
+    "pages": [
+      "This ledger is kept by the cook, because the cook is always here. Ice cut: plenty. Water out to Ran: two tankers. Soup: barley. Visitors eat first and state their business after. It has been found that business stated by hungry people takes twice as long.",
+      "The company has asked why the cook is paid more than the station chief. The station chief replied for us. He wrote that he can be spared for a week. The cook has pinned his letter over the stove and he has been getting the crisp end of the loaf ever since.",
+      "Brewed, one batch, dark. In the old story the sea giant had a kettle a mile deep and brewed for all the gods in it. Ours holds two hundred litres and leaks. When it was tapped the night shift came in from the ice with frost on their sleeves, sat down, and for a while said nothing at all. The cook has entered this as praise."
+    ]
+  }
+}

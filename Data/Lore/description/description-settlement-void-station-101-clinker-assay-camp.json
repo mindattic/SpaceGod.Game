@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-101-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-101-clinker-assay-camp",
+  "version": 1,
+  "hash": "sha256:82ac89b57654f7d3094ebd4182f0ddeeb9c69eb65ed9501b6085e07ef6d06d0d",
+  "about": [
+    "settlement-void-station-101-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Copper buyers to a drift with a tower city next door.",
+    "long": "Clinker Assay Camp is a town of about 8,400 on the biggest rock of the Clinker Scatter, at Void Station 101. It weighs and buys the drift's copper, nickel-iron and ice. The Tenement Ring's 184,000 people live close by with their windows lit, and half the camp's families have a cousin in there somewhere."
+  }
+}

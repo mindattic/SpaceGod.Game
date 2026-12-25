@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-oberon-deep-records",
+  "kind": "book",
+  "key": "settlement-sol-oberon-deep/records",
+  "version": 2,
+  "hash": "sha256:c8b24d0205a89b7f5a4e079304ee9f8291bc6a67388e4c6afb32b43da8a0a81d",
+  "about": [
+    "settlement-sol-oberon-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Oberon Deep Shaft Record",
+    "author": "Shaft Recorder, Oberon",
+    "pages": [
+      "There is not much to see at the surface, so we did not stay there. Oberon Deep is a town built downward. Titanium, rare earths and a little platinum come up. People, water and patience go down. The dock is the top floor. Below it the oldest galleries have been made into homes and stores, and below those is the mine, which has not stopped going down.",
+      "To visiting masters: fuel is short, medicines are short, helium-3 is short. The Compact sends what it can, and since 3019 it has sent it with an escort when it can. We do not complain. We do keep a list.",
+      "Recorder's note. One of the old galleries has been silent since its drills were moved lower. The crew who moved them say you can hear the moon there, a tick now and then as the rock gives up its heat. The recorder went down and listened for an hour. Entered: four ticks."
+    ]
+  }
+}

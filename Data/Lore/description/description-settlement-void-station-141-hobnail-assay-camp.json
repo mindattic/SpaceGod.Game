@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-141-hobnail-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-141-hobnail-assay-camp",
+  "version": 1,
+  "hash": "sha256:6b6a4712e526839e9e1fd0c0aa44ff06ce14015f0db2611b73cc75183df6ba8b",
+  "about": [
+    "settlement-void-station-141-hobnail-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp that steers by Saint Elmo's Rock.",
+    "long": "Hobnail Assay Camp is about 4,300 people on the Hobnail Drift at Void Station 141, between Mothallah and Algol. It buys copper, nickel-iron and ice under a tide of magenta gas. Saint Elmo's Rock shines green to bring ships in. The graveyard beyond it is full of the ones that came in too quickly."
+  }
+}

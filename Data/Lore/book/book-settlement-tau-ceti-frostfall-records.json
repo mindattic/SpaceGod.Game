@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-tau-ceti-frostfall-records",
+  "kind": "book",
+  "key": "settlement-tau-ceti-frostfall/records",
+  "version": 1,
+  "hash": "sha256:331384d862e70149a06509af6c997d622d63ed13f425677b51cb277707c12f2b",
+  "about": [
+    "settlement-tau-ceti-frostfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Frostfall Cart Book",
+    "author": "Cart Office, Frostfall",
+    "pages": [
+      "You weigh more than you did this morning, by about a fifth. Do not carry your bag. Carts are on the left. Do not carry a friend's bag to be kind. The doctor has asked for this to be put on the first page. If you feel like sitting down, sit down. Nobody here will think less of you, and they were about to do it themselves.",
+      "Carts out: water for the docks, titanium for the yard at Cetus, one mattress. Carts in: machine parts, onions, the same mattress. The cart office does not ask. Wheels are to be greased at the end of a shift by the person who heard them squeak. This rule has made everyone here a little deaf.",
+      "A dancing teacher got off the last ship by mistake, and it was three weeks to the next one. She looked at how we walk and gave it some thought. Now there is a dance that belongs to Frostfall. It is slow, you hold on to one another, and at no point does a foot leave the floor. The hall has been full each rest day since she left."
+    ]
+  }
+}

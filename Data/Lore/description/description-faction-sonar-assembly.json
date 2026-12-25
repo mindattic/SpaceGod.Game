@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-sonar-assembly",
+  "kind": "description",
+  "key": "faction-sonar-assembly",
+  "version": 1,
+  "hash": "sha256:075051e8748b22196602e6e156a57843cd2ed34420dd0ed5e603a3a77a61507c",
+  "about": [
+    "faction-sonar-assembly"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Luyten's Star, flying the prefix SNA.",
+    "long": "In 2017 radio telescopes on Earth sent a message to a world of Luyten's Star. Nobody was there to receive it until settlers came, and in 2797 they founded the Sonar Assembly at Sonar Landing. It opens each session by reading out a reply. It holds the system's one gate, to Sirius, and keeps a small navy."
+  }
+}

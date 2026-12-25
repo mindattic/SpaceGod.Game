@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-148-cobble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-148-cobble-assay-camp",
+  "version": 1,
+  "hash": "sha256:3c19d9b3f2522c386dcc60658323a682cfde187ba79b0cdc4a7b5a3ac657ad85",
+  "about": [
+    "settlement-void-station-148-cobble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The platinum buyers of Cobble Rubble, between Phecda and Megrez.",
+    "long": "Platinum keeps Cobble Assay Camp busy. Some 6,100 people live on the largest rock of Cobble Rubble, weighing and buying what claim-holders cut from the swarm, and no state takes a share because no state holds Void Station 148. Pilots with time to kill fly the gap at the Icicle, a spire of clear ice kilometres high."
+  }
+}

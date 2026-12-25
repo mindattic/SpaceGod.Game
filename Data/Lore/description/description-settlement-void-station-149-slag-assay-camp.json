@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-149-slag-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-149-slag-assay-camp",
+  "version": 1,
+  "hash": "sha256:b55fd03d7d6160c8bcb81bb735fbcc44457e144b022953237ba764a82d4af546",
+  "about": [
+    "settlement-void-station-149-slag-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 6,800 with a ship graveyard for a neighbour.",
+    "long": "Slag Assay Camp works Slag Rubble, a loose heap of rock circling Void Station 149 on the link between Mizar and Eta Draconis. It buys copper, nickel-iron and ice from passing crews and its own 6,800 people. Four dead hulks hang in a cold blue haze across the way, a reminder to look after your drive while it cools."
+  }
+}

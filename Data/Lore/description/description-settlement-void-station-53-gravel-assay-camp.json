@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-53-gravel-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-53-gravel-assay-camp",
+  "version": 1,
+  "hash": "sha256:16c28f86f8d8e83e7f1388c70ca0a58971eadde0ccefb9bf1aa5567e489522db",
+  "about": [
+    "settlement-void-station-53-gravel-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp a short hop from Concourse and its 563,000 people.",
+    "long": "Gravel Assay Camp buys copper, nickel-iron and ice from Gravel Scatter. Its 6,400 people live in sight of Concourse, a city of 563,000, and say they prefer a place where they know who is at the door. They rent suits for the Glass Moonlet and give sound advice about the Jade Smoke, which is to go round it."
+  }
+}

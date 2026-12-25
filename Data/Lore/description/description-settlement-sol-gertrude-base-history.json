@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-gertrude-base-history",
+  "kind": "description",
+  "key": "settlement-sol-gertrude-base/history",
+  "version": 1,
+  "hash": "sha256:56d2b2a5014c002f1654854ab845ccf9aee0629bfc1c78144d246ff3f444bfff",
+  "about": [
+    "settlement-sol-gertrude-base"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The base takes its name from Titania's greatest crater, which was named in its turn for Hamlet's mother. The Compact built it as the anchor of its holdings round Uranus, between the crowds of Saturn and the tankers of Neptune. Ships that miss it have a long way to go for the next bed."
+  }
+}

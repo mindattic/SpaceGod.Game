@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-dogstar-free-traders",
+  "kind": "description",
+  "key": "faction-dogstar-free-traders",
+  "version": 1,
+  "hash": "sha256:e8ac0ae511c7a7f3c7a7f562e3c1cafe96b430136c6a20ac4aaafbe85a7bbbd8",
+  "about": [
+    "faction-dogstar-free-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The supply crews of Sirius, flying the prefix DFT.",
+    "long": "Sirius has no worlds and grows nothing, so everything eaten there has come through a gate. The Dogstar Free Traders have been bringing it since 2775. They hold no station, and no station there would care to be without them."
+  }
+}

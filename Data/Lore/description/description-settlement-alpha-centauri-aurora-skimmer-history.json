@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-aurora-skimmer-history",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-aurora-skimmer/history",
+  "version": 1,
+  "hash": "sha256:07e04cea06daa048acfcb711b56fe61876bc5d12b2da85b3eff9e8c40b3bbc98",
+  "about": [
+    "settlement-alpha-centauri-aurora-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The giant below Aurora was a smudge on one telescope image in 2024, and astronomers argued for years over whether it was there at all. The Combine settled the matter by putting a skimmer in its clouds. Like every Combine station it stands on ground leased from the Centauri Accord, and the lease runs out in 3033."
+  }
+}

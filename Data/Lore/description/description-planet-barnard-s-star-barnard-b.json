@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-b",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-b",
+  "version": 1,
+  "hash": "sha256:7aaedd28b46bb66fbe6bd0fdd0b52e5a931f6b92579e98aab9d8c70bda116991",
+  "about": [
+    "planet-barnard-s-star-barnard-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An empty, scorched world between a hotter one and a mined one.",
+    "long": "Barnard b takes three days to circle its star and keeps one face turned to it. It has a little under six tenths of Earth's gravity, no air to speak of and ground hot enough to bake bread. Nobody lives here. Ore boats bound for Crucible, one orbit out, use it as a landmark."
+  }
+}

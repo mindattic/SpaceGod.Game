@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-teegarden-s-star-golden-fleece-records",
+  "kind": "book",
+  "key": "settlement-teegarden-s-star-golden-fleece/records",
+  "version": 1,
+  "hash": "sha256:303ca38ee7a887f46e582804274886a8eea52bb53258d2cb93b3d00145e70d10",
+  "about": [
+    "settlement-teegarden-s-star-golden-fleece"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Golden Fleece Arrivals Ledger",
+    "author": "Allotments Desk, Aries Settlement Board",
+    "pages": [
+      "Take a number. Fill in the blue form if you mean to stay, the white form if you do not, and both if you are not sure. Most people are not sure. There is a bed for you tonight in any case. The Board was founded in 2806 to find people beds and it has never yet run out, whatever you may have heard about the domes.",
+      "Question asked at the desk, for the third time today: is it like Earth? Answer: you will weigh about what you weighed there. There is water. The sunlight is warm on your face, through the glass. We used to stop at that point, and let them find out about the rest. We now say 'no' first, and then the list, and they seem to like it better.",
+      "Proposal that the Board be wound up, as the domes are full. The clerk was asked to confirm that they are full. The clerk was obliged to say that a couple in the south dome had just had twins and had been found a larger room, which left a small one empty. The proposal was put off. It has been put off at every meeting for a very long time."
+    ]
+  }
+}

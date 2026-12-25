@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-epsilon-indi",
+  "kind": "description",
+  "key": "system-epsilon-indi",
+  "version": 1,
+  "hash": "sha256:4423da3df1c326bac2b177d4a80bddcc0af35544882e77731e214e3bbc4e48df",
+  "about": [
+    "system-epsilon-indi"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One orange star, one enormous planet, and enough guns to be left alone.",
+    "long": "Epsilon Indi is an orange star with a super-Jupiter in a wide orbit and, far beyond it, a pair of brown dwarfs circling each other. Three settlements live here. In 2912 they asked the Federation and the Compact to leave and built enough guns that both agreed, and the Indus Protectorate has kept the guns ever since. The only gate leads to Void Base 4, which makes it an easy system to watch."
+  }
+}

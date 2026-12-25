@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-27-ironbark-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-27-ironbark-assay-camp",
+  "version": 1,
+  "hash": "sha256:1580910b912e8757a878adb632a75f1cdd351681760e92f29d1ca01a8f49bf8b",
+  "about": [
+    "settlement-void-station-27-ironbark-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 7,300 on the busy side of the Violet Haze.",
+    "long": "Ironbark Assay Camp buys platinum on Ironbark Reef, twenty-six light-years from Sol between Vega and Mu Herculis. It has 7,300 people, a graveyard of six hulks to look at, and a nebula it advises customers to avoid. No navy holds Void Station 27, so advice is all the protection it offers."
+  }
+}

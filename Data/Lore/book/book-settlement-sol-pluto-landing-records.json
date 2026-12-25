@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-pluto-landing-records",
+  "kind": "book",
+  "key": "settlement-sol-pluto-landing/records",
+  "version": 1,
+  "hash": "sha256:7bc7922749f4863ff2c888b5079cee2cdb446adc62113d23ff2cc24be6f24d51",
+  "about": [
+    "settlement-sol-pluto-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Pluto Landing Long Watch Book",
+    "author": "Watch Officer, Pluto Landing",
+    "pages": [
+      "You have come about as far as the planets go. There is water ice here hard enough to build with, and nitrogen ice soft enough to flow, and you should learn which one you are standing on. The Sun is that bright star there. It is quite all right to point at it. Everyone does.",
+      "Charon stands always in the same place over the landing field. There were people on her long before there was anyone here. On clear watches we can see the approach lamps of their outpost, and it has become a habit to look. Nothing in standing orders requires it.",
+      "The lamps on Charon went out in the second watch and came on again after ten minutes. The watch officer found that he had been standing the whole time. He asked in the morning whether anyone else had noticed. All of them had. It was suggested that we shade our own lamp for a moment now and then, so that they should have something to wonder about. This has been done."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-g-history",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-g/history",
+  "version": 1,
+  "hash": "sha256:52b825118b6b722b9db383ccfa35dcc5a6804ad18bfe0cbc8ed318250c6d1517",
+  "about": [
+    "planet-tau-ceti-tau-ceti-g"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tau Ceti g was reported in 2017 with the system's other near worlds. Whale Song's people looked it over from a distance and settled among the comets. Whale Road Mining came in 2827 for the hot worlds and began with this one, on paper. The town went to the next planet out, and the paper is framed in its office."
+  }
+}

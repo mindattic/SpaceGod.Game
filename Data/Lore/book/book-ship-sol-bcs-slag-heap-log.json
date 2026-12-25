@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-slag-heap-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-slag-heap/log",
+  "version": 1,
+  "hash": "sha256:6aedb4468d698554005836293a473b87aebae377103823d1bb693831fc4c1e56",
+  "about": [
+    "ship-sol-bcs-slag-heap"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Slag Heap",
+    "author": "Captain's steward",
+    "pages": [
+      "The captain takes pride in his ship. She has been painted. There are curtains. There is a brass bell, polished daily, that says SLAG HEAP in letters a hand high. Visiting masters wipe their feet, and are puzzled by themselves for the rest of the evening.",
+      "Took aboard a passenger, a lady of good family who had missed her liner and was told by the dock that there was nothing but the Slag Heap for a week. She came up the ramp like someone going to the dentist. She was given the guest cabin. It has a window seat.",
+      "Landed the passenger. She stood on the dock with her bag for some time, and then asked the steward if we took bookings. We are an ore hauler. The steward said that we had a cancellation in the spring."
+    ]
+  }
+}

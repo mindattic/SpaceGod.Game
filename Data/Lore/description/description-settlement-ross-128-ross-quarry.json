@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-ross-128-ross-quarry",
+  "kind": "description",
+  "key": "settlement-ross-128-ross-quarry",
+  "version": 1,
+  "hash": "sha256:cf41a41db38ef76ffa8c8710358adb87dab4c5ba5cf33eb6625f6b28fb01d040",
+  "about": [
+    "settlement-ross-128-ross-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Virgo Quarrying's station in the rubble of Ross 128.",
+    "long": "Ross Quarry works a swarm of captured rock well outside the orbit of Ross 128 b. Virgo Quarrying digs nickel-iron, copper and titanium here, with some rare metals, and collects the helium-3 that the star's wind has left in the stone."
+  }
+}

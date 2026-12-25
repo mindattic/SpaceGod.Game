@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-alpha-centauri-ab-history",
+  "kind": "description",
+  "key": "planet-alpha-centauri-alpha-centauri-ab/history",
+  "version": 1,
+  "hash": "sha256:60db99312e34b006300129fffe2b7e473a533738ad2bbcab156082a3544f5987",
+  "about": [
+    "planet-alpha-centauri-alpha-centauri-ab"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "A smudge beside Alpha Centauri A was reported in 2025, lost, and looked for again for years. The Combine leased the planet with the rest of A and B's holdings in 2733 and has skimmed it since. The lease ends in 3033, and Aurora's crews have noticed that repairs are now being costed to seven years."
+  }
+}

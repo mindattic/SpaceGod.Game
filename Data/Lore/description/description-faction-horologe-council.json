@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-horologe-council",
+  "kind": "description",
+  "key": "faction-horologe-council",
+  "version": 1,
+  "hash": "sha256:03344e775c34f3fa28df5b2e581e3c7514641f2441634b3be44e3ffcc7da117f",
+  "about": [
+    "faction-horologe-council"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of GJ 1061, flying the prefix HGC.",
+    "long": "GJ 1061 has three mining worlds, whose years are three, seven and thirteen days long. They founded the Horologe Council in 2868, and its first act was to agree a calendar. It governs from Tidewater, on the outermost of the three, and holds the one gate out, to Epsilon Eridani."
+  }
+}

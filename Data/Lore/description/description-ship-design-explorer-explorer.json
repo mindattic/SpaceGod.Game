@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-explorer-explorer",
+  "kind": "description",
+  "key": "ship-design-explorer-explorer",
+  "version": 1,
+  "hash": "sha256:e963fbf55d0d0088a81b06cbb5f2211306a03c97bd1497f5bd4edc1fd9348e33",
+  "about": [
+    "ship-design-explorer-explorer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 220-metre survey ship whose fuel outweighs her hull.",
+    "long": "The standard explorer leaves port carrying more propellant than ship. Forty people crew her on voyages with no yard at the far end, so she has two engines, a little armour and spares for everything. An autocannon and a point-defence mount are all her arms. Nobody expects to need them where she goes, and nobody has been there to say."
+  }
+}

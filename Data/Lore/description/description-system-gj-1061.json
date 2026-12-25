@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-gj-1061",
+  "kind": "description",
+  "key": "system-gj-1061",
+  "version": 1,
+  "hash": "sha256:8d517f60dd853ebfd73c0596c4c1c228c070fae4ab5f71b3b57aa347ff590491",
+  "about": [
+    "system-gj-1061"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Three worlds with years of three, seven and thirteen days, and one hard-won calendar.",
+    "long": "GJ 1061 is a faint red dwarf whose three planets circle so close that a year on any of them is over in days. Each has its mining town: Hairspring, Balance Wheel and Tidewater. The Horologe Council, seated at Tidewater, was founded in 2868, and its first act was to agree what day it was. The hops between the worlds are among the fastest regular runs in human space."
+  }
+}

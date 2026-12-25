@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-86-rust-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-86-rust-assay-camp",
+  "version": 1,
+  "hash": "sha256:f3a3f0cfaaa125ff015f677f653809ddf3f036323159c87d961e58930b450566",
+  "about": [
+    "settlement-void-station-86-rust-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 7,900, and the only port at Void Station 86.",
+    "long": "Eleven rocks tumble through Rust Reef, and Rust Assay Camp has the largest. Its 7,900 people buy zinc, nickel-iron and ice from crews on the way between 55 Cancri and Castor. Violet storms light the sky here without a sound. Pilots who came for the Spire of Ice often stay up to watch those instead."
+  }
+}

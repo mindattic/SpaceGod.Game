@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-ore-hawk-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-ore-hawk/log",
+  "version": 1,
+  "hash": "sha256:572864c14716122e4e60cfae5b907b645a5cc4db38a58814199606982e83b20b",
+  "about": [
+    "ship-sol-bcs-ore-hawk"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Ore Hawk",
+    "author": "Navigating officer",
+    "pages": [
+      "Took the van ahead of Tycho Ascendant, outbound for Callisto. A cruiser in the van sees everything first and is thanked for it last. Two contacts. One was a miner with a dead transponder. The other was the same miner, on her way back to complain about the first inspection.",
+      "Gave the miner a transponder from stores. Her master offered ore in payment, then a dog, then a song. The navigating officer accepted the song. It had nineteen verses, and is now known by every soul aboard, against the captain's wishes.",
+      "Callisto on the bow. The deck lights of Valhalla Mines are visible, and half the crew are at the ports because half the crew have a cousin there. Reduced speed for docking. Nobody ordered it early. Nobody has asked."
+    ]
+  }
+}

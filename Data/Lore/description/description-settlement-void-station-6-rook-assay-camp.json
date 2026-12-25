@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-6-rook-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-6-rook-assay-camp",
+  "version": 1,
+  "hash": "sha256:42c05b4fa00bff563037ef370c9a6a3be2bfdc55808ff617acd0945a3a6d3b1a",
+  "about": [
+    "settlement-void-station-6-rook-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 4,400, less than sixteen light-years from Sol.",
+    "long": "Rook Assay Camp buys copper, nickel-iron and ice from Rook Drift, on the stop between Gliese 412 and AD Leonis. Its guides take visitors aboard the Long Sleep, a generation ship that nobody has claimed, as far as the sealed bulkheads. The camp's 4,400 people have heard every theory about what is behind them, and charge the same for all."
+  }
+}

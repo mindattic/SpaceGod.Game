@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-endurance-log",
+  "kind": "book",
+  "key": "ship-sol-ors-endurance/log",
+  "version": 1,
+  "hash": "sha256:506c20a1eaa1cd27f4952113ac31c2fafa5021af1ce10876a6291c7d28c84680",
+  "about": [
+    "ship-sol-ors-endurance"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Endurance",
+    "author": "Officer of the watch",
+    "pages": [
+      "Triton to Charon, Charon to Titan, and sunward as far as Ganymede. No carrier in Sol has a longer beat. We count weeks where the Federation counts days. The hangar crew grow beans in the empty fighter bay. There are more empty bays than there were in 3019, and more beans.",
+      "Flight launched on a contact. The contact was a tanker out of Neptune, who had thought that we were the Federation and had put his affairs in order. His crew were given dinner. The tanker's master wept at the bread. It is good bread.",
+      "Charon's lamps came up on the bow, all of them lit, for one ship. Everybody not on watch went to see. The officer of the watch does not know who keeps those lamps. Signalled: Endurance, thank you. Reply: You are welcome. Mind the step."
+    ]
+  }
+}

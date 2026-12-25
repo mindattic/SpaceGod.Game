@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-skamandrios-diggings",
+  "kind": "description",
+  "key": "settlement-sol-skamandrios-diggings",
+  "version": 1,
+  "hash": "sha256:934e277159b2a6e6d5f45f8627f51a650e874dc41549d750a67fb84820c24d78",
+  "about": [
+    "settlement-sol-skamandrios-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Consortium's ice and ore diggings on Hektor, the biggest of Jupiter's Trojans.",
+    "long": "Skamandrios Diggings mines Hektor, a dark double rock 225 kilometres across that leads Jupiter round the sun. Some 32,000 people work there for the Belt Consortium, taking out water, hydrocarbons, nitrogen and nickel-iron, and haulers among the leading Trojans call here first."
+  }
+}

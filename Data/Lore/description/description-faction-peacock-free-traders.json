@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-peacock-free-traders",
+  "kind": "description",
+  "key": "faction-peacock-free-traders",
+  "version": 1,
+  "hash": "sha256:285f1cccf248eb997a01b22b199926af81b6e780bd9bb2f4b0f59aabe5cf160e",
+  "about": [
+    "faction-peacock-free-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The painted ships of Epsilon Indi, flying the prefix PFT.",
+    "long": "The Peacock Free Traders have worked out of Indus Station since 2860. Their ships are painted, all of them, all over. It does nothing for the cargo, but nobody at Epsilon Indi has ever had to ask whose ship that was."
+  }
+}

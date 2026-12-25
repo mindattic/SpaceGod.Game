@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-125-bramble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-125-bramble-assay-camp",
+  "version": 1,
+  "hash": "sha256:179333e2e9586878a33adaf113dcb69ae8ce1b440581524bf7aec4a9bb6cc60b",
+  "about": [
+    "settlement-void-station-125-bramble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare-earth camp with the Warrens for a market.",
+    "long": "Bramble Assay Camp stands on the biggest rock of the Bramble Rubble, at Void Station 125. Its 4,800 people buy rare earths, nickel-iron and ice from a dozen claimable rocks. The Warrens and their 405,000 residents are close at hand. So is the Long Sleep, an old generation ship with its lights still on, and the tours leave hourly."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-cetus-station",
+  "kind": "description",
+  "key": "settlement-tau-ceti-cetus-station",
+  "version": 1,
+  "hash": "sha256:5c41076ad94db0256f6d94e5a4b7afb80c39db960c31bf920d95e476fc46f9dc",
+  "about": [
+    "settlement-tau-ceti-cetus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The capital of the Ceti Federation, founded by sleepers who missed the gate by a year.",
+    "long": "Cetus Station orbits in Tau Ceti's temperate zone and holds the Ceti Federation's government and its shipyard. The lanes from the hot mines and the cold comets meet at its docks, and the system's gate to Epsilon Eridani is its road to everyone else."
+  }
+}

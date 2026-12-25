@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-19-cobble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-19-cobble-assay-camp",
+  "version": 1,
+  "hash": "sha256:65e0f0644a891945afa9bd8d60aed46928916bb7b36d916d7b0bcb607f8c7d97",
+  "about": [
+    "settlement-void-station-19-cobble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Titanium buyers on Cobble Drift, across from a breakers' field.",
+    "long": "Cobble Assay Camp has the biggest of the twelve rocks in Cobble Drift and buys titanium, nickel-iron and ice from the rest. Four hulks lie in a field of wreckage elsewhere at Void Station 19, so the camp's 5,900 people know the price of scrap as well as ore. They answer to no state for either."
+  }
+}

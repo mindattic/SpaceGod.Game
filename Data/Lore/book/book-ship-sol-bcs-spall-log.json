@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-spall-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-spall/log",
+  "version": 1,
+  "hash": "sha256:801ef03ee068bc1cd9b8c733448b55a4db7c9b8a7413286b0c412d19eac8775d",
+  "about": [
+    "ship-sol-bcs-spall"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Spall",
+    "author": "Second officer",
+    "pages": [
+      "A spall is the chip that flies off when something hard is hit. The yard gave us the name and the crew have grown into it. In company with Hygiea and Shard. Shard is having trouble with a pump. We know this because she tells us at every change of watch.",
+      "Challenged a courier who would not state her business. She stated it at length once the turrets came round: a birthday cake, for Ares Prime, already late. Let her go with an escort of one fighter. The fighter reports that he was given a slice. He was told to report it as fuel.",
+      "Quiet passage. The second officer has the watch and has read every book aboard. She is now reading the damage control manual aloud over the internal line, with voices. Attendance on the off watch is higher than at drill."
+    ]
+  }
+}

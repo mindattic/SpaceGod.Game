@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-20-cinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-20-cinder-assay-camp",
+  "version": 2,
+  "hash": "sha256:8fc12a150280dd8c025a54f4aeac4b458a4d3242183c75efcb7ee3d6ed6b9121",
+  "about": [
+    "settlement-void-station-20-cinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 6,700 at Void Station 20, beside Tenement Ring.",
+    "long": "Cinder Assay Camp buys copper and nickel-iron from Cinder Scatter at Void Station 20, a scatter of dark metal on the link between Sigma Draconis and Vega. The camp's 6,700 people live in the lee of Tenement Ring, home to 353,000. Between the two of them there are plenty of eyes on the Amber Murk, and little agreement on what they see."
+  }
+}

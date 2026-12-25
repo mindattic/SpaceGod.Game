@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-courier-four-seat-runabout",
+  "kind": "description",
+  "key": "ship-design-courier-four-seat-runabout",
+  "version": 1,
+  "hash": "sha256:606ec0d96e68690461c7ef62a34cbef0144ae67fda79d7d5cfdf37304e509902",
+  "about": [
+    "ship-design-courier-four-seat-runabout"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 15-metre private boat for four, good for a moon and back.",
+    "long": "The four-seat runabout is what a family buys when it can afford one ship. It is 15 metres long, simple to fly and happiest within sight of its own planet. It has shields, an engine, a reactor and no weapons. Most of them carry a lunch, somebody's cousin and a sincere promise to be home by shift change."
+  }
+}

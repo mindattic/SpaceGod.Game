@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-104-tinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-104-tinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:28eb7fff4e27b227ba5c3e560c5348adfbe7267b713d52c9eb4401aef5b5efcd",
+  "about": [
+    "settlement-void-station-104-tinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Three thousand assayers in the shadow of Lantern Spire.",
+    "long": "Tinder Assay Camp is a small place, about 3,100 people on the biggest rock of Tinder Shoal at Void Station 104. Lantern Spire, with its 365,000, makes it look smaller. But the shoal carries platinum, the camp has the scales, and the Spire's merchants come to the camp rather than the other way round."
+  }
+}

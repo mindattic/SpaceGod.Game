@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-152-knuckle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-152-knuckle-assay-camp",
+  "version": 1,
+  "hash": "sha256:57d7e9b342aaee6cda11abbac0551ddfd54bcd690c999f90c4a992cbeca20143",
+  "about": [
+    "settlement-void-station-152-knuckle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 8,100 that does as well from visitors as from ore.",
+    "long": "The 8,100 people of Knuckle Assay Camp buy rare earths, nickel-iron and ice from the claims on Knuckle Rubble at Void Station 152. They also rent suits to crews who want to see the Chandelier, a moonlet grown over with crystals, and sell 'genuine' shards of it. Most of the shards are glass from the galley."
+  }
+}

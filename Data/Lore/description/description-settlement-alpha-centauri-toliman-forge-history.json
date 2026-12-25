@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-toliman-forge-history",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-toliman-forge/history",
+  "version": 1,
+  "hash": "sha256:9cc59ee5f9bc2c93aec38deaa1b8702254b43d196a53d1ef2b8811f24494531f",
+  "about": [
+    "settlement-alpha-centauri-toliman-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The yard owners of Toliman Forge founded the Combine in 2733, when the Accord was short of hulls and shorter of money. They took their payment in leases, and the Forge has built ships on borrowed ground ever since. The ore fleet they started in 2740 still flies as Toliman Bulk."
+  }
+}

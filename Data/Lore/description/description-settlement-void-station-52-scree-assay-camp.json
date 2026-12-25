@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-52-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-52-scree-assay-camp",
+  "version": 1,
+  "hash": "sha256:6dd4c80172882c11a7a9c6df0d252728a926629530a1ee0c65d5b67d27b5896e",
+  "about": [
+    "settlement-void-station-52-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 7,600, and the only settlement at Void Station 52.",
+    "long": "Scree Assay Camp buys zinc, nickel-iron and ice from the claims on Scree Shoal. With no other port at Void Station 52, its 7,600 people also sell the only hot meals between AU Microscopii and Deneb Algedi. The best tables look out on the Spire of Ice, where somebody's pilot is generally about to do something foolish."
+  }
+}

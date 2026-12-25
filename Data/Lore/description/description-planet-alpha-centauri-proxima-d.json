@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-d",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-d",
+  "version": 1,
+  "hash": "sha256:15f93c9db14df00d04f4b7be8910739adf1831944e45d34f926212618d50bc9a",
+  "about": [
+    "planet-alpha-centauri-proxima-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small, hot rock skimming the edge of a flare star, mined because it is there.",
+    "long": "Proxima d is the innermost known world of Proxima Centauri, with half of Earth's gravity, no air to speak of and a year of about five days. One side always faces the star. The Centauri Accord's Ember Station digs iron, titanium, copper and zinc here and smelts them on the spot, where heat is the one thing nobody pays for."
+  }
+}

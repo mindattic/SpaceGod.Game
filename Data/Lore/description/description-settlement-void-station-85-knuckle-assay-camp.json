@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-85-knuckle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-85-knuckle-assay-camp",
+  "version": 1,
+  "hash": "sha256:5a6ec0e8ae5e46d624b2fdf8c8c89f611cbc4678b97d8e4b9b1fcb45b7e55964",
+  "about": [
+    "settlement-void-station-85-knuckle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 5,800 in poor light, between Wolf 1069 and Gliese 777.",
+    "long": "Knuckle Assay Camp buys zinc, nickel-iron and ice from the crowded rocks of Knuckle Rubble. The Rose Shroud dims the sky at Void Station 85, and three hulks and a dead station lie in the graveyard, so the camp's 5,800 people count their boats in by name. In better moods they fly the Gate That Isn't and rent suits for the Glass Moonlet."
+  }
+}

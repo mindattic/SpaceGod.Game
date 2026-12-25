@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-100-icicle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-100-icicle-assay-camp",
+  "version": 1,
+  "hash": "sha256:41eb2f584356cf1a525cf3fdd0e1caa9674dbd8065144057b789abad236dda36",
+  "about": [
+    "settlement-void-station-100-icicle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice camp in the black, halfway to nowhere and glad of the company.",
+    "long": "Icicle Assay Camp holds about 4,900 people on the Icicle Ice Field at Void Station 100, on the link between HD 40307 and Beta Pictoris. The sky is black in every direction, so there is nowhere to hide and little to look at. The camp buys helium-3 and ice, rents suits for the Glass Moonlet and sells shards of it that look very like galley glass."
+  }
+}

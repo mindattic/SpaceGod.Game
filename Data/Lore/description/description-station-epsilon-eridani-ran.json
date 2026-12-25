@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-eridani-ran",
+  "kind": "description",
+  "key": "station-epsilon-eridani-ran",
+  "version": 1,
+  "hash": "sha256:d1fb6292a7ac7449b0854d77792e3b88abb87fb1e3637902235617130e0844ec",
+  "about": [
+    "station-epsilon-eridani-ran"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Aegir Deepworks' mining port in the warm inner belt.",
+    "long": "Ran works the inner of Epsilon Eridani's belts for Aegir Deepworks, whose people have spelled the name of the giant next door their own way since 2835. Nearly 39,000 miners, smelters and shipwrights live here on nickel-iron, copper and titanium. The yard keeps the ore haulers flying."
+  }
+}

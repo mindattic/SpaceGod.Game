@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-33-frostglass-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-33-frostglass-assay-camp",
+  "version": 2,
+  "hash": "sha256:93ecb5dfc0e5ef0ed17ba1c8d63784cb94f2836920e722d39dd7d3e739bcc911",
+  "about": [
+    "settlement-void-station-33-frostglass-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of the largest assay camps, on the ice at Void Station 33.",
+    "long": "With 8,900 people, Frostglass Assay Camp is about as big as an assay camp gets. It buys hydrocarbons and water ice from Frostglass Ice Field at Void Station 33 for ships on the link between Gliese 667 and Mu Arae. Four hulks and a derelict station lie wrecked nearby, and the Gate That Isn't draws anyone who wants luck before a jump."
+  }
+}

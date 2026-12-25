@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-tycho-ascendant-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-tycho-ascendant/log",
+  "version": 2,
+  "hash": "sha256:78ab0ede65436931ab85ad51a507656ae4377c1d28a17c6d3f8766e0767f57ee",
+  "about": [
+    "ship-sol-bcs-tycho-ascendant"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Tycho Ascendant",
+    "author": "Officer of the watch",
+    "pages": [
+      "Ceres, Ganymede, Callisto, Europa, and round again. A carrier on patrol is a small town that is always leaving. We launched the morning flight, recovered the morning flight, and found that one pilot had taken a cat with him. The cat has been logged as ballast.",
+      "In company: Iron Ledger, Ore Hawk, Pallas, Flint. Passed a Federation convoy at noon and a Compact patrol before supper. Exchanged courtesies with both. The Consortium is at peace with everyone in this war, and it takes three hangars of fighters to keep it that way.",
+      "Asked by a new hand why a Belt ship is named for a crater on the Moon. The bosun told him it was a wager, a treaty and an apology, in that order, and would not say more. Watch handed over. Flight deck clear. Nothing on the plot that should not be there."
+    ]
+  }
+}

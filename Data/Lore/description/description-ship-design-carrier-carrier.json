@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-carrier-carrier",
+  "kind": "description",
+  "key": "ship-design-carrier-carrier",
+  "version": 1,
+  "hash": "sha256:6f9482faee38eb68d4861ec121e5d49dab721aa1afacb8106feea8c63105a48b",
+  "about": [
+    "ship-design-carrier-carrier"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 3.2-kilometre carrier with hangars for three squadrons and a crew of 3,800.",
+    "long": "The yards' standard carrier is the longest warship they build, a small town of 3,800 crew and 320 marines wrapped round three hangars. Eight shield generators and four point-defence mounts guard her, with laser turrets and missiles for company. An antimatter torpedo sits forward for the day the escorts are not enough."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-143-cairn-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-143-cairn-assay-camp",
+  "version": 1,
+  "hash": "sha256:e3c7a825eb6a3890545bc497194670f339417524311a83c68d6534c1d03b1660",
+  "about": [
+    "settlement-void-station-143-cairn-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A large copper camp, 78.7 light-years from home.",
+    "long": "Cairn Assay Camp is home to about 8,000 people on the biggest rock of Cairn Shoal, at Void Station 143. Sol is a faint star from here and few of them have seen it closer. They buy copper, nickel-iron and ice, watch the magenta tide roll by, and regard the inner systems as a rumour with good food."
+  }
+}

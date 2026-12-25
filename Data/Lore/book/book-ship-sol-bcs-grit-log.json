@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-grit-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-grit/log",
+  "version": 1,
+  "hash": "sha256:611baa5186ac0899d3843d323058ff82c8060869ca419f3a812d400c293b312e",
+  "about": [
+    "ship-sol-bcs-grit"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Grit",
+    "author": "Pilot's book",
+    "pages": [
+      "Ceres to Mars with Hygiea, and Pebble on the other side. A fighter on this road spends one hour in a hundred doing what fighters are for. In the other ninety-nine we carry messages, look at rocks, and tell freighters that they have left a door open.",
+      "A freighter had left a door open. Told her. Her master said there was nothing the matter with his door. Flew round behind and read him the name on a crate through it. He asked which crate. It has turned out to be a longer conversation than anybody wanted, and he has been robbed.",
+      "Three raiders, and they had his cargo in tow. We got there first, being small. They saw one fighter and laughed on the open channel. Then Hygiea came up out of the dark behind us with all her lamps on. The gunner says that he has never heard laughing stop in the middle before."
+    ]
+  }
+}

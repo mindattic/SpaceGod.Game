@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-37-icicle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-37-icicle-assay-camp",
+  "version": 1,
+  "hash": "sha256:5e374c7baaeb67ab58be7fbb685fee8adfa3c1585beeb92b240a64d18b47eef6",
+  "about": [
+    "settlement-void-station-37-icicle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A tiny helium-3 camp in rough company.",
+    "long": "Icicle Assay Camp has 2,700 people at Void Station 37, a field of clean ice and helium-3 to sell. It also has a graveyard of six hulks and a derelict station on one side and the Rose Haze on the other, and no state to call on. Ships between Chara and Gliese 436 stop because their drives must, and buy because it is there."
+  }
+}

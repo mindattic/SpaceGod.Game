@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-111-tinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-111-tinder-assay-camp",
+  "version": 2,
+  "hash": "sha256:963ccb4e5e4ee96246e100773160953a019d2b9ce46ffe37fb3ee58e2d7a44cd",
+  "about": [
+    "settlement-void-station-111-tinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A big copper camp with a big neighbour and a bad view.",
+    "long": "Tinder Assay Camp has about 8,800 people and a metal-heavy drift, the Tinder Swarm, spread wide around Void Station 111. It buys copper and nickel-iron by the shipload. Babel Stack takes most of it. A little goes missing out by the Violet Veil every season, and the camp's books have a neat column for that."
+  }
+}

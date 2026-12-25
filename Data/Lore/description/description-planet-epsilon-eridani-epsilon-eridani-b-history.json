@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-epsilon-eridani-epsilon-eridani-b-history",
+  "kind": "description",
+  "key": "planet-epsilon-eridani-epsilon-eridani-b/history",
+  "version": 1,
+  "hash": "sha256:2795088c2b00611a522efdad77a859ee0966b64caea2dd82ba4b682bf4c42a3d",
+  "about": [
+    "planet-epsilon-eridani-epsilon-eridani-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The planet was reported in 2000 and doubted for twenty years. Wayfarer's Rest came in past it in 2697, and her passengers had it to themselves until the gate. Aegir Deepworks was founded in 2835 to skim it, but it is the Union that holds the skimmer now. Ships and planet spell the name differently and neither will give way."
+  }
+}

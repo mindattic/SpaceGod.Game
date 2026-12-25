@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-d",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-d",
+  "version": 1,
+  "hash": "sha256:b30a811deb6ca8cedade77fe626ea80f545480e480ea0b854ce60a3aa6f1c40c",
+  "about": [
+    "planet-barnard-s-star-barnard-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The hottest of Barnard's worlds, with a year shorter than a long weekend.",
+    "long": "Barnard d hugs its star so closely that it goes round in a little over two days, one side always lit. It is an airless rock with about half of Earth's gravity and a surface well past two hundred degrees. Nobody lives here. Arrowhead Metals has easier worlds to dig."
+  }
+}

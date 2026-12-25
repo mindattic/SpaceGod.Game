@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-cloudline-extraction",
+  "kind": "description",
+  "key": "faction-cloudline-extraction",
+  "version": 1,
+  "hash": "sha256:d54027ae01920a1a940ee031094b2ba7b78f7adfe25a4c6504b0028aba260844",
+  "about": [
+    "faction-cloudline-extraction"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The iron dredgers of Luhman 16, flying the prefix CLX.",
+    "long": "Cloudline Extraction was founded in 2826 to dredge the iron clouds of Luhman 16B. It holds Ironrain and the diggings at Scree under a Frontier Charter that ran out long ago and that nobody has asked to have back. The Twin Dark Authority governs the system and is its chief rival there."
+  }
+}

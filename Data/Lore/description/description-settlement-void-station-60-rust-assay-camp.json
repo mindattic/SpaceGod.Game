@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-60-rust-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-60-rust-assay-camp",
+  "version": 1,
+  "hash": "sha256:b339b5f7fc1b113c6342252812ea9baed0a8c173141eabe019ee027b194db799",
+  "about": [
+    "settlement-void-station-60-rust-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 4,600 that keeps company with a silent ship.",
+    "long": "The running lights of the Long Sleep are still on, and Rust Assay Camp has a good view of them. Its 4,600 people buy zinc, nickel-iron and ice from Rust Rubble at Void Station 60, and take tours to the old ship between ore boats. Crews who find it too quiet are sent to the Spire of Ice instead."
+  }
+}

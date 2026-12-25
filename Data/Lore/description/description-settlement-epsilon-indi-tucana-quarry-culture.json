@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-tucana-quarry-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-tucana-quarry/culture",
+  "version": 1,
+  "hash": "sha256:f457cb2bf55ff0495747b3e65e8ffb80f17bedbbe0e418bc58c8d7a4c710f37b",
+  "about": [
+    "settlement-epsilon-indi-tucana-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Quarriers like a thing they can hit. They build their own furniture, repair what others would throw away and give each rock in the swarm a name and a reputation. They respect Indus Station's gunners and laugh at the Peacocks' paint, though their own suits are never quite plain."
+  }
+}

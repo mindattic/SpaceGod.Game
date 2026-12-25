@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-gatebreaker-gate-breaker",
+  "kind": "description",
+  "key": "ship-design-gatebreaker-gate-breaker",
+  "version": 1,
+  "hash": "sha256:87656b51e2bec1e3ae37354ea854d2e988e4d7a46f342021950d3f7c5dc4d273",
+  "about": [
+    "ship-design-gatebreaker-gate-breaker"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 2-kilometre siege ship with eight plasma cannon and the thickest armour afloat.",
+    "long": "The standard gate breaker is shorter than a battleship and heavier, and the difference is plate. Eight plasma cannon do her work at close range, under four point-defence mounts and eight shield generators. She carries 2,200 crew, 340 marines and a hangar for the shuttles that put them aboard a fort."
+  }
+}

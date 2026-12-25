@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-103-cinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-103-cinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:d1e9e53c8579016562f91bca41f2d92f56ce0cc3d399e0a33147f31332e533fe",
+  "about": [
+    "settlement-void-station-103-cinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small platinum camp under a sky that is always just after sunset.",
+    "long": "Cinder Assay Camp keeps about 4,200 people on the Cinder Drift at Void Station 103, where the light never gets past dusk. It buys platinum, nickel-iron and ice, and tests every load twice. A graveyard of old hulls lies out past the drift, and the camp asks no questions about scrap that arrives already cut."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-kentaurus-free-traders",
+  "kind": "description",
+  "key": "faction-kentaurus-free-traders",
+  "version": 1,
+  "hash": "sha256:8b5589ffbeeefac9ef88d9b6f36ccc49bc93a5a1a2f6597c2f2a77b253d34cdf",
+  "about": [
+    "faction-kentaurus-free-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Alpha Centauri's oldest free traders, flying the prefix KFT.",
+    "long": "The Kentaurus Free Traders come from the crews who worked the slow run between Alpha Centauri's three stars before there was a gate. When companies came through it, these crews would not sign on, and in 2721 they said so together at New Kentaurus. They hold no ports, only ships."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-hearthstone-culture",
+  "kind": "description",
+  "key": "settlement-lalande-21185-hearthstone/culture",
+  "version": 1,
+  "hash": "sha256:559671fa33917ec64068f5437e182cc5ad2ca42e67e832fdcb8cabe5aab988a2",
+  "about": [
+    "settlement-lalande-21185-hearthstone"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Old Hearthstone families still talk about the days when the company was the law, and some of them miss it. They are formal, hard-working and exact about money. The younger ones vote in Commonwealth elections and work for the Combine all the same, and dinner can be a long evening."
+  }
+}

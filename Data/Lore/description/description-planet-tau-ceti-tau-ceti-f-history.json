@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-f-history",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-f/history",
+  "version": 1,
+  "hash": "sha256:f9087573cf1fa830a9f9f8fc91385dceda457766aacc2ecb3fce895811a2d81d",
+  "about": [
+    "planet-tau-ceti-tau-ceti-f"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "For a long time after 2017 people on Earth hoped Tau Ceti f might be warm. Whale Song's passengers had grown up on that hope and arrived to find it was not. They took up station life instead, and came back later for the ice. Frostfall's oldest shaft is named Expectations."
+  }
+}

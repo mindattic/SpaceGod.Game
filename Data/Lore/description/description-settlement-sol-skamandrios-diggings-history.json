@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-skamandrios-diggings-history",
+  "kind": "description",
+  "key": "settlement-sol-skamandrios-diggings/history",
+  "version": 2,
+  "hash": "sha256:dc47440be677541e30e8eef19147ef37ebb2f53922df492402ebe256c326ae19",
+  "about": [
+    "settlement-sol-skamandrios-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Hektor was a prince of Troy, and his small moon Skamandrios carries the name of his son. The Consortium took the son's name for the Diggings and the father's rock for its ice. Haulers have gone missing among the Trojans often enough since that the Diggings no longer finds the mythology funny."
+  }
+}

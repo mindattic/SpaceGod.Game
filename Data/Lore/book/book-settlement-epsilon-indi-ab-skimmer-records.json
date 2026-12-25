@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-indi-ab-skimmer-records",
+  "kind": "book",
+  "key": "settlement-epsilon-indi-ab-skimmer/records",
+  "version": 1,
+  "hash": "sha256:07558df75302386053bbdb8b5cfec06746962b8d06f59263e198f5809bc51e4c",
+  "about": [
+    "settlement-epsilon-indi-ab-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ab Skimmer Lift Log",
+    "author": "Lift Captain, Indus Gas and Ore",
+    "pages": [
+      "It is a long way up out of this well and every kilo has to be paid for. Leave behind what you do not need. The lift captain has heard every reason for keeping a thing, and has a shelf of the things. Take a book from it if you like. Do not add a book to it.",
+      "Tanks loaded: hydrocarbons, water and nitrogen, with helium-3 as it comes. Two tankers were sent up. Tanker crews say that the first hour of the climb is like being sat on by a relative. The laboratory has offered them something for their backs. They asked if it came in a larger bottle.",
+      "The year here is about seventy of yours. A hand retired today who had been aboard since she was nineteen, and we worked it out on the canteen wall. The planet has gone a little over halfway round. She looked at the drawing for a time, and then she put her thumb over the piece that was left and told the youngest of us it was his."
+    ]
+  }
+}

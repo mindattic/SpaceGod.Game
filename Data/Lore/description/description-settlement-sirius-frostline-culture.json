@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-frostline-culture",
+  "kind": "description",
+  "key": "settlement-sirius-frostline/culture",
+  "version": 1,
+  "hash": "sha256:0e71ef7746beb8d6b757c9dba3c387c0a4e5d93f8efac02979453f93d8b26644",
+  "about": [
+    "settlement-sirius-frostline"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Frostliners work in the shadow of the ice and treat it with respect. They dress for cold on one side and heat on the other, brag about both and keep a sliver of clean comet for guests' drinks. They say Canicula has the light and they have the last word."
+  }
+}

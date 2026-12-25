@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-b",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-b",
+  "version": 1,
+  "hash": "sha256:3aa7fd02c673e19eea657f4c191c3487829894700a6b684fab4573c15fed5491",
+  "about": [
+    "planet-lalande-21185-lalande-21185-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A heavy, hot world where a company once owned the ground, the air and the vote.",
+    "long": "Lalande 21185 b is a rock half again as wide as Earth, pulling at nearly one and a third g, with no air to speak of. It circles its star every thirteen days with one side always lit. The Hearthstone Combine mines iron, titanium, copper and zinc from Hearthstone, and builds electronics, machinery and ships from the same docks."
+  }
+}

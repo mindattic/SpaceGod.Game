@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-night-market-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-night-market/log",
+  "version": 1,
+  "hash": "sha256:60659639d8bbd69f60a9dbe2431d93e0de8e8d0329038f527eec152ad644bc00",
+  "about": [
+    "ship-sol-bcs-night-market"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Night Market",
+    "author": "The bosun",
+    "pages": [
+      "The hold is the company's. The passage beside the hold is ours. When she is under way the lamps go up along it, and by the second bell there is a barber, a man who mends boots and a lady from the engine room selling dumplings. Jovian Bulk Carriers does not know about the passage. Jovian Bulk Carriers had the pork.",
+      "Boarded for inspection by a patrol cutter, four men and an officer. They searched for contraband for two hours. They left with one haircut, two pairs of mended boots, and a receipt. The officer wrote 'nothing irregular'. He had soy sauce on his cuff.",
+      "In port the lamps come down and it is only a passage, grey, with a drain in it. The bosun walks through it on the last night in every time. He is checking that the drain is clear. It takes him about as long as it takes to remember where everyone stood."
+    ]
+  }
+}

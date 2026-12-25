@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-f-culture",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-f/culture",
+  "version": 1,
+  "hash": "sha256:8f9a55995337dfdd4e2044a3edd66319ad0d54abb9da0f92793b3f3100045984",
+  "about": [
+    "planet-tau-ceti-tau-ceti-f"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Frostfall is a government town, tidy and well heated, with 20,000 people and a waiting list for window rooms. They are fond of soup, committees and long walks in good boots. They call the hot worlds' miners reckless and send them ice at a fair price."
+  }
+}

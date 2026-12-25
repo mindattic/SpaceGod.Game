@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-longwater-culture",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-longwater/culture",
+  "version": 1,
+  "hash": "sha256:04e69634d429a38a479a3439755d903444872f51ae793ff40c932f3669c49a5a",
+  "about": [
+    "settlement-barnard-s-star-longwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Longwater crews speak of comets as farmers do of fields, by temper and yield. They are generous with water and mean with everything else, since most of the rest has to be shipped in. A comet that is finished gets a small party and a painted date."
+  }
+}

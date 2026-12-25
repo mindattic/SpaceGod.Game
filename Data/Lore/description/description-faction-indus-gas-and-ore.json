@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-indus-gas-and-ore",
+  "kind": "description",
+  "key": "faction-indus-gas-and-ore",
+  "version": 1,
+  "hash": "sha256:74ef209990c512b4602b2840437a748dbf8071f82cf331077b3a5c0291643257",
+  "about": [
+    "faction-indus-gas-and-ore"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The gas and mining company of Epsilon Indi, flying the prefix IGO.",
+    "long": "Indus Gas and Ore was founded in 2838 to skim Epsilon Indi's super-Jupiter and work the rubble round it. It holds the Ab Skimmer, the gas works there and Tucana Quarry, which leaves the Indus Protectorate one station and the guns. The two are rivals and cannot do without each other."
+  }
+}

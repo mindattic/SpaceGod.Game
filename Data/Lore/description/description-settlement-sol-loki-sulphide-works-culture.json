@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-loki-sulphide-works-culture",
+  "kind": "description",
+  "key": "settlement-sol-loki-sulphide-works/culture",
+  "version": 1,
+  "hash": "sha256:1aa1bcb7a48bfc530cd480fbbbf560bcc76fa08144fadc82485d4b3352aa8503",
+  "about": [
+    "settlement-sol-loki-sulphide-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Loki hands live by the quake bell and can sleep through anything else. They pack light, marry fast and keep their savings on Ganymede. The word 'permanent' is used at the Works only as a joke, and the oldest building in town has a birthday party every year."
+  }
+}

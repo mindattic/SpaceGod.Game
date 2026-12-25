@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-ross-128-ross-quarry",
+  "kind": "description",
+  "key": "station-ross-128-ross-quarry",
+  "version": 1,
+  "hash": "sha256:84e64f65d8df563b80896249caecdafed7e323e4ae2add0debc1f05ec9521883",
+  "about": [
+    "station-ross-128-ross-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Virgo Quarrying's station, on a captured swarm of rock at Ross 128.",
+    "long": "Ross Quarry cuts stone and metal from a swarm of captured rock. Virgo Quarrying opened it in 2840 to feed the builders of Calm Harbour on Ross 128 b, and has been cutting ever since. About 26,000 people live here behind one defence platform, under a star that rarely flares."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-cold-comfort-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-cold-comfort/log",
+  "version": 1,
+  "hash": "sha256:d9f7dc65e3f25c58f94a0e220c9a466466a07d944a0c7a2b9e182fbf2e6ad248",
+  "about": [
+    "ship-sol-sfs-cold-comfort"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Cold Comfort",
+    "author": "Chief engineer",
+    "pages": [
+      "She was built with excellent refrigeration and a heating plant that somebody meant to come back to. In the forward cabins you can see your breath. The company, Kepler Freight Lines, has been told. The company sent blankets. The blankets have the company's name on, so that we do not forget who was kind to us.",
+      "Phobos ahead. Shut down the forward plant for repairs and moved everyone aft. Forty people, one mess room, one night. Somebody had a fiddle. The engineer found the fault at two in the morning. She did not think it was worth waking anybody up.",
+      "Heating restored to all cabins. Nobody has moved back. There are now nineteen hammocks in the mess room, and a rota for the one by the stove. The engineer reports the ship cold, and comfortable."
+    ]
+  }
+}

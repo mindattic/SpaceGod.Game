@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-barnard-s-star-slipstream",
+  "kind": "description",
+  "key": "station-barnard-s-star-slipstream",
+  "version": 1,
+  "hash": "sha256:dd12f46efe5e88e7b6c12d05c3436fd81daeb42788c2da59cef5390f3eda02b2",
+  "about": [
+    "station-barnard-s-star-slipstream"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Drift's hold: a stolen freighter, parked off the lanes and lived in ever since.",
+    "long": "Slipstream is a dead freighter's hull. The Federation impounded her at Arrow Station, her crew stole her back in 2851, and they and their heirs have lived in her since as the Drift. Some 3,800 people are packed inside, and a share of what they take goes to the Black Banner. Orders do not come back the other way."
+  }
+}

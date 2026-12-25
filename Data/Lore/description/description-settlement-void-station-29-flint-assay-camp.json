@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-29-flint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-29-flint-assay-camp",
+  "version": 1,
+  "hash": "sha256:576448284628adb26c5b28b2aea366c2f2f6d6567183cc593b311e4ca268d79b",
+  "about": [
+    "settlement-void-station-29-flint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Rare earth buyers of 5,100 on the metal rocks of Flint Shoal.",
+    "long": "Flint Assay Camp pays for rare earths and nickel-iron cut from a swarm of ten dense rocks at Void Station 29. Around it lie five hulks and a derelict station, and the Lamplit Wreck, whose age is anyone's guess. Its 5,100 people sell tours of the last and leave the others to the breakers."
+  }
+}

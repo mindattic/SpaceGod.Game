@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-hearthstone",
+  "kind": "description",
+  "key": "settlement-lalande-21185-hearthstone",
+  "version": 1,
+  "hash": "sha256:1f175f64630e6c1f3d4a00f72d78c168026cde1d34fdff01c5ac8f8022fe5bd6",
+  "about": [
+    "settlement-lalande-21185-hearthstone"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The old company capital of Lalande 21185, a metal mine on a hot super-Earth.",
+    "long": "Hearthstone is the seat of the Hearthstone Combine, dug into Lalande 21185 b, a hot world nearly three times as heavy as Earth. Its mines give nickel-iron, copper, titanium and zinc, and its smelters, fabs and shipyard make it the system's workshop."
+  }
+}

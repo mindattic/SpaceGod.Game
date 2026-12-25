@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-gatepicket",
+  "kind": "description",
+  "key": "ship-class-gatepicket",
+  "version": 1,
+  "hash": "sha256:876b547941368e1c0b40af2045c57edd478d0fc8766a371b88aca7080f337517",
+  "about": [
+    "ship-class-gatepicket"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small ship with a large set of ears, posted at a jump gate to give warning.",
+    "long": "A gate picket holds station off a gate her navy owns and listens. Whatever comes through the ring, or drops out of FTL nearby, she reports at once, and the fleet has time to answer. She is no match for a raider band, and a raider band that knows its business goes for her first."
+  }
+}

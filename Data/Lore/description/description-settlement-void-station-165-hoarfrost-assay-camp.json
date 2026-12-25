@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-165-hoarfrost-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-165-hoarfrost-assay-camp",
+  "version": 2,
+  "hash": "sha256:8694df173e62234352e569f488f508bbc5d3abcfb785957b388bb7b3725703a9",
+  "about": [
+    "settlement-void-station-165-hoarfrost-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A camp on the ice at Void Station 165, selling water and hydrocarbons.",
+    "long": "At ninety-seven light-years from Sol, Hoarfrost Assay Camp is a long way from home. Its 6,700 people cut hydrocarbons and clean water ice from Hoarfrost Ice Field at Void Station 165 and buy more from passing crews on the Algol to Ruchbah run. They keep an eye on the Cobalt Caul, a nebula good for hiding in."
+  }
+}

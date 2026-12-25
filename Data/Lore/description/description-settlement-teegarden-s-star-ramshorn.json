@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-ramshorn",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-ramshorn",
+  "version": 1,
+  "hash": "sha256:968e2e063d573271bf25065b908dcba8c7506f1bb98bd3dac636eceaeb31afe1",
+  "about": [
+    "settlement-teegarden-s-star-ramshorn"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Ramshorn Mining's capital: 11,000 people and a great deal of iron.",
+    "long": "Ramshorn is the seat of Ramshorn Mining, about 11,000 people on Teegarden's Star c, the middle world of the three. It digs nickel-iron above all, with copper, titanium and a pinch of platinum, and smelts what it can into alloys. One defence platform stands over it, and there is no shipyard: the ore goes out in other people's hulls."
+  }
+}

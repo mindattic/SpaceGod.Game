@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-ross-128-ross-quarry-culture",
+  "kind": "description",
+  "key": "settlement-ross-128-ross-quarry/culture",
+  "version": 1,
+  "hash": "sha256:9d3e950cc441785ab7255c8e1213732f9aae7bd0dc85a263bfdf83429d137b2d",
+  "about": [
+    "settlement-ross-128-ross-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Quarry people are brisk where Harbour people are slow, and each side finds the other restful for about a week. They race ore sleds on rest days, settle arguments the same way, and send two delegates to the tenth-day meeting, one to speak and one to make him stop."
+  }
+}

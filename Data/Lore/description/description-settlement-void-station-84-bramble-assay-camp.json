@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-84-bramble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-84-bramble-assay-camp",
+  "version": 1,
+  "hash": "sha256:2a88e0ef2fcd143a4e7eba1d2cac749b830a344fc7c8bd22c7e56102fda66a3f",
+  "about": [
+    "settlement-void-station-84-bramble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 4,300, next door to the Hive of Ninefold.",
+    "long": "Bramble Assay Camp buys rare earths, nickel-iron and ice from the close rubble of Bramble Reef. The Hive of Ninefold, with 463,000 people, is the reason many ships choose Void Station 84. The camp's 4,300 people are the reason their crews leave with money. The Keyhole is the reason, some say, that they arrive."
+  }
+}

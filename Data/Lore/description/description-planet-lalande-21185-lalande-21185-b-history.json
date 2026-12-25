@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-b-history",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-b/history",
+  "version": 1,
+  "hash": "sha256:f38ebbcaa32f67aa48048fbd0762802dda2910c21551c8bcd2d235e5dfb701f9",
+  "about": [
+    "planet-lalande-21185-lalande-21185-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Hearthstone Combine won the first Frontier Charter of all in 2822 and ran the entire system from this world. The charter ended in 2922 and the settlers voted for the Ursa Commonwealth instead. The Combine took the result, kept its mines and has argued every budget since as if it still wrote them."
+  }
+}

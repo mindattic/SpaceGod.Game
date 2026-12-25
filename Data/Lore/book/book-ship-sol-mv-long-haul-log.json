@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-long-haul-log",
+  "kind": "book",
+  "key": "ship-sol-mv-long-haul/log",
+  "version": 1,
+  "hash": "sha256:0c868e7d94831a05340bf2c5a975f03556824daa5e6e162725f2ba33b08f0fad",
+  "about": [
+    "ship-sol-mv-long-haul"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Long Haul",
+    "author": "The master's clerk",
+    "pages": [
+      "For the information of any port that is about to send us the wrong bill: this is the Long Haul. She does not belong to the Long Haul Carrying Company. She belongs to Meridian Free Traders. The Long Haul Carrying Company is a different concern, with different debts. Thank you.",
+      "Received at Ares Prime: eleven letters, two summonses and a birthday present, all meant for the Long Haul Carrying Company. Sent them across the dock by hand. The boy came back with four letters meant for us, and half of the cake.",
+      "The two offices have been asked to settle the matter of the name. They met, dined and parted friends, and settled nothing. The clerk is glad. He has been writing to their clerk for three years about misdirected mail, and only some of it was misdirected."
+    ]
+  }
+}

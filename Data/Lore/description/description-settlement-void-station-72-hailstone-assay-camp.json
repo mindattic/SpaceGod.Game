@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-72-hailstone-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-72-hailstone-assay-camp",
+  "version": 1,
+  "hash": "sha256:f84f1767bc9a0435058649fb40943a01b996a4102dd96d5660f0bea81ed71798",
+  "about": [
+    "settlement-void-station-72-hailstone-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small titanium camp at a dim and dusty stop.",
+    "long": "The 2,900 people of Hailstone Assay Camp buy titanium, nickel-iron and ice from Hailstone Rubble. Void Station 72 is hard on the nerves: the Amber Pall hangs over one side of it, and six hulks and a dead station make up the Cenotaph. The camp puts its windows on the side that faces the Frozen Fountain."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-134-knuckle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-134-knuckle-assay-camp",
+  "version": 1,
+  "hash": "sha256:67d1166331e5df7efe40b511295085e710163218382f8d57f37f255452cb8afb",
+  "about": [
+    "settlement-void-station-134-knuckle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small rare-earth camp beside a field of dead ships.",
+    "long": "Knuckle Assay Camp has about 3,500 people, six good rocks and a great many ghosts. It stands on the Knuckle Drift at Void Station 134, buying rare earths, nickel-iron and ice in a sky like late evening. The Cenotaph's old hulks drift close by, and crews dim their lights going past them. No rule says so."
+  }
+}

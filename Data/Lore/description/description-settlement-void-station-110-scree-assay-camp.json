@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-110-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-110-scree-assay-camp",
+  "version": 1,
+  "hash": "sha256:2a85f08ec0265a21d12721aeb1b011f02f6f384967563796c5f7523cd420f0ee",
+  "about": [
+    "settlement-void-station-110-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp under a red sky that looks hotter than it is.",
+    "long": "Scree Assay Camp works Scree Shoal at Void Station 110, on the link between 47 Ursae Majoris and Merak. Walls of red gas fill the view, and its 5,800 people have stopped noticing them. They buy titanium, nickel-iron and ice, and send every new arrival through the Halo Stone before the first jump out."
+  }
+}

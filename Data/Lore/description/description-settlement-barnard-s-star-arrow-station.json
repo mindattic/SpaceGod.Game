@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-arrow-station",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-arrow-station",
+  "version": 1,
+  "hash": "sha256:3ad9ebfd29692c5ae313a3336963f5621f0c4df5b27db2aeacf94d541a10b850",
+  "about": [
+    "settlement-barnard-s-star-arrow-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Federation's seat at Barnard's Star, in the only temperate orbit there is.",
+    "long": "Arrow Station governs Barnard's Star for the Sol Federation. All four of the star's planets are too hot for liquid water, so the province is run from orbit outside them: a shipyard, fabs, laboratories and fuel docks for the ships coming in from Sol."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-pup-forge",
+  "kind": "description",
+  "key": "settlement-sirius-pup-forge",
+  "version": 1,
+  "hash": "sha256:fd6afdd22356cfbe9d9f1dc6d8cbeeb81047bfaa888b14cf5149c20017d4874d",
+  "about": [
+    "settlement-sirius-pup-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Canis Major Foundries' smelter, lit by the white dwarf.",
+    "long": "Pup Forge stands close to Sirius B, a dead star the size of a world, and smelts captured rubble in its light. Canis Major Foundries takes nickel-iron, copper, titanium and rare metals from the rock and turns them into alloys, and a shipyard alongside builds with what the furnaces pour."
+  }
+}

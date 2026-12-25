@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-49-tinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-49-tinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:d1cc866203005fb06163b3cb196101d7220588546026947c0d8a55aceb1ca6b8",
+  "about": [
+    "settlement-void-station-49-tinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A busy copper camp of 8,700 between Gliese 667 and Mu Arae.",
+    "long": "Only six rocks make up Tinder Rubble, but Tinder Assay Camp keeps 8,700 people on the biggest of them, buying copper, nickel-iron and ice. It is the only settlement at Void Station 49. The Glowworm lights the way in, and most crews fly through the Gate That Isn't on the way out."
+  }
+}

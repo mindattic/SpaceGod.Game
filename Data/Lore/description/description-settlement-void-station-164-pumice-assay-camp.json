@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-164-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-164-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:71d3a2071e992dee6411b75e3d03f06f9504046187a63abe9c86a45888440ebe",
+  "about": [
+    "settlement-void-station-164-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small zinc camp at the edge of the Cobalt Murk.",
+    "long": "Pumice Assay Camp sits among the dense metal rocks of Pumice Swarm, buying zinc and nickel-iron at Void Station 164. Its 3,300 people are ninety-four light-years from Sol and under nobody's flag. The Long Sleep drifts nearby, a generation ship with its lights on and no one to say whose it was."
+  }
+}

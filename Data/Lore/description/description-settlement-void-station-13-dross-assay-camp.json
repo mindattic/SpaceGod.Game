@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-13-dross-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-13-dross-assay-camp",
+  "version": 1,
+  "hash": "sha256:a92c98cd63cb1007059f2433c74776076e599df7490ff4982abb9f0d24e91c9d",
+  "about": [
+    "settlement-void-station-13-dross-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp 17.6 light-years out, with a wreck to show visitors.",
+    "long": "Dross Assay Camp holds about 3,800 people on Dross Shoal at Void Station 13, between EV Lacertae and Eta Cassiopeiae. It buys copper, nickel-iron and ice. Crews with a day to kill can tour the Lamplit Wreck, whose running lights have never gone out, or buy a crystal from the Glass Moonlet that was a jam jar last week."
+  }
+}

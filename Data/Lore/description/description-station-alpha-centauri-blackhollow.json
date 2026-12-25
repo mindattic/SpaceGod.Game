@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-alpha-centauri-blackhollow",
+  "kind": "description",
+  "key": "station-alpha-centauri-blackhollow",
+  "version": 1,
+  "hash": "sha256:3d891981e4ba5e47961604c87f1500bcb00aeab21ee924cee81d690e803efc35",
+  "about": [
+    "station-alpha-centauri-blackhollow"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A derelict survey station the Long Dark took over, dark against a dim star.",
+    "long": "Blackhollow was a survey station on the cold outer reach of Proxima Centauri. About 2795 its crew was left unpaid and unrelieved for two years, and they stopped waiting. Their heirs are the Long Dark: some 7,000 people, one defence platform and as few lights as they can manage."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-41-flint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-41-flint-assay-camp",
+  "version": 1,
+  "hash": "sha256:4226ed682b0f7f7ff8911252e1b95b0db1455ba6e69d23d0bf4ae7b218e3e42c",
+  "about": [
+    "settlement-void-station-41-flint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 3,600 between Gantry City and a boneyard.",
+    "long": "Flint Assay Camp buys platinum, nickel-iron and ice on Flint Drift. Its 3,600 people have Gantry City's 184,000 for neighbours, and four hulks in the Boneyard. A crew stopped at Void Station 41 on the way from Mu Herculis to Zeta Herculis can sell its ore, see the city and be reminded of the alternative in one cooldown."
+  }
+}

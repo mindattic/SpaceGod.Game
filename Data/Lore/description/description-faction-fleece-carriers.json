@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-fleece-carriers",
+  "kind": "description",
+  "key": "faction-fleece-carriers",
+  "version": 1,
+  "hash": "sha256:845778291ac52cf6e345e085c2b0a719649ea039090176bbdcb3de8b215ed519",
+  "about": [
+    "faction-fleece-carriers"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free haulers of Teegarden's Star, flying the prefix FLC.",
+    "long": "The Fleece Carriers were founded at Golden Fleece in 2855 to work the longest settled lane out from Sol. Their crews are paid by the light-year. Nobody has yet heard one of them ask for a shorter route."
+  }
+}

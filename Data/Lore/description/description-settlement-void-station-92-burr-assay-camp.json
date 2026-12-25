@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-92-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-92-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:498667aa832f06549c15205d246eceb9ae77c4d81e1564fb8a8b0a39a1baa272",
+  "about": [
+    "settlement-void-station-92-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 4,900 beside the Last Muster.",
+    "long": "Burr Assay Camp buys zinc, nickel-iron and ice from the seven rocks of Burr Scatter. There are three hulks at Void Station 92 in the Last Muster, and a fourth silent ship, the Wanderer Hulk, that was never part of it and still has its lights on. The camp's 4,900 people take tours to the one and leave the others in peace."
+  }
+}

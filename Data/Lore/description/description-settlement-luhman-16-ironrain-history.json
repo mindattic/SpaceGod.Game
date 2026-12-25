@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-ironrain-history",
+  "kind": "description",
+  "key": "settlement-luhman-16-ironrain/history",
+  "version": 1,
+  "hash": "sha256:07766e58745aa6236c070e6e1467c37e5a84719ec591172766c87f1d63265ae5",
+  "about": [
+    "settlement-luhman-16-ironrain"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Cloudline Extraction was founded in 2826 to dredge these clouds, under a Frontier Charter that nobody has asked to have back. The dredges have been rebuilt so often that no part of the first remains. The town they feed is proud to be one of the few places anywhere that mines the weather."
+  }
+}

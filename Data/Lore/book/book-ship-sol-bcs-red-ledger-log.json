@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-red-ledger-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-red-ledger/log",
+  "version": 1,
+  "hash": "sha256:2d122ed3a1643d4212b26b7ab1a60ec87cf59195335248fdbede35df1d07997e",
+  "about": [
+    "ship-sol-bcs-red-ledger"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Red Ledger",
+    "author": "The purser",
+    "pages": [
+      "A bank would not have chosen this name. Red is what a ledger goes when more has been paid out than has come in. The purser at the time was asked to suggest something truthful, and he was leaving the company on the Friday. Jovian Bulk Carriers painted it on before anyone in the office had looked it up.",
+      "Freight earned, less fuel, less berth, less a new pump, less the escort: eleven credits. The purser took the eleven credits ashore and came back with a bag of oranges, one between every two hands. For the first time in this ship's history the voyage has been divided equally.",
+      "The purser keeps a second book. It has no numbers in it. It says who sat up with whom, who lent a coat, who took a watch that was not theirs. Every New Year she reads it through and tries to strike a balance. It has never come out. Everybody is owed."
+    ]
+  }
+}

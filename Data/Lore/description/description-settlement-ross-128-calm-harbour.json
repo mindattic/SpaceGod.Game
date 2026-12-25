@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-ross-128-calm-harbour",
+  "kind": "description",
+  "key": "settlement-ross-128-calm-harbour",
+  "version": 1,
+  "hash": "sha256:2f1df7c046d18100f1d6fd1335871e95c55cbd5fb0e987611414669f558510b8",
+  "about": [
+    "settlement-ross-128-calm-harbour"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A quiet domed colony on Ross 128 b, under a star that rarely flares.",
+    "long": "Calm Harbour is the seat of the Ross Landing Council, a farming town under domes on Ross 128 b, a temperate world with a ten-day year. It draws water, nitrogen and hydrocarbons, makes medicines and builds a few ships of its own."
+  }
+}

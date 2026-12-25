@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-gatebreaker",
+  "kind": "description",
+  "key": "ship-class-gatebreaker",
+  "version": 1,
+  "hash": "sha256:b0ebbc714e46fb5bc2629f4cafaafc12d5eb6c1f4dae6799d031043ce1bba8de",
+  "about": [
+    "ship-class-gatebreaker"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The siege capital built to take a jump gate, and to take it intact.",
+    "long": "The Gate War taught both sides that a few forts can hold a gate against a fleet. The gate breaker is the answer to that lesson. She brings her own FTL drive, closes with the forts behind the heaviest armour afloat, and lands marines on whatever goes quiet. Then her engineers mend the ring, because a dead gate is no prize at all."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-crucible-history",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-crucible/history",
+  "version": 1,
+  "hash": "sha256:31928949642345004fe169a9415182debc38b20e7b1f91da3ac4fe6fe6e689cd",
+  "about": [
+    "settlement-barnard-s-star-crucible"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Arrowhead held the hot worlds of Barnard's Star under a Frontier Charter from 2824, and Crucible was dug for the metals Ironside did not have. The Federation bought the charter out in 2924 but kept the company, so the crews changed governments without changing foremen."
+  }
+}

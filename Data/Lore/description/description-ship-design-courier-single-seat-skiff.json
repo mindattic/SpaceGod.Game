@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-courier-single-seat-skiff",
+  "kind": "description",
+  "key": "ship-design-courier-single-seat-skiff",
+  "version": 1,
+  "hash": "sha256:7c9025327119cc2c7b46ea483b4e2c12ed604b3ace75c635eaecd0e8f9906991",
+  "about": [
+    "ship-design-courier-single-seat-skiff"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An 8-metre private skiff with one seat and hardly any hull.",
+    "long": "The single-seat skiff is about the smallest thing a person can fly and still call a ship. It is eight metres from nose to engine, unarmed and very quick to turn. People use it to visit a friend across the ring, to look at the planet, or to be out of reach for an afternoon."
+  }
+}

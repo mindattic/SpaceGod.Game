@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-9-snowblind-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-9-snowblind-assay-camp",
+  "version": 1,
+  "hash": "sha256:6cebc7947e31f5a9f1c3bccae5e5cf664b31c9976953499e5aa4fa7f32f77585",
+  "about": [
+    "settlement-void-station-9-snowblind-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small helium-3 camp on the ice, sixteen light-years from Sol.",
+    "long": "Snowblind Assay Camp buys helium-3 and water ice from Snowblind Ice Field at Void Station 9, a useful stop between 70 Ophiuchi and Altair. Only 3,200 people live here, in green dusk, with Saint Elmo's Rock greener still. They keep a list of the couples who have flown the Wedding Ring, and are pleased when one comes back to check."
+  }
+}

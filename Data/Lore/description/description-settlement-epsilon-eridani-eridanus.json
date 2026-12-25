@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-eridanus",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-eridanus",
+  "version": 1,
+  "hash": "sha256:9da489048e6b91c70515dec801d2ad3bb1aadcec0e42210c8258cb5973b7204a",
+  "about": [
+    "settlement-epsilon-eridani-eridanus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The hub of the Eridani Union, in the temperate orbit of a young orange star.",
+    "long": "Eridanus is where the lanes of Epsilon Eridani meet: the Union's council chamber, its shipyard and the docks of the River Traders. It keeps to the star's temperate orbit, inside both of the great belts, and ships bound for Tau Ceti pass this way first."
+  }
+}

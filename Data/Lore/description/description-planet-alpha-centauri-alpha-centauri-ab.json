@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-alpha-centauri-ab",
+  "kind": "description",
+  "key": "planet-alpha-centauri-alpha-centauri-ab",
+  "version": 1,
+  "hash": "sha256:cb2fb340576a2bb31d4e643645ab203ab88bfdebfb172de1a9135b1e340b42d0",
+  "about": [
+    "planet-alpha-centauri-alpha-centauri-ab"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A gas giant in the warm light of a Sun-like star, with two suns in its sky.",
+    "long": "Alpha Centauri Ab is a gas giant slightly wider than Jupiter, looping round Alpha Centauri A on a stretched orbit of about two and a half years. The pull at its cloud tops is a little under one g. The Toliman Combine's Aurora Skimmer takes helium-3 and hydrocarbons out of its upper air."
+  }
+}

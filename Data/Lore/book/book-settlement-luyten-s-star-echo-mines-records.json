@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-luyten-s-star-echo-mines-records",
+  "kind": "book",
+  "key": "settlement-luyten-s-star-echo-mines/records",
+  "version": 1,
+  "hash": "sha256:4936f8e028f45616de546e83e90928325c357ccd57ba6a43545e13c351f9149f",
+  "about": [
+    "settlement-luyten-s-star-echo-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Echo Mines Knock Book",
+    "author": "Shift Captain, Canis Minor Mining",
+    "pages": [
+      "Two knocks on the wall at the start of a shift. Two knocks back. Then you may go in. A captain from off-world asked what the knocking does. It tells us that there is someone on the other side of the wall and that they are awake. He asked if we had a radio. We have a very good radio.",
+      "Raised: nickel-iron, copper, titanium and zinc, with a little of the dear stuff in a tin. Feast at Sonar Landing on the rest day. The shift captain does not hold with talking to people who are not there. Transport leaves at noon and there are no seats left on it.",
+      "Fall in the west gallery. Four behind it. The gang on this side knocked twice, and waited, and knocked twice. This went on for five hours and the shift captain will not describe it. Then two knocks. Then, after a moment, two more, and two more, and two more. All four are out. The place on the wall is marked, and we knock there first now."
+    ]
+  }
+}

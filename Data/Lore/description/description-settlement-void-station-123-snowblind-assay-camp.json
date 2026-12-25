@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-123-snowblind-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-123-snowblind-assay-camp",
+  "version": 1,
+  "hash": "sha256:84c4319b69cec2f3525ada75ce6932f05708ba693ae00a3bbabfd529ed6fa2ab",
+  "about": [
+    "settlement-void-station-123-snowblind-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A quiet helium-3 camp among blue reefs.",
+    "long": "Snowblind Assay Camp has about 5,900 people and ten good pieces of ice to buy from, at Void Station 123 between Menkent and Zubenelgenubi. Helium-3 is the prize, ice and nickel-iron the living. No tower city stands here and no known haven, only the green shine of the Glowworm, and the camp likes it that way."
+  }
+}

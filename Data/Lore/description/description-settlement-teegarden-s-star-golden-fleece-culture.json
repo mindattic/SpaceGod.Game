@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-golden-fleece-culture",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-golden-fleece/culture",
+  "version": 1,
+  "hash": "sha256:69e9c08ab79b2ec98a4744ad1fbb01b2953ac6188052e8309645b5d8bddacd6b",
+  "about": [
+    "settlement-teegarden-s-star-golden-fleece"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "People here are hospitable, patient and expert at filling in forms. The Board was meant to close once the domes were full, so nobody at Golden Fleece will ever say that a dome is full. There is always one bed left, and there is always a committee deciding who gets it."
+  }
+}

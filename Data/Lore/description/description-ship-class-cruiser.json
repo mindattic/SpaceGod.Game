@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-cruiser",
+  "kind": "description",
+  "key": "ship-class-cruiser",
+  "version": 1,
+  "hash": "sha256:aa34c359318b812172df7c8d420afcb76c76f2a930da07bd441438d4953035a6",
+  "about": [
+    "ship-class-cruiser"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The line's workhorse: a broadside ship that does a navy's daily work.",
+    "long": "There are fights too large for a destroyer and too small to risk a battleship, and most of them go to a cruiser. She turns her side to the enemy and works through it with lasers, missiles and torpedoes. Fleets are counted in cruisers because cruisers are what they send."
+  }
+}

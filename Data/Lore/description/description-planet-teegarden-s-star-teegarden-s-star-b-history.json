@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-b-history",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-b/history",
+  "version": 1,
+  "hash": "sha256:5b9b6c6b88718c1c6d261c13e7af4cb5000b8fb1dbe6ddc0070b465e54b4ec8c",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "In 2019 this was among the most Earth-like planets on any list, and the Board used the fact freely when it began recruiting in 2806. Settlers crossed every gate on the road to find domes, rock and red light. Most stayed. The first brochure is still on display at Golden Fleece, beside a window, so people can compare."
+  }
+}

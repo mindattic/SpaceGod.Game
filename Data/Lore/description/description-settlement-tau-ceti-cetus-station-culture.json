@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-cetus-station-culture",
+  "kind": "description",
+  "key": "settlement-tau-ceti-cetus-station/culture",
+  "version": 1,
+  "hash": "sha256:868a671472f9ef8f2bb553d1d9ceab47694fb3ecc599fa5520ce91fd5c5954d4",
+  "about": [
+    "settlement-tau-ceti-cetus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Cetians are wry about their luck and serious about their constitution. The corrections are taught in school, clause by clause, and visitors from the Sol Federation are given a copy. They dislike being hurried, and will tell you that their ancestors spent lifetimes getting here and could have waited."
+  }
+}

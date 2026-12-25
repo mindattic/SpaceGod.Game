@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-15-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-15-scree-assay-camp",
+  "version": 1,
+  "hash": "sha256:feddd59a7fd914b6102b6b66dd595e11a4459730dfe3dd8308966bece03b5951",
+  "about": [
+    "settlement-void-station-15-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small copper camp in the shadow of the Steeple's 245,000 people.",
+    "long": "Scree Assay Camp buys copper, nickel-iron and ice on the biggest rock of Scree Swarm. Its 6,400 people are easily overlooked: the Steeple, a tower city of 245,000, shares Void Station 15 with them. Ships crossing between Gliese 832 and Delta Pavonis stop here to cool their drives, and the thrifty ones mine while they wait."
+  }
+}

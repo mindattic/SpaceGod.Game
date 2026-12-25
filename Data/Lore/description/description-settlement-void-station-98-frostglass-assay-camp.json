@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-98-frostglass-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-98-frostglass-assay-camp",
+  "version": 1,
+  "hash": "sha256:a4d2ac140b75b8578a27e4e2801fba59a480c9c830ee145dcf4d9f494a9c17d9",
+  "about": [
+    "settlement-void-station-98-frostglass-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hydrocarbon camp on the ice, with Ossuary Tower in sight.",
+    "long": "Frostglass Assay Camp buys frozen hydrocarbons and water ice from Frostglass Ice Field. It is one of the farthest camps from Sol, but not a lonely one: Ossuary Tower holds 218,000 people, and the camp has 5,100. The Lantern lights the way to Void Station 98, the Wanderer Hulk drifts by with its own lamps lit, and the Rose Veil keeps its lights to itself."
+  }
+}

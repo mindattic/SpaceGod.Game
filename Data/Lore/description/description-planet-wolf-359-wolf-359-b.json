@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-wolf-359-wolf-359-b",
+  "kind": "description",
+  "key": "planet-wolf-359-wolf-359-b",
+  "version": 1,
+  "hash": "sha256:1d2c61eef583dacab5f00f332d2365c127d17f88113cf160b8a57dd0c34911dd",
+  "about": [
+    "planet-wolf-359-wolf-359-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A great cold world far from a weak star, and the quietest posting in the system.",
+    "long": "Wolf 359 b is more than seven times as wide as Earth, yet pulls at under eight tenths of a g. It orbits so far from its faint star that it sits within forty degrees of absolute zero. The Wolf Flare Accord's station, Howling Deep, draws helium-3, hydrocarbons, nitrogen and water here, well away from the worst of the flares."
+  }
+}

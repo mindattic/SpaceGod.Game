@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-frostline-history",
+  "kind": "description",
+  "key": "settlement-sirius-frostline/history",
+  "version": 1,
+  "hash": "sha256:28081ff5274e2512cf3c5f80ac0d84292a5004ad4dd08cfd9e5c7c63c6773495",
+  "about": [
+    "settlement-sirius-frostline"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Sirian Directorate could share out sunlight but not water, and there was no belt at Sirius to take any from. The captured comets were the best it could find. Frostline was set among them, and the sunlight rules that Canicula argues over have been argued here from the other side, by people who would like rather less of it."
+  }
+}

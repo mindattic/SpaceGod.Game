@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-eridani-eridanus-records",
+  "kind": "book",
+  "key": "settlement-epsilon-eridani-eridanus/records",
+  "version": 1,
+  "hash": "sha256:0f8ca881937287f1f66390ca48445df1ceecd4eeef7ac62f2467d65af337e45c",
+  "about": [
+    "settlement-epsilon-eridani-eridanus"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Eridanus Cousins' Book",
+    "author": "Keeper of the Lists, Eridani Union",
+    "pages": [
+      "Two lists are kept at this dock. The first is of those who came on Wayfarer's Rest. The second is of everyone since. You will be entered on the second and made very welcome. Do not ask to see the first unless you have an afternoon, because somebody's aunt will be sent for.",
+      "Tau Ceti traffic goes by the far lane, and belt traffic by the near one. River Traders have been told again that the near lane is not a race. They say that they were not racing. They were asked who won. They told us, with times.",
+      "A man came to the desk with a tin box from his grandmother and a name he could not place. We found it on the first list, a woman who had been written down as lost in the crossing. There was a second note, dated two days later, in another hand: found, was asleep in the wrong bay. He is a cousin. There was a party."
+    ]
+  }
+}

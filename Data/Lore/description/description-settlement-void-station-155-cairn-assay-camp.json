@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-155-cairn-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-155-cairn-assay-camp",
+  "version": 1,
+  "hash": "sha256:a550684848f7ca3caee7a0f20e852a4f85080a48a7a2b27bc80f629c13add5a9",
+  "about": [
+    "settlement-void-station-155-cairn-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp of 3,600, a short flight from the Wedding Ring.",
+    "long": "Cairn Assay Camp buys titanium from Cairn Swarm at Void Station 155, along with the usual nickel-iron and ice. Many of its customers come for the Wedding Ring, a hoop of rock too round to be an accident, because flying through it is said to bring a safe jump. The camp's 3,600 people sell them somewhere to wait for it."
+  }
+}

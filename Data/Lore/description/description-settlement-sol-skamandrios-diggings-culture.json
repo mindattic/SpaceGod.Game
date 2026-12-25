@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-skamandrios-diggings-culture",
+  "kind": "description",
+  "key": "settlement-sol-skamandrios-diggings/culture",
+  "version": 1,
+  "hash": "sha256:ab620c8ed50da2fbe3a25a9bde176adf31c2fbcff8f5cb706c50c76369fae23b",
+  "about": [
+    "settlement-sol-skamandrios-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Diggers belong to one lobe of the rock or the other, and the rivalry is fierce, ancient and about nothing. They unite against Queta Camp at football and against tax inspectors always. A new arrival is asked which end he will live on before he is asked his name."
+  }
+}

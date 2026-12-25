@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-aegir-skimmer",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-aegir-skimmer",
+  "version": 1,
+  "hash": "sha256:c4b912c8bdc9665a090303eb456d5c307fbaacce76402351be98fa76ac55d42f",
+  "about": [
+    "settlement-epsilon-eridani-aegir-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An Eridani Union aerostat in the clouds of AEgir, a giant the mass of Jupiter.",
+    "long": "AEgir Skimmer floats in the upper air of Epsilon Eridani b, which everyone calls AEgir. It draws helium-3, hydrocarbons and nitrogen for the Eridani Union, and its small laboratories make medicines from what the giant gives up."
+  }
+}

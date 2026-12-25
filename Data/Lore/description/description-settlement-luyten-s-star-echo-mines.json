@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luyten-s-star-echo-mines",
+  "kind": "description",
+  "key": "settlement-luyten-s-star-echo-mines",
+  "version": 1,
+  "hash": "sha256:f694a51543250c8b43e8d19207b4c41e3fcb5d1eaf3ab28e5797893d1471e6ee",
+  "about": [
+    "settlement-luyten-s-star-echo-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Canis Minor Mining's metal town on the hot inner world of Luyten's Star.",
+    "long": "Echo Mines is the seat of Canis Minor Mining, on a hot rocky world that circles Luyten's Star in under five days. It digs nickel-iron, copper, titanium and zinc, with a little rare earth and platinum, and smelts part of it on the spot."
+  }
+}

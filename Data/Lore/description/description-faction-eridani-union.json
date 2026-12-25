@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-eridani-union",
+  "kind": "description",
+  "key": "faction-eridani-union",
+  "version": 1,
+  "hash": "sha256:0d632993d5f7a6a024ed947f42a264a71bf940635c228512c071e5f11b9b4fe1",
+  "about": [
+    "faction-eridani-union"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Epsilon Eridani, flying the prefix ERU.",
+    "long": "The sleeper ship Wayfarer's Rest reached Epsilon Eridani in 2697, and her people had its belts to themselves for forty years before the gate. The Eridani Union, founded in 2744, is their council, grown up. It governs from Eridanus, holds the AEgir Skimmer, and keeps the gates that lead on to Tau Ceti, Teegarden's Star and GJ 1061."
+  }
+}

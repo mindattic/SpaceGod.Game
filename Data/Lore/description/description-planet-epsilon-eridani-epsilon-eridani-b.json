@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-epsilon-eridani-epsilon-eridani-b",
+  "kind": "description",
+  "key": "planet-epsilon-eridani-epsilon-eridani-b",
+  "version": 1,
+  "hash": "sha256:27087fabb7ce2014cb75a82b15457be275b23b1da8d23ea9e03b2e5eaf077109",
+  "about": [
+    "planet-epsilon-eridani-epsilon-eridani-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "AEgir, the storm giant of Epsilon Eridani, whose name nobody spells the same way.",
+    "long": "Epsilon Eridani b, called AEgir by those who live near it, is a gas giant larger than Jupiter on a seven-year orbit between the system's belts. Its cloud tops pull at about one and two thirds g. The Eridani Union's AEgir Skimmer draws helium-3, hydrocarbons and nitrogen from the upper air and makes medicines aboard."
+  }
+}

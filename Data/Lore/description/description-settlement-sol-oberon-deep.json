@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-oberon-deep",
+  "kind": "description",
+  "key": "settlement-sol-oberon-deep",
+  "version": 1,
+  "hash": "sha256:5cfddb9232f8aa509aa71465c7e9dcc28fa968910b7c1ef393be4331b8e6b6c5",
+  "about": [
+    "settlement-sol-oberon-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact rare-metal mine under Oberon, the outermost large moon of Uranus.",
+    "long": "Oberon Deep mines titanium, rare earths and platinum metals for the Outer Reach Compact. About 36,000 people live in its galleries, far down in dark ice and rock, and what they dig helps to feed the shipyard at Kraken Port."
+  }
+}

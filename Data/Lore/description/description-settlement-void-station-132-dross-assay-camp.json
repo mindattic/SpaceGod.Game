@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-132-dross-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-132-dross-assay-camp",
+  "version": 1,
+  "hash": "sha256:6cb16b938e42d53d01aead46b8efa192daea8ce2c1a16d4141218b72739f4ea6",
+  "about": [
+    "settlement-void-station-132-dross-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp under storm light, with a spire of ice for a signpost.",
+    "long": "Dross Assay Camp buys copper, nickel-iron and ice on Dross Reef, at Void Station 132. About 4,800 people live there, and six rocks are all the reef has to offer, so claims are guarded like family silver. Pilots line up on the Spire of Ice coming in, and swing wide of the Cobalt Bloom."
+  }
+}

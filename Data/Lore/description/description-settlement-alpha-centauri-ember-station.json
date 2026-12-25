@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-ember-station",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-ember-station",
+  "version": 1,
+  "hash": "sha256:7b215da1edeb03cc1f4438e6948f7d5adb03e04fc76aaadc26bf3727ea113b61",
+  "about": [
+    "settlement-alpha-centauri-ember-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Centauri Accord's scorched little mine on Proxima d.",
+    "long": "Ember Station digs nickel-iron, titanium, copper and zinc out of Proxima d, a small world on a five-day orbit almost in the face of its star. Some 40,000 people work the mine and its smelters for the Accord, and most of the metal goes to New Kentaurus, a short run outward."
+  }
+}

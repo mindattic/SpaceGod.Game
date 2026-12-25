@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-teegarden-s-star-hamal-ice-records",
+  "kind": "book",
+  "key": "settlement-teegarden-s-star-hamal-ice/records",
+  "version": 1,
+  "hash": "sha256:8e02afbae25c8ff0d856dda0422c69dcb6a03e899b2a57cdd5152c98fbaa2f77",
+  "about": [
+    "settlement-teegarden-s-star-hamal-ice"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Hamal Ice Cutters' and Laboratory Book",
+    "author": "Kept Jointly, Hamal Ice",
+    "pages": [
+      "Cutters' entry. Ice raised, clean, sent down to Golden Fleece. It is a very cold job, done by strong people while others sit in a warm room and look at bottles. Laboratory entry. Medicines, one batch, sent down with the ice. It is a very exact job, done by careful people while others hit things.",
+      "Cutters' entry. By agreement, one of ours spent the day in the laboratory. He reports that they count everything three times and are not allowed to sneeze. Laboratory entry. One of ours spent the day on the ice. She has been put to bed. She would like it known that she cut a whole block.",
+      "Joint entry. The heating failed on the middle deck for two nights and everyone there moved into the galley, since it has the ovens. We fitted, just. Someone read aloud. Someone's child was asleep on the head cutter and he did not move for six hours. The heating is mended. It was mended yesterday, in fact. Nobody has gone back yet."
+    ]
+  }
+}

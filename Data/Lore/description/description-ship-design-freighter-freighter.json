@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-freighter-freighter",
+  "kind": "description",
+  "key": "ship-design-freighter-freighter",
+  "version": 1,
+  "hash": "sha256:d469a73f2c12c7f68d23cbc7fba70f132b6d67c45786d2d0da116d4f56c43cff",
+  "about": [
+    "ship-design-freighter-freighter"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 600-metre unarmed freighter run by a crew of 40.",
+    "long": "The standard freighter is longer than a destroyer and has 40 people to look after her. One reactor and one engine move the whole truss, loaded or not. She has four shield generators, no armour and no guns, and the four marines on her books are mostly there to check the seals on the pods."
+  }
+}

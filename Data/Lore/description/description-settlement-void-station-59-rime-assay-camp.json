@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-59-rime-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-59-rime-assay-camp",
+  "version": 1,
+  "hash": "sha256:ab708f6d5ba166f4fd78ad1ef9e047ec9bcdbe34ec08522e482712a057797f3d",
+  "about": [
+    "settlement-void-station-59-rime-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Hydrocarbon buyers on the ice, with Concourse for a neighbour.",
+    "long": "Rime Assay Camp buys frozen hydrocarbons and water ice from Rime Ice Field, and much of its trade goes past Concourse, where 501,000 people live. The camp has 7,700. Void Station 59 also holds the Wrack, five hulks and a dead station, and the Rose Bloom, where sensors go blind. Saint Elmo's Rock shows the way in, and pilots are glad of it."
+  }
+}

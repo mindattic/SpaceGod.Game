@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-c-history",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-c/history",
+  "version": 1,
+  "hash": "sha256:ea8107c226413b28935c2813fc9ae1ec6e5276d5eb1b30d5700dc2ab15f324db",
+  "about": [
+    "planet-lalande-21185-lalande-21185-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Commonwealth put great store by Bear Skimmer after 2922. A state that had just refused its old company needed fuel that the company did not sell. Great Bear Carriers, who had made a trade of hauling what Hearthstone would not, brought the first tanks in and still have the contract."
+  }
+}

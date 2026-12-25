@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-balance-wheel-culture",
+  "kind": "description",
+  "key": "settlement-gj-1061-balance-wheel/culture",
+  "version": 1,
+  "hash": "sha256:9aa43b92c7cc406bd942581cdda92c9f08ba111db81cf3784fad3dd4379c2eac",
+  "about": [
+    "settlement-gj-1061-balance-wheel"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Balance Wheel people are steady and literal, and hate to be kept waiting. They celebrate the local new year with one drink, since there is another next week. Anyone who has worked there a standard year gets a watch, and is expected to wind it."
+  }
+}

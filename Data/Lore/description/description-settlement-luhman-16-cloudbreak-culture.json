@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-cloudbreak-culture",
+  "kind": "description",
+  "key": "settlement-luhman-16-cloudbreak/culture",
+  "version": 1,
+  "hash": "sha256:acad1216cb796522be0a1739ae5583f8fb7cfef6a02a147029a7495594a5eeca",
+  "about": [
+    "settlement-luhman-16-cloudbreak"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Cloudbreakers live by lamplight and are particular about lamps. A house without one lit is thought unfriendly or in mourning. They are soft-spoken, neighbourly people with excellent night eyes, and they find most other systems far too bright."
+  }
+}

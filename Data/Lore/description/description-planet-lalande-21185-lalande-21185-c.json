@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-c",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-c",
+  "version": 1,
+  "hash": "sha256:b6fe81033966df11281b88e9105e6ea639da382a6613d65cf65b19ce0d564605",
+  "about": [
+    "planet-lalande-21185-lalande-21185-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The big outer world of Lalande 21185, where the Commonwealth keeps its fuel.",
+    "long": "Lalande 21185 c is nearly four times as wide as Earth, pulls at a little under one g and takes about eight years to go round its star. It is bitterly cold. The Ursa Commonwealth's Bear Skimmer works here for helium-3, hydrocarbons and nitrogen, and runs a pharmaceutical lab on what is left over."
+  }
+}

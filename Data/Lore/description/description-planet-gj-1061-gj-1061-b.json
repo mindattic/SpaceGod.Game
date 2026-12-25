@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-b",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-b",
+  "version": 1,
+  "hash": "sha256:3572fae46b3268414ecb006ba214e4bbd3edf836043f2f837ea5b847def4084a",
+  "about": [
+    "planet-gj-1061-gj-1061-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hot little treadmill of a world where every third day is New Year.",
+    "long": "GJ 1061 b races round its red star in a little over three days, one face always lit. It is slightly larger than Earth, pulls at about one and a quarter g and has no air to speak of. Clockwork Metals' Hairspring takes rare earths and platinum-group metals from ground hotter than boiling water."
+  }
+}

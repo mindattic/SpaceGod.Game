@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-canicula-history",
+  "kind": "description",
+  "key": "settlement-sirius-canicula/history",
+  "version": 1,
+  "hash": "sha256:165d836df400dfd04f01f90248a14c77f4521753215e33c4d3e2ecba5a5f13df",
+  "about": [
+    "settlement-sirius-canicula"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Sirius has no worlds, so everyone who came lived on the same star and wanted the same sunlight. The Directorate was founded in 2760 to share it out, and it still decides who may stand in whose light. The supply crews who fed the place formed the Dogstar Free Traders in 2775."
+  }
+}

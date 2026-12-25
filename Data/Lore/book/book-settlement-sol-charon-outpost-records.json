@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-charon-outpost-records",
+  "kind": "book",
+  "key": "settlement-sol-charon-outpost/records",
+  "version": 1,
+  "hash": "sha256:a682b82c400e3646cde1118776e2a503e639a14a479a9bf5aae9c4dd0a2d33fa",
+  "about": [
+    "settlement-sol-charon-outpost"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Charon Outpost Lamp Book",
+    "author": "Lamp Keeper, Charon",
+    "pages": [
+      "Pluto and Charon keep the same faces turned to each other always. From this dock Pluto hangs in one place in the sky and has never moved from it. We use it to give directions. 'Toward Pluto' is the galley. 'Away from Pluto' is everything else.",
+      "Water and nitrogen, as much as you can lift. No hydrocarbons and no helium-3. Check your tanks before you undock, and then check them again. There is a war on, and a sensible outpost would sit dark. We leave our approach lamps lit regardless. It is a long way to come in the dark.",
+      "There are fewer of us each year. The lamp keeper has the names of all who left, and puts a mark by any who come back. There are nine marks. The keeper would like it known that nobody was asked why."
+    ]
+  }
+}

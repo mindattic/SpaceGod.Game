@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-destroyer",
+  "kind": "description",
+  "key": "ship-class-destroyer",
+  "version": 1,
+  "hash": "sha256:4277d8a3be0bdfa1474d5c594e4cc3da63b981705f6acb324e3e3056343cc585",
+  "about": [
+    "ship-class-destroyer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A nose-forward skirmisher that screens bigger ships from missiles and fighters.",
+    "long": "A destroyer meets the enemy bow first, with her railgun pointed where she is going. The rest of the time she is a screen, putting flak and interceptor missiles between the capital ships and whatever has been fired at them. Her crew know what they are standing in front of."
+  }
+}

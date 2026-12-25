@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-clockwork-metals",
+  "kind": "description",
+  "key": "faction-clockwork-metals",
+  "version": 1,
+  "hash": "sha256:ce4b30c882fe7bd6208d29b777aa656f7fff090f62b7182a29618e000c798daa",
+  "about": [
+    "faction-clockwork-metals"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company of GJ 1061, flying the prefix CWM.",
+    "long": "Clockwork Metals was founded at Balance Wheel in 2845, more than twenty years before there was a government at GJ 1061. It holds the two inner worlds' diggings, Balance Wheel and Hairspring. The Horologe Council holds the third world and the calendar, and the company keeps its own hours."
+  }
+}

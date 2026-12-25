@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-lanetender-lane-tender",
+  "kind": "description",
+  "key": "ship-design-lanetender-lane-tender",
+  "version": 1,
+  "hash": "sha256:f98d43dd2435310c4d65222e1e597f4260cd4f3db4972bda6dbc7d93bb247b0a",
+  "about": [
+    "ship-design-lanetender-lane-tender"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 260-metre maintenance ship with a crew of 30 and no guns.",
+    "long": "The standard lane tender is a workshop with two engines. Thirty riggers, power hands and pilots live aboard and spend their days alongside one accelerator ring or another. She has fair shields and a little armour against the hazards of the job. Against anything worse, she has a radio."
+  }
+}

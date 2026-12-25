@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-147-flint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-147-flint-assay-camp",
+  "version": 1,
+  "hash": "sha256:6c030c7844da94c0d7865e76d2420c55453ec7cc99d4c8f41f4599360b84dee3",
+  "about": [
+    "settlement-void-station-147-flint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 2,800 between Megrez and Alioth, on the edge of the Amber Mantle.",
+    "long": "Flint Assay Camp sits on the biggest rock of Flint Reef, a swarm of dark, dense metal circling Void Station 147. Its 2,800 people buy zinc and nickel-iron from anyone who stakes a claim, mostly capital crews waiting for a hot drive to cool. They would rather not discuss who else puts in at the nebula next door."
+  }
+}

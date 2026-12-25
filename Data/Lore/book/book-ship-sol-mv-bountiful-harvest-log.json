@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-bountiful-harvest-log",
+  "kind": "book",
+  "key": "ship-sol-mv-bountiful-harvest/log",
+  "version": 1,
+  "hash": "sha256:71aaf6697ba799c9d1804b3f378700d36c84005c3cfee387e135d9aafd20b2cb",
+  "about": [
+    "ship-sol-mv-bountiful-harvest"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Bountiful Harvest",
+    "author": "The purser",
+    "pages": [
+      "Every port asks the same thing of a ship with this name, and the answer is no, we are not carrying any food. We have carried pumps, alloy, copper and bandages. The purser has had a card printed. It says 'It is only a name' on one side, and on the other 'Yes, we are sorry too'.",
+      "Loaded medical supplies. Eighteen tonnes, in a hold built for twenty thousand. They sit in the middle of all that dark like a lamp left on in a field. The mate worked out what the run would earn, then folded the paper up and asked how soon we could cast off.",
+      "The cook has put lettuces under the lamps in number two hold, since nobody else was using it. First picking today: one salad, forty forks. At last the purser has thrown the cards away."
+    ]
+  }
+}

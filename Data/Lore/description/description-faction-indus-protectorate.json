@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-indus-protectorate",
+  "kind": "description",
+  "key": "faction-indus-protectorate",
+  "version": 1,
+  "hash": "sha256:b99e46e295a1688cde01b8a0a1f70a352417069fbe3ff28818f312e2f9e2fcaa",
+  "about": [
+    "faction-indus-protectorate"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Epsilon Indi, flying the prefix INP.",
+    "long": "In 2912 the three settlements of Epsilon Indi asked the Sol Federation and the Outer Reach Compact to leave, and built enough guns that both agreed. The Indus Protectorate has governed from Indus Station ever since. One gate leads into its system, and it watches that gate closely."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-oberon-deep-culture",
+  "kind": "description",
+  "key": "settlement-sol-oberon-deep/culture",
+  "version": 1,
+  "hash": "sha256:87251663c5833e6ec9a8cf419cab4b669a4674cadc80c760f47f4cb776efb7a9",
+  "about": [
+    "settlement-sol-oberon-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Deepers are quiet, exact and stubborn as bolts. They date the shafts by the troubles that dug them, and will tell you which gallery they grew up in before they tell you their name. Gertrude Base calls them the king's men, after the fairy king, and has never been thanked for it."
+  }
+}

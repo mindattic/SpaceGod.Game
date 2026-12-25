@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-44-cairn-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-44-cairn-assay-camp",
+  "version": 1,
+  "hash": "sha256:c2d78dade212f9b514f05a689586289a684ae66597d8ac30115bff295c170040",
+  "about": [
+    "settlement-void-station-44-cairn-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 4,000 on the road to Arcturus.",
+    "long": "Ships bound from Beta Comae Berenices to Arcturus cool their drives at Void Station 44, and Cairn Assay Camp buys the platinum, nickel-iron and ice they mine from Cairn Drift while they wait. The camp's 4,000 people have two sights to sell, the green Glowworm and the crystal Glass Moonlet, and nobody nearby to undercut them."
+  }
+}

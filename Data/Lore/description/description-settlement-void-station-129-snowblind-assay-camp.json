@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-129-snowblind-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-129-snowblind-assay-camp",
+  "version": 1,
+  "hash": "sha256:ff10cddf310fd062ff2b1ae6273e236b564b3adfad40167eaa3b82b7c2d91f51",
+  "about": [
+    "settlement-void-station-129-snowblind-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A nitrogen camp where the sun is forever going down.",
+    "long": "Snowblind Assay Camp has about 7,200 people on the ice at Void Station 129, between Zubenelgenubi and Unukalhai. It buys nitrogen, ice and nickel-iron. In the long dusk the Crystal Palace throws rainbows across the whole field, and the camp has built its canteen, its hotel and its prices to face the view."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-hearthstone-combine",
+  "kind": "description",
+  "key": "faction-hearthstone-combine",
+  "version": 1,
+  "hash": "sha256:d2863ef25df19b764f197e66456af116b1b7351f332f0e0e29279d8173a95e89",
+  "about": [
+    "faction-hearthstone-combine"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company that once ruled Lalande 21185, flying the prefix HSC.",
+    "long": "The Hearthstone Combine won the first Frontier Charter of all in 2822, and ruled Lalande 21185 with it for a century. Since 2922 it has been one voice among several. It still holds Hearthstone and the Polaris Diggings, and it has not forgotten who built them."
+  }
+}

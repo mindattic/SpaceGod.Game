@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-epsilon-indi-epsilon-indi-ab-culture",
+  "kind": "description",
+  "key": "planet-epsilon-indi-epsilon-indi-ab/culture",
+  "version": 1,
+  "hash": "sha256:2fcc5608aff63eb303300745a46a411be7bd5633086b21adf1950cd21aaf77f3",
+  "about": [
+    "planet-epsilon-indi-epsilon-indi-ab"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Skimmer crews never look at the planet when a line is down. They say it notices. They count careers in lines lost, and the holder of the lowest number eats first. Peacock ships painted from bow to stern are a common sight at the dock, and a welcome one against all that brown."
+  }
+}

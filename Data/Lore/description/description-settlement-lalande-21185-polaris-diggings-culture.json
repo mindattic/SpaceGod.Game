@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-polaris-diggings-culture",
+  "kind": "description",
+  "key": "settlement-lalande-21185-polaris-diggings/culture",
+  "version": 1,
+  "hash": "sha256:a4f76ab87f0c3588903f4c8c30d34b188b9c61fd33a7d2f52db4f62cb14e1b8c",
+  "about": [
+    "settlement-lalande-21185-polaris-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Diggers here are dogged, thrifty and full of theories about the next seam. They keep a wager open on what the planet will turn up, and have never agreed who is holding the money. They like Hearthstone for its wages and Ursa Station for everything else."
+  }
+}

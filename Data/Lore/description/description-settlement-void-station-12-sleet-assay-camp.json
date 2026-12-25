@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-12-sleet-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-12-sleet-assay-camp",
+  "version": 2,
+  "hash": "sha256:ec68f3d2b233111214496d37cfcf1e53486d0993cf93a9fc79ab2fa79437d3bf",
+  "about": [
+    "settlement-void-station-12-sleet-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of the biggest ice camps, 17 light-years from Sol.",
+    "long": "Sleet Assay Camp is a proper town by void standards, about 8,800 people on the Sleet Ice Field at Void Station 12. It buys nitrogen, ice and nickel-iron and sells suits, soup and tours of the Wanderer Hulk. A graveyard of dead ships lies on one side and the Cinder Shroud, where nobody flies alone, on the other. The camp says the two are unrelated."
+  }
+}

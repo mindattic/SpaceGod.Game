@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-howling-deep-culture",
+  "kind": "description",
+  "key": "settlement-wolf-359-howling-deep/culture",
+  "version": 1,
+  "hash": "sha256:f1ed9e16237429c136608e87fbfb2a9b2c9a83a78d87c83cc28f8190ba774e99",
+  "about": [
+    "settlement-wolf-359-howling-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The old radio band is left on in the canteen, and the rise and fall of the star is the station's only music that nobody chose. People sleep through a mutter and wake at a shriek. They are calm, dry and fond of routine, and they make up a spare bed without being asked, for a guest who may never come."
+  }
+}

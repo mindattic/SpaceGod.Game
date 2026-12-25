@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-barnard-s-star",
+  "kind": "description",
+  "key": "system-barnard-s-star",
+  "version": 1,
+  "hash": "sha256:956b3236e23b2c30fbc259407208fca9a95c036bd3f193fe7febc17243d0307d",
+  "about": [
+    "system-barnard-s-star"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation province round an old red star, and the place the Biomass was first met.",
+    "long": "Barnard's Star is a dim red dwarf six light-years from Sol, with four small, hot worlds packed close around it. The Federation has governed it from Arrow Station since 2742, and Arrowhead Metals digs the worlds nearest the light. A survey ship found the first of the Biomass drifting here in 2734. The Drift keeps its haven at Slipstream, one gate from Sol."
+  }
+}

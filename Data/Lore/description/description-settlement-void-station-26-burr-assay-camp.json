@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-26-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-26-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:548475cf6f2f9caa6f47aea7aa80339c5f7b840e9ae183b670c059f4a0d0001b",
+  "about": [
+    "settlement-void-station-26-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 4,600 that rents suits for the Chandelier.",
+    "long": "Burr Assay Camp works the twelve loose rocks of Burr Drift at Void Station 26 for copper, nickel-iron and ice. It is a small place, 4,600 people on the stop between Gliese 783 and AU Microscopii, and the Chandelier brings it extra trade. Every crew flies out to see the crystals, and the camp has a suit to rent for each of them."
+  }
+}

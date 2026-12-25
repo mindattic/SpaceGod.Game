@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-eridani-eridanus",
+  "kind": "description",
+  "key": "station-epsilon-eridani-eridanus",
+  "version": 1,
+  "hash": "sha256:67424655dc4893d56fda7817477e6ebb13f2dfdbc1158ead5ea2fa36a4e338a0",
+  "about": [
+    "station-epsilon-eridani-eridanus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Eridani Union's hub, founded by sleepers who arrived before the gate.",
+    "long": "Eridanus orbits in the temperate light of a young orange star. The sleeper ship Wayfarer's Rest reached Epsilon Eridani in 2697, and her people had the belts to themselves for more than forty years. The Eridani Union, founded in 2744, is their council grown up. Some 41,000 people live on the station, and its yard serves both belts."
+  }
+}

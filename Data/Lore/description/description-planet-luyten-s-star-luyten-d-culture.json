@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-d-culture",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-d/culture",
+  "version": 1,
+  "hash": "sha256:4544de8d8f534807afc8d1096f669c7583054d050058ddebdd157c476b1b4143",
+  "about": [
+    "planet-luyten-s-star-luyten-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Fewer than 7,000 people work Reply Skimmer, on long tours with good pay and poor reception. They write home in rounds: one letter goes round the mess, everyone adds a line, and it is sent when the paper is full. Some families at Echo Mines have walls of them."
+  }
+}

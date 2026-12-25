@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-g",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-g",
+  "version": 1,
+  "hash": "sha256:06f671cd377effe08a3079e1c26c261bb1b90f314a51a6ded0d814dafd538b2d",
+  "about": [
+    "planet-tau-ceti-tau-ceti-g"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A furnace world close to Tau Ceti that even the miners leave alone.",
+    "long": "Tau Ceti g circles its star every twenty days with one side always lit. It is a rock slightly wider than Earth, pulling at a quarter more, with no air to speak of and ground hot enough to melt lead. Nobody lives here. From Kiln, one orbit out, it is a bright bead that crosses the sun."
+  }
+}

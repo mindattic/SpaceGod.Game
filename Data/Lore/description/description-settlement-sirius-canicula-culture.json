@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-canicula-culture",
+  "kind": "description",
+  "key": "settlement-sirius-canicula/culture",
+  "version": 1,
+  "hash": "sha256:014c24219a0f665ba3fc320c011cfd9140bfae21e23885281039971ac7d0a270",
+  "about": [
+    "settlement-sirius-canicula"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Shade is a legal matter at Canicula, and most residents can quote the rules. They are sharp, sociable and careful where they park. Dinner is an occasion because somebody shipped it here, and nobody leaves food on a plate in front of a Dogstar pilot."
+  }
+}

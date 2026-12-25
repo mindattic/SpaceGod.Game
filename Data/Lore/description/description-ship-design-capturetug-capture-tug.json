@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-capturetug-capture-tug",
+  "kind": "description",
+  "key": "ship-design-capturetug-capture-tug",
+  "version": 1,
+  "hash": "sha256:2e473c7fca4abc50c340135e88b98a72fcfedf08d591b60dab8ffb6dc75b57f3",
+  "about": [
+    "ship-design-capturetug-capture-tug"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 120-metre claw boat with twin engines and a crew of eight.",
+    "long": "The standard capture tug is 120 metres of claws, engines and scraped paint. Eight people crew her, and her armour is there for the rock that turns the wrong way at the wrong moment. Her shields are the weakest any yard fits to a working hull. A belt works buys several and expects to repair them often."
+  }
+}

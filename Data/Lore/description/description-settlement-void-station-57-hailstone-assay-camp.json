@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-57-hailstone-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-57-hailstone-assay-camp",
+  "version": 1,
+  "hash": "sha256:7ec755d8f6c2991101863a058f091f3abaa402b37de87da749f7393aea7a477f",
+  "about": [
+    "settlement-void-station-57-hailstone-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A busy zinc camp of 8,500 on the road from Pollux to 55 Cancri.",
+    "long": "The twelve rocks of Hailstone Reef tumble close together, and Hailstone Assay Camp is on the largest of them. Its 8,500 people buy zinc, nickel-iron and ice at Void Station 57, where no state collects a share. After a shift the talk is about the Icicle, how wide the gap really is, and who last flew it."
+  }
+}

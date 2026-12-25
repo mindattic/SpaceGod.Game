@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-wolf-flare-accord",
+  "kind": "description",
+  "key": "faction-wolf-flare-accord",
+  "version": 1,
+  "hash": "sha256:cf8a468fe1a637f50f0e731fd809eddebbca10ffa462801edcf55fc53302e4b8",
+  "about": [
+    "faction-wolf-flare-accord"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Wolf 359, flying the prefix WFA.",
+    "long": "In 2783 a flare killed four hundred people at Wolf 359, whose shelters belonged to four different owners. The Wolf Flare Accord was signed the next year as a single agreement about shelters, and grew into a state with a navy. It governs from Flarewall, holds Howling Deep, and has never stopped watching the star."
+  }
+}

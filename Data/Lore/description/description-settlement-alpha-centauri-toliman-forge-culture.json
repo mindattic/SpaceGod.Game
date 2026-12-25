@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-toliman-forge-culture",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-toliman-forge/culture",
+  "version": 1,
+  "hash": "sha256:c76a374a52cfd30ea10cec6ae3cdb447383c36bc3fc1f898579d4b3bc0251efc",
+  "about": [
+    "settlement-alpha-centauri-toliman-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Forge hands are proud of the work and particular about it. A bad weld is remembered longer than a bad marriage, and every hull leaves the slip with the crew's marks inside a plate where the buyer won't find them for years. They consider Rigil Gate a shop and themselves the reason it has anything to sell."
+  }
+}

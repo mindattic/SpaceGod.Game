@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-bear-skimmer-history",
+  "kind": "description",
+  "key": "settlement-lalande-21185-bear-skimmer/history",
+  "version": 1,
+  "hash": "sha256:d5f43a06987d070fed90a8f8d2c4cc33d0021c6507fd38fdb77329e034c4a0d0",
+  "about": [
+    "settlement-lalande-21185-bear-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "For a century Lalande 21185 belonged by charter to the Hearthstone Combine, and so did the price of fuel. The charter ran out in 2922 and the settlers voted not to have another. The skimmer flies the Commonwealth's flag, and the fuel accounts are read out at its annual meeting for the pleasure of it."
+  }
+}

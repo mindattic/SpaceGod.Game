@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-c",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-c",
+  "version": 1,
+  "hash": "sha256:1d3cc21c22758bd98ac0a099404f26bfdc67f85759b00897210f38d4ca214fe4",
+  "about": [
+    "planet-gj-1061-gj-1061-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The middle world of GJ 1061, warm, heavy and busy all week long.",
+    "long": "GJ 1061 c goes round its star once every seven days, near enough, and keeps one side to it. It pulls at just under one and a quarter g and has no air to speak of. Clockwork Metals runs Balance Wheel here, mining iron, titanium, copper and zinc and smelting it for the whole system."
+  }
+}

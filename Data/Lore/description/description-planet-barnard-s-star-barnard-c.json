@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-c",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-c",
+  "version": 1,
+  "hash": "sha256:53b7f8333968f2d5a7d8f3fbb79335c6d2bf485a1361af2835459ca59e4b8e22",
+  "about": [
+    "planet-barnard-s-star-barnard-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hot little world where the money is in rare metals and the shade.",
+    "long": "Barnard c circles its red star in four days, always showing it the same side. Gravity is about six tenths of a g and the lit face runs well over a hundred degrees. Arrowhead Metals works it from Crucible, taking out rare earths, platinum-group metals and copper for the yards at Ironside and Arrow Station."
+  }
+}

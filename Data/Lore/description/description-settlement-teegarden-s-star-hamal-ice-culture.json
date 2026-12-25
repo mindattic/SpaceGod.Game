@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-hamal-ice-culture",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-hamal-ice/culture",
+  "version": 1,
+  "hash": "sha256:555a161cc23b74c533952e2ac9ae56069527409a3b80545830ad33e5b986bc1c",
+  "about": [
+    "settlement-teegarden-s-star-hamal-ice"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Everyone at Hamal Ice knows everyone, which is either the charm of the place or the reason people leave. Crews mark the years by the planet's own, twenty-six days long, and give up on birthdays quickly. The lab staff and the ice cutters each believe that the other half has the easy job."
+  }
+}

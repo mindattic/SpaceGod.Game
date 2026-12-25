@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-c-culture",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-c/culture",
+  "version": 1,
+  "hash": "sha256:d5c6329ff7fbe03ffa361021065dbeae64b1f49d216330357d52f25b351ea4df",
+  "about": [
+    "planet-alpha-centauri-proxima-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Far Reach crews keep a framed copy of an old paper explaining that their planet does not exist. New arrivals sign it. They work long tours, exercise more than they would like, and speak of going 'in' to New Kentaurus the way farm people speak of town."
+  }
+}

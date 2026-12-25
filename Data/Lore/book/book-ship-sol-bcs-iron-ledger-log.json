@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-iron-ledger-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-iron-ledger/log",
+  "version": 1,
+  "hash": "sha256:0c2892b76a47a9403c1100b763d65ef0ae18a5863b4e046f6183584a4f8dbd2e",
+  "about": [
+    "ship-sol-bcs-iron-ledger"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Iron Ledger",
+    "author": "Gunnery office",
+    "pages": [
+      "Main battery exercised at dawn watch. Forty rounds, cost entered. The Consortium built a battleship and gave her an accountant's name, and the gunnery office has been sent a form to go with every shell. We fill them in. Under 'purpose' the crews have taken to writing 'emphasis'.",
+      "Station kept on Tycho Ascendant from Ceres to Ganymede. Our task is to be large and to be seen. A raider looked us over from extreme range, did the sum and went elsewhere. No rounds fired. By this ship's reckoning that is the best return she has ever made.",
+      "The old master gunner retires at Ganymede. He gave back his key, his tools and a notebook of every shot he had laid, with the misses in red. There was very little red. He asked for a receipt. The whole battery signed it."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-tidewater-culture",
+  "kind": "description",
+  "key": "settlement-gj-1061-tidewater/culture",
+  "version": 1,
+  "hash": "sha256:095423a05b428835351ce0422c5c77276f724213ef3f05394785563b67c8b77a",
+  "about": [
+    "settlement-gj-1061-tidewater"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tidewater runs to the minute. Its people are orderly, dry and very fond of committees with a fixed end. Everyone has two birthdays, one by the Council's calendar and one by the planet's, and it is bad manners to expect a present for the second."
+  }
+}

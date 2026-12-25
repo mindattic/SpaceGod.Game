@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-frigate-frigate",
+  "kind": "description",
+  "key": "ship-design-frigate-frigate",
+  "version": 1,
+  "hash": "sha256:a8bab7ddddfa537b580517941683d6818ed1e9029e9fb187bf73e7df83626ef8",
+  "about": [
+    "ship-design-frigate-frigate"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 320-metre frigate: four missile launchers, two antimatter torpedoes, four engines.",
+    "long": "The standard frigate has four engines, as many as a carrier has, on a tenth of the length. Forward of them are four missile launchers and two antimatter torpedo mounts, and between the two live 120 crew who try not to think about either end. Two shield generators and a thin skin of armour cover the trip out."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-94-gravel-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-94-gravel-assay-camp",
+  "version": 1,
+  "hash": "sha256:197862f024de8997ff7ac78a168fca1e1cb5a2071dab19303d4c355e297d597c",
+  "about": [
+    "settlement-void-station-94-gravel-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 7,200, more than fifty light-years from Sol.",
+    "long": "This far out Gravel Assay Camp is glad of company. Its 7,200 people buy copper, nickel-iron and ice from Gravel Scatter, the great metal swarm around Void Station 94, and ask every crew for news. In return they offer a tour of the Patient Ark, a turn through the Wedding Ring, and news of their own that is just as old."
+  }
+}

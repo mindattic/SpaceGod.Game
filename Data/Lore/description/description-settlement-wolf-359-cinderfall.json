@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-cinderfall",
+  "kind": "description",
+  "key": "settlement-wolf-359-cinderfall",
+  "version": 1,
+  "hash": "sha256:17f07691f0f119a6e0bc20bd584f405ff3e562df2b9ad14940ad9ef0866bb78b",
+  "about": [
+    "settlement-wolf-359-cinderfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Leo Mining Combine's home port, lit mostly by its own furnaces.",
+    "long": "Cinderfall is a smelting town on a captured swarm of rock, far enough out that Wolf 359 is only a red spark. It is the capital of the Leo Mining Combine and the only port the Combine has. Nickel-iron is dug here by the shipload, with copper, titanium and zinc behind it, and the law stops where the company's patience does."
+  }
+}

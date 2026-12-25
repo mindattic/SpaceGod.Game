@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-112-cobble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-112-cobble-assay-camp",
+  "version": 1,
+  "hash": "sha256:4543f4ef75b6edc845ef3306a2f6a060b1c67278a3988b6234c3970c09085c31",
+  "about": [
+    "settlement-void-station-112-cobble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A lonely titanium camp between Zosma and Regulus.",
+    "long": "Cobble Assay Camp is about 4,200 people on Cobble Reef at Void Station 112, with six good rocks and a furnace-coloured sky. Titanium keeps it in business. The Chandelier keeps it in pocket money: a moonlet of crystals that catch the light in slow rainbows, with suits for hire and shards for sale, no refunds."
+  }
+}

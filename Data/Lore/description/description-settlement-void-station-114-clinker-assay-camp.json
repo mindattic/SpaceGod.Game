@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-114-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-114-clinker-assay-camp",
+  "version": 2,
+  "hash": "sha256:2ad84753d0b56dd1581d924665f7e6ffdfa9845a5a5b46db32a9485def11596b",
+  "about": [
+    "settlement-void-station-114-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small platinum camp that keeps its voice down.",
+    "long": "Clinker Assay Camp has only about 3,200 people, a platinum drift and a poor opinion of the Jade Murk. It stands on the largest rock of the Clinker Rubble at Void Station 114. Prices are fair, the scales are honest and nobody says aloud what is in the strongroom."
+  }
+}

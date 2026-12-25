@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-howling-deep",
+  "kind": "description",
+  "key": "settlement-wolf-359-howling-deep",
+  "version": 1,
+  "hash": "sha256:910627aae005aa40bb42bfc7d9bcc2c68de7049df077fdfcca374b724c5854f1",
+  "about": [
+    "settlement-wolf-359-howling-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Wolf Flare Accord's far station, with a bed kept ready for everyone nearer the star.",
+    "long": "Howling Deep rides at Wolf 359 b, a cold giant so far from its star that the flares arrive mostly as noise. It draws helium-3, hydrocarbons, nitrogen and water for the Wolf Flare Accord, and grows most of its own food. Its spare shelters are for the whole system, and are the best kept rooms on the station."
+  }
+}

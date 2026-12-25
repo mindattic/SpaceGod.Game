@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-ironrain-culture",
+  "kind": "description",
+  "key": "settlement-luhman-16-ironrain/culture",
+  "version": 1,
+  "hash": "sha256:96c6ae1dc6c3539d1f4ed85bef74798dd03e30a097f25292a505dc0f689e1649",
+  "about": [
+    "settlement-luhman-16-ironrain"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ironrain folk are deaf in one ear and cheerful about it, for the dredges never stop. They talk with their hands, dance to anything and forecast ore the way others forecast storms. A good fall is a holiday. A clear day is a disaster."
+  }
+}

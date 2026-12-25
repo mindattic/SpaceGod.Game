@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-ab-skimmer-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-ab-skimmer/culture",
+  "version": 1,
+  "hash": "sha256:db208913e246bbb0bdd0593eff94aecbb082a05daf5aebd28c4ce17e57b45f95",
+  "about": [
+    "settlement-epsilon-indi-ab-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Skimmer hands are blunt, tired and proud of both. They own little, waste nothing and regard stairs as an insult. The planet takes seventy years to go round its star, and anyone who has worked a tenth of that is an old hand. On leave at Indus Station they buy the first round and fall asleep before the second."
+  }
+}

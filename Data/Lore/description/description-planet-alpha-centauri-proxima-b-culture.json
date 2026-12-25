@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-b-culture",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-b/culture",
+  "version": 1,
+  "hash": "sha256:07792e58b88d08b37000712aef26103a87464df50a58fde37aaa5b5c0b59f7f2",
+  "about": [
+    "planet-alpha-centauri-proxima-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The sun does not move at New Kentaurus, so the day is a thing people agree on. Shutters are closed at evening bell and nobody opens them early. Families who trace a line to Lantern will mention it by the second drink. Red light is ordinary here, and visitors from Sol are told, kindly, that they look a little blue."
+  }
+}

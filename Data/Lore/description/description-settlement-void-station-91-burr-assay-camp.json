@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-91-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-91-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:9bd648f55f3e882ca69ab796ddcc62c0351a70ca6d106583f0614412677449c1",
+  "about": [
+    "settlement-void-station-91-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A large zinc camp in a crowded place, between 47 Ursae Majoris and Zosma.",
+    "long": "Burr Assay Camp buys zinc, nickel-iron and ice from the twelve rocks of Burr Shoal. Void Station 91 has the Steeple, where 150,000 live, the Rust Tide, where five hulks lie, and the Cobalt Pall, about which the camp's 8,400 people are vague. For directions they recommend Will-o'-the-Void. It glows, and it stays where it is."
+  }
+}

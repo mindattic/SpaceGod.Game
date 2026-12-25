@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-wolf-359-flarewall",
+  "kind": "description",
+  "key": "station-wolf-359-flarewall",
+  "version": 1,
+  "hash": "sha256:82fe6b2d3d4e60319259ae6d041b5e37d8087821b5b886a37f07a37e158059ae",
+  "about": [
+    "station-wolf-359-flarewall"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Wolf Flare Accord's hub, built deep against the temper of its star.",
+    "long": "Flarewall sits close in to Wolf 359, because a star that small warms nothing further out, and it is shielded deep because the star flares. In 2783 one flare killed four hundred people whose shelters belonged to four different owners. The Accord began the next year as one agreement about shelters. About 34,000 people live behind it, with a shipyard."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-flarewall",
+  "kind": "description",
+  "key": "settlement-wolf-359-flarewall",
+  "version": 1,
+  "hash": "sha256:bb25e59f87424f7756d94991cc49de9219cad6e04d6d4b1d2c43a9cbf4ab5b6b",
+  "about": [
+    "settlement-wolf-359-flarewall"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The seat of the Wolf Flare Accord, where every shelter door is painted green.",
+    "long": "Flarewall is the capital of the Wolf Flare Accord and the one shipyard at Wolf 359. It circles close to the little red star for warmth and is shielded deep against its flares. Behind the shielding are electronics shops, machine works, farms and laboratories. Visitors are shown the nearest shelter first and the customs desk second."
+  }
+}

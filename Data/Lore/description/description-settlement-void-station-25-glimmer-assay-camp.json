@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-25-glimmer-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-25-glimmer-assay-camp",
+  "version": 1,
+  "hash": "sha256:9bd986286b93fe919d84a9131935012e46a1993be001d758eae17c3b0070c4f6",
+  "about": [
+    "settlement-void-station-25-glimmer-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A water and hydrocarbon camp on Glimmer Ice Field, beside a graveyard.",
+    "long": "Glimmer Assay Camp cuts and buys water ice and hydrocarbons at Void Station 25, between Sigma Draconis and Wolf 1069. Its 5,900 people live with two kinds of dead ship: five hulks and a derelict station in the graveyard, and the Wanderer Hulk, a generation ship with its lights still burning. Only the second has guided tours."
+  }
+}

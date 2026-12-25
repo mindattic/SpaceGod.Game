@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-21-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-21-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:32abf821a164b3e4286056d3df57b58e803940b7f644e09edb2d84ab20fe8fd9",
+  "about": [
+    "settlement-void-station-21-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 3,900 between a tower city and a ship graveyard.",
+    "long": "Void Station 21 holds the Beehold's 240,000 people, a graveyard of six hulks and a derelict station, and Pumice Assay Camp. The camp has 3,900 people and the biggest rock of Pumice Rubble, where it buys zinc, nickel-iron and ice. Crews come to sell a claim's ore and stay to stare at one neighbour or the other."
+  }
+}

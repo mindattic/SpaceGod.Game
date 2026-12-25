@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-e-culture",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-e/culture",
+  "version": 1,
+  "hash": "sha256:02ce121c44bb62ea2e808cddaaba1645b528df9077c4eecd03b351bfaba5a471",
+  "about": [
+    "planet-barnard-s-star-barnard-e"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ironside is a yard town. Its people judge a visitor's ship before they judge the visitor, and are usually right about both. They hold a grudge against the Drift, whose founders stole their freighter back from under Arrow Station's nose, and they tell the story better than the Drift does."
+  }
+}

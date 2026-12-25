@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-65-jackdaw-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-65-jackdaw-assay-camp",
+  "version": 1,
+  "hash": "sha256:4c91c0e18a20a71a81f4cd63301dd2ddf5f0007be7adaaaa4173e9e3a8785008",
+  "about": [
+    "settlement-void-station-65-jackdaw-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 7,800 at a quiet stop between Gliese 667 and Mu Arae.",
+    "long": "Jackdaw Assay Camp has Void Station 65 to itself. Its 7,800 people buy rare earths, nickel-iron and ice from the eleven close-packed rocks of Jackdaw Drift, and it is a good living. The Spire of Ice draws the daring. The camp has painted a line on its own rock to show how near is near enough."
+  }
+}

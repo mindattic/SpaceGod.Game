@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-lanetender",
+  "kind": "description",
+  "key": "ship-class-lanetender",
+  "version": 1,
+  "hash": "sha256:9442fcb68330802964df6d20ca9df3ee75a47f6a4bff51170dd0eca7a7396a6d",
+  "about": [
+    "ship-class-lanetender"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An unarmed maintenance ship that keeps a hyperlane's rings powered and true.",
+    "long": "A hyperlane is a row of accelerator rings, and rings wear. Lane tenders shuttle between a lane's two ends, feeding them power and nudging them back into line. A lane nobody tends slows, turns unreliable and finally fails, and trade goes round it. Raiders know that too, which is why they burn tenders sooner than rob them."
+  }
+}

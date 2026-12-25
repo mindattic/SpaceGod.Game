@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-barnard-s-star-ironside-records",
+  "kind": "book",
+  "key": "settlement-barnard-s-star-ironside/records",
+  "version": 1,
+  "hash": "sha256:f4cf22a399e3af0ba4e040d3575ca7ab4b7dac32db5c8839f7498f5d7d8bdb3e",
+  "about": [
+    "settlement-barnard-s-star-ironside"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ironside Shaft and Shift Ledger",
+    "author": "Shift Office, Arrowhead Metals, Ironside",
+    "pages": [
+      "Down: four gangs, tools, tea. Up: nickel-iron, titanium, four gangs, no tea. The seam on the deep level is running well and the smelters have asked for more of it. Shipmasters loading alloys will find that the weights are exact. Governments have changed here. The scales have always been the company's.",
+      "Shaft Nine has the date 2924 cut over its mouth, for the year when the Federation bought the charter. The foreman of the day halted the shift so that everyone could come up and be told who owned them now. Then he sent them down again. The ledger shows twenty minutes lost.",
+      "Safety notice. The day side of this world is not a shortcut, a dare or a place to dry washing. The last of these is not a joke. The rescue gang would like it known that the shirts were very dry."
+    ]
+  }
+}

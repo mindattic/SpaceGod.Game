@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-sol",
+  "kind": "description",
+  "key": "system-sol",
+  "version": 1,
+  "hash": "sha256:da82960c0e6cf01020d9f6b1c75aa72ff97c8e66b2c705598a75e681d215a39e",
+  "about": [
+    "system-sol"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Where everyone comes from: one yellow star, eight planets and three powers that cannot share them.",
+    "long": "Sol holds more people than every other system put together. The Sol Federation keeps Earth, Mars and the inner worlds, the Belt Consortium the Belt and most of Jupiter's moons, and the Outer Reach Compact everything from Saturn out. Its three gates open on Alpha Centauri, Barnard's Star and Luhman 16. The Federation and the Compact have been at war since 3019, and the freight still runs."
+  }
+}

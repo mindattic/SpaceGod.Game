@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-eridani-aegir-skimmer-records",
+  "kind": "book",
+  "key": "settlement-epsilon-eridani-aegir-skimmer/records",
+  "version": 1,
+  "hash": "sha256:19722a7309ce0c15fc7fa06237e198da4861ff86ca6e88e990b92112af689c0a",
+  "about": [
+    "settlement-epsilon-eridani-aegir-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "AEgir Skimmer Wind Book",
+    "author": "Wind Watch, AEgir Skimmer",
+    "pages": [
+      "The name of this station begins with two capital letters. If you have papers from the Deepworks which say otherwise, your papers are wrong, but you may come aboard. Tie down whatever you brought. Then tie down whatever you tied it to.",
+      "Winds by name, as met this watch: the Old Man, steady; the Laundress, brisk, with some loss of washing; the Second Cousin, who was not expected and stayed too long. Fuel drawn to the mark. Medicines ready for the River Traders at the upper lock, packed in straw, since the Laundress is still about.",
+      "Someone whistled on the night watch. No one has owned up. At the third bell the wind rose and took a hatch cover we had had for forty years, and it could be seen for a long time, going down through the bands, very small and shining. The watch then sang, loudly, so that it would be clear that nobody was whistling."
+    ]
+  }
+}

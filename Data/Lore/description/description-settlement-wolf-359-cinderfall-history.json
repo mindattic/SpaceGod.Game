@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-cinderfall-history",
+  "kind": "description",
+  "key": "settlement-wolf-359-cinderfall/history",
+  "version": 1,
+  "hash": "sha256:37d8e66714dc1640fcf09279b6901d0c53739e27917399d4c55ec269838cf9aa",
+  "about": [
+    "settlement-wolf-359-cinderfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The first claims at Cinderfall were staked singly, and none of them paid. In 2829 the owners put their rocks, tools and debts into one company, the Leo Mining Combine, and the town grew up around the shared smelter. The Wolf Flare Accord has argued with it over most things since. On the matter of shelters they have always agreed."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-pickaxe-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-pickaxe/log",
+  "version": 1,
+  "hash": "sha256:c37f0f757d182938ba47e5b94799847862ef78c4af1ddfce35006a7c2ad254fd",
+  "about": [
+    "ship-sol-bcs-pickaxe"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Pickaxe",
+    "author": "Mining foreman",
+    "pages": [
+      "There is a pickaxe on the bridge, in a glass case. The handle has been replaced four times and the head twice, and the company tells visitors that it is the original. Vesta Ore and Haulage has been in business since 2319. We expect it bought the case new.",
+      "Cutting head jammed in hard ore, shift lost. The drill hands tried heat, then cold, then language. In the end the smallest of them went in with a hand tool and a lamp in her teeth and chipped it free in forty minutes. The case on the bridge was found open. It has been closed again.",
+      "The company has written to ask why the historic pickaxe has a fresh nick in it. Replied that history is still going on. The foreman has put a new line on the brass plate under the case, with a name and a date. It is the only line on it that is certainly true."
+    ]
+  }
+}

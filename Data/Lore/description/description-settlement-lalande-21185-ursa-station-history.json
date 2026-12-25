@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-ursa-station-history",
+  "kind": "description",
+  "key": "settlement-lalande-21185-ursa-station/history",
+  "version": 1,
+  "hash": "sha256:8aa2a89d6d6e0cf2712d1735753d38cc519003b55cabbf097dcd8313e84e4d4c",
+  "about": [
+    "settlement-lalande-21185-ursa-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The station was a carriers' port before it was a capital. The Great Bear Carriers were founded in 2850 to haul what the Hearthstone Combine would not. In 2922 the Combine's century-long charter ran out, the settlers voted against a new one, and the Ursa Commonwealth took its seat among the freight offices."
+  }
+}

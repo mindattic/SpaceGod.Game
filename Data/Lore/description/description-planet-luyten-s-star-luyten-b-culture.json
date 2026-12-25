@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-b-culture",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-b/culture",
+  "version": 1,
+  "hash": "sha256:8381136c6b14e46938bcd759246b013106d2dde39fb8bde26ec6ef763943dc2c",
+  "about": [
+    "planet-luyten-s-star-luyten-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "To be asked to write the Assembly's reply is the nearest thing Sonar Landing has to a knighthood. Some have been treaties and some recipes; one was a complaint about the gravity. People here answer every letter, however foolish, and think badly of anyone who does not. The mail goes free, by Signal Free Traders."
+  }
+}

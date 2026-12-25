@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luyten-s-star-reply-skimmer-history",
+  "kind": "description",
+  "key": "settlement-luyten-s-star-reply-skimmer/history",
+  "version": 1,
+  "hash": "sha256:1173e86b5cb40423c9a85ce4dcd38c05621cab10e02b2ed6dfb017f2f7655840",
+  "about": [
+    "settlement-luyten-s-star-reply-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Luyten d was only a likely signal in the old catalogues, and the settlers at Sonar Landing used to joke that it was the planet that had not answered. Canis Minor Mining went out, found it at home and named the skimmer accordingly. It has stayed small, and the company has stayed fond of it."
+  }
+}

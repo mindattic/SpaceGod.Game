@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-lalande-21185-polaris-diggings-records",
+  "kind": "book",
+  "key": "settlement-lalande-21185-polaris-diggings/records",
+  "version": 1,
+  "hash": "sha256:3a6164437d795b933a6e55259713dfc72cb415ba43056f4e74a62014705c92ac",
+  "about": [
+    "settlement-lalande-21185-polaris-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Polaris Diggings Wager Book",
+    "author": "Holder of the Book, Polaris Diggings",
+    "pages": [
+      "The wager is on what we shall find under the next level. Entry is one day's pay. Current guesses: more rare earths; platinum, in quantity; ice; nothing; the bottom; and a door. The last of these was entered by the cook, who gave no reason and paid in full.",
+      "Struck this month: rare earths, as guessed by almost everyone. Winnings shared, and they came to the price of a biscuit each. Several diggers had biscuits. The holder of the book wishes to repeat that he is not holding the money. He is holding the book.",
+      "The first people to look for this world never saw it. They had a faint tug in a star's light, coming back every seven months, and they bet that it meant something. It is written inside the cover of this book as the first wager, with no name and no stake. Paid, somebody has added, in full."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-epsilon-indi-epsilon-indi-ab-history",
+  "kind": "description",
+  "key": "planet-epsilon-indi-epsilon-indi-ab/history",
+  "version": 1,
+  "hash": "sha256:c59947aba2d212ab8ca52cfa083453bd4ddeccb34480a9c90cbffb668755417b",
+  "about": [
+    "planet-epsilon-indi-epsilon-indi-ab"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Indus Gas and Ore was founded in 2838 to skim the giant and work the rubble round it. Both proved harder than the prospectus said. The early scoops were torn off by gravity faster than they could be replaced, and the company learned to drop lines instead, from very high up and very carefully."
+  }
+}

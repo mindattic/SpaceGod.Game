@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-16-soot-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-16-soot-assay-camp",
+  "version": 1,
+  "hash": "sha256:65f61578776a11332c447039db26f76c11d371783c20234ab6e1c0b3e352b757",
+  "about": [
+    "settlement-void-station-16-soot-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 3,000, a short flight from the Gate That Isn't.",
+    "long": "Soot Assay Camp is one of the nearer assay camps, about nineteen light-years from Sol between Van Maanen's Star and 107 Piscium. Its 3,000 people buy copper, nickel-iron and ice from Soot Shoal at Void Station 16. The sight to see is the Gate That Isn't, a perfect hoop of rock that goes nowhere, which has not stopped anyone flying through it."
+  }
+}

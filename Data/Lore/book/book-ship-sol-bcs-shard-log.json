@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-shard-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-shard/log",
+  "version": 1,
+  "hash": "sha256:31f866c6a9f43318940410e2fe3677152f91cab624f26016ab32efd9d328d3f2",
+  "about": [
+    "ship-sol-bcs-shard"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Shard",
+    "author": "Engineer of the watch",
+    "pages": [
+      "Number two pump is singing again. Mended it with a part from number three. Number three is now singing. Requested a spare at Ceres and was told that a spare had been requested. Hygiea signals to ask if all is well. Replied that all is well, in two-part harmony.",
+      "Ran down an unlit hull between Ceres and Mars. An old ore barge, empty, tidy, her crew long since taken off. Somebody had made the beds. We put a warning lamp on her and left her as she was. Nobody in the boat spoke until we were back alongside.",
+      "New pump fitted. The engine room is so quiet that the watch could not sleep. The engineer has been asked, by petition with thirty signatures, whether the old one might be put back."
+    ]
+  }
+}

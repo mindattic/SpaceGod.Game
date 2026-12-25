@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-d",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-d",
+  "version": 1,
+  "hash": "sha256:4251028f51473f0aff038f32164d0364bff81cd9fef8fd896bd7cabd8f9f83e6",
+  "about": [
+    "planet-luyten-s-star-luyten-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A cold, wide world in the outer dark, skimmed for fuel.",
+    "long": "Luyten d is more than three times as wide as Earth, with almost exactly one g of pull and a year of about fourteen months. It is deeply cold. Canis Minor Mining's Reply Skimmer works it for helium-3, hydrocarbons and nitrogen, and supplies fuel to both of the inner towns."
+  }
+}

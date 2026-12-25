@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-eridani-farstrand",
+  "kind": "description",
+  "key": "station-epsilon-eridani-farstrand",
+  "version": 2,
+  "hash": "sha256:50640f91ee445fe57009820acb027207a43ca71619cbd2360b52e9f66fbd0e39",
+  "about": [
+    "station-epsilon-eridani-farstrand"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An empty hollow in the ice of Epsilon Eridani's farthest ring.",
+    "long": "Farstrand is a hollow among icy debris, seventy times as far from its star as Earth is from the Sun. No one lives here and nothing is running. It is cold and dark, and it has no neighbours."
+  }
+}

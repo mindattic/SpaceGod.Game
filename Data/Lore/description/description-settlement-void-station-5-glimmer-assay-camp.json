@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-5-glimmer-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-5-glimmer-assay-camp",
+  "version": 1,
+  "hash": "sha256:0caf5eb8145c4f85170274189ada64d1f3ce00611bad0ec6956932aa49c3a4a7",
+  "about": [
+    "settlement-void-station-5-glimmer-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A helium-3 camp of 4,200, fifteen light-years from Sol.",
+    "long": "Glimmer Assay Camp buys helium-3 and water ice from Glimmer Ice Field at Void Station 5, on the well-placed stop between Wolf 1061 and 70 Ophiuchi. Its 4,200 people live by the green light of the Lantern, with the Rust Tide's four hulks drifting in the cold haze beyond. Ships fill their tanks here and seldom ask about the hulks."
+  }
+}

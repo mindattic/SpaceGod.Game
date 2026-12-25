@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-dwarf-planet-sol-eris-history",
+  "kind": "description",
+  "key": "dwarf-planet-sol-eris/history",
+  "version": 1,
+  "hash": "sha256:4a5a11691c939fb8a7e6e027f51ce1a86731eb774d8eb4787da10e8aef16ec94",
+  "about": [
+    "dwarf-planet-sol-eris"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Eris was found in 2005, and the argument over what to call it cost Pluto its place among the planets. It is named for the goddess of strife. No one has settled it since: it is too far from the gates to be on the way to anything, and it has gone round the Sun fewer than twice since that argument."
+  }
+}

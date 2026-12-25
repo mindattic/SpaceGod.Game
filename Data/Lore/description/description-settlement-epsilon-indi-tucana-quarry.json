@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-tucana-quarry",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-tucana-quarry",
+  "version": 1,
+  "hash": "sha256:234511d5ff8fda18afe03ca2e4009859bcdb407de249d89fe940405b7ea194be",
+  "about": [
+    "settlement-epsilon-indi-tucana-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The quarry town and headquarters of Indus Gas and Ore.",
+    "long": "Tucana Quarry is a station built on a swarm of rock that Epsilon Indi caught long ago. Its people dig nickel-iron, copper and titanium with a little of the rarer metals, smelt it on the spot and feed the station's own fabs and machine works."
+  }
+}

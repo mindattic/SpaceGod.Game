@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-phobos-culture",
+  "kind": "description",
+  "key": "moon-sol-phobos/culture",
+  "version": 1,
+  "hash": "sha256:897566525823b0d0aad821477b72891bc70df386af1b2aecc4ea5adcb8edff15",
+  "about": [
+    "moon-sol-phobos"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Phobos folk clip on before they do anything else, including sleep. Mars fills a good part of the sky, and they navigate their day by which bit of it is underneath. They consider themselves Martian when Mars is winning at something and Navy the rest of the time."
+  }
+}

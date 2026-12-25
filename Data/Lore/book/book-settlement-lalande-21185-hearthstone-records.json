@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-lalande-21185-hearthstone-records",
+  "kind": "book",
+  "key": "settlement-lalande-21185-hearthstone/records",
+  "version": 1,
+  "hash": "sha256:5f79fac2600e5aac4903ea18ff629318f3d2c4ba8e5abd99d5b2627dc58b3f41",
+  "about": [
+    "settlement-lalande-21185-hearthstone"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Hearthstone Counting House Book",
+    "author": "Senior Clerk, Hearthstone Combine",
+    "pages": [
+      "Received, dispatched, balanced. This office has closed its books at the end of every working day since 2822, and has not once been out. You will weigh a good deal more here than you are used to. Kindly do not lean on the counter. It has been leaned on for two centuries and is beginning to show it.",
+      "A note on the portraits in the hall. They are the chairmen of the Combine in the hundred years when it governed this star. The last frame is empty. Some say that it was ordered before the vote of 2922. The company says that it is for a mirror. Junior clerks are advised to admire it and go in to lunch.",
+      "The senior clerk's granddaughter has been elected to the assembly at Ursa Station, for the other side. The senior clerk entered the cost of a dinner for fourteen and one bottle, good. Under 'purpose' he wrote 'congratulations', struck it out, wrote 'family matter', and then restored the first word and initialled it."
+    ]
+  }
+}

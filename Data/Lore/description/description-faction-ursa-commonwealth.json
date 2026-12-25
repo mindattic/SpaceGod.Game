@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-ursa-commonwealth",
+  "kind": "description",
+  "key": "faction-ursa-commonwealth",
+  "version": 1,
+  "hash": "sha256:be4838b61cd2bf51c67310001cab2fbf0857daa8d6ca2056e395e85a729cf563",
+  "about": [
+    "faction-ursa-commonwealth"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Lalande 21185, flying the prefix UCW.",
+    "long": "For a hundred years Lalande 21185 belonged to a company. When the Hearthstone Combine's Frontier Charter ran out in 2922, the settlers voted not to have another, and the Ursa Commonwealth is what they had instead. It governs from Ursa Station, holds the Bear Skimmer, and keeps a close eye on its old landlord."
+  }
+}

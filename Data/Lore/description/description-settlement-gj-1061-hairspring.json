@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-hairspring",
+  "kind": "description",
+  "key": "settlement-gj-1061-hairspring",
+  "version": 1,
+  "hash": "sha256:432b083bb0ddec59e113d748e11ec0144183639ca4453f5cb708d5525a570abe",
+  "about": [
+    "settlement-gj-1061-hairspring"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A tiny rare-metal digging on the hottest world of GJ 1061.",
+    "long": "Hairspring is a small Clockwork Metals outpost on GJ 1061 b, a hot, heavy world that circles its star in a little over three days. It mines rare earths and platinum metals in modest amounts, which is still enough to pay for keeping people there."
+  }
+}

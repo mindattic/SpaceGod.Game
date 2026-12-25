@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-b",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-b",
+  "version": 1,
+  "hash": "sha256:4b9588dcb9a70c9a1286ab2ed3da8c1510b4550e92c4095c322051e826560fe6",
+  "about": [
+    "planet-luyten-s-star-luyten-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The world Earth sent a letter to before anyone could live there to read it.",
+    "long": "Luyten b is half again as wide as Earth, pulls at about one and a quarter g and takes under nineteen days to go round its quiet star. One face is always lit, and the light is gentle enough that the ground is cool rather than burning. There is no air to speak of. The Sonar Assembly's colony, Sonar Landing, stands here."
+  }
+}

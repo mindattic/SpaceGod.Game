@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-106-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-106-scree-assay-camp",
+  "version": 2,
+  "hash": "sha256:0125b94ecd6631edb320cc088487af3169f2b4e157cf91597730ce8e3b1d43b2",
+  "about": [
+    "settlement-void-station-106-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp on the edge of the Cinder Murk.",
+    "long": "Scree Assay Camp buys titanium, nickel-iron and ice on the biggest rock of the Scree Drift, at Void Station 106. About 6,400 people live there, with the towers of Concourse on one side and the Cinder Murk on the other. Ships have gone into the Murk and come out lighter. Nobody at the scales has ever heard of such a thing."
+  }
+}

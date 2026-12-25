@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-oretug",
+  "kind": "description",
+  "key": "ship-class-oretug",
+  "version": 1,
+  "hash": "sha256:8aceca41a8eb9656b46246f1c5e7b1096f3987e0bcffee65ea29c37275ad9288",
+  "about": [
+    "ship-class-oretug"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An engine with claws, for pushing asteroids to the refinery.",
+    "long": "An ore tug has no hold because her cargo would not fit in one. She latches on to a captured asteroid or a block of comet ice and pushes, for as long as it takes, towards a refinery. The heavier the rock, the gentler the push. Crews say you do not fly the tug, you fly the rock."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-158-magpie-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-158-magpie-assay-camp",
+  "version": 1,
+  "hash": "sha256:b79db7168402ce74cef2ded4e56507e95e7cbda72293646b2a195d0663505ba5",
+  "about": [
+    "settlement-void-station-158-magpie-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp that guides visitors round a ship nobody owns.",
+    "long": "Magpie Assay Camp buys titanium from the loose rock of Magpie Shoal. Its other trade is the Patient Ark, an unclaimed generation ship drifting at Void Station 158 with its running lights still on. The camp's guides, drawn from its 5,700 people, take tours as far as the sealed bulkheads and make a point of saying nobody has opened them."
+  }
+}

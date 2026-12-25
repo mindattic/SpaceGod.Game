@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-118-cinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-118-cinder-assay-camp",
+  "version": 2,
+  "hash": "sha256:76025ac809a2d5aefca3615273dbe97c833fb6fbcdc20b5ad2f6b7b9eb3f3624",
+  "about": [
+    "settlement-void-station-118-cinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A busy copper camp in a permanent dusk.",
+    "long": "Cinder Assay Camp is about 8,000 people on the biggest rock of the Cinder Scatter, at Void Station 118. Copper brings the miners in; the Glass Moonlet and the Standing Plume bring everyone else. The Hive of Ninefold's 367,000 people are close enough to visit. So is the Teal Murk, though the brochure leaves that out."
+  }
+}

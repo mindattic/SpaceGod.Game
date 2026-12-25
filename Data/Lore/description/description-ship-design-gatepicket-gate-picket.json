@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-gatepicket-gate-picket",
+  "kind": "description",
+  "key": "ship-design-gatepicket-gate-picket",
+  "version": 1,
+  "hash": "sha256:bcae1dd1be6d0cb0da547f2f5e11beadb793b9973c90e27e4ebee2bc9f5984ef",
+  "about": [
+    "ship-design-gatepicket-gate-picket"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 120-metre picket with a crew of 14, an autocannon and very good sensors.",
+    "long": "The standard gate picket gives most of its 120 metres to listening. Fourteen people stand watches round the clock on a post that is dull until it is not. One autocannon and one point-defence mount are fitted for form's sake; the engine is the part her crew keep in perfect order."
+  }
+}

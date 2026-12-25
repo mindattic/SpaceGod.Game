@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-137-hoarfrost-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-137-hoarfrost-assay-camp",
+  "version": 1,
+  "hash": "sha256:ce74821fa333ce0c94c2a47c3ee1486cfe6a62fe7292a876c0823fe346b98eae",
+  "about": [
+    "settlement-void-station-137-hoarfrost-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Fewer than three thousand people and a gate that isn't.",
+    "long": "Hoarfrost Assay Camp is one of the smallest, about 2,800 people on the ice at Void Station 137. It buys hydrocarbons, ice and nickel-iron. There is a stone hoop called the Gate That Isn't, a generation ship nobody will claim and a fleet of wrecks. For a small place it has a remarkable amount of nothing to do."
+  }
+}

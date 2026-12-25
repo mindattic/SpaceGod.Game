@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-ember-lantern-traders",
+  "kind": "description",
+  "key": "faction-ember-lantern-traders",
+  "version": 1,
+  "hash": "sha256:dcffc0ea0e5091c6f78398a13b61b4f31e2566d02f0c357ad5fd22feff897e0f",
+  "about": [
+    "faction-ember-lantern-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free traders of Luhman 16, flying the prefix ELT.",
+    "long": "Luhman 16 has almost no light of its own, so in 2790 a few crews at Cloudbreak hung a lamp at the gate for ships coming in. They traded with whoever steered by it, and kept the name. They own their ships and little else."
+  }
+}

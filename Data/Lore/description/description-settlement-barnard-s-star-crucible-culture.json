@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-crucible-culture",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-crucible/culture",
+  "version": 1,
+  "hash": "sha256:d2e61f129ae0d1643ce5b3f053f9cb38cb91d47d858d6e6e5c40d9bfc91b8c3e",
+  "about": [
+    "settlement-barnard-s-star-crucible"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Crucible crews are small, close and careful with heat. They cook badly, sleep in the deepest galleries and rate a colleague by how calmly he reports bad news. Ironside calls them the jewellers, and they have decided to take it as a compliment."
+  }
+}

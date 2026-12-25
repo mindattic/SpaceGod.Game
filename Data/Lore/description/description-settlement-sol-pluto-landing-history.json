@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-pluto-landing-history",
+  "kind": "description",
+  "key": "settlement-sol-pluto-landing/history",
+  "version": 3,
+  "hash": "sha256:69bd168651d11b5e4bf132fec17cdde68d45346d2f06d6fae64f672e5f5f2d41",
+  "about": [
+    "settlement-sol-pluto-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Landing is a young place on a world that people had been looking at since 1930 and had been in no hurry to live on. Charon Outpost was digging across the gap long before anyone came down here to stay. Nothing in the ice was needed badly enough to come this far for, and the first crew are supposed to have said so on the way in."
+  }
+}

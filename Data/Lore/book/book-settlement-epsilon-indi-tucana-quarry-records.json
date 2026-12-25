@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-epsilon-indi-tucana-quarry-records",
+  "kind": "book",
+  "key": "settlement-epsilon-indi-tucana-quarry/records",
+  "version": 1,
+  "hash": "sha256:a3313f78f17c491f48a13164c1eecf53c883b15ca622ac633f9d7936e9cfcafd",
+  "about": [
+    "settlement-epsilon-indi-tucana-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Tucana Quarry Rock List",
+    "author": "Keeper of the Rock List, Tucana Quarry",
+    "pages": [
+      "Rocks worked this month: Big Aunt, Little Aunt, the Magistrate and Regret. Rocks resting: Old Soup. Rocks not to be approached, by order of the foreman, who has a scar: Sweetheart. Machinery and alloys are sold at the main dock. It is sound stuff, and we use it ourselves.",
+      "The Protectorate has thanked us for metal for the new gun mounts. This is good of it. We would point out that the old gun mounts were ours as well, and so was the metal in the founding guns of 2912. The company does not expect a statue. The company has only sent them a drawing of one.",
+      "Regret has been dug out. She was named by a crew who lost a year on her and found nothing, and she was left alone for two generations until an apprentice, who had not been told, went in on the wrong side. Titanium, a good deal of it. There was talk of changing the name. The old hands said to leave it, as it was now correct."
+    ]
+  }
+}

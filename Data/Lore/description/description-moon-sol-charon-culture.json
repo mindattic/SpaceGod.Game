@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-charon-culture",
+  "kind": "description",
+  "key": "moon-sol-charon/culture",
+  "version": 2,
+  "hash": "sha256:b9524cc3478e005073c01f7d2b97e17bb757b2e353e93eaf98259a53a17a5782",
+  "about": [
+    "moon-sol-charon"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Charon people always know where Pluto is, because it never moves. They tell time by which part of it is lit, and a lamp on its near face would show in a decent glass. Somebody is generally looking, and nobody in command has asked what for."
+  }
+}

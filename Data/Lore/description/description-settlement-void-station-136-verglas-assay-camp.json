@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-136-verglas-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-136-verglas-assay-camp",
+  "version": 1,
+  "hash": "sha256:eb546518a1107ec874926bb7891f2290d03c75ce147d298e21748a5883b6999b",
+  "about": [
+    "settlement-void-station-136-verglas-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A helium-3 camp on thin, treacherous ice.",
+    "long": "Verglas Assay Camp takes its name from the clear ice that coats everything here and has broken a good many ankles. About 4,500 people live on the Verglas Ice Field at Void Station 136, buying helium-3, ice and nickel-iron. The wrecks nearby met worse than ankles, and the camp points them out to pilots who come in fast."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-46-tinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-46-tinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:d83507e2f475e77671ab2e88801858a887394e98c0c499f36e3d4aa5951e1a12",
+  "about": [
+    "settlement-void-station-46-tinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 4,500 with a graveyard and a nebula to watch.",
+    "long": "Tinder Assay Camp pays for platinum, nickel-iron and ice from Tinder Shoal. Six hulks make up the Last Muster, drifting at Void Station 46 in an orange haze, and beyond them hangs the Saffron Murk. The camp's 4,500 people treat both the same way: look all you like, and be back before your drive is cool."
+  }
+}

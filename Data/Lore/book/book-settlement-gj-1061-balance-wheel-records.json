@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-gj-1061-balance-wheel-records",
+  "kind": "book",
+  "key": "settlement-gj-1061-balance-wheel/records",
+  "version": 1,
+  "hash": "sha256:5b00b2129e48577e6d767f5cd56bd966e18fada4c68c4b05b79fd5aba5da3dbe",
+  "about": [
+    "settlement-gj-1061-balance-wheel"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Balance Wheel Watch Issue Book",
+    "author": "Stores, Clockwork Metals, Balance Wheel",
+    "pages": [
+      "One watch is issued to each hand who completes a standard year. Sign here. Wind it daily. The company does not replace a watch that has stopped because its owner forgot it, but the storekeeper will show you how to start it again and will not mention it to anyone at all until supper.",
+      "Ore out: nickel-iron, copper, titanium and zinc. Next shuttle for Tidewater at the time shown, next for Hairspring at the time shown. If you are asking whether they mean it, you are new. New year's drink tonight at the change of shift. If you miss it there will be another in under seven days.",
+      "Returned to stores: one watch, issued to a driller now dead, brought back by his daughter because the rule said that it should be. It was going. She had kept it wound. The storekeeper looked for the rule and was sorry to say that he could not find it. She has the watch. He has written the rule in again, under 'lost'."
+    ]
+  }
+}

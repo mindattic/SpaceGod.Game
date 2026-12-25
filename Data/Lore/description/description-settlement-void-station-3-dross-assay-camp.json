@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-3-dross-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-3-dross-assay-camp",
+  "version": 1,
+  "hash": "sha256:bca8bed9d34156eaf894f19b323fff677863b071916cdc622eee64157045e3d1",
+  "about": [
+    "settlement-void-station-3-dross-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp of 7,500 just twelve light-years from Sol.",
+    "long": "Dross Assay Camp buys titanium, nickel-iron and ice from Dross Scatter at Void Station 3, on the link between Ross 154 and Gliese 674. Its 7,500 people see plenty of traffic this close to Sol, and offer it the Halo Stone for luck and the Patient Ark for a tour. The state of the crews who stray into the Cobalt Bloom is not their concern."
+  }
+}

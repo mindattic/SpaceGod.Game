@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-lucky-strike-log",
+  "kind": "book",
+  "key": "ship-sol-mv-lucky-strike/log",
+  "version": 1,
+  "hash": "sha256:1bc0aec0190a9059a0475ff15e482c3b4d5c93f0056afcec1c32eab451e12362",
+  "about": [
+    "ship-sol-mv-lucky-strike"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Lucky Strike",
+    "author": "Ship's cook",
+    "pages": [
+      "She struck once. It was before my time. A pocket of platinum the size of a kettle, and it paid for the engines, the galley and a very bad week at Ganymede. We have been broke ever since, and still when we dock people touch the hull for luck. There is a bare patch.",
+      "Io below, yellow as an old tooth. Two days on the drill and nothing. Fuel for one more try. The captain put it to the ship and it went twenty-nine to one for trying. The one was me. I said that we had flour for a week and no more. Then I got up and made pancakes for the drill crew.",
+      "Nothing in it. On the way back we came on a family in a dead boat, with an hour of air left, on nobody's chart. We would not have been there if we had struck, and we would not have been there if we had quit. The captain says to put down that the name stands."
+    ]
+  }
+}

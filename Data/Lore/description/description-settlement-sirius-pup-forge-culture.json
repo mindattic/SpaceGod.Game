@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-pup-forge-culture",
+  "kind": "description",
+  "key": "settlement-sirius-pup-forge/culture",
+  "version": 1,
+  "hash": "sha256:3f7b439a05f845f071b2f33e48147047b56ca1dd391c232e9199716346ac1f38",
+  "about": [
+    "settlement-sirius-pup-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Forge crews call the star the Pup and themselves its handlers. They are lean, loud and competitive, and a clean pour gets a howl from the whole floor. Canicula finds them uncouth. They have asked Canicula where it thinks its deck plates come from."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-95-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-95-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:00d6cd9db8904117a1dc4c3191708a90c3fb1feb0c1f2ac735022aaa9357f238",
+  "about": [
+    "settlement-void-station-95-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp between Ossuary Tower and the Drowned Fleet.",
+    "long": "The names at Void Station 95 are worse than the place. Ossuary Tower is a city of 456,000 people, very much alive, and Pumice Assay Camp buys its rare earths, nickel-iron and ice from Pumice Scatter in good spirits. Only the Drowned Fleet, six hulks and a dead station, earns its name. The camp's 7,800 people would rather talk about Crystal Palace."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-canis-major-foundries",
+  "kind": "description",
+  "key": "faction-canis-major-foundries",
+  "version": 1,
+  "hash": "sha256:282f1f6f5940a0be108738bbf26e9a4c1700084b1dd9ce031518cb39e3cf84bc",
+  "about": [
+    "faction-canis-major-foundries"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The smelters of Sirius, flying the prefix CMF.",
+    "long": "Canis Major Foundries was founded in 2831 to smelt rubble in the light of Sirius's white dwarf, which costs nothing and never goes out. Its one holding is Pup Forge. The Sirian Directorate, which shares out the light of the greater star, has never been easy about a company with a star to itself."
+  }
+}

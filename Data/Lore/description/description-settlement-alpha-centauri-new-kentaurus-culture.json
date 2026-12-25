@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-new-kentaurus-culture",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-new-kentaurus/culture",
+  "version": 1,
+  "hash": "sha256:600c2568d6308fe7972791a8d4a8034cc791c707a043b9ee9406c0f1653a0375",
+  "about": [
+    "settlement-alpha-centauri-new-kentaurus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Kentaurans are courteous, bookish and quietly certain that they got here the hard way. A family that can trace a name to Lantern's sleeper list will mention it within the hour. The sun never moves in their sky, so they keep strict clocks and are never late."
+  }
+}

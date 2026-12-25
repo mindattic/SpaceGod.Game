@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-aries-settlement-board",
+  "kind": "description",
+  "key": "faction-aries-settlement-board",
+  "version": 1,
+  "hash": "sha256:4c2e134d944184686416eba485564191403864c884dd95215f4a1a116d085f80",
+  "about": [
+    "faction-aries-settlement-board"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Teegarden's Star, flying the prefix ASB.",
+    "long": "The Aries Settlement Board was founded in 2806 to bring settlers to Teegarden's Star, the last system reached in the Gate Century. It was meant to close when the domes were full. It governs from Golden Fleece, holds Hamal Ice and the system's one gate, and has a navy, which is a good deal for a board that was meant to close."
+  }
+}

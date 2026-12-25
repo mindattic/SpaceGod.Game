@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-freighter",
+  "kind": "description",
+  "key": "ship-class-freighter",
+  "version": 1,
+  "hash": "sha256:7af19a569bfc719ff3dd9b883ef903ceb2783543e5e436e93e177e18e6d1e388",
+  "about": [
+    "ship-class-freighter"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The trade hauler: a long truss hung with cargo pods and a drive too small for it.",
+    "long": "Everything a port cannot make for itself arrives on a freighter. The hold is the row of pods along her truss, and her engine is weak for the load, so she is slow to get going and slow to stop. She carries shields and no guns. Pirates have known both facts for a long time."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-barnard-s-star-arrow-station",
+  "kind": "description",
+  "key": "station-barnard-s-star-arrow-station",
+  "version": 1,
+  "hash": "sha256:a97baed716940430cda4ae1e80ac07f225f80623c55d2df66232e847154fc079",
+  "about": [
+    "station-barnard-s-star-arrow-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Federation's seat at Barnard's Star, a shipyard port of 146,000.",
+    "long": "Arrow Station orbits outside all four of Barnard's Star's known planets, every one of them too hot for open water. The Sol Federation has governed the star from here since 2742, when it made Barnard's Star a province, and keeps a shipyard and two defence platforms to go with the title. It is one gate from Sol, and it feels closer to home than it is."
+  }
+}

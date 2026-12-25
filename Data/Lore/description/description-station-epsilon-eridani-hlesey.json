@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-epsilon-eridani-hlesey",
+  "kind": "description",
+  "key": "station-epsilon-eridani-hlesey",
+  "version": 1,
+  "hash": "sha256:5d296c91a70d7179feed3456a94e46ae37d8ec3c462fc5a7abfdd85177337af8",
+  "about": [
+    "station-epsilon-eridani-hlesey"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Aegir Deepworks' ice station in the outer belt of Epsilon Eridani.",
+    "long": "Hlesey lies twelve times as far from its star as Earth does from the Sun. About 12,000 people cut ice there for Aegir Deepworks and send the water in to the warmer stations. It has no defence platform, and the Wave Daughters' tide runs not far beyond it."
+  }
+}

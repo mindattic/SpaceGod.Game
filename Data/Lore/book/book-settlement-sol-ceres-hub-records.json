@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-ceres-hub-records",
+  "kind": "book",
+  "key": "settlement-sol-ceres-hub/records",
+  "version": 1,
+  "hash": "sha256:f5e824d41a46557587995c62a60f28384892dcbd32613418b957a57191cccdad",
+  "about": [
+    "settlement-sol-ceres-hub"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ceres Hub Berth Ledger",
+    "author": "The Berth Clerks of Ceres Hub",
+    "pages": [
+      "Nkechi Adair staked this rock for its water in 2296. She could have sold the claim. She sold berths on it instead, by the hour, and never once raised the price of water. We still charge by the hour. Your hour began when the clamps closed.",
+      "A handshake is a contract in this port. If you shook on it, you owe it, and three people will have seen you. Clerks do not settle disputes about what was meant. Clerks will tell you who was standing nearby.",
+      "In 2423 an ore clerk named Ruth Vantongeren read the Belt's demands on an open channel, and read them again every hour while warships came closer. She sat at a desk like this one. New clerks are given her words to read aloud on their first shift, so that they know how long an hour is."
+    ]
+  }
+}

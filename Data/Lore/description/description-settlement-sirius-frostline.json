@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-frostline",
+  "kind": "description",
+  "key": "settlement-sirius-frostline",
+  "version": 1,
+  "hash": "sha256:64fb5d3835a669df141e47eeaf2eb4a63bd716e39a7ef8dfe7d16ca671e64da4",
+  "about": [
+    "settlement-sirius-frostline"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Sirian Directorate's ice station, working comets in very bright light.",
+    "long": "Frostline harvests water, nitrogen and hydrocarbons from a swarm of comets caught close to Sirius A. It lies nearer the star than Canicula does, and its crews spend as much effort keeping the ice frozen as they do cutting it."
+  }
+}

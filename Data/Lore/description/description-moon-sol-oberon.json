@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-oberon",
+  "kind": "description",
+  "key": "moon-sol-oberon",
+  "version": 1,
+  "hash": "sha256:a72406af24b4f68c5139775f0887550e6bfaf02137e3f677ed088ff480e63846",
+  "about": [
+    "moon-sol-oberon"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The outermost of Uranus's great moons, dark-floored and heavy with metal.",
+    "long": "Oberon is a cratered moon about 760 km in radius whose oldest craters have dark floors, as if something had welled up and set. Gravity is under four hundredths of a g and a day lasts thirteen and a half of Earth's. The Outer Reach Compact's mine, Oberon Deep, brings up rare earths, titanium and platinum-group metals."
+  }
+}

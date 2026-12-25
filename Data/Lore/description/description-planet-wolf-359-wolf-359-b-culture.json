@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-wolf-359-wolf-359-b-culture",
+  "kind": "description",
+  "key": "planet-wolf-359-wolf-359-b/culture",
+  "version": 1,
+  "hash": "sha256:cda8677096b226950bf46151b54673f3da239fb619c7706b87b79688ec5d788f",
+  "about": [
+    "planet-wolf-359-wolf-359-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The howling is the radio: every flare arrives as a rising shriek on the old bands, and the station has always kept one speaker on. Children are taught to judge a flare by its voice. People here are calm, slow to alarm and slightly smug about where they chose to live."
+  }
+}

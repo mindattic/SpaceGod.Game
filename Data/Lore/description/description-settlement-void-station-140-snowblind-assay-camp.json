@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-140-snowblind-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-140-snowblind-assay-camp",
+  "version": 1,
+  "hash": "sha256:393f1e37ff8cb823fd8219d16d71a5f1d7ea2eb70c489df85a25aa804b3f8ca8",
+  "about": [
+    "settlement-void-station-140-snowblind-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice camp with ten good claims and one stone ring.",
+    "long": "Snowblind Assay Camp keeps about 5,700 people on the ice at Void Station 140, on the link between Zosma and Regulus. It buys hydrocarbons, ice and nickel-iron. The Wedding Ring turns slowly outside, a perfect hoop of rock, and the camp's registrar has a boat, a suit and a very short ceremony."
+  }
+}

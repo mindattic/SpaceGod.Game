@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-105-ember-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-105-ember-assay-camp",
+  "version": 1,
+  "hash": "sha256:a59aae713145ddb7b1dc2821ab533a98bd38483619bfba010782336f31e41c47",
+  "about": [
+    "settlement-void-station-105-ember-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp in a frosty sky, with wrecks for neighbours.",
+    "long": "Ember Assay Camp has nothing warm about it but the name. Some 6,200 people live on the largest rock of Ember Reef, at Void Station 105, in a cold blue glow full of frost and wreckage. They buy zinc, nickel-iron and ice, and run tours of the Lamplit Wreck for crews waiting on their drives."
+  }
+}

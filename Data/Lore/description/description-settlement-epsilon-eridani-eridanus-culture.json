@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-eridanus-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-eridanus/culture",
+  "version": 1,
+  "hash": "sha256:26f00381e2538611232dd9a874156c64325d63561944a42d03df3edee5c9e4f1",
+  "about": [
+    "settlement-epsilon-eridani-eridanus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Eridanians call each other cousin, and among the old families it is often true. They are patient hosts and stubborn voters. Ask how long somebody's people have been here and you will be told whether they came before the gate or after it, which is the only question that counts."
+  }
+}

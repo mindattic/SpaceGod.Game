@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-hlesey-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-hlesey/culture",
+  "version": 1,
+  "hash": "sha256:821f010e77179e70260dba1c62a7a82186eeec7d6545fb72bd9ab4ccb4ebdc76",
+  "about": [
+    "settlement-epsilon-eridani-hlesey"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Life at Hlesey is slow, cold and well fed, because the cook is the best-paid hand on the station. People sign on for the quiet and stay for the bonus. They tell long stories, brew their own beer and claim the giant in the old tales did the same."
+  }
+}

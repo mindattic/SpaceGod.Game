@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-ember-station-history",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-ember-station/history",
+  "version": 1,
+  "hash": "sha256:34604388bb3bc0d7046bb442b81752362abc2088a17dd11322da0ca34a7b7972",
+  "about": [
+    "settlement-alpha-centauri-ember-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Lantern's descendants needed metal before there was a gate to buy it through, and Proxima d was the nearest place to dig. The mine has been the Accord's own ever since, which matters to a state whose biggest foundry belongs to the Toliman Combine. New Kentaurus likes to say it could manage without the Forge if it had to. Ember is what it means."
+  }
+}

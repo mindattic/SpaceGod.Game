@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-triton-station-records",
+  "kind": "book",
+  "key": "settlement-sol-triton-station/records",
+  "version": 1,
+  "hash": "sha256:83774f44312cf5bd1a4d73d9fcdfc789dc88fd5b9c1ba6fe6712de9e55f66300",
+  "about": [
+    "settlement-sol-triton-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Triton Station Tanker Book",
+    "author": "Fuel Dock, Triton Station",
+    "pages": [
+      "Tankers from the Neptune Gas Works berth first. This has nothing to do with your rank, your flag or your hurry. The station was built to fuel the long run between Neptune and Titan, and if the tankers stop, so does everything behind them.",
+      "Triton goes round Neptune the wrong way, and people here have taken it as a kind of advice. The station has been raided, cut off and all but abandoned. Each time, more people came. The dock keeps a list of the ships that brought them. It does not keep a list of the raiders.",
+      "The nitrogen geysers in sight of the dock have names. The tall one is Grandmother. When she blows, the shift stops and somebody says good evening to her, even in the morning. New hands think it is foolish. They are generally doing it by the end of the month."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-lalande-21185",
+  "kind": "description",
+  "key": "system-lalande-21185",
+  "version": 1,
+  "hash": "sha256:549ae31c4eb3c9d4be67bc91e4b085dca6574f0f1c36a4897cac2bb304739eaf",
+  "about": [
+    "system-lalande-21185"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The first system a company owned, and the first to vote the company out.",
+    "long": "Lalande 21185 is a steady red dwarf eight light-years from Sol with three worlds in use. The Hearthstone Combine won it in 2822 under the first Frontier Charter and ruled it for a hundred years. When the charter ran out in 2922 the settlers declined another, and the Ursa Commonwealth has governed from Ursa Station since. The Combine still has its mines, its yard and its opinions."
+  }
+}

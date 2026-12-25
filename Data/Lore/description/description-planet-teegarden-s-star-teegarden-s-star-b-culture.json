@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-b-culture",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-b/culture",
+  "version": 1,
+  "hash": "sha256:692b2d08f503849b4ef33eba6ef6fca6d86f618f3cbbb664894ec417b2f7cade",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Everyone at Golden Fleece came a long way or is descended from someone who did, and how far is a point of honour. They are generous to new arrivals, having all been one. The Board was meant to close when the domes were full, and each year somebody proposes a new dome in good time."
+  }
+}

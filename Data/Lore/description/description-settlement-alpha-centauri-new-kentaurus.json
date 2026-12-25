@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-new-kentaurus",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-new-kentaurus",
+  "version": 1,
+  "hash": "sha256:84aeb4f93c0750cbc0075fcb434259c10ef90e91a9ae9257ba716707f675e44e",
+  "about": [
+    "settlement-alpha-centauri-new-kentaurus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The capital of the Centauri Accord, on Proxima b, where the sun never moves.",
+    "long": "New Kentaurus is the Accord's seat of government: some 400,000 people on Proxima b, where one face of the world has endless day and the other endless night. It farms under domes, runs a shipyard and makes medicines and munitions, and the ships of three suns do business at its docks."
+  }
+}

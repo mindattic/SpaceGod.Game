@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-canis-minor-mining",
+  "kind": "description",
+  "key": "faction-canis-minor-mining",
+  "version": 1,
+  "hash": "sha256:06f835372b50895918cd5a4f85401729b0ee09dd2d66a8c688c886527a39222d",
+  "about": [
+    "faction-canis-minor-mining"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company of Luyten's Star, flying the prefix CMM.",
+    "long": "Canis Minor Mining was founded in 2843 to mine the hot inner world of Luyten's Star. It holds Echo Mines there and the Reply Skimmer farther out. The Sonar Assembly governs the system, and the company would sooner it listened less to Earth and more to the miners."
+  }
+}

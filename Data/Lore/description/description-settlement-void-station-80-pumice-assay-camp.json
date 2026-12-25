@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-80-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-80-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:4477a9dbe179d266d63a05b4acb26e6fa37b0150d2e258428780bad2331c1e4e",
+  "about": [
+    "settlement-void-station-80-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Platinum buyers in the shadow of Ossuary Tower.",
+    "long": "Pumice Assay Camp buys platinum, nickel-iron and ice from Pumice Drift. Its 4,600 people share Void Station 80 with Ossuary Tower, where 503,000 live in spite of the name. The camp's guides run tours to the Wanderer Hulk. Somebody always asks whether the two are connected, and the guides have learned to pause before saying no."
+  }
+}

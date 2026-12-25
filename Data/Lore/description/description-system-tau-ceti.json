@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-tau-ceti",
+  "kind": "description",
+  "key": "system-tau-ceti",
+  "version": 1,
+  "hash": "sha256:d54fe8e034afc5a45574f41c102a4a6909dd4f21e002762dc3d061e9045bae89",
+  "about": [
+    "system-tau-ceti"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A smaller, dimmer Sun, wrapped in a great cloud of comets.",
+    "long": "Tau Ceti is a yellow star a little smaller and dimmer than the Sun, with hot worlds close in and a thick disc of ice and rubble farther out. The sleeper ship Whale Song reached it in 2708, a year before the first gate opened. Her people's Ceti Federation governs from Cetus Station on Sol's model, corrected. One gate, to Epsilon Eridani, is the way in and the way out."
+  }
+}

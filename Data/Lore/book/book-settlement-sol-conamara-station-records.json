@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-conamara-station-records",
+  "kind": "book",
+  "key": "settlement-sol-conamara-station/records",
+  "version": 1,
+  "hash": "sha256:037a149d2b612c8e2064b08d806f8763dcbf31df926cb76813a1b3d950df02e1",
+  "about": [
+    "settlement-sol-conamara-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Conamara Station Tank Record",
+    "author": "Tank Master, Conamara",
+    "pages": [
+      "Tanks full. They are nearly always full. If you have come from anywhere in Jupiter space, you have come for water, and the hoses are where they were last time. We were set down where the ice was thinnest, and we have been drilling it ever since.",
+      "Hydrocarbons are short. Conversation is not, except on one subject. Visitors ask what is under the ice, and the staff are asked to say 'water'. This is accurate.",
+      "Drill log, lower string, extract released for the public record: depth reached, pressure steady, bit recovered in good order. The remainder of this page is held by the station office. The drill crew have asked for the lamps at the wellhead to be left on between shifts. Approved."
+    ]
+  }
+}

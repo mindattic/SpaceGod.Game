@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-146-glint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-146-glint-assay-camp",
+  "version": 1,
+  "hash": "sha256:0934bd17244f59dcf9ddee2613ed8a83451e5b9d047f5b8725d09b3eb192eb38",
+  "about": [
+    "settlement-void-station-146-glint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small ice camp on the far road from Merak to Phecda.",
+    "long": "Glint Assay Camp is about 3,300 people on the Glint Ice Field at Void Station 146, more than 81 light-years from Sol. It buys hydrocarbons, ice and nickel-iron. Ships are few enough that each is met at the dock, asked for news and fed. The news is usually old, and nobody minds."
+  }
+}

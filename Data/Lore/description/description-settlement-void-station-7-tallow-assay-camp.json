@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-7-tallow-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-7-tallow-assay-camp",
+  "version": 1,
+  "hash": "sha256:3b4399a4850de60c5d8af81242be6d11b412ad8e123967437ad884bd33dbb1b0",
+  "about": [
+    "settlement-void-station-7-tallow-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp of 4,500, less than sixteen light-years from Sol.",
+    "long": "Tallow Assay Camp buys titanium, nickel-iron and ice from the heavy metal rocks of Tallow Drift, on the stop between GJ 1061 and 82 Eridani. Its 4,500 people see a good many pilots on their first long crossing. They send them through the Halo Stone for luck, and let them notice the five hulks of the Rust Tide for themselves."
+  }
+}

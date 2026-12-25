@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-luhman-16",
+  "kind": "description",
+  "key": "system-luhman-16",
+  "version": 1,
+  "hash": "sha256:b60752fde527dcca4af200fe8715eb884695f2310ffbb94ba80aae3506e0c8e4",
+  "about": [
+    "system-luhman-16"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Two brown dwarfs, no planets, and barely light enough to dock by.",
+    "long": "Neither of Luhman 16's twins was ever big enough to become a proper star. They glow a dull red, spin in a few hours and drag bands of cloud around with them, some of it molten iron. The Twin Dark Authority runs the system from Cloudbreak, and Cloudline Extraction dredges the iron from Ironrain. Lanes from Sol, Alpha Centauri and two void bases cross here, so a system with nothing in it is rarely empty."
+  }
+}

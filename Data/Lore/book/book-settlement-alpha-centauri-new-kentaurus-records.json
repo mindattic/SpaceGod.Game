@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-alpha-centauri-new-kentaurus-records",
+  "kind": "book",
+  "key": "settlement-alpha-centauri-new-kentaurus/records",
+  "version": 1,
+  "hash": "sha256:a071743d08454543017df41d109cd51e42d8324bd1983a6e56ececf4014f3a7e",
+  "about": [
+    "settlement-alpha-centauri-new-kentaurus"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "New Kentaurus Harbour Register",
+    "author": "Registrar of Arrivals, New Kentaurus",
+    "pages": [
+      "The sun does not move here. It stood over the harbour when you came in and it will be there when you leave, so keep your appointments by the clock and not by the light. The clocks in this port are inspected every tenth day. Being early is allowed.",
+      "This register is older than the Accord. The first volumes list everyone who came down from Lantern, in the order they were woken. Visitors may read them at the desk with clean hands. Please do not write in the margins. Several families have, in order to correct each other.",
+      "Sol pilots ask whether we count them as foreigners. The form offers three boxes: Proxima, the other two stars, and elsewhere. Sol is elsewhere. The registrar has been asked to add a fourth box since 2709, and the request is still being read with care."
+    ]
+  }
+}

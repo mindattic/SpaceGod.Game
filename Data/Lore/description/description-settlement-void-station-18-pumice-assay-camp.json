@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-18-pumice-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-18-pumice-assay-camp",
+  "version": 1,
+  "hash": "sha256:72defbdcc517da5bf9493db06a57aeb78a03d42c4ad598df0d29f49b9a98b698",
+  "about": [
+    "settlement-void-station-18-pumice-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 2,900, dwarfed by the Warrens.",
+    "long": "Dense metal rocks make Pumice Swarm good ground for zinc, and Pumice Assay Camp buys all of it that crews can cut. The camp's 2,900 people share Void Station 18 with the Warrens, where 446,000 live. Pilots off the Gliese 581 to Xi Boötis link come out to fly the Keyhole and the gap at the Spire of Ice."
+  }
+}

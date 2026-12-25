@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-luhman-16-ironrain-records",
+  "kind": "book",
+  "key": "settlement-luhman-16-ironrain/records",
+  "version": 1,
+  "hash": "sha256:f49af04452692bdea531e76c0e8a6f32a5de771c5345307c9e4814a095c06802",
+  "about": [
+    "settlement-luhman-16-ironrain"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ironrain Fall Book",
+    "author": "Dredge Office, Cloudline Extraction",
+    "pages": [
+      "Forecast: heavy bands coming round before the end of the shift, moderate iron, some silicate. Good. Dredges down at the bell. If you are visiting, collect ear covers at the lock. If someone is waving at you, they are not being friendly. They have been shouting for some time.",
+      "Hand signs a visitor needs. Flat palm: stop. Two fingers down: iron falling. Fist on the chest: thank you. Fist on the head: you are standing on my hose. There are some four hundred others. Many of them concern the management and are not taught at the lock.",
+      "Clear sky for three days. Dredges idle, smelters banked. The whole town was quiet and nobody could stand it. On the third night somebody began to beat time on a pipe, and by midnight the whole of the lower deck was at it. Fall resumed at dawn. The dredge office draws no conclusion."
+    ]
+  }
+}

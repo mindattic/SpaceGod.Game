@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-loki-sulphide-works",
+  "kind": "description",
+  "key": "settlement-sol-loki-sulphide-works",
+  "version": 1,
+  "hash": "sha256:6606ac2a1f246997d438f7eeb479c071e81cd0991ca7049717aec165fb8a4566",
+  "about": [
+    "settlement-sol-loki-sulphide-works"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Belt Consortium's copper and zinc works on Io, the most volcanic body in the system.",
+    "long": "Loki Sulphide Works digs copper and zinc out of Io's sulphur plains for the Belt Consortium. Some 49,000 people work here on ground that Jupiter's tides never let rest, and there is Loki copper in the wiring of ships from Ganymede to Ceres."
+  }
+}

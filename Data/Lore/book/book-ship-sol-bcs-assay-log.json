@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-assay-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-assay/log",
+  "version": 1,
+  "hash": "sha256:db004e904b448d606d4a12e82df204c7e88b282df9b90c01163c6f95389c3ce9",
+  "about": [
+    "ship-sol-bcs-assay"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Assay",
+    "author": "The assayer",
+    "pages": [
+      "An assay tells you what a thing is really made of. You cut a piece off, melt it, weigh what is left, and write that down whatever the owner was hoping. It is honest work, and nobody has ever asked an assayer to a party twice.",
+      "Zinc, eight hundred tonnes, and it is good zinc. The buyer's man says it is poor zinc. The assayer lit the burner in front of him and let him hold the tongs. He came away with no eyebrows on the left side and a proper respect for the zinc. Full price paid.",
+      "The youngest hand gave the assayer a ring to test, found in a second-hand coat. It is brass, washed with gold, and she had hoped that it was more. Inside it is worn quite smooth. Entered in the book as follows. Metal: brass. Worn: about forty years, every day. Value: high."
+    ]
+  }
+}

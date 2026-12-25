@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-interceptor-interceptor",
+  "kind": "description",
+  "key": "ship-design-interceptor-interceptor",
+  "version": 1,
+  "hash": "sha256:4435b55ce2c5cdd8dedeeb13dcb649701dfa729f38e6028927347dc092ec4be8",
+  "about": [
+    "ship-design-interceptor-interceptor"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 70-metre, single-seat interceptor with twin autocannon and a missile launcher.",
+    "long": "The standard interceptor has one seat. Round it the yards have fitted two autocannon, a missile launcher and the smallest hull that will hold them, 70 metres long and bare of armour. It answers the stick faster than anything else that flies off a carrier, and it has no second crewman to blame."
+  }
+}

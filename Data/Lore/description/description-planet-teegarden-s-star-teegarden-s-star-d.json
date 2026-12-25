@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-d",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-d",
+  "version": 1,
+  "hash": "sha256:1ae01e03760fb55a2fe374b4fa8bd7bb49713409f6d60cb8b54396e4f1193f61",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The outermost of Teegarden's three worlds, frozen hard and quietly useful.",
+    "long": "Teegarden's Star d is a little smaller than Earth, with nine tenths of its pull, no air to speak of and a year of twenty-six days. Its ground is more than a hundred degrees below freezing. The Aries Settlement Board's Hamal Ice cuts water, nitrogen, hydrocarbons and helium-3 here and keeps a small pharmaceutical lab."
+  }
+}

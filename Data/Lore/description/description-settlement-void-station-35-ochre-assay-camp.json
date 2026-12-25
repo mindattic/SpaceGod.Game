@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-35-ochre-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-35-ochre-assay-camp",
+  "version": 1,
+  "hash": "sha256:e904946b1e56c99e5e5f4f15bf3dc9286c832d9d9ff559c996d44f1df53ddf8a",
+  "about": [
+    "settlement-void-station-35-ochre-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp of 7,900 with two sights and one bad neighbourhood.",
+    "long": "Ochre Assay Camp buys titanium, nickel-iron and ice from the six rocks of Ochre Swarm at Void Station 35. Its 7,900 people rent suits for Crystal Palace and take bets on pilots flying the Spire of Ice. The bad neighbourhood is the Teal Caul, a nebula where a ship can vanish from sensors, by choice or otherwise."
+  }
+}

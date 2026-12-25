@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-c-history",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-c/history",
+  "version": 1,
+  "hash": "sha256:b77b745c3a8f4a1250aaf8f6250fceace5f8f7a312e9518b1ac88c27f296637b",
+  "about": [
+    "planet-gj-1061-gj-1061-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Clockwork Metals was founded at Balance Wheel in 2845 and the rest of the system followed the metal. For its first twenty years each of the three worlds kept its own calendar, and a cargo could be late, early and on time at once. The Horologe Council of 2868 was formed largely to end the lawsuits."
+  }
+}

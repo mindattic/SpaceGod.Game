@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-62-glimmer-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-62-glimmer-assay-camp",
+  "version": 1,
+  "hash": "sha256:94e2d1da1009ba47c3353712108447738f45442061e926b23c08fdd0981c3094",
+  "about": [
+    "settlement-void-station-62-glimmer-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Helium-3 buyers on the ice, under the lights of Lantern Spire.",
+    "long": "Glimmer Assay Camp buys helium-3 and water ice from Glimmer Ice Field, so ships leave Void Station 62 with full tanks. It has 4,800 people to Lantern Spire's 354,000. The camp's guides run tours of the Patient Ark, an unclaimed ship with its lights on, and will not run them anywhere near the Cobalt Pall, at any price."
+  }
+}

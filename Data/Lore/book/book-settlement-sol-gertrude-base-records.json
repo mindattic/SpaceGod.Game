@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-gertrude-base-records",
+  "kind": "book",
+  "key": "settlement-sol-gertrude-base/records",
+  "version": 1,
+  "hash": "sha256:a07c247416638f98019e0d657afe55073859e32dce3705adbef80b332df48e6d",
+  "about": [
+    "settlement-sol-gertrude-base"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Gertrude Base Station Book",
+    "author": "Station Keeper, Titania",
+    "pages": [
+      "The base takes its name from Gertrude, the great crater on Titania. Uranus rolls round the Sun on its side and takes us with it, so our summers and our nights are each about as long as a career. Ask before you make a date for the spring.",
+      "We draw helium-3, nitrogen and water, in that order of price and the reverse order of quantity. Hydrocarbons are very short. If your galley has cooking oil to trade, the keeper will hear you at any hour.",
+      "Lamps in the main gallery are dimmed and raised to an Earth day, because people sleep better by it. Nobody now on station has lived on Earth. A child asked why the lamps go down when nothing outside has changed. The keeper said that somewhere it had. The child thought this was a poor reason, and went to bed."
+    ]
+  }
+}

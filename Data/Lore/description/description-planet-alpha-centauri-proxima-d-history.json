@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-proxima-d-history",
+  "kind": "description",
+  "key": "planet-alpha-centauri-proxima-d/history",
+  "version": 1,
+  "hash": "sha256:24c22b63559b35de66f229ba453276f28bbd23394cac085bd92534c7aa55b5e3",
+  "about": [
+    "planet-alpha-centauri-proxima-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ember Station grew up feeding New Kentaurus, one orbit out: the Accord could build domes with its own metal or with the Combine's. It chose its own. The works sit on the night side of the line, and the ore comes from the day side in machines that are not expected to last."
+  }
+}

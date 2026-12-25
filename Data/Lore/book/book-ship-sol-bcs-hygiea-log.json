@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-hygiea-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-hygiea/log",
+  "version": 1,
+  "hash": "sha256:2e40212bc2004b6f560e9585df7f67f1f810d91334d000ab457a8340e90d7ef4",
+  "about": [
+    "ship-sol-bcs-hygiea"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Hygiea",
+    "author": "Captain's clerk",
+    "pages": [
+      "Ceres to Mars and back, with Shard, Spall and two fighters. The trade lane is the longest street in the system and we are its constable. Boarded one freighter whose papers were too good. Found honest cargo and a master who simply likes paperwork. Apologised to him. He made us sign for the apology.",
+      "Mars in sight. Blackwater's lights on Deimos, as ever. The captain watched them through the glass for some time. It is not our moon and not our quarrel, but the ships that go missing on this road are ours, and she keeps their names inside the cover of this book.",
+      "Turned for home. Seven merchantmen formed up behind us without being asked, close as ducklings. By rights each should have paid the convoy fee. The clerk was told to look out of the other window. The clerk saw some very fine stars."
+    ]
+  }
+}

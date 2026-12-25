@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-pebble-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-pebble/log",
+  "version": 1,
+  "hash": "sha256:55ce8cd38c581b63ad80f20fdb1b4514d91a3c72e4ccd1adb8b3c1802fed3e9b",
+  "about": [
+    "ship-sol-bcs-pebble"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Pebble",
+    "author": "Gunner's book",
+    "pages": [
+      "The cruiser is Hygiea and the destroyers are Shard and Spall. Then there is Grit, and then there is us. They ran out of big names before they got to the end of the line. The gunner would like to say that a pebble in the right place has stopped a good many boots.",
+      "Eleven hours on station. Played twenty questions with the pilot. It was a turnip. It is always a turnip. He grew up on a farm under a dome on Mars and he says that he does not miss it, and he has asked me to guess it nine times.",
+      "Off Mars at the end of the beat. Asked leave to pass close, on account of a rattle that needed listening to. Hygiea said granted, and asked nothing. We went by low and slow over the domes, near enough to count them. He pointed. I said, is it a turnip? It took him a while to answer me."
+    ]
+  }
+}

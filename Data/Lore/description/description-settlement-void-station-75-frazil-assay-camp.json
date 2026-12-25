@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-75-frazil-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-75-frazil-assay-camp",
+  "version": 1,
+  "hash": "sha256:e86586d88aa18888d66022ef525c6c771355f2d9208aa06de6db449e5230bc63",
+  "about": [
+    "settlement-void-station-75-frazil-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A helium-3 camp of 6,300 on the ice, and a popular place to propose.",
+    "long": "Frazil Assay Camp buys helium-3 and water ice from Frazil Ice Field at Void Station 75. The Wedding Ring and the Glass Moonlet are both a short flight off, and between them they have started a great many marriages. The camp's 6,300 people rent the suits, sell the shards, and never say how many of the shards are glass."
+  }
+}

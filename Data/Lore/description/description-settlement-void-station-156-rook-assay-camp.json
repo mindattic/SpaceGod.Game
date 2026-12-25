@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-156-rook-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-156-rook-assay-camp",
+  "version": 1,
+  "hash": "sha256:ff2175218d028bee8da911c541fbbe18e766227e6d2109466b82a37d9265d069",
+  "about": [
+    "settlement-void-station-156-rook-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Titanium buyers with 458,000 neighbours in the Beehold.",
+    "long": "Rook Assay Camp is a camp of 6,100 on Rook Reef, a tight swarm of seven metal-rich rocks at Void Station 156. It buys titanium and nickel-iron under the lit windows of the Beehold, where 458,000 people live. Its guides also run tours of the Patient Ark, as far as the sealed bulkheads and no farther."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-titania-history",
+  "kind": "description",
+  "key": "moon-sol-titania/history",
+  "version": 1,
+  "hash": "sha256:79b058dfde7ebe286f5dcedbc0e42d40609041c18535cb7e992fec231b4edcd7",
+  "about": [
+    "moon-sol-titania"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Crews out of Titan settled Titania when the Reach pushed on to its second frontier, and named the base for the moon's greatest crater. The Compact has governed its Uranian moons from it since. Tankers for Saturn load here, and in wartime the queue is longer and nobody will say where it is going."
+  }
+}

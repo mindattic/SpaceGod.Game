@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-116-cairn-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-116-cairn-assay-camp",
+  "version": 2,
+  "hash": "sha256:cb7f5c997c30d5b8f9334f95e0efa3f746141b08f405dd8a59d2b669ce4f50b6",
+  "about": [
+    "settlement-void-station-116-cairn-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Zinc miners living between a hive and a veil.",
+    "long": "Cairn Assay Camp sits in green cloud on the largest rock of the Cairn Rubble, at Void Station 116. Its 6,000 people buy zinc, nickel-iron and ice. The Hive of Ninefold, 586,000 strong, is the neighbour they boast of. The Saffron Veil is the one they lock up for, and they would rather not say why."
+  }
+}

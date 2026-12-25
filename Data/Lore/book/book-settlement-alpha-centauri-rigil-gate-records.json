@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-alpha-centauri-rigil-gate-records",
+  "kind": "book",
+  "key": "settlement-alpha-centauri-rigil-gate/records",
+  "version": 1,
+  "hash": "sha256:e0f28d39b48db2be71010a844fb46491b4a3b1d5b0c5434e1b38b204f67e44cd",
+  "about": [
+    "settlement-alpha-centauri-rigil-gate"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Rigil Gate Exchange Floor Book",
+    "author": "Clerk of the Floor, Rigil Gate",
+    "pages": [
+      "Prices are called at the bell. A raised hand is an offer, a lowered hand is regret, and neither may be taken back. Visitors are asked to keep their hands in their pockets unless they mean it. A gentleman from Earth waved to a friend this morning and now owns nine tonnes of electronics.",
+      "Standing wagers, posted by the rail and settled by this office. On the lease being renewed when it ends in 3303: even money. On the Accord taking the stations back: three to one. On nobody having read the lease until the week it ends: no longer accepted, as no one would bet against it.",
+      "Correction to the page above. The year should read 3033. The clerk who wrote it has pointed out that nobody on the floor noticed until the money was down. All wagers stand."
+    ]
+  }
+}

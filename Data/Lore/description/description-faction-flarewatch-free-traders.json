@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-flarewatch-free-traders",
+  "kind": "description",
+  "key": "faction-flarewatch-free-traders",
+  "version": 1,
+  "hash": "sha256:c0bf8045ced294d423727e7381f4de0ad256d4ebcedb176690817660f0deef21",
+  "about": [
+    "faction-flarewatch-free-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free traders of Wolf 359, flying the prefix FFT.",
+    "long": "The Flarewatch Free Traders were founded at Flarewall in 2788 by the pilots who flew the flare watch and sold the warnings. The warnings are free now; the cargo is not. Their crews still look at the star before they look at the manifest."
+  }
+}

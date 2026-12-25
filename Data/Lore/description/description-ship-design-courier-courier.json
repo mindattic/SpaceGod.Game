@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-courier-courier",
+  "kind": "description",
+  "key": "ship-design-courier-courier",
+  "version": 1,
+  "hash": "sha256:570dfcc3ad870e83056c096d6d661118882edbf0827a66549873892098a105a3",
+  "about": [
+    "ship-design-courier-courier"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An 80-metre courier with a crew of six, an autocannon and an EMP launcher.",
+    "long": "The standard courier wraps a crew of six round a drive that would suit something larger. An EMP launcher and one autocannon buy her a few seconds when someone gets close, and the engine does the rest. There is no armour. The yards will tell you it was left off to save weight, and pilots will tell you they would only have taken it off."
+  }
+}

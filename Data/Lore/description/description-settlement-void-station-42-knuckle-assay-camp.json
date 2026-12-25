@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-42-knuckle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-42-knuckle-assay-camp",
+  "version": 1,
+  "hash": "sha256:ad0debdf0359ee3ab89149a27e052524742decbd70738999354adf3a00b03566",
+  "about": [
+    "settlement-void-station-42-knuckle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 8,000 lit by the Glowworm.",
+    "long": "Knuckle Assay Camp is the one settlement at Void Station 42, and its 8,000 people do well from that. They buy platinum, nickel-iron and ice from Knuckle Shoal and serve every ship that stops between Gliese 250 and Pollux. The Glowworm, a rock with a steady green glow, tells pilots they have dropped out in the right place."
+  }
+}

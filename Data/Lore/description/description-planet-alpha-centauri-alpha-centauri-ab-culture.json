@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-alpha-centauri-alpha-centauri-ab-culture",
+  "kind": "description",
+  "key": "planet-alpha-centauri-alpha-centauri-ab/culture",
+  "version": 1,
+  "hash": "sha256:531ea1ea68c7639197d25632a92603566241f17f1ed9815046f8acb15f4087a0",
+  "about": [
+    "planet-alpha-centauri-alpha-centauri-ab"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "There is no proper night aboard Aurora Skimmer while the second sun is up, and the crews sleep in masks. They are Combine people first and planet people second, proud of their numbers and rude about Proxima's light. When both suns set at once the shift stops to watch, and the foreman pretends not to see."
+  }
+}

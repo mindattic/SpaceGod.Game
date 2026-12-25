@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-cetus-station-history",
+  "kind": "description",
+  "key": "settlement-tau-ceti-cetus-station/history",
+  "version": 1,
+  "hash": "sha256:c0104fc70b566468b78405972424aceeb28b12302c856395cf338d8e41f7e404",
+  "about": [
+    "settlement-tau-ceti-cetus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The sleeper ship Whale Song reached Tau Ceti in 2708, a year before the first jump gate opened. Her people had crossed the dark for good, and took the news that home was now two days away with mixed feelings. In 2766 they founded the Ceti Federation, modelled on the one in Sol, corrected."
+  }
+}

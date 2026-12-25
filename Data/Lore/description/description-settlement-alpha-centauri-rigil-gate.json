@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-rigil-gate",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-rigil-gate",
+  "version": 1,
+  "hash": "sha256:bbd70fe40e83663ce81209bf9cdc31aee3debc89726faca7a92a1c620f0b901a",
+  "about": [
+    "settlement-alpha-centauri-rigil-gate"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Toliman Combine's trade hub at Alpha Centauri A, where the long lanes meet.",
+    "long": "Rigil Gate is a Combine station of about 116,000 people in the temperate orbit of Alpha Centauri A. Its fabs and machine works turn Forge metal into electronics and machinery, and its docks handle much of what moves between the system's three suns."
+  }
+}

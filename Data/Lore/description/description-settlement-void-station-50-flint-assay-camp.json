@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-50-flint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-50-flint-assay-camp",
+  "version": 1,
+  "hash": "sha256:e9fb0ccb89c98232c6334f5d81b7399263a705899abb768c26bc4c5b4ddc7e34",
+  "about": [
+    "settlement-void-station-50-flint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Rare earth buyers with a glowing rock and a lucky hoop, between Wolf 1069 and Gliese 777.",
+    "long": "Flint Assay Camp buys rare earths, nickel-iron and ice cut from the bright metal of Flint Scatter. Its 4,500 people have two sights to live off when the ore is thin: the Lantern, a rock that glows green, and the Keyhole, a hoop of stone that is said to give a safe jump. Most crews at Void Station 50 pay to see both."
+  }
+}

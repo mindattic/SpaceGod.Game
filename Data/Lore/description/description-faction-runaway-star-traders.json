@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-runaway-star-traders",
+  "kind": "description",
+  "key": "faction-runaway-star-traders",
+  "version": 1,
+  "hash": "sha256:5fbd26723a370e6acaabcdf936ea57ae706134a55486e8483972f12994fd0abf",
+  "about": [
+    "faction-runaway-star-traders"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free traders of Barnard's Star, flying the prefix RST.",
+    "long": "The Runaway Star Traders began about 2730 as the small crews who kept Arrow Station supplied, before the Federation made Barnard's Star a province. The province has a navy now and the traders still have the cargo. Their name is the star's: no other in the near sky moves so fast."
+  }
+}

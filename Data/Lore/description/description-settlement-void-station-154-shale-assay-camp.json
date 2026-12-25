@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-154-shale-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-154-shale-assay-camp",
+  "version": 1,
+  "hash": "sha256:a08d9a4a1f8097eda7828da7ba9380fd1434690f7fbc5167f21638b346a350c1",
+  "about": [
+    "settlement-void-station-154-shale-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 4,900 on the crossing from Ankaa to Diphda.",
+    "long": "Shale Assay Camp stands on the biggest of eight rocks in Shale Shoal at Void Station 154 and buys the zinc, nickel-iron and ice that come off the rest. It is a plain working camp in a place without law. Crews bored of waiting on their drives go and dare each other through the gap at the Icicle."
+  }
+}

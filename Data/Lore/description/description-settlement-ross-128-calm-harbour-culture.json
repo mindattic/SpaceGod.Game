@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-ross-128-calm-harbour-culture",
+  "kind": "description",
+  "key": "settlement-ross-128-calm-harbour/culture",
+  "version": 1,
+  "hash": "sha256:4b8a247fd444f5ad046c014f8214a498031cc935c3b302cca895cd4b78a5dcfb",
+  "about": [
+    "settlement-ross-128-calm-harbour"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Harbour folk are placid, neighbourly and harder to push than they look. They garden, they gossip and they turn up on the tenth day with something to say about the drains. Spacers come here to rest, and a good many have never got round to leaving."
+  }
+}

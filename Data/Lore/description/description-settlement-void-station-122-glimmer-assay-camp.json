@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-122-glimmer-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-122-glimmer-assay-camp",
+  "version": 2,
+  "hash": "sha256:bbd6ce71483684ef5ed7b0cd25d689e4ceea777b1987250909d813ffe397a413",
+  "about": [
+    "settlement-void-station-122-glimmer-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Helium-3 on the ice, and a watchful eye on the smoke.",
+    "long": "Glimmer Assay Camp is about 7,900 people on the Glimmer Ice Field at Void Station 122. It buys helium-3, which every reactor wants, and ice, which every crew does. The Cobalt Smoke drifts close by, and not every tanker that skirts it arrives. They leave at odd hours by custom, and the timetable on the wall is a work of fiction."
+  }
+}

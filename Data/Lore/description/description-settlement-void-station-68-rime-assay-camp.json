@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-68-rime-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-68-rime-assay-camp",
+  "version": 1,
+  "hash": "sha256:0a9712b48808899dc618134cf40ef001279ab128a4da7f29c42527117d03531a",
+  "about": [
+    "settlement-void-station-68-rime-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hydrocarbon camp of 4,800 on the ice, beside the Standing Plume.",
+    "long": "Rime Ice Field glitters around Void Station 68 like a broken window, and Rime Assay Camp buys what is frozen in it, hydrocarbons and water. The camp has 4,800 people. It has the Standing Plume, a jet of ice that stopped in mid-leap, and it has the Rust Tide, four ships that stopped for other reasons."
+  }
+}

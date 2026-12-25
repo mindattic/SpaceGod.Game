@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-tucana-quarry-history",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-tucana-quarry/history",
+  "version": 1,
+  "hash": "sha256:407985df8550f7c181d5c2ff5a2725ca6ca74f2c2190c70bfe50dd1af0b7056d",
+  "about": [
+    "settlement-epsilon-indi-tucana-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Indus Gas and Ore was founded in 2838, and this was the only rubble in the system worth the trouble. When the settlements told the great powers to go in 2912, the Quarry signed with the rest and its metal went into the guns. The company has never let the Protectorate forget who supplied them."
+  }
+}

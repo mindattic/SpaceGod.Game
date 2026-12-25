@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-quiet-star-freight",
+  "kind": "description",
+  "key": "faction-quiet-star-freight",
+  "version": 1,
+  "hash": "sha256:f201a6bb72a141b90941bbd16c5de678c66508af75620a402fbdebb0a0858074",
+  "about": [
+    "faction-quiet-star-freight"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Free haulers of Ross 128, flying the prefix QSF.",
+    "long": "Quiet Star Freight has flown out of Calm Harbour since 2770. It is named for Ross 128, a star that rarely flares, and its crews like their runs the same way. It is a small fleet with no ports of its own."
+  }
+}

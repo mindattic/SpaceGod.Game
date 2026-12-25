@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-hlesey-history",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-hlesey/history",
+  "version": 1,
+  "hash": "sha256:79b1ea3fabda40a9431fb685e84db94f7c48a79b775901f9c4345caa5d704d80",
+  "about": [
+    "settlement-epsilon-eridani-hlesey"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "When Aegir Deepworks moved into the inner belt it found plenty of metal and very little to drink. Hlesey was its answer. The company named it for the island where the sea giant Aegir kept his hall, which a homesick surveyor is supposed to have found in a book."
+  }
+}

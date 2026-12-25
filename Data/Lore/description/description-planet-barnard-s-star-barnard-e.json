@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-e",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-e",
+  "version": 1,
+  "hash": "sha256:30a22021ad17471979b83cc2d7d4c84ca95a5a978320e1714a794f9c8e480843",
+  "about": [
+    "planet-barnard-s-star-barnard-e"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The outermost of Barnard's four, cool enough to live on if you are not fussy.",
+    "long": "Barnard e has just under half of Earth's gravity, no air to speak of and a seven-day year. It is the mildest of Barnard's four planets, which still leaves the ground hot enough to cook on. Ironside, Arrowhead Metals' headquarters, mines and smelts iron, titanium, copper and zinc here and builds ships from them."
+  }
+}

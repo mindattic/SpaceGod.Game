@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-c-culture",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-c/culture",
+  "version": 1,
+  "hash": "sha256:318b964a38f2cc7aa3cc1bdeb5f2f50e3227816d97091bc2cf8c72de2b2e72ea",
+  "about": [
+    "planet-barnard-s-star-barnard-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Crucible people measure distance from the shade line and wages from the same place. The best paid work nearest the light. They are Federation citizens who say 'the Company' when they mean the law, and they take their leave at Arrow Station, where they spend the first day standing in cool rooms."
+  }
+}

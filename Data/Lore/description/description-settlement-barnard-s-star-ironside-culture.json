@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-ironside-culture",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-ironside/culture",
+  "version": 1,
+  "hash": "sha256:91689e3c906c716dadf00a5df2e3232c34c5ac1802eda6560c708ec4f7878fee",
+  "about": [
+    "settlement-barnard-s-star-ironside"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ironsiders are company people to the third and fourth generation. They grumble about Arrowhead at home and defend it to strangers, and they measure Arrow Station's officials by whether they have ever been underground. Nobody in town owns a sunhat, and everybody has heard the joke."
+  }
+}

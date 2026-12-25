@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-epsilon-indi-epsilon-indi-ab",
+  "kind": "description",
+  "key": "planet-epsilon-indi-epsilon-indi-ab",
+  "version": 1,
+  "hash": "sha256:5126efa6d4ec88701bb53676c81b3e25d1fea09c6bae14dea17f9064bdc3d194",
+  "about": [
+    "planet-epsilon-indi-epsilon-indi-ab"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A super-Jupiter so heavy that its own clouds would crush you.",
+    "long": "Epsilon Indi Ab is hardly wider than Jupiter but many times as heavy, and the pull at its cloud tops is nearly thirteen g. No crewed ship goes down to them. Indus Gas and Ore runs Ab Skimmer from orbit, lifting helium-3, hydrocarbons, nitrogen and water from a planet whose year outlasts most careers."
+  }
+}

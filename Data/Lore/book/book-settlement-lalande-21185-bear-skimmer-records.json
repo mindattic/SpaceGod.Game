@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-lalande-21185-bear-skimmer-records",
+  "kind": "book",
+  "key": "settlement-lalande-21185-bear-skimmer/records",
+  "version": 1,
+  "hash": "sha256:b024a5bd2fe4aea79c4f53c00a4567ab3f33690846fa591f2429b5c82290d77f",
+  "about": [
+    "settlement-lalande-21185-bear-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Bear Skimmer Song and Fuel Book",
+    "author": "Fuel Steward, Bear Skimmer",
+    "pages": [
+      "Helium-3, hydrocarbons, nitrogen and water, sold from the lower rail. The prices are on the board and are the same for everyone. For a hundred years fuel here cost whatever the Hearthstone Combine said that it cost. That is why the board is so large, and why someone polishes it.",
+      "Laboratory deck asks that the crew stop singing during the slow distillations, as it upsets the staff. Crew asks whether it upsets the distillations. Laboratory deck admits that it does not. After discussion, singing will continue, and the laboratory may choose the song on alternate days. They have chosen nothing but rounds.",
+      "The Bear was in a mood this watch. She rolled a storm under us the width of a continent, and we rode it with everything lashed and two crates of medicine bottles in our laps. Not one was broken. The steward thanked the planet aloud, as is usual. The new laboratory girl did it too, quite quietly, when she thought no one was near."
+    ]
+  }
+}

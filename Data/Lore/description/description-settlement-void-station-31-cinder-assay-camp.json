@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-31-cinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-31-cinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:a3d6546e683ef6bfe07e09f21446a74d9abeaa5cea149c2ceee3d57f642394c3",
+  "about": [
+    "settlement-void-station-31-cinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 7,400 between Chara and Beta Comae Berenices.",
+    "long": "Cinder Assay Camp buys zinc and nickel-iron from the seven dense rocks of Cinder Drift at Void Station 31. Having no neighbours to compete with, its 7,400 people also handle the visitors: the hoop of the Wedding Ring for the superstitious, the ice spire of the Frozen Fountain for the reckless. Both sorts have to come back for their ship."
+  }
+}

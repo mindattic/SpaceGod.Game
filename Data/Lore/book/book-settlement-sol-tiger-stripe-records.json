@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-tiger-stripe-records",
+  "kind": "book",
+  "key": "settlement-sol-tiger-stripe/records",
+  "version": 1,
+  "hash": "sha256:c0dbb50594c4a4d2cf4b23576a25d749b51680a6469c309e70521fe5b13d5872",
+  "about": [
+    "settlement-sol-tiger-stripe"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Tiger Stripe Vent Log",
+    "author": "Vent Keeper, Enceladus",
+    "pages": [
+      "We sit beside the long cracks at the south of Enceladus, where the sea under the ice blows out into space. It snows upward here. The finest of it never comes back down, and the Compact will tell you that one of Saturn's rings is made of what we let go.",
+      "Vents steady. Water plentiful, hydrocarbons for sale, medicines short. The defence platform asks that ships not cross the plumes on approach for the pleasure of it. The defence platform has also asked its own crews.",
+      "More people leave this station than come to it, and those who go are given a sealed bottle of vent ice at the lock. It melts, of course. They know that. The keeper has had letters from three worlds to say that the water is still on the shelf."
+    ]
+  }
+}

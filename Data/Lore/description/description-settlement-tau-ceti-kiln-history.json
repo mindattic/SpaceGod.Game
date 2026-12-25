@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-kiln-history",
+  "kind": "description",
+  "key": "settlement-tau-ceti-kiln/history",
+  "version": 1,
+  "hash": "sha256:75d122f2c8f2c6d590bd7c820636372703af919ba4d3dda0e611b3f052f0346f",
+  "about": [
+    "settlement-tau-ceti-kiln"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Whale Road Mining was founded in 2827, five years after the Frontier Charter, to mine the hot worlds of Tau Ceti. Kiln became its capital because the iron was here and the directors were told to live near it. The company has shared the system with the older Ceti Federation ever since, politely, and with its own shipyard."
+  }
+}

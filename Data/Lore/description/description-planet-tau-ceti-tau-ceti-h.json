@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-h",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-h",
+  "version": 1,
+  "hash": "sha256:03cd2573c9f3b00fcaf01e3a0091009a43099e89e39d9ac018b46fec834c74ba",
+  "about": [
+    "planet-tau-ceti-tau-ceti-h"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hot, heavy world mined by people who named their town for an oven.",
+    "long": "Tau Ceti h is a rock slightly wider than Earth, pulling at nearly one and a third g. It has no air to speak of, and the ground sits near two hundred degrees. Its lopsided orbit takes about seven weeks and makes the heat come and go. Whale Road Mining's Kiln digs and smelts iron, titanium, copper, zinc and platinum here, and builds ships."
+  }
+}

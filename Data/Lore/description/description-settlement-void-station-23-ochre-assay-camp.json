@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-23-ochre-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-23-ochre-assay-camp",
+  "version": 1,
+  "hash": "sha256:0779b0762d2ad654abd508343cd88a91c49ffab29858b637bcdaf683ba7ac557",
+  "about": [
+    "settlement-void-station-23-ochre-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare earth camp of 5,000 in the lee of the Warrens.",
+    "long": "The loose rocks of Ochre Rubble carry rare earths, and Ochre Assay Camp buys them along with nickel-iron and ice. About 5,000 people live here, against 159,000 in the Warrens across Void Station 23. Three hulks lie in the graveyard beyond, picked at by anyone who prefers salvage to digging."
+  }
+}

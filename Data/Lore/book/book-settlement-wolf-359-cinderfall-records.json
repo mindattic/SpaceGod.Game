@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-wolf-359-cinderfall-records",
+  "kind": "book",
+  "key": "settlement-wolf-359-cinderfall/records",
+  "version": 1,
+  "hash": "sha256:f86e96ee07cb7e1f27695e23d7f348590577e1f80f7c8c511243d96f3108a703",
+  "about": [
+    "settlement-wolf-359-cinderfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Cinderfall Common Account",
+    "author": "Keeper of the Common Account, Cinderfall",
+    "pages": [
+      "There used to be a scatter of claims here, and every one was too poor to buy its own drill. In 2829 the owners put them all in one book, and this is that book's grandchild. Ore goes in by weight and shares come out by head. If your ship is selling, sell to the account. If you are selling to a man behind the smelter, count your fingers.",
+      "Complaint heard. A digger says that his family's claim was the good one and that they were robbed in 2829. The keeper opened the old book and read him the assay. The digger asked if he could have that page taken out. Refused. He asked if it could be read more quietly. Granted.",
+      "The star is no more than a spark from here. We work by furnace light. Last night both furnaces were down for relining, and people found that they had come out to stand on the ore deck in the dark, not saying much. There are a great many stars. Most of us had forgotten. Furnaces lit again at the change of shift."
+    ]
+  }
+}

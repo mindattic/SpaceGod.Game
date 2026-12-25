@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-deimos-culture",
+  "kind": "description",
+  "key": "moon-sol-deimos/culture",
+  "version": 1,
+  "hash": "sha256:ce44dad0de251c18c1f47e26b13d6927d596d3027d9a84d5078312646dd75be1",
+  "about": [
+    "moon-sol-deimos"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Nobody on Deimos will tell you they are from Deimos. They are passing through, and some have been passing through for forty years. Dust gets into everything, voices are kept low near the locks, and the view of Mars is considered bad manners to mention in front of anyone wanted there."
+  }
+}

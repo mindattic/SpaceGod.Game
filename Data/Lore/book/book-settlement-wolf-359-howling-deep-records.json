@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-wolf-359-howling-deep-records",
+  "kind": "book",
+  "key": "settlement-wolf-359-howling-deep/records",
+  "version": 1,
+  "hash": "sha256:98e696d9b6394d9d194811a2a747f9b75e3e353c7254869c513a8824d1d3e37d",
+  "about": [
+    "settlement-wolf-359-howling-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Howling Deep Listening Log",
+    "author": "Radio Watch, Howling Deep",
+    "pages": [
+      "Speaker on. The star was quiet through the first half of the watch, with a low mutter toward the end. If you are new, the noise in the canteen is only the old radio band, and it is left on for a reason. You will stop hearing it in a week. You will wake at once if it changes.",
+      "Shelters inspected by the Accord's people, who come every year and open every locker. We are a long way from the star, and we keep beds made up for everyone who lives nearer to it. The inspectors found one blanket short. It was on the inspector's own bunk.",
+      "Flare at the end of the watch, a big one, rising. Flarewall sent the warning and then went off the air. For fifty minutes there was only the howl. Nobody went to bed. Then a voice said that all the doors had closed and all were counted, and was there any news of the ball game. There was. We read them the score."
+    ]
+  }
+}

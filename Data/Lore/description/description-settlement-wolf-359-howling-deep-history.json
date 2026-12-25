@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-howling-deep-history",
+  "kind": "description",
+  "key": "settlement-wolf-359-howling-deep/history",
+  "version": 1,
+  "hash": "sha256:c143a2add8cf0422e287774ad2e2732bd55bc3e3759b207932d9ad2fa21bf2f9",
+  "about": [
+    "settlement-wolf-359-howling-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Few people wanted to live this far from a star so faint until the flare of 2783 made distance worth having. The Accord, signed the following year, set out to keep refuge here for all of Wolf 359, and the fuel works helped to pay for it. Its inspectors have come every year since, and opened every locker."
+  }
+}

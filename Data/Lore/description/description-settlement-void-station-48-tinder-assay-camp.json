@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-48-tinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-48-tinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:9073770ba798672dca3e2901fe2c66b3ade3831cf99d47912e76a8c429a34048",
+  "about": [
+    "settlement-void-station-48-tinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp of 4,700, a short flight from a field of hulks.",
+    "long": "Tinder Assay Camp works Tinder Swarm, seven rocks circling Void Station 48, and buys their zinc, nickel-iron and ice. Six hulks and a derelict station drift at Hulk Reach nearby. Cautious pilots go through the Halo Stone for a safe jump to Gliese 436 or Denebola, and the camp's 4,700 people have never talked one out of it."
+  }
+}

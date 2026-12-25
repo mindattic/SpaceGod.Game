@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-73-halo-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-73-halo-assay-camp",
+  "version": 1,
+  "hash": "sha256:7823bdea34e4149d2b2c9a17ea767ef0473e007b2fff240aad51efe1d509c528",
+  "about": [
+    "settlement-void-station-73-halo-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A nitrogen camp of 7,600 on the ice, between Wolf 1069 and Gliese 777.",
+    "long": "Halo Assay Camp buys nitrogen and water ice from Halo Ice Field, ten bright chunks held in their ring by Void Station 73's generator. Its 7,600 people fill air tanks for any ship that asks. Between fillings they guide visitors around the Wanderer Hulk, and tell them firmly that the Rose Mantle is prettier from here."
+  }
+}

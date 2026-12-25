@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-luhman-16-ironrain",
+  "kind": "description",
+  "key": "station-luhman-16-ironrain",
+  "version": 1,
+  "hash": "sha256:7eda65b2beb71621d6e671c2393aac31411c0f139c34e7666d764582266515a7",
+  "about": [
+    "station-luhman-16-ironrain"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A dredge station in the iron and silicate clouds of Luhman 16B.",
+    "long": "Ironrain takes its name from the weather below it. Cloudline Extraction has dredged the patchy metal clouds of Luhman 16B since 2826, under a Frontier Charter nobody has asked to have back. Some 30,000 people work the dredges and the smelters, and nickel-iron and alloys fill the holds."
+  }
+}

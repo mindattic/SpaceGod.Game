@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-22-frazil-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-22-frazil-assay-camp",
+  "version": 1,
+  "hash": "sha256:3005f48e1c95aea5c0d0967ea3f4dd6d0ab1b15119a69a819742277a614b8b09",
+  "about": [
+    "settlement-void-station-22-frazil-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A helium-3 camp of 5,100 on the ice between Delta Pavonis and Beta Hydri.",
+    "long": "Frazil Assay Camp buys helium-3 and water ice cut from Frazil Ice Field at Void Station 22, two things a ship in open space is glad to find. Its 5,100 people live on the biggest chunk of the field. When a drive has hours left to cool, they point the crew at Will-o'-the-Void and its green glow, and sell the postcard."
+  }
+}

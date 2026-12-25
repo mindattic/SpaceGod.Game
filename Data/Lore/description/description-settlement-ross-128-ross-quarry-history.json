@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-ross-128-ross-quarry-history",
+  "kind": "description",
+  "key": "settlement-ross-128-ross-quarry/history",
+  "version": 1,
+  "hash": "sha256:36b2306b79dee6f2fb833d44d0f525a95e1ce217a06dafbf78576de7a5e4b037",
+  "about": [
+    "settlement-ross-128-ross-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Calm Harbour wanted more domes than it had metal for, and Virgo Quarrying was founded in 2840 to supply it. The Quarry has fed the builders ever since. More than one of the domes on Ross 128 b has a plaque with the number of the rock it came from."
+  }
+}

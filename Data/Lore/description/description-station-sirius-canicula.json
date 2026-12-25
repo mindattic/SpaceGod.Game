@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-sirius-canicula",
+  "kind": "description",
+  "key": "station-sirius-canicula",
+  "version": 1,
+  "hash": "sha256:1a3f676713f85e9c1f8d9a17332a0f9f985061b82ae59eae7c1cb67fe3b4ef72",
+  "about": [
+    "station-sirius-canicula"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Sirian Directorate's hub, run on the fierce light of Sirius A.",
+    "long": "Canicula lives on sunlight and has more of it than it needs. The Sirian Directorate was founded in 2760 to share out the light of Sirius A, and it still decides who may stand in whose. About 41,000 people live here with a shipyard, but the system has no worlds and grows nothing, so every meal has come through a gate."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-queta-camp-records",
+  "kind": "book",
+  "key": "settlement-sol-queta-camp/records",
+  "version": 1,
+  "hash": "sha256:58f25fb316b7b202165b37f6d250dfb6303fda52469cc1515f9175815076c5e7",
+  "about": [
+    "settlement-sol-queta-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Queta Camp Day Book",
+    "author": "Camp Clerk, Eurybates",
+    "pages": [
+      "Twelve thousand people live here, give or take a transport. Eurybates has a small moon called Queta and we took its name, since nobody was using it. We dig nickel-iron and rare earths. If you were looking for a larger port, you have come to the wrong rock, but come in anyway.",
+      "Stores: water good, food fair, no hydrocarbons, no helium-3, no medicines worth the name. The kitchen can do four things with farm greens. The fourth is a punishment. Visitors who bring onions are remembered here for years.",
+      "Notice from the schoolroom. The older class has worked out how long our light takes to reach Earth and has written a letter to be sent by lamp. The clerk pointed out that nobody will be watching. The class said that was not the point, and would the clerk please hold the lamp steady."
+    ]
+  }
+}

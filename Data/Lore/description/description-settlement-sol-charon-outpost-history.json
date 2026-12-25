@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-charon-outpost-history",
+  "kind": "description",
+  "key": "settlement-sol-charon-outpost/history",
+  "version": 2,
+  "hash": "sha256:a5e9aa8ab24d10ae286c826ff9a33d6da7979cad12276ff5e8410a2ca9bc0dac",
+  "about": [
+    "settlement-sol-charon-outpost"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Compact came to Charon for its ice, and for the right to say that its lanes ran to the edge of the planets. The two worlds turn together and always show each other the same face, so whatever happens on that side of Pluto, the outpost is the first to see it. War was declared again in 3019, and here it is mostly something people read about."
+  }
+}

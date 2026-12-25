@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-54-shiver-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-54-shiver-assay-camp",
+  "version": 1,
+  "hash": "sha256:d0b8b47263e1afe94370211aa85a6a0549560eb4f28536dd96307c85ec120d0c",
+  "about": [
+    "settlement-void-station-54-shiver-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small camp on the ice, selling fuel stock between Denebola and Porrima.",
+    "long": "Shiver Assay Camp buys frozen hydrocarbons and water ice from the seven chunks of Shiver Ice Field. The 3,200 people here have Void Station 54 to themselves, apart from a cracked planetoid and the Halo Stone. Nearly every pilot flies through the Stone for luck before a jump, and those who laugh at it tend to go last."
+  }
+}

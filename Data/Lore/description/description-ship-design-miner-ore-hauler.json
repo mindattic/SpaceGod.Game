@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-miner-ore-hauler",
+  "kind": "description",
+  "key": "ship-design-miner-ore-hauler",
+  "version": 1,
+  "hash": "sha256:cb9e56ced5dc3ca1afa9fb21f9f7409cd52a99334a909d6596b6f9247b3bf47f",
+  "about": [
+    "ship-design-miner-ore-hauler"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 300-metre ore hauler, twin-engined and thickly plated, with a crew of 30.",
+    "long": "The standard ore hauler is half a freighter's length and a good deal harder to dent. Two engines push a hull made to be loaded with broken rock, and nearly half her weight at the start of a trip is propellant. Thirty people live aboard for weeks at a time, with the dust."
+  }
+}

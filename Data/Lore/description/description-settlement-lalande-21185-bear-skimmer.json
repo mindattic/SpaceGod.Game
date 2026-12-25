@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-bear-skimmer",
+  "kind": "description",
+  "key": "settlement-lalande-21185-bear-skimmer",
+  "version": 1,
+  "hash": "sha256:4fa46fb3811a149aec9e3b1a3439699d8058144384978af0d8e1ad139b1b03f4",
+  "about": [
+    "settlement-lalande-21185-bear-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An Ursa Commonwealth aerostat over the cold Neptune of Lalande 21185.",
+    "long": "Bear Skimmer floats in the air of Lalande 21185 c, a cold world the mass of Neptune on an eight-year orbit. It takes helium-3, hydrocarbons, nitrogen and water for the Ursa Commonwealth, and its laboratories make medicines from the hydrocarbons."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-c-culture",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-c/culture",
+  "version": 1,
+  "hash": "sha256:71e43d9c00fa7312852b958ae738ecf31cca5e8d4b260bbf545864f02261b307",
+  "about": [
+    "planet-luyten-s-star-luyten-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Echo miners knock on things: walls, hulls, tables, each other's helmets. A sound answer means solid rock and good luck. They find Sonar Landing a little too fond of speeches, but on the day the Assembly reads its reply to Earth, work stops here too, and someone always knocks twice at the end."
+  }
+}

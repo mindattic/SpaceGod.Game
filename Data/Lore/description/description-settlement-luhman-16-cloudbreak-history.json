@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-cloudbreak-history",
+  "kind": "description",
+  "key": "settlement-luhman-16-cloudbreak/history",
+  "version": 1,
+  "hash": "sha256:aa1cad9e5b1afc99d2df707bdf7ed4a7ca78378bf17e62c32c95090266bf381c",
+  "about": [
+    "settlement-luhman-16-cloudbreak"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Skimmer crews came to Luhman 16 for the gas and stayed because no one told them to leave. In 2771 they founded the Twin Dark Authority. Nobody else wanted two brown dwarfs with no planets, so nobody objected. The Ember Lantern Traders hung their lamp at the gate in 2790, for ships coming in to a system with almost no light."
+  }
+}

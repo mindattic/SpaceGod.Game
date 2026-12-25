@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-cometreach",
+  "kind": "description",
+  "key": "settlement-tau-ceti-cometreach",
+  "version": 1,
+  "hash": "sha256:0204117c4d10e02c7d0c35ab1805a57f14f071d2680ecd7de594c4e789021aca",
+  "about": [
+    "settlement-tau-ceti-cometreach"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A lawless ice station at the edge of Tau Ceti's great debris disc.",
+    "long": "Cometreach belongs to Whale Road Mining and works the comets at the inner edge of Tau Ceti's disc, ten times as far out as Earth is from its sun. It sells water, nitrogen, hydrocarbons and helium-3, and medicines from its own laboratories. No law reaches this far, and prices are settled at the dock."
+  }
+}

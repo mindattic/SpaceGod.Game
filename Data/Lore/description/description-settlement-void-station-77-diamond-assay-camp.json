@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-77-diamond-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-77-diamond-assay-camp",
+  "version": 1,
+  "hash": "sha256:8874482e9c9bb360d4c1b985c0b741a9919cf91bc5a94915aa5e1008a0e3eeec",
+  "about": [
+    "settlement-void-station-77-diamond-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hydrocarbon camp of 8,000 on the ice, on the road to 51 Pegasi.",
+    "long": "The diamonds of Diamond Ice Field are only ice, and Diamond Assay Camp buys it by the tonne, with the hydrocarbons frozen in it. About 8,000 people live here, the only ones at Void Station 77. Newcomers often mistake the Prism for the treasure they were promised, and the camp rents them a suit and lets them look."
+  }
+}

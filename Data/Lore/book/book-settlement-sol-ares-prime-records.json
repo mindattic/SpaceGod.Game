@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-ares-prime-records",
+  "kind": "book",
+  "key": "settlement-sol-ares-prime/records",
+  "version": 1,
+  "hash": "sha256:2eb9af523497f82203fb706f0b5cd15973d2a1a4ab860fa26472108903054cf2",
+  "about": [
+    "settlement-sol-ares-prime"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ares Prime Port Register",
+    "author": "Port Authority of Ares Prime",
+    "pages": [
+      "Ares Prime was laid out in 2266 on the old Arcadia ground, where the first settlers had given up twice and come back twice. The plan was for ten thousand people. A million and a half now argue over the same map.",
+      "Traffic for the yard has right of way over traffic for the market. The yard was built so that Mars need not wait on Earth Orbital for a hull, and it is a point of local pride that the first question asked of any new ship is which yard she came from. Answer honestly. They can tell.",
+      "Complaint, renewed: on a clear night the lights of Blackwater can be counted from the domes without a glass. The Black Banner has kept a haven there since 2861. This office has written to Earth Orbital again. A copy of the letter is filed with the other copies."
+    ]
+  }
+}

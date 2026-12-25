@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-aphrodite-aerostat-records",
+  "kind": "book",
+  "key": "settlement-sol-aphrodite-aerostat/records",
+  "version": 1,
+  "hash": "sha256:62f7f867c985dd8943f286a36285e941c57351f1a73872bf6c2e99e5f10fa127",
+  "about": [
+    "settlement-sol-aphrodite-aerostat"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Aphrodite Aerostat Trim Ledger",
+    "author": "The Trim Office",
+    "pages": [
+      "Everything aboard has a weight, and this office has written it down. You floated in on your own drives; we float on air. Report cargo to the kilogram. The aerostat has carried its people over Venus since the 2280s because nobody in this office has ever accepted the phrase 'more or less'.",
+      "Nitrogen and hydrocarbons are drawn from the cloud and shipped out to the farms and refineries. The oldest envelope is still the most sought after address. It creaks. Residents say they sleep badly anywhere that does not.",
+      "Asked weekly by visitors: what is below? Answer: heat, pressure and a surface nobody aboard has any plan to see. Asked weekly by children: has anyone ever fallen? Answer: no one has ever left except by ship. We would like to keep that sentence as it is."
+    ]
+  }
+}

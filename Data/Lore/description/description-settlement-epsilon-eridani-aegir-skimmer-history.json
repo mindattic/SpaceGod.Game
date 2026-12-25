@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-aegir-skimmer-history",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-aegir-skimmer/history",
+  "version": 1,
+  "hash": "sha256:750eeb43d14b2b171384072acfc8a81dd8ca9b7fd25cb4a517024ce57c899280",
+  "about": [
+    "settlement-epsilon-eridani-aegir-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Union wanted a fuel supply that did not belong to a company, and the giant was the obvious place to find one. Aegir Deepworks, which was founded in 2835 with an eye on the same clouds, spells the name another way. The two have been correcting each other's paperwork since."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-skamandrios-diggings-records",
+  "kind": "book",
+  "key": "settlement-sol-skamandrios-diggings/records",
+  "version": 2,
+  "hash": "sha256:d58b49672fe1b841b53d15eecb0fd5925b8e1e7fc0c5fbdf8aececb6fd92d03d",
+  "about": [
+    "settlement-sol-skamandrios-diggings"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Skamandrios Diggings Claim Book",
+    "author": "Claims Recorder, Hektor",
+    "pages": [
+      "Hektor is a long rock, pinched in the middle, going round the Sun ahead of Jupiter. We are named for its little moon. People ask why we did not simply name the diggings after Hektor. The recorder of the day is said to have answered that Hektor had enough to carry.",
+      "Working: nickel-iron, water, hydrocarbons and nitrogen, all in modest amounts and all of it honestly weighed. Wanted: medicines and helium-3. Haulers working the leading Trojans call here first, and each one's name goes up on the canteen board. Yours is there now. Somebody has probably misspelled it.",
+      "Claim dispute, settled. Two crews had cut toward each other from both ends of the same seam. When the last wall fell they were found to be sharing a lunch through the hole. The recorder has entered the seam under both names and closed the file."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-rime-log",
+  "kind": "book",
+  "key": "ship-sol-ors-rime/log",
+  "version": 1,
+  "hash": "sha256:3cd13100f7b3c5768d064eeeae3d68927072e1db1d33c9281f005cf35f43019f",
+  "about": [
+    "ship-sol-ors-rime"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Rime",
+    "author": "Watch log, destroyer Rime",
+    "pages": [
+      "Ice on the inside of the forward lock again. The heaters can warm the lock or the bunks, and it was put to a vote. The lock is very pretty. Station kept on Endurance, three points off the bow, all day and all night.",
+      "Picked up a lifepod. One man, Federation, half frozen, sure that we would put him back out. Took him to the galley and sat him by the oven. It is the oldest rule in the Reach. He asked what it would cost him. The cook gave him a potato and a knife.",
+      "Landed him at Kraken Port with the others for exchange. He had learned all our names by then. He shook hands down the whole line at the lock, and at the end of it he saluted the oven. Resumed station."
+    ]
+  }
+}

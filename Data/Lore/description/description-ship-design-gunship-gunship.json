@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-gunship-gunship",
+  "kind": "description",
+  "key": "ship-design-gunship-gunship",
+  "version": 1,
+  "hash": "sha256:b1e1bb04248c79b1aa623394bf032b7ec730706db0f70eabd11f5a3455a718d3",
+  "about": [
+    "ship-design-gunship-gunship"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 140-metre gunship with a light railgun, two laser turrets and eight crew.",
+    "long": "The standard gunship is plated to a battleship's grade on a hull 140 metres long. Her light railgun fires where the nose points, while two laser turrets, a missile launcher and a point-defence mount look everywhere else. Eight crew keep it all working, and the ship is loud inside when they do."
+  }
+}

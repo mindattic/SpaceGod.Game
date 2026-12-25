@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-miranda-culture",
+  "kind": "description",
+  "key": "moon-sol-miranda/culture",
+  "version": 2,
+  "hash": "sha256:bccc08fb149f64050f45d2621a5c3e2041afed8b8705399d132b9fdc4c6e149b",
+  "about": [
+    "moon-sol-miranda"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Spacers around Uranus tell stories about Miranda: that it was broken and put back by someone in a hurry, or that it is three moons and they do not get on. Pilots bring new crew past Verona Rupes to watch their faces. The old wager is how long a dropped glove takes to reach the bottom, and the answer is longer than you would hold your breath."
+  }
+}

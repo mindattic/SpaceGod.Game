@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-courier-six-seat-tourer",
+  "kind": "description",
+  "key": "ship-design-courier-six-seat-tourer",
+  "version": 1,
+  "hash": "sha256:c1279303b7390463ce9363df8a91eb3822f309b3a5603a897aa7624c070cd77e",
+  "about": [
+    "ship-design-courier-six-seat-tourer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 25-metre private tourer with six seats, two of them for the crew.",
+    "long": "The six-seat tourer is the comfortable end of private flying: 25 metres, a crew of two and room for four guests who would like to see the moons. It is slower and heavier in the turn than a runabout, and has no guns to spoil the view. Owners describe it as a yacht. Port control does not."
+  }
+}

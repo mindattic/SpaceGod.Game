@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-93-rook-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-93-rook-assay-camp",
+  "version": 1,
+  "hash": "sha256:fe2ad282dc9abb87427939cebeae4e9b34950d10cae41434da10291219820818",
+  "about": [
+    "settlement-void-station-93-rook-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A titanium camp of 4,000, close by Concourse and its 443,000.",
+    "long": "Rook Assay Camp buys titanium, nickel-iron and ice from the packed rubble of Rook Swarm. Concourse has 443,000 people and every kind of shop. The camp has 4,000 and a shorter queue, and most crews at Void Station 93 sell here first and spend there after. Tours of the Patient Ark leave from the camp when the guide is awake."
+  }
+}

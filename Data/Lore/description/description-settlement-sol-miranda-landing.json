@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-miranda-landing",
+  "kind": "description",
+  "key": "settlement-sol-miranda-landing",
+  "version": 2,
+  "hash": "sha256:1a7debe59b2334df510771f3c466313f6ebaeb89523103c2421712d71deee16f",
+  "about": [
+    "settlement-sol-miranda-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A young settlement on Miranda, the broken-looking moon of Uranus.",
+    "long": "Miranda Landing stands on a small moon of ridges, scars and mismatched ice, where a person weighs less than a hundredth of what they would on Earth. It draws water, nitrogen and hydrocarbons from the ground. Gertrude Base on Titania and Oberon Deep are its nearest neighbours of any size."
+  }
+}

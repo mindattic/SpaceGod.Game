@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-golden-fleece-history",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-golden-fleece/history",
+  "version": 1,
+  "hash": "sha256:59ba375a559d3ec5700667484f6078f3359305c4e01648e12f19fe59e8bf4329",
+  "about": [
+    "settlement-teegarden-s-star-golden-fleece"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Aries Settlement Board was founded in 2806 to bring settlers to Teegarden's Star, the last system reached in the Gate Century. Golden Fleece was its purpose and became its capital. Ramshorn's mines were opened to supply its builders, and Fleece Carriers was founded here in 2855 to work the longest settled lane out from Sol."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-c-history",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-c/history",
+  "version": 1,
+  "hash": "sha256:fde04303e8fb2ecf1fa769d58408cef3c10ed3add12bddbc18974159eca70e3b",
+  "about": [
+    "planet-luyten-s-star-luyten-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Canis Minor Mining was founded in 2843 to work this world, nearly fifty years after settlers had landed on its cooler neighbour. Echo Mines smelts most of the metal used in the system. The name came from the first drill crew, who heard their own soundings return from a hollow and spent a month being careful."
+  }
+}

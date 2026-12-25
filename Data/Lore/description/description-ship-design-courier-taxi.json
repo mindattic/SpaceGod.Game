@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-courier-taxi",
+  "kind": "description",
+  "key": "ship-design-courier-taxi",
+  "version": 1,
+  "hash": "sha256:7e59dda1f703d3b61dabfaf130359de1e6f987f8561ac5f3a1736993c9833cc3",
+  "about": [
+    "ship-design-courier-taxi"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 20-metre taxi with four seats and one driver.",
+    "long": "A taxi takes fares between a planet's ports when the bus is full, late or beneath you. Four seats, one of them the pilot's, fit in a hull 20 metres long, with a light shield and no guns. The fare depends on the distance. The conversation is included."
+  }
+}

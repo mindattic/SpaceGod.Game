@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-wolf-359-flarewall-records",
+  "kind": "book",
+  "key": "settlement-wolf-359-flarewall/records",
+  "version": 1,
+  "hash": "sha256:a5df3179f35ab4c9bde6aa8bf7d1cd5ecfab20d62e8609161f1dfde316e96dde",
+  "about": [
+    "settlement-wolf-359-flarewall"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Flarewall Shelter Book",
+    "author": "Shelter Warden, Wolf Flare Accord",
+    "pages": [
+      "Before you do anything else, find your shelter. It is the nearest green door. It does not matter whose door it is, what flag you came in under or whether you have paid your berth. In 2783 one flare killed four hundred people, whose shelters belonged to four different owners. No shelter door on this station has an owner now.",
+      "Drill, third watch. All doors closed in good time. One visitor remained in the passage to finish his soup, and was carried in with it. The warden gave him the talk. He was asked to stay afterwards and wash up for everyone, about sixty bowls, and is said to have been very thoughtful.",
+      "Flare, small, on the watch's warning. Doors closed. In shelter eleven were nine dockers, a judge, the man she had been about to sentence, and a goat. They were in there two hours. The warden is told that the judge asked for a day to reconsider. The goat has been traced to a freighter."
+    ]
+  }
+}

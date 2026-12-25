@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-150-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-150-scree-assay-camp",
+  "version": 1,
+  "hash": "sha256:78165bce5e399857e0e22e3621ac836a49acdb3164c195eb2660876c96093ed1",
+  "about": [
+    "settlement-void-station-150-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A quiet zinc camp on the road between Menkent and Gacrux.",
+    "long": "There is not much at Void Station 150 but six rocks, a shattered planetoid and Scree Assay Camp. The camp's 5,600 people buy zinc, nickel-iron and ice from Scree Rubble, and sell postcards of Will-o'-the-Void, the rock with the green glow. Nobody has settled whether the glow is a mineral, a lichen or a joke."
+  }
+}

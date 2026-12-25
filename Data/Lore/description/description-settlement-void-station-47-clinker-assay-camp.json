@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-47-clinker-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-47-clinker-assay-camp",
+  "version": 1,
+  "hash": "sha256:a9a82eee56349448431256a6e69b8e21013792f13095e82cc8ce99d84ee08fe0",
+  "about": [
+    "settlement-void-station-47-clinker-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small copper camp beside the hulks of the Cenotaph.",
+    "long": "Clinker Assay Camp buys copper, nickel-iron and ice from Clinker Drift at Void Station 47, on the stop between 61 Virginis and Menkent. Its 3,200 people live near two memorials of a sort: the Cenotaph, four hulks in an orange haze, and the Wanderer Hulk, a generation ship without a name anyone can prove. Tours go to the second."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-alpha-centauri-rigil-gate",
+  "kind": "description",
+  "key": "station-alpha-centauri-rigil-gate",
+  "version": 1,
+  "hash": "sha256:8ea3965cea6105f0fa3874684eace6555c50d5f2b47cd998cfbf0270a9e83536",
+  "about": [
+    "station-alpha-centauri-rigil-gate"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Toliman Combine's trade hub at Alpha Centauri A, where the long lanes meet.",
+    "long": "Rigil Gate stands in the warm light of Alpha Centauri A, a little farther out than Earth is from the Sun. About 116,000 people live here behind three defence platforms, and most of them work for whatever is passing through. The Toliman Combine holds the station on lease from the Centauri Accord until 3033, and nobody in the counting houses likes to be asked what happens then."
+  }
+}

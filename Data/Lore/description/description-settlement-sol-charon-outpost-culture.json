@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-charon-outpost-culture",
+  "kind": "description",
+  "key": "settlement-sol-charon-outpost/culture",
+  "version": 2,
+  "hash": "sha256:98cea1102c063db2b88859ee48fddb7d1873335346eb7171f6129e4b2b54210c",
+  "about": [
+    "settlement-sol-charon-outpost"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Charon crews are proper Reachers on the record: loyal, flinty and rude about Earth. Off it they will hail any ship that comes within range, whatever its flag, and ask for news. They keep the window tables in the mess for guests, so that visitors can have Pluto with their dinner."
+  }
+}

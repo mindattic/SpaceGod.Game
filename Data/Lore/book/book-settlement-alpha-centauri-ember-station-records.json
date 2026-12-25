@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-alpha-centauri-ember-station-records",
+  "kind": "book",
+  "key": "settlement-alpha-centauri-ember-station/records",
+  "version": 1,
+  "hash": "sha256:09732455ad9707960a02d7c632a1dc0d6d56948324d024aea80dc4297e8584b5",
+  "about": [
+    "settlement-alpha-centauri-ember-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ember Station Surface Pass Book",
+    "author": "Pass Office, Ember Station",
+    "pages": [
+      "No one goes up without a pass, and no pass runs longer than an hour. Proxima hangs very large in this sky and has been known to flare while a man was looking for his other glove. When the bell goes, you come in. You do not finish the bolt.",
+      "The year here is five days. Rents are due yearly. New arrivals sign the lease, count on their fingers and come back to the desk rather pale. The pass clerk then explains that the rent is also five days' worth. This has been the clerk's favourite part of the job for a long time.",
+      "Metal out: nickel-iron, titanium, copper and zinc, most of it for New Kentaurus. In with the last hauler came a crate marked FRAGILE from the school there. It held forty drawings of what the children think it looks like here. All of them had drawn a window. We have put them up where one would go."
+    ]
+  }
+}

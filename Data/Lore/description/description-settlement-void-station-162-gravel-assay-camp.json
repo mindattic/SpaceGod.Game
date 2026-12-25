@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-162-gravel-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-162-gravel-assay-camp",
+  "version": 1,
+  "hash": "sha256:5faa3b1c77616269977c4ad501bd6178df638c176e3fc2a30c67a1b3422ab3b6",
+  "about": [
+    "settlement-void-station-162-gravel-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 6,700 between Algol and Ruchbah.",
+    "long": "Gravel Assay Camp buys platinum from Gravel Shoal at Void Station 162, and pays well enough that capital crews put cutters out as soon as their drives start to cool. The camp's guides fill the rest of the wait with tours of the Patient Ark, a dark generation ship nobody has claimed. The Rose Haze is not on the tour."
+  }
+}

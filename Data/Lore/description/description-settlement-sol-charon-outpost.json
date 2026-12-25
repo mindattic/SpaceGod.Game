@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-charon-outpost",
+  "kind": "description",
+  "key": "settlement-sol-charon-outpost",
+  "version": 2,
+  "hash": "sha256:87f2ab0a33ad918dceb2f7af79a20761faac6d76c662f8205d118da53230e8c3",
+  "about": [
+    "settlement-sol-charon-outpost"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Outer Reach Compact's ice mine on Charon, face to face with Pluto.",
+    "long": "Charon Outpost digs water and nitrogen ice on Pluto's great moon for the Outer Reach Compact. Fewer than 30,000 people live there, under gravity about a thirtieth of Earth's, and Pluto hangs in one place in their sky and never moves from it."
+  }
+}

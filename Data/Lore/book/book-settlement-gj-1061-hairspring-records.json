@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-gj-1061-hairspring-records",
+  "kind": "book",
+  "key": "settlement-gj-1061-hairspring/records",
+  "version": 1,
+  "hash": "sha256:3ab3c484db25970b035a8cd1898557aa9bdf8c78723e48b2943ca91f2265927d",
+  "about": [
+    "settlement-gj-1061-hairspring"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Hairspring Card Room Book",
+    "author": "Kept in Turn, Hairspring",
+    "pages": [
+      "House rules. Suits off at the door. No cards on shift. No play for money the company has not paid you yet. The last rule was added by the company, and the hands have voted that it is only advice. Visitors may sit in. We are very glad to see visitors. We know each other's faces too well.",
+      "The heavy suits are good for three hours in the hot galleries, and the shift is two. The third hour belongs to whoever has to come and get you. We do not joke about the third hour. Platinum and rare earths, one small crate, ready to ship. It is worth more than the dock that it is standing on.",
+      "Stakes on the table, last night: a week of kitchen duty, a bunk by the cold wall, a harmonica, and somebody's half of a farm on another world that none of us has ever seen. The farm changed hands four times. It ended with the man who had brought it. He looked so relieved that we dealt him out and gave him the harmonica."
+    ]
+  }
+}

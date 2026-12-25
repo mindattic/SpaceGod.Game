@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-twin-dark-authority",
+  "kind": "description",
+  "key": "faction-twin-dark-authority",
+  "version": 1,
+  "hash": "sha256:2c2ee1af8d3ef65bf10ddaceb8b810e562f10c98f2f073726fbc91ca10f5e8a8",
+  "about": [
+    "faction-twin-dark-authority"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Luhman 16, flying the prefix TDA.",
+    "long": "The Twin Dark Authority was founded at Cloudbreak in 2771 by skimmer crews who worked two brown dwarfs with no worlds. Nobody else wanted the place, so nobody objected. It has gates to Sol and Alpha Centauri now, which makes it a good deal more wanted, and it shares the system uneasily with Cloudline Extraction."
+  }
+}

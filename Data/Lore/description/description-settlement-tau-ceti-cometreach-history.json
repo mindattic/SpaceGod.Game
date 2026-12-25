@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-cometreach-history",
+  "kind": "description",
+  "key": "settlement-tau-ceti-cometreach/history",
+  "version": 1,
+  "hash": "sha256:40c3db1e6ba61d3cab223fae9461332a6b24234a4aeb0acda4f9a09226cee83b",
+  "about": [
+    "settlement-tau-ceti-cometreach"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Whale Road Mining was founded in 2827 for the hot worlds close to Tau Ceti, and took on the comets because hot worlds have nothing to drink. The company's managers stayed where it was warm. Cometreach has been left to look after itself for so long that it now expects to be."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-10-rook-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-10-rook-assay-camp",
+  "version": 1,
+  "hash": "sha256:00e1b21149d179d7920baa3242d544d4a4dae4f6cccf5a1448244a530516d182",
+  "about": [
+    "settlement-void-station-10-rook-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp in the Rook Swarm, with a sideline in guided tours.",
+    "long": "Rook Assay Camp sits on the largest rock of the Rook Swarm at Void Station 10, some 4,500 people under a violet sky full of lightning. Copper is the good ore here, nickel-iron and ice the daily bread. Its guides walk visitors through the Long Sleep as far as the sealed bulkheads, and mention the bulkheads often."
+  }
+}

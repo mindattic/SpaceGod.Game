@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-30-sleet-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-30-sleet-assay-camp",
+  "version": 1,
+  "hash": "sha256:2983d6597f28d39de4cc4bd80d5f4caf74af74be695935f004b9ffdd170132a7",
+  "about": [
+    "settlement-void-station-30-sleet-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A camp of 8,600 on the ice, buying nitrogen and water.",
+    "long": "Sleet Assay Camp is one of the larger assay camps, with 8,600 people on the biggest chunk of Sleet Ice Field. It buys frozen nitrogen and water ice from the crews that stop at Void Station 30 on the way between Gliese 250 and Gliese 357. Its guides run tours of the Lamplit Wreck to the sealed bulkheads and back."
+  }
+}

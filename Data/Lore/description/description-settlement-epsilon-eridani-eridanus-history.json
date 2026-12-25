@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-eridanus-history",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-eridanus/history",
+  "version": 1,
+  "hash": "sha256:bb45bbcdbd55cf916ff288ad98b11875bfb885f73b9129333b7a949f41d263d7",
+  "about": [
+    "settlement-epsilon-eridani-eridanus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The sleeper ship Wayfarer's Rest reached Epsilon Eridani in 2697, and her people had the belts to themselves for some forty years before the gate came. The council they governed themselves by grew into the Eridani Union in 2744. The River Traders began running the lanes from the gate to the belts five years later."
+  }
+}

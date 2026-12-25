@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-teegarden-s-star-ramshorn-history",
+  "kind": "description",
+  "key": "settlement-teegarden-s-star-ramshorn/history",
+  "version": 1,
+  "hash": "sha256:38e6325dd82b1bcb95baa811405de1b2f33a21267d04cfbd6af21bbbe688b477",
+  "about": [
+    "settlement-teegarden-s-star-ramshorn"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ramshorn Mining was founded in 2848 to mine this world for the builders of Golden Fleece. The builders wanted iron, the company had it, and both have been arguing about the price since. The town that grew around the mine took the company's name, or the other way round, depending on who is telling it."
+  }
+}

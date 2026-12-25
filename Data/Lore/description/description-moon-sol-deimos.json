@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-deimos",
+  "kind": "description",
+  "key": "moon-sol-deimos",
+  "version": 1,
+  "hash": "sha256:37263f0ea1acfa86f8523d92a50a3fb80cd2650c36b2a596d1183e7b534c51c1",
+  "about": [
+    "moon-sol-deimos"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A pebble of a moon over Mars, and the best-known secret address in Sol.",
+    "long": "Deimos is just over 6 km in radius, smooth with dust and so light that a hard jump can take you off it for good. It circles Mars in about thirty hours, so from the ground it hangs in the sky for days. The Black Banner has its capital, Blackwater, dug into the rock, in plain view of the Federation world below."
+  }
+}

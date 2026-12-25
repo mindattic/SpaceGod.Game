@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-ross-landing-council",
+  "kind": "description",
+  "key": "faction-ross-landing-council",
+  "version": 1,
+  "hash": "sha256:c7dde969457126823cf5fcea2eb7f10d9bfa14384284d0ff3640fcdeb629adad",
+  "about": [
+    "faction-ross-landing-council"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The government of Ross 128, flying the prefix RLC.",
+    "long": "The first settlers of Ross 128 b met at their landing field every tenth day to share out dome space. In 2756 the meeting became the Ross Landing Council, which governs the system from Calm Harbour and keeps a small navy. It still meets every tenth day."
+  }
+}

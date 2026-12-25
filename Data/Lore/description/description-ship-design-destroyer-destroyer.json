@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-destroyer-destroyer",
+  "kind": "description",
+  "key": "ship-design-destroyer-destroyer",
+  "version": 1,
+  "hash": "sha256:bfd656dbfb6b9ee5a8be68aabd970bed9bb26d4180f4e46dc8878b25fe36db70",
+  "about": [
+    "ship-design-destroyer-destroyer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 450-metre destroyer with a railgun, flak cannon and 280 crew.",
+    "long": "The standard destroyer packs a railgun, a missile launcher, two flak cannon, two point-defence mounts and interceptor missiles into 450 metres. Most of that is there to knock down things aimed at somebody else. She sails with 280 crew and 50 marines, and there is not much room left over."
+  }
+}

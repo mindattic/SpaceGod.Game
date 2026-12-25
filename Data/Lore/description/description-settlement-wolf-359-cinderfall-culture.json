@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-cinderfall-culture",
+  "kind": "description",
+  "key": "settlement-wolf-359-cinderfall/culture",
+  "version": 1,
+  "hash": "sha256:04518b354280d39ef2299393197f29c9068f36588233c27c2f7bbc2109af6cc8",
+  "about": [
+    "settlement-wolf-359-cinderfall"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Ore goes in by weight and shares come out by head, and everyone can do the sum. People here are blunt, generous with food and suspicious of anyone who offers to simplify the accounts. They work by furnace light and find other places too bright. No old claim is ever spoken of as a bad one in front of the family."
+  }
+}

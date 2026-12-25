@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-ran",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-ran",
+  "version": 1,
+  "hash": "sha256:2056fc779e6451b226506f5f36663f2ffa944191d4e986bda72b61450aa54c3d",
+  "about": [
+    "settlement-epsilon-eridani-ran"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Aegir Deepworks' mining seat in the warm inner belt of Epsilon Eridani.",
+    "long": "Ran is the headquarters of Aegir Deepworks, a mining station in the inner belt of Epsilon Eridani. It digs nickel-iron, copper, titanium and rare metals, and its smelters, fabs and shipyard use much of what comes in. No place in the system handles more ore."
+  }
+}

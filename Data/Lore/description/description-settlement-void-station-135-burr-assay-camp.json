@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-135-burr-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-135-burr-assay-camp",
+  "version": 1,
+  "hash": "sha256:5f9455cd374eb89a540aaee7a406b5df58c1da62e7fd7cc97679d9c3cdfa5fb2",
+  "about": [
+    "settlement-void-station-135-burr-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare-earth camp lit red, with 209,000 neighbours.",
+    "long": "Burr Assay Camp sits on the biggest rock of the Burr Swarm, at Void Station 135 between Unukalhai and Alphecca. Its 6,800 people buy rare earths, nickel-iron and ice. The sky burns, Babel Stack glitters and Saint Elmo's Rock glows green, and the camp is the one plain grey thing in view. It is also where the money is."
+  }
+}

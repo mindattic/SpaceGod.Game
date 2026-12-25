@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-tau-ceti-cometreach",
+  "kind": "description",
+  "key": "station-tau-ceti-cometreach",
+  "version": 1,
+  "hash": "sha256:92d25e6efbb5c3fac0226f7970679fd723b2940110568a5028cc4fe93bba2849",
+  "about": [
+    "station-tau-ceti-cometreach"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An ice station on the inner edge of Tau Ceti's debris disc.",
+    "long": "Cometreach sits where Tau Ceti's great disc of debris begins, ten times as far out as Earth is from the Sun. About 9,000 people work the ice for Whale Road Mining behind a single defence platform. Inward are the worlds and the markets. Outward there is nothing but comets, and whoever is hiding among them."
+  }
+}

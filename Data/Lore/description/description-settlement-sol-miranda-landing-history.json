@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sol-miranda-landing-history",
+  "kind": "description",
+  "key": "settlement-sol-miranda-landing/history",
+  "version": 2,
+  "hash": "sha256:870d9f12c64598b24f79b36dc95487bef2cfa1a80b2446b3f75eaab1345ceaf5",
+  "about": [
+    "settlement-sol-miranda-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Landing is one of the youngest settlements in Sol. The crews who first came to Uranus went to the larger moons, to Titania and Oberon, and left Miranda alone as too small and too strange to bother with. It was the ice that changed somebody's mind. The first huts were pegged down with cables, since nothing here weighs enough to stay put by itself."
+  }
+}

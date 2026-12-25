@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-tau-ceti-cetus-station",
+  "kind": "description",
+  "key": "station-tau-ceti-cetus-station",
+  "version": 1,
+  "hash": "sha256:24cdf040d1dd163934c620b3cad2dc4817f1f60cbafd83e8e0e85310fb62ff38",
+  "about": [
+    "station-tau-ceti-cetus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Ceti Federation's hub, and the nearest thing Tau Ceti has to a capital.",
+    "long": "Cetus Station circles in Tau Ceti's temperate zone, just inside the orbit of the cold super-Earth f. The sleeper ship Whale Song arrived in 2708, one year before the first gate opened anywhere. Her people founded the Ceti Federation in 2766, modelled on the one in Sol, corrected. Some 40,000 live here, with a shipyard and one defence platform."
+  }
+}

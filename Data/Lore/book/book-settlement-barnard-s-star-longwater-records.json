@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-barnard-s-star-longwater-records",
+  "kind": "book",
+  "key": "settlement-barnard-s-star-longwater/records",
+  "version": 1,
+  "hash": "sha256:4d59c906c6bc173d58674d44643be6e8a526a5af7676fb88bd6a8d0747c694f8",
+  "about": [
+    "settlement-barnard-s-star-longwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Longwater Comet Book",
+    "author": "Comet Master, Longwater",
+    "pages": [
+      "Each comet has a page here. We put down how she cuts, how she steams and whether she has a temper. The present one is sound ice with a sulky streak on the shaded side. The next has been chosen and is being watched. She does not know yet.",
+      "Much of the water you have been drinking since you came through the gate started in this book. The hot worlds have none to give, and Arrow Station has mostly forms. We fill any tank that asks. We would be glad of vegetables, news, or a good pair of boots in return, in that order.",
+      "Closed today, page forty-one. Eleven years of ice, and at the end a stone about the size of a table. The cutters painted the date on it, had their drink and let it go. By custom the comet master writes the last line. She was good water."
+    ]
+  }
+}

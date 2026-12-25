@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-barnard-s-star-longwater",
+  "kind": "description",
+  "key": "station-barnard-s-star-longwater",
+  "version": 1,
+  "hash": "sha256:45d2e43889eaef587a2dae07f2c01c4c77b03584c7e177a722b4897b02f55895",
+  "about": [
+    "station-barnard-s-star-longwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation ice harvester working the comets of Barnard's Star.",
+    "long": "Longwater follows a swarm of comets far out from Barnard's Star, where the light is weak and the ice keeps. About 22,000 people cut it, melt it and ship the water in for the Sol Federation. One defence platform watches the dark behind them."
+  }
+}

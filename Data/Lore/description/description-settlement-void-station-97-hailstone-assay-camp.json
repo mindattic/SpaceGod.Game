@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-97-hailstone-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-97-hailstone-assay-camp",
+  "version": 1,
+  "hash": "sha256:83db62e78fc9b86cd3596a6a5511ab6b13a3fdc18e86b36c37cf56e5a8f34620",
+  "about": [
+    "settlement-void-station-97-hailstone-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A copper camp of 7,100, over fifty light-years from Sol.",
+    "long": "Hailstone Assay Camp buys copper, nickel-iron and ice from the six rocks of Hailstone Rubble, on the crossing from Gliese 176 to Aldebaran. Its 7,100 people check each crew out as well as in, because the Teal Veil begins not far off and swallows sensors whole. Most crews fly the Keyhole for luck on the way. The camp prefers a filed course."
+  }
+}

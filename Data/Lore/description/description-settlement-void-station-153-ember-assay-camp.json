@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-153-ember-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-153-ember-assay-camp",
+  "version": 1,
+  "hash": "sha256:7ebf7e551e116a7a720fb0e378f1d8074e91aa0110ed2024d9500ba911e0d0bb",
+  "about": [
+    "settlement-void-station-153-ember-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of the bigger assay camps, buying zinc between Mizar and Eta Draconis.",
+    "long": "About 8,700 people live at Ember Assay Camp, a good number for a rock in open space. They buy zinc, nickel-iron and ice from the claims on Ember Reef while ships cool their drives at Void Station 153. Five hulks drift in a graveyard nearby, and the Cobalt Smoke hides whatever is in it."
+  }
+}

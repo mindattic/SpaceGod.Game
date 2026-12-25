@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-teegarden-s-star",
+  "kind": "description",
+  "key": "system-teegarden-s-star",
+  "version": 1,
+  "hash": "sha256:dbd9dac638f063ef640845fff55ee4107464419134497c6426c943e792822d2d",
+  "about": [
+    "system-teegarden-s-star"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The last star reached in the Gate Century, and the end of the longest settled lane from Sol.",
+    "long": "Teegarden's Star is so small and dim that nobody noticed it until 2003. Three planets huddle round it, each with a town: Golden Fleece, Ramshorn and Hamal Ice. The Aries Settlement Board was founded in 2806 to fill the domes and close; the domes filled, and the Board is still sitting. Its one gate leads to Epsilon Eridani."
+  }
+}

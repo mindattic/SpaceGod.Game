@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-e",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-e",
+  "version": 1,
+  "hash": "sha256:7506e095ba7b41d7faf820719c5f44e9d1ab98403656f4a0d758e70aa95c4a8c",
+  "about": [
+    "planet-luyten-s-star-luyten-e"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The farthest world of Luyten's Star, cold, wide and empty.",
+    "long": "Luyten e is the outermost known planet of Luyten's Star, some three times as wide as Earth, with a pull just over one g and a year of about a year and a half. Its surface lies far below freezing. Nobody lives here. Reply Skimmer, one orbit in, has all the fuel the system can use."
+  }
+}

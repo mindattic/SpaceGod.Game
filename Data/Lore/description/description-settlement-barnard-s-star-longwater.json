@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-longwater",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-longwater",
+  "version": 1,
+  "hash": "sha256:51ec79d28f617da3ba67f364522736df77475a233139c2a39db2792eeddfaa8b",
+  "about": [
+    "settlement-barnard-s-star-longwater"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation ice harvester working the comets of Barnard's Star.",
+    "long": "Longwater is a small Federation station far out from Barnard's Star, where it works a swarm of captured comets for water, nitrogen and hydrocarbons. The hot planets have no ice to give, so a good deal of what the province drinks started here."
+  }
+}

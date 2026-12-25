@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-stickney-depot-records",
+  "kind": "book",
+  "key": "settlement-sol-stickney-depot/records",
+  "version": 1,
+  "hash": "sha256:4c62e46c500b75ab08f36bae73f97d143f16a1a70f00a896632a5238c5cddb4b",
+  "about": [
+    "settlement-sol-stickney-depot"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Stickney Depot Watch and Fuel Book",
+    "author": "Depot Watch Officer",
+    "pages": [
+      "Gravity here is about a thousandth of what you remember. Do not jump. Do not let go of a full drum. Do not assume that a thing you have put down has finished going down. Water and hydrocarbons are sold at the crater docks; medicines and helium-3 are not sold here, because we have none to spare.",
+      "Watch notes. Deimos: lights as usual. Two hulls in, one out, no names shown. Reported to Ares Prime. Ares Prime thanks us for our report. We have twenty-five thousand people, one defence platform and the best view in Mars space of something nobody is going to do anything about.",
+      "A hauler asked the night watch whether we ever get used to the neighbours. The watch said that you learn their habits. They fuel before a raid and they sing after one. When they are quiet, he said, he puts the shutters down."
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-sirius-canicula",
+  "kind": "description",
+  "key": "settlement-sirius-canicula",
+  "version": 1,
+  "hash": "sha256:58847ebee9f9c3749cfdca2ec4ebfe8f1b91e71b31590417042c400de015dd54",
+  "about": [
+    "settlement-sirius-canicula"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Sirian Directorate's hub, living on the light of the brightest star in Earth's sky.",
+    "long": "Canicula is the seat of the Sirian Directorate, a station in close, hot orbit round Sirius A. It runs on sunlight that costs nothing, and its fabs, machine works, laboratories and shipyard are glad of it. The star's hard wind brings helium-3. Most of what is eaten here has come through a gate."
+  }
+}

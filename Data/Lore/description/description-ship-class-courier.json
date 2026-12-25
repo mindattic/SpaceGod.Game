@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-courier",
+  "kind": "description",
+  "key": "ship-class-courier",
+  "version": 1,
+  "hash": "sha256:57ce4c82b3a30f19a1e537357dfc953d7d6daa34b2c6784540bb8a63f610c92b",
+  "about": [
+    "ship-class-courier"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small, quick trade hull for mail, light cargo and anything in a hurry.",
+    "long": "A courier sells time. She carries little and gets it there first, on a hard drive and a longer boost than any fighter's, and more than one blockade has been run by a crew who simply did not slow down. She turns wide and hits lightly. The same light class covers the buses, taxis and private boats round every busy port."
+  }
+}

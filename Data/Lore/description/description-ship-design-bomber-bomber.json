@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-bomber-bomber",
+  "kind": "description",
+  "key": "ship-design-bomber-bomber",
+  "version": 1,
+  "hash": "sha256:f4c6502181bed6e04859470907ba42ef4cbea523383020183d45744eeebc74d2",
+  "about": [
+    "ship-design-bomber-bomber"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 140-metre bomber with two torpedo tubes and a crew of three.",
+    "long": "The standard bomber is two torpedo tubes with a ship built behind them. Two engines and a decent skin of armour get its crew of three to the target, and an autocannon and a point-defence mount argue with anything that follows them out. It leaves the deck heavy and, if all goes well, comes back light."
+  }
+}

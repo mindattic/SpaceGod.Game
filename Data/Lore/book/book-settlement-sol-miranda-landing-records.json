@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-miranda-landing-records",
+  "kind": "book",
+  "key": "settlement-sol-miranda-landing/records",
+  "version": 1,
+  "hash": "sha256:654df6fb0986dab3da5e448f6f8261ae8c48913d588814cb81fd9be3d9b2411d",
+  "about": [
+    "settlement-sol-miranda-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Miranda Landing Ground Book",
+    "author": "Ground Officer, Miranda Landing",
+    "pages": [
+      "This is an old and badly broken moon. No two pieces of the ground here seem to belong together, and the maps are being corrected as we go. If your map does not show the ridge that you are standing on, please bring it to the ground office. We have pencils.",
+      "About the cliff. Yes, it is the tall one. Yes, a person who steps off it takes minutes to come down. No, you may not. The young will tell you that they do. The ground officer would ask them to remember that a slow fall which goes on long enough stops being slow, and that somebody has to go out with the sled either way.",
+      "The first huts here were pegged down with cables, so that nobody could kick one over by getting out of bed too quickly. The huts are gone. One cable is still there by the dock, holding down nothing, and crews give it a tug on their way out. It has been entered in the ground book as a permanent feature."
+    ]
+  }
+}

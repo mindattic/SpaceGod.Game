@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-ganymede-union-records",
+  "kind": "book",
+  "key": "settlement-sol-ganymede-union/records",
+  "version": 1,
+  "hash": "sha256:979eeb2a180d7ca646eb6601179d9abb23c6e27aa4e55f03d25b4650b3e982a5",
+  "about": [
+    "settlement-sol-ganymede-union"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ganymede Union Hall and Harbour Minutes",
+    "author": "Clerk to the Harbour Committee",
+    "pages": [
+      "The Union was made in 2362 by mining crews who were tired of selling to Earth at Earth's prices. It has been run by committee ever since. Any master in port may attend the harbour committee and speak for two minutes. The clock is on the wall and it is not sentimental.",
+      "Item one: berth fees. No change. Item two: noise from the yard. The yard replies that it is a shipyard. Item three: a motion to thank the farm crews for the harvest. Carried, after an amendment to thank the pump crews too. Item four: tea.",
+      "Item five: the elevator. A member asked whether anyone on the committee had looked straight up from the foot of it. Several had. The minutes record that nobody spoke for a while, and that the two-minute clock was allowed to run out."
+    ]
+  }
+}

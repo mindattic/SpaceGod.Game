@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-117-marl-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-117-marl-assay-camp",
+  "version": 1,
+  "hash": "sha256:52a6d68bc372fab5a95407fe2d8fc5c6150277142558fa4784db5c4849921f86",
+  "about": [
+    "settlement-void-station-117-marl-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp with a stone keyhole in its sky.",
+    "long": "Marl Assay Camp has about 6,600 people on Marl Shoal at Void Station 117, between Menkent and Gacrux. It buys zinc, nickel-iron and ice. The Keyhole hangs near it, a perfect hoop of rock that nobody can explain, and every crew cooling a drive here has a theory about what the key looked like."
+  }
+}

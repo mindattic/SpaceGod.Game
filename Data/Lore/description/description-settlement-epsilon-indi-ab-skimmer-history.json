@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-ab-skimmer-history",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-ab-skimmer/history",
+  "version": 1,
+  "hash": "sha256:3c98a3983f64f90a5bcf570082e68425b6495e3651604ad079c359c597dff57c",
+  "about": [
+    "settlement-epsilon-indi-ab-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Epsilon Indi Ab was the nearest giant planet anyone had photographed directly when a telescope caught it in 2024. Indus Gas and Ore was founded in 2838 to skim it and to work the rubble round the star. Hauling anything up from so deep a well costs dear, and the company's tanker crews have never let it forget the fact."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-wolf-359-flarewall-culture",
+  "kind": "description",
+  "key": "settlement-wolf-359-flarewall/culture",
+  "version": 1,
+  "hash": "sha256:78592499a39b7142cafe284a3697261c0c7e9cdaa7ec4a5ad27646bd0e3c75c3",
+  "about": [
+    "settlement-wolf-359-flarewall"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The shelter drill is the great social event. People have met their husbands, settled lawsuits and learned the fiddle behind a green door. Nobody locks one, and nobody jokes about it. It is good manners to be a little early for everything, and to keep the way to the door clear."
+  }
+}

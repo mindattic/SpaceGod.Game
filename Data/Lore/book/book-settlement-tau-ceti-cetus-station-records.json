@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-tau-ceti-cetus-station-records",
+  "kind": "book",
+  "key": "settlement-tau-ceti-cetus-station/records",
+  "version": 1,
+  "hash": "sha256:28207dbc36657482e0223a8543df5e40aa562eca9de9140b1a299c5cf31fd153",
+  "about": [
+    "settlement-tau-ceti-cetus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Cetus Station Book of Corrections",
+    "author": "Clerk of Corrections, Ceti Federation",
+    "pages": [
+      "Our constitution was copied from the one in Sol and then corrected. There are two hundred and six corrections. Each visitor from Sol is offered a copy. Some of them take offence. One read it at the bar all night, asked for a pen and suggested number two hundred and seven. It is before the committee.",
+      "Hot metal comes from the inner worlds, ice from the outer dark, and all of it crosses these docks. The gate to Epsilon Eridani is the only road out. Do not hurry the dock hands. Their people spent more than a hundred years on the way here, and they are not impressed by a schedule.",
+      "The dock keeps a copy of the message that Whale Song sent home in 2708, to say that she had arrived. It would take almost twelve years to reach Earth. The first gate opened the year after. The message was still on its way, with most of the road before it, carrying the news to people who were already learning to come by a shorter one. We always mention that."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-e-history",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-e/history",
+  "version": 1,
+  "hash": "sha256:51df9bb495827dabd90d4571982cdde319459a477e888e0195772c32857697f7",
+  "about": [
+    "planet-barnard-s-star-barnard-e"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Arrowhead Metals was founded at Ironside in 2824 with a century's charter over Barnard's hot worlds. It ran its own courts and shops until the Federation bought it out in 2924. The town has close to 100,000 people now, and its old company store is a museum with a very good canteen."
+  }
+}

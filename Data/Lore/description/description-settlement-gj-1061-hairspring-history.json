@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-hairspring-history",
+  "kind": "description",
+  "key": "settlement-gj-1061-hairspring/history",
+  "version": 1,
+  "hash": "sha256:9289e1d80daec31ef59f89f215f862091ba928931a05edbdf0c5cb67e0a85477",
+  "about": [
+    "settlement-gj-1061-hairspring"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Clockwork Metals opened Hairspring for the metals Balance Wheel could not give it, on a world no one would have chosen for any other reason. It has always been the smallest of the three settlements at GJ 1061. It had a voice of its own when the Horologe Council was formed, and used it to complain about the calendar."
+  }
+}

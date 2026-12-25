@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-34-talus-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-34-talus-assay-camp",
+  "version": 1,
+  "hash": "sha256:5f692156cdfc6c209d65778a26285932f634919c7628d4e0f664d6ca42711249",
+  "about": [
+    "settlement-void-station-34-talus-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small copper camp under the green light of Saint Elmo's Rock.",
+    "long": "Talus Assay Camp is 3,300 people on the biggest rock of Talus Rubble at Void Station 34, buying copper, nickel-iron and ice. The stop between Zeta Tucanae and Gamma Pavonis offers little else besides Saint Elmo's Rock, whose steady green glow pilots steer by. The camp sells postcards of it, with a different explanation on each."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-d-culture",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-d/culture",
+  "version": 1,
+  "hash": "sha256:8bbe032609dce21794188ee154d1e837e5f1a65996e229100d451e266dd08096",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Fewer than 8,000 people live at Hamal Ice, and most of them can name the rest. They bathe often and at length, water being the one thing they have in plenty, and a hot bath is offered before a chair. The Board's letters come addressed to 'the settlement'. They reply as 'the bath house'."
+  }
+}

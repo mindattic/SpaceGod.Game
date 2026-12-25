@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-cloudbreak",
+  "kind": "description",
+  "key": "settlement-luhman-16-cloudbreak",
+  "version": 1,
+  "hash": "sha256:4a1d097f242afc872f1448dd68162926a8fcdfa1d8e02dd4e8e65dcec5663cd8",
+  "about": [
+    "settlement-luhman-16-cloudbreak"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Twin Dark Authority's skimmer town, low over a star that never lit.",
+    "long": "Cloudbreak orbits close above the larger of Luhman 16's two brown dwarfs, whose own faint heat keeps the station temperate. It skims water, nitrogen, hydrocarbons and helium-3 from the clouds, and runs the shipyard and laboratories of a system with no worlds at all."
+  }
+}

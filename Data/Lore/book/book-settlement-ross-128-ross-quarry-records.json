@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-ross-128-ross-quarry-records",
+  "kind": "book",
+  "key": "settlement-ross-128-ross-quarry/records",
+  "version": 1,
+  "hash": "sha256:7763d865dc38f733f90e60116c54c0eb55dd1c499ffc40814827566482f2b3dc",
+  "about": [
+    "settlement-ross-128-ross-quarry"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ross Quarry Block Tally",
+    "author": "Tally Clerk, Virgo Quarrying",
+    "pages": [
+      "Every rock in the swarm has a number, and every block that leaves carries the number of the rock it came from. Calm Harbour puts it on a plaque. We put it in this book. If one of their domes should ever leak, they know which rock to blame, and we know which clerk.",
+      "Sled races, rest day. First: rock hauler's sled, painted red. Second: the same sled, pushed backward by the losers in protest. A dispute about berth fees was also settled by race. The harbour office lost, and Virgo Quarrying will honour it, but asks that no more of its business be decided on sleds.",
+      "Rock 118 is finished. There is a dome at the Harbour made out of most of it, with an orchard in it. The gang that cut the last block was given leave to go and look. The foreman reports that they took off their boots, as asked, and stood about on the grass, and that one of them patted the wall."
+    ]
+  }
+}

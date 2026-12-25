@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-sol-kraken-port-records",
+  "kind": "book",
+  "key": "settlement-sol-kraken-port/records",
+  "version": 1,
+  "hash": "sha256:e9ba730bd83d02f05e1288ad15e1e3487308c90026c4c5493721ec4c40eaf306",
+  "about": [
+    "settlement-sol-kraken-port"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Kraken Port Harbourmaster's Book",
+    "author": "The Harbourmaster",
+    "pages": [
+      "First rule, and the oldest: nobody is turned away from a warm room, whatever flag they came under. Marit Halloran made it in 2394, when the port was ninety people and a pump beside the Kraken Mare. The Compact wrote it into its charter in 2489. You may be searched. You may be disliked. You will not be cold.",
+      "Fuel is sold at the shore docks, nitrogen from the haze plant. The naval yard is closed to visitors, and the watch does not find it funny when visitors get lost near it. The Federation calls this a pirate capital with a flag. Our tide tables are accurate and our weights are fair. Judge for yourself.",
+      "The sea is black, the air is orange, and people here will tell you that you stop seeing it after a year. That is not quite true. On still days, when the haze thins, half the port finds a reason to be at the shore windows. The harbourmaster notes that no work was done, and that none was expected."
+    ]
+  }
+}

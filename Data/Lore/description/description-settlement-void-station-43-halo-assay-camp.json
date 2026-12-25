@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-43-halo-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-43-halo-assay-camp",
+  "version": 1,
+  "hash": "sha256:58a521942992144943d1e9ecc58bc72cda5d215c6c3bf50c5dfe74c202b1a0af",
+  "about": [
+    "settlement-void-station-43-halo-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small camp on the ice, buying nitrogen between Zeta Tucanae and Gliese 86.",
+    "long": "Halo Assay Camp buys frozen nitrogen and water ice from Halo Ice Field, a field of ten glittering chunks held in one orbit by Void Station 43's generator. Its 3,600 people sell to whoever is passing. They also rent suits for the Glass Moonlet, and sell shards of it that melt suspiciously like galley glass."
+  }
+}

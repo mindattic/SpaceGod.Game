@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-moon-sol-charon-history",
+  "kind": "description",
+  "key": "moon-sol-charon/history",
+  "version": 2,
+  "hash": "sha256:ed1bf0e4e6bfb321f09c91362b719bb9a7aa1142955d62ba45b901ff9805de97",
+  "about": [
+    "moon-sol-charon"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Compact came to Charon for ice, and to plant a flag at the far edge of the planets. The outpost has never earned much, and nobody at Kraken Port has been brave enough to suggest closing it. The war of 3019 arrived here as a formal notice, read aloud in the mess between two hands of cards."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-c",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-c",
+  "version": 1,
+  "hash": "sha256:9f32c39f08e0cc6f37eb9aa7d087d3e516d3ebf3d87b7c343bfd4d42305767f1",
+  "about": [
+    "planet-luyten-s-star-luyten-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hot inner world, all metal and echoes.",
+    "long": "Luyten c circles its red star in under five days, always showing it the same face. It is close to Earth in size and pull, and unlike it in every other way: no air to speak of, and ground well past the boiling point of water. Canis Minor Mining works Echo Mines here for iron, titanium, copper, zinc and rarer metals."
+  }
+}

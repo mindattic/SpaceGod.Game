@@ -413,6 +413,9 @@ later version of its text is what the player reads, and a retired text drops off
 it is display only. `Tests/Lore/EncounterTests.cpp` pins both keys and the recovery rules on the test-only
 `fixture/LoreBooks`.
 
+**Shipped (US-T1276)**: 100 books are in `Data/Lore/book`: logs for 33 of Sol's opening hulls, records for every port a
+new game opens with and for Pluto Landing and Miranda Landing, and the assay camps' shared book.
+
 ### What to write first
 
 1. The four generic encounters, `spacegod/encounter-trader`, `-patrol`, `-pirate` and `-distress`, and the fallback
@@ -517,7 +520,7 @@ organisation to go to, and of the 53 only 2 are in today's export, so whether th
 (US-T1289). Until a push has brought the new ids into Prose, a draft under a new key is refused (unknown
 entity). Do not run `kit apply` with old-key organisation texts pending and the old universe file still in place.
 
-1. `kit push --map --prune` (US-T1276), which retires the old organisation entities.
+1. `kit push --map --prune`, which retires the old organisation entities.
 2. `python tools/prose_rekey_orgs.py` writes the 53 drafts, word for word, from `Data/Prose/pending/`.
 3. `prose --texts-draft spacegod Data\Prose\.kit\org-rekey --batch org-rekey-US-T1283`
 4. The owner approves and publishes that batch, and retires each old text:

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-126-ironbark-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-126-ironbark-assay-camp",
+  "version": 2,
+  "hash": "sha256:2de0bb1b197504368a42af36157691150b198083bc98ccfb6ba0fcb69e62d9c0",
+  "about": [
+    "settlement-void-station-126-ironbark-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A zinc camp at Void Station 126, wrapped in green cloud.",
+    "long": "Ironbark Assay Camp is about 5,000 people on the largest rock of Ironbark Shoal, on the link between Zosma and Regulus. It buys zinc, nickel-iron and ice. The Drowned Fleet lies on one side and the Cobalt Gauze on the other, and the camp's advice to newcomers is that the wrecks are the safer outing."
+  }
+}

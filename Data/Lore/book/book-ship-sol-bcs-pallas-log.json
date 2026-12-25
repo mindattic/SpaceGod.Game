@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-pallas-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-pallas/log",
+  "version": 1,
+  "hash": "sha256:118350388ed640e090779f2b09e6acae707655314460ef295cd7c3676a46cdb5",
+  "about": [
+    "ship-sol-bcs-pallas"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Pallas",
+    "author": "First lieutenant",
+    "pages": [
+      "Named for an asteroid, crewed by people who correct you when you say 'asteroid' as if they were all alike. Escort station astern of the carrier. Boats exercised, pumps exercised, the band exercised where it could not be heard from the bridge.",
+      "Answered a distress call off Europa. A water hauler had lost her drive and her temper. Our engineers mended one of the two. Four hours lost, station regained by morning. The hauler sent across a tank of Conamara water, and the galley says that the tea has never been better.",
+      "The first lieutenant has served in louder ships. This one goes about her work quietly, and when something breaks there are already two people kneeling beside it. If anyone reads this who has her after us: the port aft door sticks. Lift, then push."
+    ]
+  }
+}

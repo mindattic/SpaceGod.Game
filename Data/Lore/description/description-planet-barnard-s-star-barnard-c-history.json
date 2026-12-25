@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-barnard-s-star-barnard-c-history",
+  "kind": "description",
+  "key": "planet-barnard-s-star-barnard-c/history",
+  "version": 1,
+  "hash": "sha256:1d00391b413e6e0f65035cb683abb67dfe49f149d1a63add9ebc19b6fe642c86",
+  "about": [
+    "planet-barnard-s-star-barnard-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Crucible was opened under Arrowhead's Frontier Charter, when the company held Barnard's hot worlds outright. The Federation bought the charter out in 2924 and kept the company, so the signs changed and the foremen did not. Some of the older contracts still give the wrong government."
+  }
+}

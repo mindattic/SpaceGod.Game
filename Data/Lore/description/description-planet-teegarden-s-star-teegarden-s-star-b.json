@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-teegarden-s-star-teegarden-s-star-b",
+  "kind": "description",
+  "key": "planet-teegarden-s-star-teegarden-s-star-b",
+  "version": 1,
+  "hash": "sha256:fcf08a421399164fa40feed5e984169251a7050773765185b1dee2c79dda249a",
+  "about": [
+    "planet-teegarden-s-star-teegarden-s-star-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A near-twin of Earth in size and weight, and in nothing else.",
+    "long": "Teegarden's Star b pulls at just over one g and sits where its tiny red star gives almost the warmth that Earth gets from the Sun. It has no air to speak of, and a year lasts five days with the sun fixed in the sky. The Aries Settlement Board's colony, Golden Fleece, stands here with about 30,000 people and a shipyard."
+  }
+}

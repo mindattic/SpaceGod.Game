@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luyten-s-star-echo-mines-culture",
+  "kind": "description",
+  "key": "settlement-luyten-s-star-echo-mines/culture",
+  "version": 1,
+  "hash": "sha256:87a6e91dde8fef48a19c0cf6367baa4d5d5abf035646cce42f0a1147e1fcbd01",
+  "about": [
+    "settlement-luyten-s-star-echo-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Miners here knock twice on the wall at the start of a shift and wait for somebody to knock back. They are practical, superstitious and a little deaf. They think the Assembly at Sonar Landing talks too much to people who aren't there, and turn up for its feast days regardless."
+  }
+}

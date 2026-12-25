@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-lalande-21185-hearthstone-history",
+  "kind": "description",
+  "key": "settlement-lalande-21185-hearthstone/history",
+  "version": 1,
+  "hash": "sha256:8020e4542403cbf154457f0814128e36db398140382adb0ad754e7ab1247b9a6",
+  "about": [
+    "settlement-lalande-21185-hearthstone"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "The Hearthstone Combine won the first Frontier Charter of all in 2822, and ruled Lalande 21185 for a hundred years. When the charter lapsed in 2922 the settlers chose the Ursa Commonwealth instead. The Combine kept its mines and lost its throne, and has been one voice among several since."
+  }
+}

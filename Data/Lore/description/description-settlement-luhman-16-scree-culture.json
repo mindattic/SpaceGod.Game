@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-scree-culture",
+  "kind": "description",
+  "key": "settlement-luhman-16-scree/culture",
+  "version": 1,
+  "hash": "sha256:55d8f7162f8169f78cf125a6bd1181bc889898d926075ee71f4b8434704d7e62",
+  "about": [
+    "settlement-luhman-16-scree"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "People at Scree go by one name and seldom the first one they had. They mind their own business, help a neighbour with a leaking suit without being asked, and expect to be paid for it. The rule of the place is that you may cheat a stranger once."
+  }
+}

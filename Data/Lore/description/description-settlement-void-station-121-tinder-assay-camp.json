@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-121-tinder-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-121-tinder-assay-camp",
+  "version": 1,
+  "hash": "sha256:bf279cf613705a149d1f02bf9080dd1bece487d5ea1ca0eff1c59c441458d619",
+  "about": [
+    "settlement-void-station-121-tinder-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp in the dust, supplying the Warrens.",
+    "long": "Tinder Assay Camp works the Tinder Drift at Void Station 121, where amber dust hides everything beyond the next rock. About 6,900 people live there on platinum, nickel-iron and ice. Prospectors complain of the sensors and stay for the ore, and the Warrens' 208,000 residents sell them whatever they need to go on complaining."
+  }
+}

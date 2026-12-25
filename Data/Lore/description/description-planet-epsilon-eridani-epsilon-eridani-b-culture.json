@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-epsilon-eridani-epsilon-eridani-b-culture",
+  "kind": "description",
+  "key": "planet-epsilon-eridani-epsilon-eridani-b/culture",
+  "version": 1,
+  "hash": "sha256:a34cb1613300d6282ad5f3e8d8b58abec406f5adb9dc28ccb2ad8f13e6c7909d",
+  "about": [
+    "planet-epsilon-eridani-epsilon-eridani-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "AEgir is the sea-giant who brews ale for the gods, and the skimmer's crews feel obliged to keep up the tradition. They talk of swells and weather and speak of falling as drowning. Out of courtesy to the planet nobody whistles on a dive, and nobody jokes about his nine daughters while the Wave Daughters are about."
+  }
+}

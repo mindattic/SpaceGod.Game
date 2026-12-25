@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-tau-ceti-cometreach-records",
+  "kind": "book",
+  "key": "settlement-tau-ceti-cometreach/records",
+  "version": 1,
+  "hash": "sha256:cc46e6b4e8a168ae6c131918719e9ebb5e770bb179f0d881e241ad40394c510d",
+  "about": [
+    "settlement-tau-ceti-cometreach"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Cometreach Wall, Copied Weekly",
+    "author": "Whoever Has the Chalk, Cometreach",
+    "pages": [
+      "Debts are chalked on the dock wall and they stay up until they are paid. This is the weekly copy, made since a hose burst in front of the wall and eleven people became honest men by accident. Prices are agreed at the dock. The company's price list is under the short leg of the table.",
+      "Owed: by Jory, one air filter. By the Widow, a favour, large. By the pilot of the Tin Heron, an apology to all of Dock Two, in person. By Whale Road Mining, the visit of a manager, promised, date rubbed out. By everyone, to the cook, thanks. That last one is never cleaned off.",
+      "Jory went out beyond the marked ice for a boat that had stopped calling. The boat came in. He did not. In the morning the line about the filter had been wiped, and under it was a list, in many hands, of what was owed to him. The chalk ran out. No one has touched that part of the wall, and we copy it first."
+    ]
+  }
+}

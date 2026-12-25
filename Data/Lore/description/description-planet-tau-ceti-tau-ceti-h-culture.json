@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-tau-ceti-tau-ceti-h-culture",
+  "kind": "description",
+  "key": "planet-tau-ceti-tau-ceti-h/culture",
+  "version": 1,
+  "hash": "sha256:ccdc72402165cee54c7ddcbc555abf608e507720ed8edd0b9293a202d4257a4b",
+  "about": [
+    "planet-tau-ceti-tau-ceti-h"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "At Kiln the year is seven weeks of getting hotter and then getting cooler, and heavy work is kept for the far end of it. They call that stretch winter and give each other presents. Off shift they talk about ice the way other miners talk about beer."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-d-history",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-d/history",
+  "version": 1,
+  "hash": "sha256:15e31a3315ccd28f4a1c5239e1cdd072cf0b68c67034131aa29059e33e11bd1c",
+  "about": [
+    "planet-gj-1061-gj-1061-d"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Tidewater began as the third of the mining towns and became the capital because it was the only one where people could sleep. The Council was founded here in 2868. Escapement Carriers started up four years later to run the short hops between the worlds, and Tidewater has set their timetable from the first day."
+  }
+}

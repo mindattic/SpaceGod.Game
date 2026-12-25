@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-luhman-16-scree-records",
+  "kind": "book",
+  "key": "settlement-luhman-16-scree/records",
+  "version": 1,
+  "hash": "sha256:588b8979340aaf3ea420e0a9bf5e016b9733daa5d79a78e92bc6b73b80fbf994",
+  "about": [
+    "settlement-luhman-16-scree"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Scree Dock Slate, Copied Fair",
+    "author": "Whoever Has the Dock Today",
+    "pages": [
+      "Copper, zinc, some platinum when the gravel is kind. Paid for on the scale, in front of you. No names are wanted. If you give one, we will use it, and we will not look it up. The scale is honest. It is bolted to the floor because it was once stolen by someone who respected it.",
+      "The Authority at Cloudbreak has sent another letter asking who keeps order here. Read aloud on the dock. Answers offered by those present: the cold; the cook; Old Marrow, who is dead; and nobody, but not all at once. The company will be sending a courteous reply.",
+      "Left at the dock by a crew that departed in a hurry: a tool roll, a coat and a birdcage with a bird in it. The tools went within the hour. So did the coat. The bird is still here because everyone who came for it was asked whether they knew how to look after a bird, and went away ashamed. It is doing well."
+    ]
+  }
+}

@@ -3,14 +3,14 @@
   "id": "description-dwarf-planet-sol-pluto",
   "kind": "description",
   "key": "dwarf-planet-sol-pluto",
-  "version": 1,
-  "hash": "sha256:82043793be513380fc4fb72f02632f52f20e17207aafa8fbdc9bb8c1cbbbce05",
+  "version": 2,
+  "hash": "sha256:aa6476a9aafc0fce33f060ff6b98d9f8cd4af68b6e3df9d1162f9aa29f21c172",
   "about": [
     "dwarf-planet-sol-pluto"
   ],
   "speakers": [],
   "payload": {
-    "short": "A small, heart-marked world at the edge of the planets, and the Federation's farthest flag.",
-    "long": "Pluto's eccentric orbit dips inside Neptune's for twenty years of every 248. Its gravity is about six hundredths of a g, with no air to speak of. The Sol Federation keeps a tiny mining outpost, Pluto Landing, here, digging hydrocarbons, while the Outer Reach Compact works Charon across the gap."
+    "short": "A small, heart-marked world at the edge of the planets.",
+    "long": "Pluto's eccentric orbit dips inside Neptune's for twenty years of every 248. Its gravity is about six hundredths of a g, with no air to speak of. The Outer Reach Compact works Charon across the gap."
   }
 }

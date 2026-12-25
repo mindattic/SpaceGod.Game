@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-kiln",
+  "kind": "description",
+  "key": "settlement-tau-ceti-kiln",
+  "version": 1,
+  "hash": "sha256:1453ec17e9130285fc15ee03ddb3bd53bcb78cbd6f7213222b022ff567501c42",
+  "about": [
+    "settlement-tau-ceti-kiln"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Whale Road Mining's capital on scorched Tau Ceti h: an iron mine with a shipyard attached.",
+    "long": "Kiln is the seat of Whale Road Mining, some 17,000 people dug into Tau Ceti h, where the ground is hot enough to bake bread and there is no air to smell it in. It digs nickel-iron by the mountain, with copper, titanium and zinc besides, and smelts some of it on the spot. It has a small shipyard and one defence platform."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-luyten-s-star-luyten-e-history",
+  "kind": "description",
+  "key": "planet-luyten-s-star-luyten-e/history",
+  "version": 1,
+  "hash": "sha256:c74f7f476af485bf4073a72aad075556b89981056fc00cc2c84c79ee134171b5",
+  "about": [
+    "planet-luyten-s-star-luyten-e"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Luyten e was listed as a candidate in 2019 beside its neighbour. Canis Minor Mining has a claim on file for it that comes up for renewal and is renewed. If the system ever needs a second skimmer this is where it will go, and there are people at Reply who have picked out their cabins."
+  }
+}

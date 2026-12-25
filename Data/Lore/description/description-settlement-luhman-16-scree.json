@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-luhman-16-scree",
+  "kind": "description",
+  "key": "settlement-luhman-16-scree",
+  "version": 1,
+  "hash": "sha256:cebd6d90f2d44b979e26a7017fda9a2afc4126e28e432a17c9f7445c5198c58c",
+  "about": [
+    "settlement-luhman-16-scree"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A lawless rubble works at Luhman 16, short of people and rules.",
+    "long": "Scree works a swarm of captured rock out in the cold of Luhman 16. It belongs to Cloudline Extraction and sorts copper, zinc and rare metals from the rubble. No patrol keeps order here, and cargo changes hands at Scree without anyone asking where it came from."
+  }
+}

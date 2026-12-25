@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-142-hobnail-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-142-hobnail-assay-camp",
+  "version": 1,
+  "hash": "sha256:78452523ac7736d7db3ff0c67ac2f41aaae82ad310d20e3e9ce28cc3e2fd4c35",
+  "about": [
+    "settlement-void-station-142-hobnail-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp in a rose sky, with two sights and one bar.",
+    "long": "Hobnail Assay Camp has about 4,300 people on the metal-rich Hobnail Shoal at Void Station 142. It buys platinum, nickel-iron and ice. Visitors fly through the Keyhole for luck and past the Frozen Fountain for a dare, then come to the bar to lie about both. The bar earns nearly as much as the platinum."
+  }
+}

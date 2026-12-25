@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-whale-road-mining",
+  "kind": "description",
+  "key": "faction-whale-road-mining",
+  "version": 1,
+  "hash": "sha256:1db5303c213787f9a81b81e40e1cc465227e588cbdcfc3e5007399bd60d87379",
+  "about": [
+    "faction-whale-road-mining"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The mining company of Tau Ceti, flying the prefix WRM.",
+    "long": "Whale Road Mining was founded in 2827 to work the hot worlds of Tau Ceti. It holds Kiln, close in to the star, and Cometreach, far out from it, and little in between. What lies in between is the Ceti Federation's, and the two seldom agree on where it ends."
+  }
+}

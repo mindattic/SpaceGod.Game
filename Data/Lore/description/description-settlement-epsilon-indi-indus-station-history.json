@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-indi-indus-station-history",
+  "kind": "description",
+  "key": "settlement-epsilon-indi-indus-station/history",
+  "version": 1,
+  "hash": "sha256:9f88b6a9cabc3917b549a50323eb98c13ef9c5a8f960a30b3356047651b5f5fd",
+  "about": [
+    "settlement-epsilon-indi-indus-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "In 2912 the three settlements of Epsilon Indi asked the Federation and the Compact to leave, and built enough guns that both agreed. The Indus Protectorate has sat at this station since. The two powers went back to war with each other in 3019, and the Protectorate has kept its guns polished and its opinion to itself."
+  }
+}

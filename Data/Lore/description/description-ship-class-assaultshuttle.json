@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-assaultshuttle",
+  "kind": "description",
+  "key": "ship-class-assaultshuttle",
+  "version": 1,
+  "hash": "sha256:59ace79d590a4471c3cb3e6702b689963af9faee9a92ca1e4ed421357eda86da",
+  "about": [
+    "ship-class-assaultshuttle"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An armoured shuttle that carries marines across to a ship that can no longer stop them.",
+    "long": "An assault shuttle flies from a carrier's hangar to a crippled ship or a silenced fort, matches its drift and latches on at the airlock. The marines go in by the door and take the place whole. It is a slow, gentle approach to something that was shooting a minute ago, and the pilots are chosen for their nerves."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-station-lalande-21185-ursa-station",
+  "kind": "description",
+  "key": "station-lalande-21185-ursa-station",
+  "version": 1,
+  "hash": "sha256:f5d5e90920907883a184a09e2365cd6f41641547463b653d76460d5f44f56e83",
+  "about": [
+    "station-lalande-21185-ursa-station"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Ursa Commonwealth's hub, and the port of a system that voted out its charter.",
+    "long": "Ursa Station holds the temperate orbit of Lalande 21185, outside a super-Earth too hot to settle. The Hearthstone Combine ruled this star for a hundred years. When its charter ran out in 2922 the settlers voted not to have another, and the Ursa Commonwealth has governed since. Some 51,000 people live here, with a shipyard and one defence platform."
+  }
+}

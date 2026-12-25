@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-67-sleet-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-67-sleet-assay-camp",
+  "version": 1,
+  "hash": "sha256:d7d05430bec43aaf294611dbd18ec0e3ca48296e40376356929888d1e9be2f04",
+  "about": [
+    "settlement-void-station-67-sleet-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Hydrocarbon buyers at Void Station 67, on the way from Zeta Reticuli to HD 40307.",
+    "long": "Sleet Assay Camp buys frozen hydrocarbons and water ice from Sleet Ice Field. Its 6,900 people run an honest scale and a slow kitchen, and send visitors on to the Patient Ark, whose lights have burned for nobody knows how long. The Cobalt Veil lies across part of the sky. Ore boats here travel in pairs."
+  }
+}

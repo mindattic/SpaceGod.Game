@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-133-talus-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-133-talus-assay-camp",
+  "version": 1,
+  "hash": "sha256:dfba144d3bbf90b927c770354c537d9f66cd96032538ccf9861cfcd909660239",
+  "about": [
+    "settlement-void-station-133-talus-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp in the storms, next to Babel Stack.",
+    "long": "Talus Assay Camp is about 4,300 people on the Talus Rubble at Void Station 133, on the link between Beta Pictoris and Delta Velorum. Platinum pays for everything. Most of that money goes next door to Babel Stack, where 266,000 people wait to receive it, and comes back as spare parts and hangovers."
+  }
+}

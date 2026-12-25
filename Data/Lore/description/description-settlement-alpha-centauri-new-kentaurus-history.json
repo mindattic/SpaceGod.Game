@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-new-kentaurus-history",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-new-kentaurus/history",
+  "version": 1,
+  "hash": "sha256:4edb772e682fc42ff4227ae5683d584a790d08a28db41b389afdb45ffdf7f36c",
+  "about": [
+    "settlement-alpha-centauri-new-kentaurus"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Lantern left Sol in 2566 with two thousand sleepers, and her children settled around Proxima in the 2640s. When the first gate opened in 2709 their descendants had governed themselves for three generations. Seven years later they signed the Centauri Accord at New Kentaurus, so that Sol would have to deal with three stars as one state."
+  }
+}

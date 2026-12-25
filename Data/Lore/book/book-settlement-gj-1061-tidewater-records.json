@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-gj-1061-tidewater-records",
+  "kind": "book",
+  "key": "settlement-gj-1061-tidewater/records",
+  "version": 1,
+  "hash": "sha256:3795b7747693ac1e310febb03b75d7a495c755b196016de0f883ccfc3ce24e9e",
+  "about": [
+    "settlement-gj-1061-tidewater"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Tidewater Port Clock Book",
+    "author": "Timekeeper to the Horologe Council, Tidewater",
+    "pages": [
+      "Port time is Council time. It is not ship time, and it is not the time of the planet, which has a year every thirteen days and cannot be relied on for anything. Set your watch at the desk. We shall wait. We have allowed four minutes for it.",
+      "Late arrivals, this month: one. The master of the packet from Balance Wheel came in fifty seconds after her time and gave as her reason a sick child on board. The timekeeper went down to see. The child was better. The entry reads 'on time', and this is the timekeeper's note to say that he knows it is not.",
+      "The Council met to agree the calendar in 2868. It sat for nine days, or for three years, or for most of one, according to which delegate you asked. When they had voted, someone started the big clock on the wall. All three delegations are said to have checked it against their own watches, and then, for the first time, against each other's."
+    ]
+  }
+}

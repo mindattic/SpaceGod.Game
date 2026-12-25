@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-recon",
+  "kind": "description",
+  "key": "ship-class-recon",
+  "version": 1,
+  "hash": "sha256:0f46513aa8de38142b83db831550282c1c7e07e5098fcd7cd5b91daabe6d0f4e",
+  "about": [
+    "ship-class-recon"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A quick scout packed with sensors and jammers, flown ahead of the squadrons.",
+    "long": "A recon fighter goes first and shoots last. A pair of them fly ahead of a carrier's squadrons to find the enemy, blind his gunners with jamming and paint a capital ship for the bombers behind. It has little to fight with. If it has done its work, nobody has had a clear look at it."
+  }
+}

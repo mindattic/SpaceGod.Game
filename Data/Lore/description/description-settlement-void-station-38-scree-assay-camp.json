@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-38-scree-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-38-scree-assay-camp",
+  "version": 1,
+  "hash": "sha256:565004d4462d433c4c3dd553fee408fc2eac7a6b0d62dd706905bde69568bea9",
+  "about": [
+    "settlement-void-station-38-scree-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A platinum camp of 3,600, thirty light-years from Sol.",
+    "long": "Scree Assay Camp buys platinum, nickel-iron and ice from the six rocks of Scree Swarm at Void Station 38. For a camp of 3,600 it has plenty to show visitors: the crystals of the Glass Moonlet, the dark rings of the Lamplit Wreck, and a graveyard of three hulks that costs nothing to look at."
+  }
+}

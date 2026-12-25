@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-102-knuckle-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-102-knuckle-assay-camp",
+  "version": 1,
+  "hash": "sha256:868a5123d518b34b3cc471f1267273a7a1c0054b382deb6ab6de0e7461839142",
+  "about": [
+    "settlement-void-station-102-knuckle-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Platinum on the scales and the Steeple on the skyline.",
+    "long": "Knuckle Assay Camp has about 6,500 people and a platinum drift to keep them there. It stands on the largest rock of the Knuckle Swarm at Void Station 102, between 47 Ursae Majoris and Zosma. Prospectors sell here, then go to spend it at the Steeple, where 180,000 people have thought of ways to help."
+  }
+}

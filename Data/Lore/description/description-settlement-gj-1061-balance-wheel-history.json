@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-gj-1061-balance-wheel-history",
+  "kind": "description",
+  "key": "settlement-gj-1061-balance-wheel/history",
+  "version": 1,
+  "hash": "sha256:1f090ef70953ee3dc5598380c274041a3f887ba292d694b3871ac3266c66800a",
+  "about": [
+    "settlement-gj-1061-balance-wheel"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Clockwork Metals was founded here in 2845 and named for the joke everybody makes about the system: three worlds going round so fast and so regularly that you could set a watch by them. In 2868 the three worlds founded the Horologe Council, whose first act was to agree a calendar."
+  }
+}

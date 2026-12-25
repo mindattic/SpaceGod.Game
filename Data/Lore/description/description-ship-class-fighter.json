@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-fighter",
+  "kind": "description",
+  "key": "ship-class-fighter",
+  "version": 1,
+  "hash": "sha256:16b47ba68e250fc868be898ae6dc4363a869e2e4279a9ea5671e850ee1a85000",
+  "about": [
+    "ship-class-fighter"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The all-round strike craft: twin guns, a missile rack and work to do everywhere.",
+    "long": "The fighter escorts, patrols, dogfights and flies home with whatever holes it has. An interceptor is quicker and a gunship tougher, but the fighter can do either one's job on a bad day. Carriers launch it by the squadron, and a century of serials has made its pilots more famous than their admirals."
+  }
+}

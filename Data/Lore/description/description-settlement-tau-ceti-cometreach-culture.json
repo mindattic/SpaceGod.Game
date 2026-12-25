@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-tau-ceti-cometreach-culture",
+  "kind": "description",
+  "key": "settlement-tau-ceti-cometreach/culture",
+  "version": 1,
+  "hash": "sha256:8980025fbd204ca350827a9feefcd7dafb53f835d0cd34c9d4460eac5f945259",
+  "about": [
+    "settlement-tau-ceti-cometreach"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Cometreachers fly before they can shave and brag before they can fly. The Cetus Free Traders learned their trade in these comets, and the pilots who never left say the best of them stayed. Debts are chalked on the dock wall where all can see, which has proved cheaper than a court."
+  }
+}

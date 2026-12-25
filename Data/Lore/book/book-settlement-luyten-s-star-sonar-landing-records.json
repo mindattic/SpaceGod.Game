@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-luyten-s-star-sonar-landing-records",
+  "kind": "book",
+  "key": "settlement-luyten-s-star-sonar-landing/records",
+  "version": 1,
+  "hash": "sha256:14f7ffe0738536a04f60274b83090b9ac5cb0100f962553820881986e3017bc0",
+  "about": [
+    "settlement-luyten-s-star-sonar-landing"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Sonar Landing Book of Replies",
+    "author": "Secretary for Correspondence, Sonar Assembly",
+    "pages": [
+      "In 2017 people on Earth sent a message to this world and asked whether anybody was there. It was nearly eight centuries before anybody was. The Assembly has opened each session since 2797 with a reply, and the replies are kept in this book. You may write one. Most visitors say that they have nothing to say and then ask for a second sheet.",
+      "Three replies from the book. 'Yes. Sorry about the delay.' 'We have the music you sent. We play it at weddings.' 'It rained inside the big dome today by accident and everybody went out to stand in it. We thought that you would like to know.'",
+      "Mail for Sirius and beyond goes with the Signal Free Traders tonight. It costs nothing. It has never cost anything. A girl of about six handed in an envelope with no address and told the secretary that it was for whoever is next. The secretary has thought about where to file that and has started a new shelf."
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-gj-1061-gj-1061-b-culture",
+  "kind": "description",
+  "key": "planet-gj-1061-gj-1061-b/culture",
+  "version": 1,
+  "hash": "sha256:dc36d5a3454f1ff026693fae513df47329eafe98d03ef0263c9099cf932760a3",
+  "about": [
+    "planet-gj-1061-gj-1061-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Some 7,000 people live at Hairspring, and by local reckoning the oldest of them is nearly ten thousand. They are quick, tired and hard to impress. Thirty years is a short contract and a hundred a decent courtship, and outsiders are expected to do the sum themselves."
+  }
+}

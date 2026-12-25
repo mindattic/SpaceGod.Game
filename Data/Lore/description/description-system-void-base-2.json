@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-void-base-2",
+  "kind": "description",
+  "key": "system-void-base-2",
+  "version": 1,
+  "hash": "sha256:587f18d4bd2f441d09e27eb708bfb964b92f4398dd111b853ad0680cae1a1886",
+  "about": [
+    "system-void-base-2"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The halfway stop between Luhman 16 and Sirius, lit by three suns you could walk around.",
+    "long": "Void Base 2 sits in open space with two gates and nothing else worth charting. Its gravity comes from a generator that swallows light, and its daylight from three small suns in quick orbits round it. No state governs here and nobody has settled. Much of what Sirius eats passes through, and everyone who handles it is careful to count the crates."
+  }
+}

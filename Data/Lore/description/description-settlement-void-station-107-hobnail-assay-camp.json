@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-107-hobnail-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-107-hobnail-assay-camp",
+  "version": 2,
+  "hash": "sha256:06fc624275302d40a0f632e8b19f8540d33ec27f80a8f7383f77d855b698fec2",
+  "about": [
+    "settlement-void-station-107-hobnail-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A rare-earth camp with a crowded neighbourhood and thin walls.",
+    "long": "Hobnail Assay Camp is about 4,900 people on Hobnail Reef, at Void Station 107 between Gliese 176 and Aldebaran. The reef's rare earths are worth stealing, and the Cinder Smoke next door is thick enough to lose a ship in. Miners bring their ore in quickly, and the camp pays quickly, which has made it popular."
+  }
+}

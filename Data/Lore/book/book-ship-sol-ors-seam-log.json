@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-seam-log",
+  "kind": "book",
+  "key": "ship-sol-ors-seam/log",
+  "version": 1,
+  "hash": "sha256:21a869427ead9d97b81369dd23080293db4ca352a593cef7980552b00c7f93a5",
+  "about": [
+    "ship-sol-ors-seam"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Seam",
+    "author": "Drill captain",
+    "pages": [
+      "The Kraken company pumps hydrocarbons. It has pumped them since 2401 and it is very good at it. It also owns us, an ore hauler, and does not seem to know why. We are entered in the Titan books under 'other'. The crew have had it sewn on their jackets.",
+      "The boat's crew came back from the cut with frost to the elbows and no one speaking. They had found a seam running straight through the ice, as thin as a ribbon and the colour of a new coin, a kilometre long. They had not drilled it. The drill captain went across to be angry, and stood there as well.",
+      "Took the ore from lower down, where it was ugly. The hold is two-thirds full. Head office asks what became of the other third. The drill captain has written 'other'."
+    ]
+  }
+}

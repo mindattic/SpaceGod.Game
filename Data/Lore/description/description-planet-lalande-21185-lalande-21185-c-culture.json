@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-c-culture",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-c/culture",
+  "version": 1,
+  "hash": "sha256:e008077c4bdc8487ed840b88aa17af36e96deb9f6c98b4a64430b8174e855467",
+  "about": [
+    "planet-lalande-21185-lalande-21185-c"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Bear Skimmer sees itself as the reason the Commonwealth is free, and mentions it when fuel prices are discussed. Crews keep a carved bear by the main lock and touch it going out. Nobody is sure who carved it, and four families say they are."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-faction-virgo-quarrying",
+  "kind": "description",
+  "key": "faction-virgo-quarrying",
+  "version": 1,
+  "hash": "sha256:57c82001aea66c2a2e375fb0e452e6ab2308ccaa927acec8723e2893f20657cb",
+  "about": [
+    "faction-virgo-quarrying"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The quarry company of Ross 128, flying the prefix VQC.",
+    "long": "Virgo Quarrying was founded in 2840 to feed the builders of Calm Harbour, and Calm Harbour has never finished building. Its one holding is Ross Quarry. The Ross Landing Council is its best customer and its chief rival, often on the same day."
+  }
+}

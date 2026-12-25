@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-teegarden-s-star-ramshorn-records",
+  "kind": "book",
+  "key": "settlement-teegarden-s-star-ramshorn/records",
+  "version": 1,
+  "hash": "sha256:1b6a180b267de00e5205e6aa37a5a3380d40f511cfa00a6d478301573f834348",
+  "about": [
+    "settlement-teegarden-s-star-ramshorn"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ramshorn Seam Book",
+    "author": "Seam Clerk, Ramshorn Mining",
+    "pages": [
+      "Seams are numbered as they are opened, and against each we write what was made of it. Seam Four: the main lock at Golden Fleece. Seam Seven: the school roof. Seam Twelve: spoons. If you are going on to the Fleece, look up when you get there. That is Seam Nineteen, and you are welcome.",
+      "The Settlement Board owes this company one dinner. It was promised to the first shift when their first dome was closed, and nothing was fixed as to the date. The seam clerk writes each year to remind them. Each year they reply that it is with the committee. We have begun to charge interest, in puddings.",
+      "A dinner came. No one had been told. Fleece Carriers brought it in under the heading of machine parts: hot dishes, tablecloths, and eleven members of the Board in clean collars to carry the plates. It was very good. The seam clerk wrote to thank them, and added that by our count, with interest, there are now only four still owing."
+    ]
+  }
+}

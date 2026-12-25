@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-alpha-centauri-far-reach-history",
+  "kind": "description",
+  "key": "settlement-alpha-centauri-far-reach/history",
+  "version": 1,
+  "hash": "sha256:dbd18199ddfcab1dc69dd3dda0f29b57a2c7fed500e21ecf157ac5fb60e9b5be",
+  "about": [
+    "settlement-alpha-centauri-far-reach"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "For a long time nobody could prove Proxima c was there. It was claimed in 2020, doubted, and argued over for years after. The Accord built Far Reach once the argument was settled, to keep a water supply well away from Proxima's flares and an eye on the dark where the Long Dark's raiders wait."
+  }
+}

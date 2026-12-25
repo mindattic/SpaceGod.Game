@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-luyten-s-star",
+  "kind": "description",
+  "key": "system-luyten-s-star",
+  "version": 1,
+  "hash": "sha256:750eaab94fffe01aee14c5254a5a93223983f9e5f897236dc34847efd5d5bfd0",
+  "about": [
+    "system-luyten-s-star"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The system Earth wrote to in 2017, and whose settlers read the letter.",
+    "long": "Luyten's Star is a calm red dwarf twelve light-years from Sol. In 2017 radio telescopes on Earth sent a message to its second planet, and the first people able to receive it were the settlers who landed there centuries later. The Sonar Assembly governs from Sonar Landing and opens each session by reading out a reply. Its one gate leads to Sirius."
+  }
+}

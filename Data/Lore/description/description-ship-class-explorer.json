@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-class-explorer",
+  "kind": "description",
+  "key": "ship-class-explorer",
+  "version": 1,
+  "hash": "sha256:88740b59731447415adf737ffb49b3d40f386044a1c1d55c642c190211843e82",
+  "about": [
+    "ship-class-explorer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A deep-space survey ship that leaves the gates behind under her own FTL drive.",
+    "long": "Everyone else goes where the gates go. An explorer carries her own FTL drive and goes on from there, charting stars nobody has visited and coming back with the map. She has a gun or two for trouble and not much faith in them. What keeps her crew alive is fuel, patience and a good search suite."
+  }
+}

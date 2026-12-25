@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-gangue-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-gangue/log",
+  "version": 1,
+  "hash": "sha256:c37f88935737c80d9fa41ab72085dcc03c93ee8c696ea85f75cf100ee9b2f7c4",
+  "about": [
+    "ship-sol-bcs-gangue"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Gangue",
+    "author": "First hand of the watch",
+    "pages": [
+      "It is said 'gang'. Not 'gang-you', not 'gang-way'. It means the worthless rock that the ore is found in. Every port in Sol has called us something else, and one harbourmaster entered us as BCS Ganglion, and sent a doctor.",
+      "In 2423 the Belt's miners stopped their ships and would not send another tonne sunward until somebody listened to them. The old hands keep the anniversary. All work stops for one hour, and the demands are read out on the open channel. This year it was the cabin boy. His voice broke at the part about seats in the assembly. Nobody smiled.",
+      "Copper for sale. A dealer said that he would take the metal and we could keep the gangue. The first hand explained to him that we were the gangue. He thought about it. He said that in that case he would like to stand us a drink, and he did, all thirty."
+    ]
+  }
+}

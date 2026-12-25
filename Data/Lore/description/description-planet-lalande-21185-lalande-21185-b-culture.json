@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-planet-lalande-21185-lalande-21185-b-culture",
+  "kind": "description",
+  "key": "planet-lalande-21185-lalande-21185-b/culture",
+  "version": 1,
+  "hash": "sha256:c102da24dee2fdf823397d87fa6fbb5d6276eb71a7733e218a72610c36001c6a",
+  "about": [
+    "planet-lalande-21185-lalande-21185-b"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Hearthstone families go back generations with the Combine, and many are proud of it. The gravity makes them broad, and they sit whenever sitting is offered. They will tell you the charter years were hard and fair. People at Ursa Station will tell you about the other half."
+  }
+}

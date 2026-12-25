@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-settlement-ross-128-calm-harbour-records",
+  "kind": "book",
+  "key": "settlement-ross-128-calm-harbour/records",
+  "version": 1,
+  "hash": "sha256:4c1c4c32c41e2236774d95fcf6041b2fabe72d3b94acd244f6357aee55e80702",
+  "about": [
+    "settlement-ross-128-calm-harbour"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Calm Harbour Tenth-Day Book",
+    "author": "Clerk of the Meeting, Ross Landing Council",
+    "pages": [
+      "The meeting is held every tenth day, as it was on the landing field before there was a Council. Anyone who sleeps under the domes tonight may speak at it. The order of business does not change: water, air, dome space, drains, and other matters. Nobody can remember reaching other matters before supper.",
+      "Notes for crews on leave. Do not walk on the bean rows. The bench by the east lock is for anyone. The man asleep on it came in with a freighter in 3011 for two days' rest, and he may be woken only for meals.",
+      "Other matters were reached. No one was ready. After a silence an old woman stood up and said that she had come from Wolf 359 as a girl, and had slept with her boots on for thirty years, so as to be ready to run for a door. She had noticed this morning that they were under the bed. That was all. The meeting then closed."
+    ]
+  }
+}

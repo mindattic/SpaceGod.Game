@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-36-glint-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-36-glint-assay-camp",
+  "version": 1,
+  "hash": "sha256:186ada456e6026cea8f7db0c7ccfc42d8f2d939599061650a585bb15135cd0df",
+  "about": [
+    "settlement-void-station-36-glint-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hydrocarbon camp of 5,200 on the ice between Gliese 250 and Pollux.",
+    "long": "Glint Assay Camp buys hydrocarbons and clean water ice from Glint Ice Field, stock that any passing ship can use. Three hulks lie wrecked at Void Station 36, and the Patient Ark drifts among the living traffic with its lights on. The camp's 5,200 people will take you aboard the Ark, though never past the bulkheads."
+  }
+}

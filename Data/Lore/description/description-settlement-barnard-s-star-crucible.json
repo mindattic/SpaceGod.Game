@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-barnard-s-star-crucible",
+  "kind": "description",
+  "key": "settlement-barnard-s-star-crucible",
+  "version": 1,
+  "hash": "sha256:c4490e4f63005b222659cdd46ebb1a9ccd43eed705dd96daa9a75e5708b2cc07",
+  "about": [
+    "settlement-barnard-s-star-crucible"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Arrowhead Metals' rare-metal diggings on the heaviest world of Barnard's Star.",
+    "long": "Crucible is an Arrowhead Metals outpost on Barnard c, a hot rocky world that goes round its star in four days. It mines copper, rare earths and platinum metals, and bakes helium-3 out of ground that the star's wind has been salting for billions of years."
+  }
+}

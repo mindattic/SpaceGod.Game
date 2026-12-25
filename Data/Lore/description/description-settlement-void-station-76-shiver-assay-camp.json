@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-76-shiver-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-76-shiver-assay-camp",
+  "version": 1,
+  "hash": "sha256:df461d89a5260dd29478665b1b5a05317641cda343d0729d96a050de231e31e8",
+  "about": [
+    "settlement-void-station-76-shiver-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Helium-3 buyers with 355,000 neighbours in the Warrens.",
+    "long": "Shiver Assay Camp buys helium-3 and water ice from Shiver Ice Field. Its 4,500 people live across the way from the Warrens, where 355,000 are packed in, and they value their elbow room. The Standing Plume draws visitors to Void Station 76. The Silent Armada, four hulks lying together, draws only people who have lost something."
+  }
+}

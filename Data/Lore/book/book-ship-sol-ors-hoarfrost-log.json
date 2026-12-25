@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-hoarfrost-log",
+  "kind": "book",
+  "key": "ship-sol-ors-hoarfrost/log",
+  "version": 1,
+  "hash": "sha256:0b140978fa2ef3e03a0233ac2ba95b86d1c4b1ed490f8cd91168122f185777bb",
+  "about": [
+    "ship-sol-ors-hoarfrost"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Hoarfrost",
+    "author": "Second officer",
+    "pages": [
+      "This log is kept by the second officer because the first officer writes everything as if it were already history. Today we painted a passageway. It was grey. It is now a different grey. Rime signals that we have missed a spot. Rime cannot possibly see it. We had missed a spot.",
+      "The joke, for the record, since Aphelion keeps asking. A Federation captain, a Belt trader and a woman from Triton are in one lifepod with air for two. The trader starts the bidding. The captain quotes the regulations. The woman from Triton says: hush, both of you, I live here.",
+      "Action stations at the change of watch. Not a drill. Contact faded after forty minutes. Afterwards the second officer walked the ship from end to end and touched each door as she closed it. All doors sound. All hands present. She would like that written twice. All hands present."
+    ]
+  }
+}

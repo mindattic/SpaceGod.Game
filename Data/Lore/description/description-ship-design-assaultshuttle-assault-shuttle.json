@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-design-assaultshuttle-assault-shuttle",
+  "kind": "description",
+  "key": "ship-design-assaultshuttle-assault-shuttle",
+  "version": 1,
+  "hash": "sha256:f2a79636889ba40f485afeb407dc225675ff3c08073ead904caa331fcd564531",
+  "about": [
+    "ship-design-assaultshuttle-assault-shuttle"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A 120-metre shuttle with two pilots and seats for 24 marines.",
+    "long": "The standard assault shuttle carries 24 marines behind two pilots and better armour than a bomber's. It has one point-defence mount for stray missiles and no other weapon, because by the time it launches the shooting should be over. Two engines bring it alongside gently. The marines count that among its best features."
+  }
+}

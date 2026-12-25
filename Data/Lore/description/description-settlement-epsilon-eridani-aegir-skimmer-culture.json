@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-aegir-skimmer-culture",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-aegir-skimmer/culture",
+  "version": 1,
+  "hash": "sha256:ccd60e2eb72d47f2309878381715e2b51e6bbda9a0a915f0abea8daf10d8247d",
+  "about": [
+    "settlement-epsilon-eridani-aegir-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Skimmer folk are sailors of a kind. They know the wind bands by name, tie down everything they own and think very little of anyone who whistles on a windy watch. New hands are told to spell the station's name at the dock, and are teased whichever way they do it."
+  }
+}

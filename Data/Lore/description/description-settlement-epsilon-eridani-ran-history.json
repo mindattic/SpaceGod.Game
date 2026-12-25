@@ -1,0 +1,15 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-epsilon-eridani-ran-history",
+  "kind": "description",
+  "key": "settlement-epsilon-eridani-ran/history",
+  "version": 1,
+  "hash": "sha256:2bfdd870afa01ac58daa1ca1a420e67667fc1782356e5f8a7409e24599b1d07c",
+  "about": [
+    "settlement-epsilon-eridani-ran"
+  ],
+  "speakers": [],
+  "payload": {
+    "long": "Aegir Deepworks was founded in 2835 to mine this belt and skim the giant beyond it. The sleeper ship's descendants had thought of these rocks as theirs for well over a century, and some in the Union still feel they went cheaply. Ran has answered by paying its bills promptly and never apologising."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-system-wolf-359",
+  "kind": "description",
+  "key": "system-wolf-359",
+  "version": 1,
+  "hash": "sha256:f40a2b357788c0ce29c9bd52b8dfe6b98b524fd111ea731a005d2d6448a28e57",
+  "about": [
+    "system-wolf-359"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small, bad-tempered red star whose people built their government around a shelter.",
+    "long": "Wolf 359 is among the faintest stars anyone lives beside, and it flares without much warning. In 2783 one flare killed four hundred people whose shelters belonged to four different owners; the Wolf Flare Accord was signed the next year. The Accord governs from Flarewall, the Leo Mining Combine works the claims at Cinderfall, and everyone knows the way to the nearest shelter."
+  }
+}

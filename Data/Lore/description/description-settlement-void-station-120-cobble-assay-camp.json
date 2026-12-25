@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-settlement-void-station-120-cobble-assay-camp",
+  "kind": "description",
+  "key": "settlement-void-station-120-cobble-assay-camp",
+  "version": 1,
+  "hash": "sha256:325d03bdcc9325ba806b7d894e761be9cfb6db31ca0200640a5f35277e06e7ef",
+  "about": [
+    "settlement-void-station-120-cobble-assay-camp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A small zinc camp out in the lightning.",
+    "long": "Cobble Assay Camp has about 3,200 people, on the largest rock of the metal-rich Cobble Reef at Void Station 120. Storms light the sky purple and blue at all hours. The camp buys zinc, nickel-iron and ice, and couples passing through can be married at the Wedding Ring, a perfect hoop of stone, for a modest fee."
+  }
+}
