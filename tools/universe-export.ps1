@@ -2,12 +2,13 @@
 param(
   # Where the interchange file goes. Default Data/Prose/spacegod.universe.json (gitignored: see docs/PROSE.md).
   [string]$Out,
-  [int]$Seed = 1977,
+  # Default the seed a game without a setup is made from (NewGameSetup::DefaultSeed).
+  [int]$Seed,
   # Days the galaxy runs on (coarse detail, as the Bench's) before it is catalogued: wrecks, derelicts, wars and grudges
   # need a little history. 0 catalogues the galaxy as built.
   [double]$Days = 30,
-  # The fixed start date (Bench/scenarios.json's startJd), so the export never depends on the clock.
-  [double]$StartJd = 2461324.0,
+  # Default the day a default new game starts on (NewGameSetup::DefaultStartJd); the Bench pins its own.
+  [double]$StartJd,
   # Skip meeting every ship's pilot (much smaller file; no characters or crew-of edges).
   [switch]$NoPilots,
   # Rebuild SpaceGodCore.lib first (tools/build-core.ps1, incremental).
@@ -87,7 +88,9 @@ try {
   if ($dirty) { $build += '+dirty' }
 } catch { }
 
-$runArgs = @('--out', $Out, '--seed', "$Seed", '--days', "$Days", '--start-jd', "$StartJd", '--build', $build)
+$runArgs = @('--out', $Out, '--days', "$Days", '--build', $build)
+if ($PSBoundParameters.ContainsKey('Seed')) { $runArgs += @('--seed', "$Seed") }
+if ($PSBoundParameters.ContainsKey('StartJd')) { $runArgs += @('--start-jd', "$StartJd") }
 if ($NoPilots) { $runArgs += @('--pilots', 'none') }
 $sw = [Diagnostics.Stopwatch]::StartNew()
 & $exe @runArgs

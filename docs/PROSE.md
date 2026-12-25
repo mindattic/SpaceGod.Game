@@ -58,8 +58,9 @@ committed `Data/Lore` files are what ships.
 `tools/universe-export.ps1` builds `tools/universe-export/UniverseExport.cpp`, a headless Core runner (no Unreal; it
 links the standalone `SpaceGodCore.lib` from `tools/build-core.ps1`, as the Bench does) and runs it:
 
-1. `Galaxy::CreateDefault(2461324.0, seed)`: the galaxy exactly as the game and the Bench build it, at the Bench's fixed
-   start date so the clock never enters into it, with Sol in focus.
+1. `Galaxy::CreateDefault(start, seed)`: the galaxy exactly as a default new game builds it, with Sol in focus. `start`
+   and `seed` are `NewGameSetup::DefaultStartJd` (3026-01-01) and `DefaultSeed` (US-T1290), so the clock never enters
+   into it; `-StartJd` and `-Seed` override them. The Bench pins its own start date (`Bench/scenarios.json`).
 2. Lists the opening fleet first: every hull a new game opens with, as it starts, under `ship-<system>-<name>` (the key
    `LoreBooks::ShipLog` builds), so no ship log is orphaned by a hull lost in the run. Then it runs the galaxy on for
    `-Days` (default 30) at coarse detail, so there is a little history: wrecks, derelicts, wars, grudges.
@@ -505,14 +506,15 @@ simulation change. A second organisation of the same kind, name and seat takes `
 
 A stable key does not make the organisation exist. Who founds what, where and under which name comes from the simulation,
 from the seed and the day. Of the 78 descriptions approved against build `55291b2b0e21`, 53 have an organisation of the
-same kind, name and seat in build `d168fa4c`'s export. The export starts at the Bench's date (`startJd` 2461324), but a
-default new game starts on 3026-01-01 (`NewGameSetup::DefaultStartJd`): in that galaxy run on for the same 730 days, only
-2 of the 53 exist.
+same kind, name and seat in build `d168fa4c`'s export from the old start date (JD 2461324). The export now starts where a
+default new game does (US-T1290), and there only 2 of the 53 exist after 730 days, none after 30. A default game's
+organisations are none at the start, 13 after 30 days and 115 after 730.
 
 ### Re-keying the organisation texts
 
 The 78 are not shipped. `Data/Prose/org-rekey.json` maps the 53 surviving old keys to the new ones; the other 25 have no
-organisation to go to. Until a push has brought the new ids into Prose, a draft under a new key is refused (unknown
+organisation to go to, and of the 53 only 2 are in today's export, so whether they ship at all is the owner's call
+(US-T1289). Until a push has brought the new ids into Prose, a draft under a new key is refused (unknown
 entity). Do not run `kit apply` with old-key organisation texts pending and the old universe file still in place.
 
 1. `kit push --map --prune` (US-T1276), which retires the old organisation entities.

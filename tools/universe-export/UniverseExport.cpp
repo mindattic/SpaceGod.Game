@@ -13,7 +13,7 @@
 // reads the simulation, except that it meets each ship's pilot (Characters::Meet), which is what the game does the moment
 // the SpaceGod hails anyone; that happens after the run, so the run itself is the Bench's.
 //
-// Usage: UniverseExport.exe --out <file> [--seed 1977] [--start-jd 2461324] [--days 30] [--build <git hash>]
+// Usage: UniverseExport.exe --out <file> [--seed <n>] [--start-jd <jd>] [--days 30] [--build <git hash>]
 //                           [--pilots all|none]
 
 #include "Cs/Cs.h"
@@ -34,6 +34,7 @@
 #include "Comms/Pilots.h"
 #include "Lore/Canon.h"
 #include "Lore/LoreKeys.h"
+#include "NewGameSetup.h"
 #include "Lore/ScanTabs.h" // US-T239: the scanner readings the scan card shows
 #include "Radio/ChatterLines.h"
 #include "Economy/Industry.h"
@@ -282,7 +283,7 @@ namespace
 	{
 		std::string Out = "spacegod.universe.json";
 		int Seed = Galaxy::DefaultSeed;
-		double StartJd = 2461324.0; // Bench/scenarios.json's startJd: a fixed date, so the export never depends on the clock
+		double StartJd = NewGameSetup::DefaultStartJd; // the day a default new game starts on, so the export lists what its players meet
 		double Days = 30;
 		std::string Build = "unknown";
 		bool Pilots = true;
