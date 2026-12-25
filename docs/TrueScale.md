@@ -256,7 +256,8 @@ Shipping (US-T1170): a Shipping package has no console, no `stat unit`, and `-Ex
 (`UnrealEngine.cpp` keeps it under `!UE_BUILD_SHIPPING`), so the command line carries the run instead:
 `SpaceGod.exe -LaunchTest="game seconds=30 quit"` (the same words as the console command) starts it once the engine is up, in
 any configuration. Shipping has no log (the installed engine refuses `bUseLoggingInShipping`, US-T1172), so every
-configuration appends the lines to `Saved/Profiling/LaunchTest.txt` (beside the package's `SpaceGod/` folder). The mean, worst
+configuration appends the lines to `Saved/Profiling/LaunchTest.txt` (a Shipping package writes it under
+`%LOCALAPPDATA%\SpaceGod\Saved`). The mean, worst
 and over-16.7/33.3 ms figures stand in for `stat unit`.
 
 How to measure, one heavy process on the machine at a time, a Development build, the window at the resolution played:
@@ -411,6 +412,23 @@ the before ones being those of the table above (e49bd371):
 | Frames over 33.3 ms | 45, 57, 51 | 42, 41, 28 | 48, 36, 44 | 30, 25, 26 |
 
 Left as they are: the small meshes' fixed cost a rewrite, and the effects meshes, whose count changes.
+
+The Shipping hitches, repeated (US-T1285): they did not happen again, and no cause was found. A Shipping package of
+d168fa4c, the same 1280x720 windowed `-LaunchTest="<scale> seconds=40 quit"`, 2026-12-24, three runs a scale. The machine
+was shared with other agents' work (CPU 10 to 41% busy before a run), and some runs overlapped their builds or games:
+
+| Scale, run | Frames | Mean ms (fps) | Worst ms (second) | Next worst second over 100 ms | Over 33.3 ms | Overlapped |
+|---|---|---|---|---|---|---|
+| game 1 | 2061 | 19.41 (51.5) | 270.00 (t=1) | 147.63 (t=30) | 18 | desktop apps only |
+| game 2 | 2085 | 19.19 (52.1) | 279.38 (t=1) | 162.95 (t=30) | 15 | a dotnet build, Unity |
+| game 3 | 2189 | 18.28 (54.7) | 171.35 (t=1) | 153.11 (t=30) | 9 | builds, a universe export, a game |
+| real 1 | 2229 | 17.95 (55.7) | 154.97 (t=27) | none | 9 | games, a dotnet build |
+| real 2 | 2269 | 17.63 (56.7) | 163.70 (t=27) | none | 9 | none |
+| real 3 | 2209 | 18.11 (55.2) | 155.85 (t=27) | none | 11 | none |
+
+No frame in the six reached 300 ms. Which change since 41905d2 removed the 1.6 to 1.9 s frames, or whether something else
+on the machine caused them in the US-T1171 runs, is not established. Each run still has one frame of about 150 to 165 ms
+at t=30 (game) or t=27 (real); it was not looked into.
 
 ## Settings this plan introduces
 
