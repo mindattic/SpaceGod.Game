@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-steady-state-log",
+  "kind": "book",
+  "key": "ship-sol-mv-steady-state/log",
+  "version": 1,
+  "hash": "sha256:418b9102e4862473db5191adb038a3adbaf28a991ee494d1b6d7d78e7285d7fa",
+  "about": [
+    "ship-sol-mv-steady-state"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Steady State",
+    "author": "Engineer of the watch",
+    "pages": [
+      "Drive steady. Pressure steady. Course steady. There are nine years of this, in six different hands, and I have read them all, looking for a joke. There is one, in the third year. It says 'Drive unsteady', and then underneath, 'No, that was me'.",
+      "There is a mug on the engine room console that belongs to nobody. It has stood on the same spot through every watch, and has never once slid. New hands are told not to move it. I asked the chief why. He said that he had been told not to move it.",
+      "This watch it had moved, by the width of a finger. I felt a fool, waking the chief for a mug. He looked at it and had the drive shut down before he had both boots on. There was a crack in the after mount as long as my arm. Mount welded. Mug put back. Drive steady."
+    ]
+  }
+}

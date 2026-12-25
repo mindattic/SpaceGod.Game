@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-cargo-cult-log",
+  "kind": "book",
+  "key": "ship-sol-mv-cargo-cult/log",
+  "version": 1,
+  "hash": "sha256:049230b0e154dfbcad9a5416509518b4c8d4511bc755fe82a069c9393b1dc6e7",
+  "about": [
+    "ship-sol-mv-cargo-cult"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Cargo Cult",
+    "author": "Supercargo",
+    "pages": [
+      "When she loads, the winchman knocks three times on the number four hatch, and the bosun says 'if you please'. Nobody can tell me why. I am new, and I am told to improve things. I have written to the Long Haul company that this crew believes the cargo comes because they are polite to it.",
+      "Loaded electronics for Ares Prime. No knocking, by my order. Number four hatch stuck half open for five hours with the whole berth waiting. The bosun stood by with his cap in his hands and did not say a word. I should have preferred a word.",
+      "Took the hatch apart myself. There is a pawl behind the plate that hangs up in the cold, and three good knocks will drop it. Somebody knew that once. I have written it all out and posted it by the winch. As for 'if you please', I can find no mechanical reason for it. I have left it in."
+    ]
+  }
+}

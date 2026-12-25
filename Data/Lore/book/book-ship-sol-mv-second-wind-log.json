@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-second-wind-log",
+  "kind": "book",
+  "key": "ship-sol-mv-second-wind/log",
+  "version": 1,
+  "hash": "sha256:4aede6656142d3af3d83066533d317add6962254e73c145af6d2064264cb6c93",
+  "about": [
+    "ship-sol-mv-second-wind"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Second Wind",
+    "author": "Chief engineer",
+    "pages": [
+      "Everyone aboard was something else first. The helmsman was a baker. The purser taught small children. There are two hands who used to be married to each other, and are now excellent friends. The Long Haul company asks for ten years' experience, and it has never thought to ask of what.",
+      "Drive went out half a day short of Titan, with machinery in the hold and forty people being very calm. Tried it cold. Tried it warm. The baker said that at home you would leave it alone under a cloth for an hour. We had no better idea. We left it alone for an hour.",
+      "It lit first time. The proper cause was a valve that needed to cool, and I have written that in the technical log, with a diagram. In this one I am putting that we covered the housing with a clean tea towel, and that the baker stood by it with his hand flat on top until it rose."
+    ]
+  }
+}

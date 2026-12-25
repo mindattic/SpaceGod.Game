@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-due-diligence-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-due-diligence/log",
+  "version": 1,
+  "hash": "sha256:537611eb57c064bb6a3f2ae2a21238747a3b0c341ed0ede8406c6a4b6fc298a0",
+  "about": [
+    "ship-sol-sfs-due-diligence"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Due Diligence",
+    "author": "Cargo clerk",
+    "pages": [
+      "We check. Kepler Freight Lines has been in business since 2238, and it says that this is how. Every seal, every strap, every label, twice, by two people who are not friends. It is not an exciting ship. The exciting ships are in the insurers' other drawer.",
+      "Counting the pods again at Earth Orbital, the clerk found one letter behind the frame of the ninth. It had slipped down there out of a mailbag. The paper had gone yellow. It was addressed to a woman in Tycho City, and the stamp on it was older than the clerk.",
+      "She still lives there. The clerk went himself, on his free day, in his good jacket. She read it standing in the door. It was from her brother, to say that he was sorry, and could he come for New Year. They had made it up long since without it. She said that it was nice to have it in writing. Delivered. Signature obtained."
+    ]
+  }
+}

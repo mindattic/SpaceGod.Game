@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-dead-reckoning-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-dead-reckoning/log",
+  "version": 1,
+  "hash": "sha256:83c603ab620bcb488f1289b7f0da88db30b35515c4392fa7741734f0bccd7004",
+  "about": [
+    "ship-sol-sfs-dead-reckoning"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Dead Reckoning",
+    "author": "Navigator",
+    "pages": [
+      "A passenger has asked to be moved to a ship with another name. Explained to her that nobody has died of it. It is how you find your place with no star and no beacon. You take what you know: how fast, which way, how long. Then you put down a finger, and you believe it.",
+      "Lost the whole navigation set to one burst pipe, between Earth and Mars. The captain asked if we should call for a tow. Did the sum instead, with a pencil and the galley clock. The junior did it separately, behind a curtain. We were four kilometres apart. We went with the average, and nobody finished their supper.",
+      "Mars came up where it should be. It is a hard thing to miss, but you would be surprised. The nervous passenger has asked if she may have the piece of paper. The junior has signed it for her. In the corner is the working, and under the working, very small, he had put: I think we are here. I hope that we are here."
+    ]
+  }
+}

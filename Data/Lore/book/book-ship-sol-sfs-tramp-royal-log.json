@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-tramp-royal-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-tramp-royal/log",
+  "version": 1,
+  "hash": "sha256:8ddf39450b94eab6398bac62cc7c8e3c7693504ed98a7fca9e59897f9df96a52",
+  "about": [
+    "ship-sol-sfs-tramp-royal"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Tramp Royal",
+    "author": "Chief mate",
+    "pages": [
+      "A tramp is a ship with no timetable, who goes wherever there is a cargo and comes home when she has run out of excuses. Kepler Freight Lines has bought one and given her a timetable. She keeps to it. Now and then, for no reason that the engineers can find, she pulls a little to one side.",
+      "There is an old custom aboard. Once a year, one of the hands draws a straw and may choose us a port. We have been to see a cousin, a dentist and a football match. This year it was the quiet one from the pump room. She gave the bridge a heading, and there was nothing on the chart there at all.",
+      "Rare earths for Ganymede, one day late. For the office: we were avoiding debris. For this book: it was the place where her father's ship last called in. We stopped the drive and put all the lamps on. She stayed at the port for an hour. Then she said thank you, that was all, she had only wanted to see that it was somewhere."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-far-shore-log",
+  "kind": "book",
+  "key": "ship-sol-mv-far-shore/log",
+  "version": 1,
+  "hash": "sha256:7105425e8308a54d90fa3b579cb0e33ee38aa200eaf4e8ec2fab7156cd8d4a25",
+  "about": [
+    "ship-sol-mv-far-shore"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Far Shore",
+    "author": "Ship's carpenter",
+    "pages": [
+      "Every master she has had has meant to retire to the far shore, wherever it was that year. The present one keeps a picture of it over his desk. He has never told us where it is. It is a beach with a chair on it.",
+      "Kraken Port, on Titan. It is the first real shore that some of us have ever stood on. The sea is black and very flat, and it is not made of water. You cannot see the other side for the haze. We all stood about in our suits and looked. The cook waved at it, in case.",
+      "Made a chair out of a broken pallet and left it down there above the tide line, facing out. The master said nothing at all. But we have been back since, and it was still there, and somebody had put a second one next to it."
+    ]
+  }
+}

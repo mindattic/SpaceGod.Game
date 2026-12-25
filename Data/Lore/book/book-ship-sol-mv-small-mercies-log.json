@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-small-mercies-log",
+  "kind": "book",
+  "key": "ship-sol-mv-small-mercies/log",
+  "version": 1,
+  "hash": "sha256:354cd147645852a5b2135adfecf273ee6c5abf7f07ee323371bc0fd6523dab60",
+  "about": [
+    "ship-sol-mv-small-mercies"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Small Mercies",
+    "author": "Ship's steward",
+    "pages": [
+      "It is the custom of this ship to enter one small mercy every day. It must be true, and it must be small. Monday: the soap has come. Tuesday: the mate has stopped whistling. Wednesday: the mate has been told why, and has taken it well.",
+      "The old cook died in his sleep on the run in to Mercury. He had been with her eleven years. The steward sat with the book for the whole of the evening watch, and has left the line empty. It is the only empty line in it. She did not know what else to do with the day.",
+      "Went to make his soup from the card on the galley wall, because people ought to eat. Nobody has ever been able to read that man's writing. He must have known. He had copied it out again on the back in capitals, large, with 'STIR IT' underlined. Entered for today: the card."
+    ]
+  }
+}

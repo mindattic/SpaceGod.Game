@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-payload-log",
+  "kind": "book",
+  "key": "ship-sol-mv-payload/log",
+  "version": 1,
+  "hash": "sha256:33d17384db918024f8435e6a2958a3814c1d53e656332a423e4a4a13b03af6b9",
+  "about": [
+    "ship-sol-mv-payload"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Payload",
+    "author": "Loadmaster",
+    "pages": [
+      "For the dock office, which has asked again. Payload is everything aboard that is not the ship, the fuel or the crew. It is the only part of us that anybody pays for. The rest is known as dead weight, and there are forty of us, and we would like the office to think about its wording.",
+      "Four days out of Mercury with a paying passenger, and she was brought to bed a month early. The surgeon is a pump fitter with a certificate. Everyone who could boil anything boiled it. The marines were asked to hold something and were given towels. A girl. Three kilos and a bit, weighed on the loadmaster's own scale.",
+      "The arrivals form has no line for it. One soul more than left. The dock clerk wanted to know if she was ship, fuel, crew or cargo. The loadmaster has carried ore, pumps, copper and a whole prefabricated chapel, and he did not need to think about it. Class of item: payload. Rest of hold: dead weight."
+    ]
+  }
+}

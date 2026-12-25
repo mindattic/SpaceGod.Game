@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-yield-curve-log",
+  "kind": "book",
+  "key": "ship-sol-mv-yield-curve/log",
+  "version": 1,
+  "hash": "sha256:1c60b5fb09db45c941950b32b464e2da64037631832d509b94afbbfc612688c2",
+  "about": [
+    "ship-sol-mv-yield-curve"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Yield Curve",
+    "author": "Second mate",
+    "pages": [
+      "A yield curve is a line that shows how much more you are paid for waiting longer. The Long Haul company bought her from a bank. The bank's name for her was worse. We have forty people aboard and the only one who can draw the curve is the cook.",
+      "There is a tin in the mess. You put in what you can, and you take out what you need, and you pay it back with something over. The new hand took out the whole of it to get to her sister's wedding on Mars. She said that she could not pay anything over. The mess told her to bring back the speeches.",
+      "She was gone three weeks. She paid the tin in full, and then stood on a bench and did the whole wedding: the speeches, the aunt, the fight, the band. It took until the change of watch. The cook drew the line on the wall afterwards. It goes up, and then it goes off the edge of the wall."
+    ]
+  }
+}

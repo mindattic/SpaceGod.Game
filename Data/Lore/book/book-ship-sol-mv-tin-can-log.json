@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-tin-can-log",
+  "kind": "book",
+  "key": "ship-sol-mv-tin-can/log",
+  "version": 1,
+  "hash": "sha256:773ba05b2ddc1ef1d3761d7aedf6f52c58af23429fde663b27e07e6b3c8f6267",
+  "about": [
+    "ship-sol-mv-tin-can"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Tin Can",
+    "author": "Deck hand, for the mate",
+    "pages": [
+      "The master of a fine white liner looked across the dock at Caloris Works and asked what we call that. We call that the Tin Can. He laughed, and then he saw the name on the bow and was sorry, and then he saw that we were laughing too. He was a decent sort. He asked to see round.",
+      "The youngest hand has run a string down the crew passage, cabin to cabin, with a can at each end. It works. There is a perfectly good speaking line in every cabin. There is a queue for the string.",
+      "The mate went to take the string down, as a trip hazard. He stood holding the can. Then he put it to his ear. The boy at the far end has been away from home for six weeks and had only meant to say good night to somebody. The string has been moved up to head height, and it is on the inspection list."
+    ]
+  }
+}

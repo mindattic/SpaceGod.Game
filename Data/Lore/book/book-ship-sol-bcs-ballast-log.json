@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-ballast-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-ballast/log",
+  "version": 1,
+  "hash": "sha256:af19dd33650a74ec32f803e353df43a6500cc71cbf4d2421d340680d69b79d17",
+  "about": [
+    "ship-sol-bcs-ballast"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Ballast",
+    "author": "First mate",
+    "pages": [
+      "Ballast is what you carry so that a ship will behave when she is carrying nothing else. Jovian Bulk Carriers has a fleet full of hopeful names, and then it has us. We take it as praise. Nobody has ever written a song about ballast, and nobody has ever sailed far without it.",
+      "The company's new man went through the crew list and found a hand with no duties against his name. He is seventy, and he sits in the mess. The mate was told to put something in the column or put the man ashore. The mate wrote 'ballast'. It went through without a question.",
+      "He was off sick for one run, Mercury to Ceres. By the third day the cook was not speaking to the engine room, and two cousins had divided a cabin with chalk. He came back up the ramp at Ceres and sat down in his chair. Ship trimmed. All well."
+    ]
+  }
+}

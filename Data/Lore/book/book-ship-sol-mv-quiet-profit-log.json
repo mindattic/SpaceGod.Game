@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-quiet-profit-log",
+  "kind": "book",
+  "key": "ship-sol-mv-quiet-profit/log",
+  "version": 1,
+  "hash": "sha256:c79b5ce7d15c82946c39ccdfad4d2b49c2dfecb8502389c394fff85dab143630",
+  "about": [
+    "ship-sol-mv-quiet-profit"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Quiet Profit",
+    "author": "The purser",
+    "pages": [
+      "Our owners, the Long Haul company, like money to be made without any fuss. We carry nitrogen to Earth Orbital, twenty thousand tonnes at a time, and there is no quieter cargo. It is the greater part of what everybody breathes, and nobody has ever thanked it.",
+      "An auditor has joined for the run. He asks about a line called 'wastage'. Small sums, every port. The purser said that things get lost. The auditor followed her ashore. He saw her pay a month's rent for a dock widow and settle a boy's fees at the pilots' school. She came back and wrote down two gaskets.",
+      "The auditor's report is in. Eighty pages. He finds the ship sound and her books in order. He has looked closely at the wastage, he writes, and in his opinion it is on the low side for a vessel of this size."
+    ]
+  }
+}
