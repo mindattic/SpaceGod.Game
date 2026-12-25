@@ -42,6 +42,17 @@ namespace SpaceGod::UnityCompat
 		int ScreenMask = -1;
 		const Renderer* BackdropRenderer = nullptr;
 
+		/// US-T1277: the uncooked editor binaries build an imported mesh in the background, and asking it (or a component
+		/// drawing it) for its materials or render data holds the frame until it is built; a cooked package has it built.
+		bool Compiling(const UStaticMesh* mesh)
+		{
+#if WITH_EDITOR
+			return mesh && mesh->IsCompiling();
+#else
+			return false;
+#endif
+		}
+
 		/// A strong UObject reference that is left alone when it is destroyed after the object system (a static
 		/// material's instance at exit): releasing it then touches freed engine state.
 		template <class T>
@@ -744,9 +755,13 @@ namespace SpaceGod::UnityCompat
 					h->Drawn = mesh.get();
 					h->DrawnVersion = mesh->Version;
 				}
-				sections = FMath::Max(1, sm->GetNumMaterials());
-				if (UStaticMesh* drawn = sm->GetStaticMesh(); drawn && drawn->GetRenderData() && drawn->GetRenderData()->LODResources.Num() > 0)
-					Building.Triangles += drawn->GetRenderData()->LODResources[0].GetNumTriangles();
+				// Not built yet (US-T1277): the component draws nothing until it is; its other slots bind then.
+				if (UStaticMesh* drawn = sm->GetStaticMesh(); !Compiling(drawn))
+				{
+					sections = FMath::Max(1, sm->GetNumMaterials());
+					if (drawn && drawn->GetRenderData() && drawn->GetRenderData()->LODResources.Num() > 0)
+						Building.Triangles += drawn->GetRenderData()->LODResources[0].GetNumTriangles();
+				}
 			}
 			else
 			{
@@ -1156,7 +1171,8 @@ namespace SpaceGod::UnityCompat
 			e.BuiltVersion = mesh->Version;
 		}
 		UMaterialInterface* bind = SharedInstance(*material);
-		for (int i = 0; i < c->GetNumMaterials(); i++)
+		const int slots = Compiling(c->GetStaticMesh()) ? 1 : c->GetNumMaterials(); // US-T1277
+		for (int i = 0; i < slots; i++)
 			if (c->GetMaterial(i) != bind) c->SetMaterial(i, bind);
 		c->TranslucencySortPriority = ShaderBinding::SortPriority(material->shader.get());
 		if (c->bEmissiveLightSource != EmissiveLightSource) c->SetEmissiveLightSource(EmissiveLightSource);

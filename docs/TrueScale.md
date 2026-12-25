@@ -355,6 +355,25 @@ still held by Windows (idle, no CPU). Game scale's worst frame after was 1581.72
 (1080.47 before, 268.43 in the scopes-only run): the launch hitch is not addressed. Still in the sync: meshes whose vertex
 count changes (battle and world effects) are converted afresh.
 
+The launch freeze (US-T1277). Same build type, flags and resolution, `sg.LaunchTest game seconds=12`, the game process
+stopped by its id once the summary was logged; `loadtime` added to the trace channels. In the one reproduction (1606.38 ms
+worst, in the launch's first frame) 1.75 s of a 1.9 s game-thread tick was `StaticMeshCompilationStall StaticMaterials`
+under `UnityScene::Sync`: three waits (1029, 533 and 189 ms) on imported ship meshes the uncooked editor binaries were still
+building in the background, because the copy asks each component for its materials the frame it gets its mesh. A cooked
+package has its meshes built, so this wait is Development's (`-game`) alone. `UnityScene::Sync` now leaves a mesh that is
+still compiling until it is done (the component draws nothing for those frames).
+
+| Runs (worst frame ms) | DDC as left | Static meshes rebuilt (`-DDC-All-MissTypes=StaticMesh`) |
+|---|---|---|
+| Before | 1606.38, 266.75 | 167.11, 173.73 |
+| After | 272.51, 196.26, 183.26 | 205.01, 175.27, and 173.16 with `Editor.AsyncAssetCompilationMaxConcurrency=1` |
+
+None of the six after traces has a `StaticMaterials` wait. The freeze came in one before run of four, so
+the after runs alone do not prove it gone; the trace's cause and the guard do. What remains in the worst launch frame
+(a warm before run, 258 ms) is mostly the game thread waiting on the render thread (156 ms). `RenderData` waits of the same
+kind are still there while the game loads, before the fight starts. The Shipping runs' 1.6 to 1.9 s hitches later on are a
+different thing and their cause is still unknown.
+
 ## Settings this plan introduces
 
 | Setting | Default | Where |
