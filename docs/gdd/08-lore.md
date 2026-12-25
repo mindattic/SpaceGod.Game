@@ -103,7 +103,7 @@ From `docs/HISTORY.md` and the code:
 |---|---|---|---|
 | Encyclopedia | Shift+I; search; follow links | `Lore/Encyclopedia.h` (US-T271, T272, T288) | built |
 | Manual | Help (H or F1, main menu, Esc menu) | `GameManual.cpp`, `SpaceGod/UI/HelpScreen.cpp` | built |
-| Scan text | Scan a target | `Lore/ScanTabs` (US-T239) | built; text for every system, planet, moon, station and hull class, the founding factions and the settlements |
+| Scan text | Scan a target | `Lore/ScanTabs` (US-T239) | built; text for every system, planet, moon, station and hull class, the founding factions, the settlements, 32 Sol ships and 13 organisations |
 | Books and logs | Shift+L | `LoreBooks` (US-T261) | built; 145 approved books |
 | Encounters | Answer a hail | encounter screen (US-T239) | built |
 | Barks and radio | Listen | `Radio/ChatterLines`; approved pools by situation and faction first (US-T1243) | built, no approved text |
@@ -157,9 +157,10 @@ Full reference: `docs/PROSE.md`.
 Schema `spacegod-text/1` has four kinds: description, book, bark, conversation. Debug commands: `sg.Lore`, `sg.LoreView`,
 `sg.ScanView`, `sg.EncounterView`.
 
-`Data/Lore` holds the texts the owner has approved (US-T1247, US-T1276, US-T1292, US-T1295): 660 descriptions, 145 books, the
-encounter conversations and the society bark pools. The descriptions cover every system, planet, moon, station and hull class, the
-founding factions and every settlement a new game opens with but the hidden havens. The books are 78 Sol ship logs, 66 port
+`Data/Lore` holds the texts the owner has approved (US-T1247, US-T1276, US-T1292, US-T1295, US-T1299): 705 descriptions, 145
+books, the encounter conversations and the society bark pools. The descriptions cover every system, planet, moon, station and
+hull class, the founding factions, every settlement a new game opens with but the hidden havens, 32 of the 78 Sol ships
+that have logs, and the 13 organisations that form in a default game's first month and last. The books are 78 Sol ship logs, 66 port
 records and one shared by the void stations' assay camps. There are no pilot barks or radio pools yet, and a key with no
 text shows its fallback.
 

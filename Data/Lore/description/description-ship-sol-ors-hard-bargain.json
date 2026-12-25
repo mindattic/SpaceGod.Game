@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-hard-bargain",
+  "kind": "description",
+  "key": "ship-sol-ors-hard-bargain",
+  "version": 1,
+  "hash": "sha256:aa7f9bef03cde22ae33408447767100d5ed3df973de8cc719dd7d2e99dc91db7",
+  "about": [
+    "ship-sol-ors-hard-bargain"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact freighter whose berth fees are never settled at the first figure.",
+    "long": "Hard Bargain trades for the Kraken Hydrocarbon Company, with water and metals for the most part. Ports that know her allow two days for loading and one more for talking about it. Half the brokers between Titan and Ganymede say that they once got the better of her. They say it fondly, and they keep a berth free for the next time."
+  }
+}

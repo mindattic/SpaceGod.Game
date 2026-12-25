@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-moth",
+  "kind": "description",
+  "key": "ship-sol-ors-moth",
+  "version": 1,
+  "hash": "sha256:2034aac1e4bc7d45c9e97882f4c6854b90e8331af4acd39022ab0e6714acf8e5",
+  "about": [
+    "ship-sol-ors-moth"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A much-mended Compact fighter, flying from the battleship Long Night.",
+    "long": "Moth is one of a pair with Nightjar, and does the moving about for both of them. New parts are slow to reach the moons of Uranus, so her crew repair what a Federation hangar would throw away. There are more patches on her hull than the paint can hide. Look closely, though, and there is not one crooked seam."
+  }
+}

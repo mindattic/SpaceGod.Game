@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-sleet",
+  "kind": "description",
+  "key": "ship-sol-ors-sleet",
+  "version": 1,
+  "hash": "sha256:3ce561af6159675ec46e5c93cadf8815cad33d12791d7a90dd50a1995135abe7",
+  "about": [
+    "ship-sol-ors-sleet"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact fighter from Endurance, out in the coldest lanes of Sol.",
+    "long": "Sleet flies from the carrier Endurance, out to Pluto and back, in places where a two-seat fighter has no business being. The guns work and the engine works. The heater has opinions. A request for a new one went to Kraken Port some time ago and is believed to be in the queue. In the hangar you can tell her berth by the puddle."
+  }
+}

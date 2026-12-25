@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-merlin",
+  "kind": "description",
+  "key": "ship-sol-sfs-merlin",
+  "version": 1,
+  "hash": "sha256:4715812eb6c99ddf0906fe427e70f6ba052b24036dc70dea25899d3cde7e3e64",
+  "about": [
+    "ship-sol-sfs-merlin"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The destroyer on Resolute's other side, and the first to hear the news.",
+    "long": "Merlin guards the side of Resolute that Kestrel does not, with the same guns and the same orders. She also handles signals for the group when the carrier wants to keep quiet, so most news passes through her before it reaches an admiral. Official visitors do not always know what to say about the stars painted inside her airlock."
+  }
+}

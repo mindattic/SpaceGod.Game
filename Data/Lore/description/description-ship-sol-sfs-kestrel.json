@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-kestrel",
+  "kind": "description",
+  "key": "ship-sol-sfs-kestrel",
+  "version": 1,
+  "hash": "sha256:2d9a41197221cf5cb1413db036b8e1b89f50653f58742742e801a8b632e4a1b3",
+  "about": [
+    "ship-sol-sfs-kestrel"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation destroyer known for the steadiest helm in Resolute's screen.",
+    "long": "Kestrel flies close on one side of Resolute, near enough for the carrier's deck crews to wave. Her flak and point defence are there for whatever gets past the cruisers. The navy's helm school uses the record of her track as a lesson. Students take it at first for a fault in the recorder, because the line does not move."
+  }
+}

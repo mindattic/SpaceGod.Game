@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-gadfly",
+  "kind": "description",
+  "key": "ship-sol-sfs-gadfly",
+  "version": 1,
+  "hash": "sha256:9da31d211f71462257e37ccd393a7e51a18a674722a0acfa70308f70ad340f5f",
+  "about": [
+    "ship-sol-sfs-gadfly"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "One of Vanguard's two fighters, sent to look at anything odd.",
+    "long": "Gadfly flies ahead of Vanguard and looks into things: a loose cargo pod, a hauler that has gone quiet, a return on the plot that ought not to be there. Two seats and twin autocannon are more than most of it needs. Her patrol reports run longer than the form allows, and they tend to end with a question for the admiralty."
+  }
+}

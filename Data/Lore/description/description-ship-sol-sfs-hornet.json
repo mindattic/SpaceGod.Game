@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-hornet",
+  "kind": "description",
+  "key": "ship-sol-sfs-hornet",
+  "version": 1,
+  "hash": "sha256:2e5effc557c354a5b4abe987bde2286b3fffc667d8df0dc1e2ec8b2614fa8ef5",
+  "about": [
+    "ship-sol-sfs-hornet"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Vanguard's other fighter, with a mismatched cowling and a well-loved engine.",
+    "long": "Hornet covers Vanguard's blind side while Gadfly goes looking for things. Half of her cowling is a different grey from the rest, and parts of three other fighters are holding her together. The engine is another matter. It gets better care than most captains do, and people walk down to the hangar on their free evenings to hear it run up."
+  }
+}

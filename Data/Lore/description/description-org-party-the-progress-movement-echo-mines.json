@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-progress-movement-echo-mines",
+  "kind": "description",
+  "key": "org-party-the-progress-movement-echo-mines",
+  "version": 1,
+  "hash": "sha256:19ac154c8236cd14045bc4eb7fe134f227aa4ca5d9fa44c4783ae94a3aeda065",
+  "about": [
+    "org-party-the-progress-movement-echo-mines"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The peace party of Canis Minor Mining's metal town.",
+    "long": "House Brandt founded this party at Echo Mines, on the hot inner world of Luyten's Star. It is plainly against war, which it says buys metal in a hurry and leaves the miners with the hole. Meetings open with two knocks on the wall, and nobody speaks until somebody has knocked back."
+  }
+}

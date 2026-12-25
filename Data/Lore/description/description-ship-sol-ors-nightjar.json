@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-nightjar",
+  "kind": "description",
+  "key": "ship-sol-ors-nightjar",
+  "version": 1,
+  "hash": "sha256:e3091d7f1249b0f24e661a0d0ba63086a9cd99dcf124e0b98c7fdf715bb26fa7",
+  "about": [
+    "ship-sol-ors-nightjar"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact fighter whose crew are best at keeping still.",
+    "long": "Nightjar flies from Long Night, but mostly she sits. Her crew set her down on a scrap of ice beside a lane, let the engine go cold and count what passes. Haulers have gone by near enough to read her number and never seen her. Her guns are cleaned every week and hardly ever fired, and the Compact considers her very good value."
+  }
+}

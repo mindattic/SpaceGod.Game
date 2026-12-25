@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-liberty-party-gertrude-base",
+  "kind": "description",
+  "key": "org-party-the-liberty-party-gertrude-base",
+  "version": 1,
+  "hash": "sha256:8364b71149dd3d94bba7cc776a07d63310fd2aca8195d54254462b5734785434",
+  "about": [
+    "org-party-the-liberty-party-gertrude-base"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact party with its seat at Gertrude Base, on Titania.",
+    "long": "House Okafor founded this party at Gertrude Base in the first weeks of 3026, on the argument that Kraken Port hears Saturn first and Uranus when there is time. On war and peace it stands in the middle, and explains why at length. The base is fond of a performance, so the meetings are well attended and the speakers are given notes."
+  }
+}

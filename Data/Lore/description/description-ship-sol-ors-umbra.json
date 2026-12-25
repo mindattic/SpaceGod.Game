@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-umbra",
+  "kind": "description",
+  "key": "ship-sol-ors-umbra",
+  "version": 1,
+  "hash": "sha256:1a4799f98f853c8beb0912904fa2109dcd8cbdf80ddb3041492cee56f850e913",
+  "about": [
+    "ship-sol-ors-umbra"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact cruiser who would rather you had not noticed her.",
+    "long": "Of the two cruisers with Long Night, Umbra is the one that goes off alone. She will lie behind a moon with her engines cold until she has seen who comes by. Federation charts carry a mark for every place she is thought to have hidden. There are far more marks than one ship could have managed, and the Compact has never corrected them."
+  }
+}

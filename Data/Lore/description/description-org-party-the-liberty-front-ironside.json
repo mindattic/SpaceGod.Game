@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-liberty-front-ironside",
+  "kind": "description",
+  "key": "org-party-the-liberty-front-ironside",
+  "version": 1,
+  "hash": "sha256:538aa89c5c04e3bff5d918d6b360a0ac3f2a426888d9753a4a2a5b4d9e97b5ed",
+  "about": [
+    "org-party-the-liberty-front-ironside"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of Arrowhead Metals' people, seated underground at Ironside.",
+    "long": "Ironside has always had opinions about Arrowhead Metals, and since the first weeks of 3026 it has had a party to put them in. House Lachance founded it. It likes a firm line with outsiders and a well-armed ore run, and it asks of any candidate what the town asks of any official: whether they have been down the shaft."
+  }
+}

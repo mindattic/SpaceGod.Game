@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-bcs-volume-discount",
+  "kind": "description",
+  "key": "ship-sol-bcs-volume-discount",
+  "version": 1,
+  "hash": "sha256:eaf0ee22d667ead86626b5c3a1088f9e7409297f8390c925d7252e84a194d21f",
+  "about": [
+    "ship-sol-bcs-volume-discount"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Consortium freighter that carries whatever was cheapest by the thousand tonnes.",
+    "long": "Volume Discount belongs to Jovian Bulk Carriers and is sent for the bargains. Rare earths and machinery pay for most of her trips. She has also been to Mars with a full hold of left boots, and gone back for the right ones a year later. Her crew of 40 have not been short of anything since they joined, nor had much choice of what."
+  }
+}

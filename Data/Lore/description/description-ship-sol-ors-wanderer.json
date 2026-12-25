@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-wanderer",
+  "kind": "description",
+  "key": "ship-sol-ors-wanderer",
+  "version": 1,
+  "hash": "sha256:fdfe0663fef119e2bee45f8fefd06a98415ea9846c35e15357142c7d3777e70c",
+  "about": [
+    "ship-sol-ors-wanderer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact freighter with no regular run and friends in every port.",
+    "long": "Wanderer goes wherever the Kraken Hydrocarbon Company has fallen behind. She may load at Titan one season and at Charon the next, and her 40 crew often learn the new port while they are still emptying the hold at the last one. They keep a list of the best baker on every moon. It is passed to other ships on request, and argued over."
+  }
+}

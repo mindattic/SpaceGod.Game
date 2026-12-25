@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-vanguard-movement-howling-deep",
+  "kind": "description",
+  "key": "org-party-the-vanguard-movement-howling-deep",
+  "version": 1,
+  "hash": "sha256:e1acba95cea46eec35e8221535b1db9bc292ca09084c58ecd31d074d76d6b9cd",
+  "about": [
+    "org-party-the-vanguard-movement-howling-deep"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of the Wolf Flare Accord, seated at its farthest station.",
+    "long": "This party was founded at Howling Deep, out at Wolf 359 b, by the head of House Adeyemi there. It holds that a shelter needs a guard as well as a door, and leans a little towards the hawks for that reason. Its members say so calmly, over the noise of the star, and then go and check the lockers."
+  }
+}

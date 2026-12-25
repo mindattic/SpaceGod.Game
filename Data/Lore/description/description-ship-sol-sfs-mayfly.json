@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-mayfly",
+  "kind": "description",
+  "key": "ship-sol-sfs-mayfly",
+  "version": 1,
+  "hash": "sha256:c2cb7bb98a96172d2a9b9de2391ce9fb7ef951e88cb8f106a5983f51cc22ff0d",
+  "about": [
+    "ship-sol-sfs-mayfly"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A two-seat fighter from Resolute, a good deal older than her name suggests.",
+    "long": "Mayfly has been flying from Resolute's hangars for longer than most of the fighters parked beside her. Nearly every panel on her has been changed, and the mechanics like to argue over how much of the first Mayfly is left. Her crew stay out of it. New pilots touch her nose on the way to their own ships, when they think nobody is looking."
+  }
+}

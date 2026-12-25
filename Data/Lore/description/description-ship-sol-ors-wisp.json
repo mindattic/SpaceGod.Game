@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-wisp",
+  "kind": "description",
+  "key": "ship-sol-ors-wisp",
+  "version": 1,
+  "hash": "sha256:5a3f84bce16379c39281f939dcd6f3d8b0cb395b4c8d4822c043c52f615731d9",
+  "about": [
+    "ship-sol-ors-wisp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact destroyer that is rarely where, or what, she appears to be.",
+    "long": "Wisp scouts for Long Night, and Federation plots have at various times recorded her as two cruisers, a convoy and a carrier. She is one destroyer with a railgun, some flak and a crew who enjoy their work. Compact tanker masters say that a strange light near Triton is nothing to be afraid of. Federation captains are advised to turn round."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-long-night",
+  "kind": "description",
+  "key": "ship-sol-ors-long-night",
+  "version": 1,
+  "hash": "sha256:35a18e85de8663e18c5bea706e5d4eddd096f5fb86bc7d0d03fd0b806ba22eb5",
+  "about": [
+    "ship-sol-ors-long-night"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Compact battleship that guards its towns from Saturn out to Neptune.",
+    "long": "Long Night takes the Compact's outer beat, from Titan to Titania to Triton, with two cruisers, a destroyer and a pair of fighters. No other battle group calls at Titania, and the school there closes on the day she comes in. She has the guns to break a siege. Mostly she is asked to bring the post, and she has never been late with it."
+  }
+}

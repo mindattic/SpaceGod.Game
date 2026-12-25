@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-halberd",
+  "kind": "description",
+  "key": "ship-sol-sfs-halberd",
+  "version": 1,
+  "hash": "sha256:a7400f484f11d5cb429e4d2540a57129b306afb56ad3da96a028309ff697c669",
+  "about": [
+    "ship-sol-sfs-halberd"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The cruiser Resolute sends across when a ship will not answer her hails.",
+    "long": "Halberd is the second of Resolute's cruisers and does most of the group's boarding. When a hauler in the home lanes goes quiet, she comes alongside and sends somebody over to ask why. Her 140 marines are the usual number for a cruiser. Their manners are not usual. It is said on the Mars run that they wipe their boots."
+  }
+}

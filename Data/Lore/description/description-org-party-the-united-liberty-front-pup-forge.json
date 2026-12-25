@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-united-liberty-front-pup-forge",
+  "kind": "description",
+  "key": "org-party-the-united-liberty-front-pup-forge",
+  "version": 1,
+  "hash": "sha256:ddc93e931114ff14381b0daebec4dcd29bfbb89f1cb08e90969631155cc9d99e",
+  "about": [
+    "org-party-the-united-liberty-front-pup-forge"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A loud, hawkish party of the foundry crews at Pup Forge.",
+    "long": "House Sorensen founded this party on the furnace floor at Pup Forge, where Canis Major Foundries turns rubble into plate. It is openly for strength: more hulls, thicker armour, and both of them poured here. A good speech gets a howl from the whole floor. Canicula has asked it to keep the noise down, which it prints on its posters."
+  }
+}

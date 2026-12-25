@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-mv-kepler-s-due",
+  "kind": "description",
+  "key": "ship-sol-mv-kepler-s-due",
+  "version": 1,
+  "hash": "sha256:098b963445b83621705eddb1d8452cceef9eeccbbc654fa99887e7aa55c2fc84",
+  "about": [
+    "ship-sol-mv-kepler-s-due"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An independent freighter with a rival company's name in hers.",
+    "long": "Kepler's Due sails for the Long Haul Carrying Company, the largest of the independent lines. Port clerks see the name and send her berth bills to Kepler Freight Lines, who send them back with a stiff note. She carries general cargo between the inner worlds and Jupiter's moons. Her second mate answers questions about the name. He has several answers."
+  }
+}

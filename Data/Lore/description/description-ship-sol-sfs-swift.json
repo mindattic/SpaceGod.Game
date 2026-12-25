@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-swift",
+  "kind": "description",
+  "key": "ship-sol-sfs-swift",
+  "version": 1,
+  "hash": "sha256:770a04a9add9bd84ddbdb1589812d4e68ea0226c3480e2c59f2c09c859538ecb",
+  "about": [
+    "ship-sol-sfs-swift"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation destroyer who arrives first and lets people know who is behind her.",
+    "long": "On paper Swift is no faster than any other destroyer. What she has is a crew who can be off a berth while other ships are still looking for the last man ashore. Vanguard uses her as a scout, a messenger and a way of getting a place in the fuel queue. When she docks, harbour masters start clearing room for something much bigger."
+  }
+}

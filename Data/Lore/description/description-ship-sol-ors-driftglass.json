@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-driftglass",
+  "kind": "description",
+  "key": "ship-sol-ors-driftglass",
+  "version": 1,
+  "hash": "sha256:2bcdee1f3568596e38f30699765181433095224623c8b6c12757bd389511868e",
+  "about": [
+    "ship-sol-ors-driftglass"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A dust-worn Compact fighter that flies with Sleet from the carrier Endurance.",
+    "long": "Driftglass flies alongside Sleet as part of Endurance's escort. Near Saturn that means finding a way through wreckage of the Second Charter War, which is five centuries old and still moving fast enough to kill. She was painted green once. The dust has rubbed her down to something paler, and nobody aboard Endurance has offered to paint her again."
+  }
+}

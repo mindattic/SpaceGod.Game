@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-vanguard",
+  "kind": "description",
+  "key": "ship-sol-sfs-vanguard",
+  "version": 1,
+  "hash": "sha256:cb7f40eb4212c4e77645118a6a8558b7686c326a1e89162af7ff608cbd7f8e83",
+  "about": [
+    "ship-sol-sfs-vanguard"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Federation battleship that leads a group of her own from Mars to Ceres and Earth.",
+    "long": "Vanguard heads the Federation's second battle group in Sol, with a cruiser, two destroyers and a pair of fighters. Her route takes her out to Ceres, which is a neutral port, so she has to look dangerous and behave well in the same week. The harbour pilots there once gave her a certificate for tidy docking. It hangs on the bridge."
+  }
+}

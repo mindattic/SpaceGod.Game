@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-wasp",
+  "kind": "description",
+  "key": "ship-sol-sfs-wasp",
+  "version": 1,
+  "hash": "sha256:6c4cce787d1acee231a2fc6e4471028c74b3083637a727b0b682f67552ec2adf",
+  "about": [
+    "ship-sol-sfs-wasp"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A fighter off Resolute with a new tail and an old argument in the cockpit.",
+    "long": "Wasp flies patrol and escort from Resolute. Her engine is newer than the rest of her, and so is most of the metal round it. Flight control has asked her two crew to keep their conversation off the open channel. The rest of the hangar has asked flight control to mind its own business, as it is the best thing on."
+  }
+}

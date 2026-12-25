@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-talon",
+  "kind": "description",
+  "key": "ship-sol-sfs-talon",
+  "version": 1,
+  "hash": "sha256:a816977b7476b050abfce0ce9d5b5edbff99f4f31813cc0151566d38dc17c803",
+  "about": [
+    "ship-sol-sfs-talon"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The destroyer that tows home whatever Vanguard's group finds broken.",
+    "long": "Talon has the same railgun and flak as any destroyer, and heavier towing gear than most tugs. She keeps to the rear of Vanguard's group, where a ship that drops out will drift towards her. The insurers at Ares Prime list her in their loss reports under a heading of her own. It is the only one they enjoy filling in."
+  }
+}

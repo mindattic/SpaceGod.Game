@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-frontier-alliance-ramshorn",
+  "kind": "description",
+  "key": "org-party-the-frontier-alliance-ramshorn",
+  "version": 1,
+  "hash": "sha256:fdb6dab0cc7960101f7fd87c80726820e9e87bf96d9d9c7c9e7dd73cebb902bb",
+  "about": [
+    "org-party-the-frontier-alliance-ramshorn"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of the miners at Ramshorn, on the middle world of Teegarden's Star.",
+    "long": "House Delacroix founded this party at Ramshorn in the first weeks of 3026. It wants a better price for iron and a stronger guard on the ships that carry it, since Ramshorn builds none of its own. It leans a little towards the hawks and a long way towards Ramshorn. The Aries Settlement Board is mentioned in most speeches, seldom kindly."
+  }
+}

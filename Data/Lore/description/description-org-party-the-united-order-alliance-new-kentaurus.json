@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-united-order-alliance-new-kentaurus",
+  "kind": "description",
+  "key": "org-party-the-united-order-alliance-new-kentaurus",
+  "version": 1,
+  "hash": "sha256:64839ba7a12142c29eaa6117496eb331bf184b15a10a34ecbe01de9b8167d9e3",
+  "about": [
+    "org-party-the-united-order-alliance-new-kentaurus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of the Centauri Accord, seated in its capital on Proxima b.",
+    "long": "The party was founded at New Kentaurus in the first weeks of 3026 by the head of House Adeyemi. It leans towards peace, on the reasoning that three stars signed one Accord without a shot and others might try it. Its meetings begin on the minute, and its pamphlets have footnotes."
+  }
+}

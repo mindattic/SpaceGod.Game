@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-resolute",
+  "kind": "description",
+  "key": "ship-sol-sfs-resolute",
+  "version": 1,
+  "hash": "sha256:49695dcaf62e66cf8fddd0bf6e5c3024244d3dc61b9831271bc55d24b077c67b",
+  "about": [
+    "ship-sol-sfs-resolute"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Federation carrier whose group walks the beat from Earth to the Moon and Mars.",
+    "long": "Resolute leads the stronger of the Federation's two battle groups in Sol: a battleship, two cruisers, two destroyers and the fighters in her hangars. Her beat is Earth, the Moon and Mars, so to most people in the inner system she is the navy. Children at Tycho City can pick out her running lights before they can read."
+  }
+}

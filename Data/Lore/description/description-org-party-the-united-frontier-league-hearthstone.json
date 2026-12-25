@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-united-frontier-league-hearthstone",
+  "kind": "description",
+  "key": "org-party-the-united-frontier-league-hearthstone",
+  "version": 1,
+  "hash": "sha256:3c4adea95ceb83a7b2c3f4f3dc08e782f0a80e7640d5ebf810c0c95ce569c0b1",
+  "about": [
+    "org-party-the-united-frontier-league-hearthstone"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of the Hearthstone Combine, seated in the old company capital.",
+    "long": "House Marchetti founded this party at Hearthstone, where the Combine was once the law. It would sooner have trade than quarrels, and points out that the Combine lost Lalande 21185 to a vote and kept its mines by staying polite. The older families call that surrender. The party calls it good accounts."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-lode-star",
+  "kind": "description",
+  "key": "ship-sol-ors-lode-star",
+  "version": 1,
+  "hash": "sha256:e0fe8f5ed124e5204269269d8aa86512e04258284a7c1078615a9465c5aa9f1c",
+  "about": [
+    "ship-sol-ors-lode-star"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact ore hauler working the small dark rocks beyond Saturn.",
+    "long": "Lode Star is one of three miners in the fleet of the Kraken Hydrocarbon Company, which mostly deals in gas. She digs where the sun is no help and the charts are half guesswork. When she has finished with a rock, she leaves a small lamp on it, so that the next crew will not waste a landing. There are a good many of them out there now."
+  }
+}

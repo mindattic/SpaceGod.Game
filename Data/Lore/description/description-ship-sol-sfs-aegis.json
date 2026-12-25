@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-aegis",
+  "kind": "description",
+  "key": "ship-sol-sfs-aegis",
+  "version": 1,
+  "hash": "sha256:0e94fa4a70d4c6d1af8f5cd015566a01a560275255fa2bc698266bf1662bbea9",
+  "about": [
+    "ship-sol-sfs-aegis"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Federation cruiser that puts her own shields between Resolute and trouble.",
+    "long": "Aegis is one of two cruisers screening Resolute, and she takes the side that is likelier to be shot at. Her shield generators have been changed so often that the dockyard keeps the spares in crates with her name on. Merchant masters in the home lanes know her outline at any distance, and breathe out when they see it."
+  }
+}

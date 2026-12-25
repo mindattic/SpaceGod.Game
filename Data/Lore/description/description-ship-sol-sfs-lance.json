@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-lance",
+  "kind": "description",
+  "key": "ship-sol-sfs-lance",
+  "version": 1,
+  "hash": "sha256:bb7e3326103465ab748fa26d2d4b2956d29ad9998f6fe028f71b1e47e0de7312",
+  "about": [
+    "ship-sol-sfs-lance"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "Vanguard's only cruiser, watching the side that faces the outer system.",
+    "long": "Lance is the one cruiser in Vanguard's group and does the work of two. Between Mars and Ceres she rides out on the flank that faces the Compact, where an enemy would show first. Her gunnery scores are the best in the group. Nearly all of them were made against targets, and her captain has said that she would like it to stay that way."
+  }
+}

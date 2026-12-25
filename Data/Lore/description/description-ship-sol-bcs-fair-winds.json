@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-bcs-fair-winds",
+  "kind": "description",
+  "key": "ship-sol-bcs-fair-winds",
+  "version": 1,
+  "hash": "sha256:312b8d846ad5fb1b5c2d47bb75a0a22731f4098d658ed67217edfbf697127e93",
+  "about": [
+    "ship-sol-bcs-fair-winds"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Consortium freighter with a lucky name, out of Ganymede.",
+    "long": "Fair Winds works for Jovian Bulk Carriers, who have been hauling cargo out of Ganymede for more than six centuries. She carries metals one way and machinery the other, 20,000 tonnes at the most, and flies a neutral flag through other people's war. Masters bound for bad lanes like to leave port just behind her. They say it is for the traffic."
+  }
+}

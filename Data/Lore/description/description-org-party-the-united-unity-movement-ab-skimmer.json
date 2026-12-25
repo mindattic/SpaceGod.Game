@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-united-unity-movement-ab-skimmer",
+  "kind": "description",
+  "key": "org-party-the-united-unity-movement-ab-skimmer",
+  "version": 1,
+  "hash": "sha256:089ececbbf6509ca06e793e296bd491689d52a9cdb058888cef2b685157e4b90",
+  "about": [
+    "org-party-the-united-unity-movement-ab-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A hawkish party of tanker crews and skimmer hands at Epsilon Indi.",
+    "long": "House Mbeki founded this party aboard Ab Skimmer, among the people who haul fuel for Indus Gas and Ore. Epsilon Indi won its quiet in 2912 by building enough guns, and the party's view is that nobody should stop counting them. Its meetings are short, because everyone there has just come off a shift, and nobody has to climb any stairs."
+  }
+}

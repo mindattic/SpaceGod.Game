@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-liberty-alliance-aegir-skimmer",
+  "kind": "description",
+  "key": "org-party-the-liberty-alliance-aegir-skimmer",
+  "version": 1,
+  "hash": "sha256:57382c36073fb2cba251f866370594b9dd1426059cfc529dd9d7e69e51f51ea4",
+  "about": [
+    "org-party-the-liberty-alliance-aegir-skimmer"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A peace party of the Eridani Union, afloat in the clouds of AEgir.",
+    "long": "The party was founded aboard AEgir Skimmer by the head of House Okafor there. It speaks for peace, and has the wrecks to point at: Testament Field, where the Gate War left its largest ship, lies in the same system. Members tie down the chairs before a meeting, from habit, and nobody whistles."
+  }
+}

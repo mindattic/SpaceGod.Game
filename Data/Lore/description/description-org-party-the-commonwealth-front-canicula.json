@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-commonwealth-front-canicula",
+  "kind": "description",
+  "key": "org-party-the-commonwealth-front-canicula",
+  "version": 1,
+  "hash": "sha256:6b29f247615f8c04d9366b7511e10176cd67769e882204c9ccea1d57d0834631",
+  "about": [
+    "org-party-the-commonwealth-front-canicula"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of the Sirian Directorate, seated at Canicula.",
+    "long": "The party was founded at Canicula in the first weeks of 3026 with the backing of House Szabo. Everything eaten at Sirius comes in through a gate, and the party wants that gate well guarded and the guards well paid. It leans towards the hawks. Its rallies are held in the shade, by permit."
+  }
+}

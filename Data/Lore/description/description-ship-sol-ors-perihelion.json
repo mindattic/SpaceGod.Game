@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-perihelion",
+  "kind": "description",
+  "key": "ship-sol-ors-perihelion",
+  "version": 1,
+  "hash": "sha256:ad1bd442711a157eb79fc298bce86ee602d4497d92f3d566631bebb7098a99d6",
+  "about": [
+    "ship-sol-ors-perihelion"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact cruiser of the outer beat, seldom far from Long Night's side.",
+    "long": "Perihelion stays by Long Night when Umbra goes hunting, so the battleship is never without a cruiser. Most of her 900 crew grew up under the ice of one small moon or another. She carries a warship's usual lasers, missiles and torpedoes, and about twice the usual number of spare heaters. The supply office has stopped asking why."
+  }
+}

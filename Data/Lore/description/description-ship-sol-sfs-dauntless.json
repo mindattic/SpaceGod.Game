@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-sfs-dauntless",
+  "kind": "description",
+  "key": "ship-sol-sfs-dauntless",
+  "version": 1,
+  "hash": "sha256:acdd1123e7afb0e0be00f9a387f34cbd949c89dbd605da934696e6325435774b",
+  "about": [
+    "ship-sol-sfs-dauntless"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "The Federation battleship that stands guard over the carrier Resolute.",
+    "long": "Dauntless is the heaviest ship in Resolute's escort and the slowest to turn, so the rest of the group draws up its formation round her. She keeps her place on the carrier's flank with her guns facing out. Raiders who see three heavy lasers swing their way seldom stay to learn about the ones along her spine."
+  }
+}

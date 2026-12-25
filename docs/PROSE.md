@@ -513,6 +513,8 @@ same kind, name and seat in build `d168fa4c`'s export from the old start date (J
 default new game does (US-T1290), and there only 2 of the 53 exist after 730 days, none after 30. A default game's
 organisations are none at the start, 13 after 30 days and 115 after 730.
 
+**Shipped (US-T1299)**: descriptions of the 13 that are there from about day 30 and last to day 730 (12 parties and a faith).
+
 ### Re-keying the organisation texts
 
 The 78 are not shipped. `Data/Prose/org-rekey.json` maps the 53 surviving old keys to the new ones; the other 25 have no

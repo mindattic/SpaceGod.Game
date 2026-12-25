@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-faith-the-covenant-of-the-turning-wheel-new-kentaurus",
+  "kind": "description",
+  "key": "org-faith-the-covenant-of-the-turning-wheel-new-kentaurus",
+  "version": 1,
+  "hash": "sha256:94b16c2ae86ffa006807cf25f5b0301ea784b845217cce95f394e9491b464063",
+  "about": [
+    "org-faith-the-covenant-of-the-turning-wheel-new-kentaurus"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A strict faith first preached at New Kentaurus, on Proxima b.",
+    "long": "This faith was first preached at New Kentaurus in the first weeks of 3026, in a town where the sun never moves and people live by the clock. House Calder were its first patrons. It is strict about its hours and its teaching, and it travels as most things do, with pilgrims and merchants, from one dock to the next."
+  }
+}

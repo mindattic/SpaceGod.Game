@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-ice-mule",
+  "kind": "description",
+  "key": "ship-sol-ors-ice-mule",
+  "version": 1,
+  "hash": "sha256:854725f8aa74a12345add6045de1f173188877dd2cbd54515ce00383c02a46d7",
+  "about": [
+    "ship-sol-ors-ice-mule"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "An elderly Compact freighter on the long, cold run to Neptune.",
+    "long": "Ice Mule hauls for the Kraken Hydrocarbon Company, helium-3 inward and machinery out. She is slow to start and slow to stop, and she has never yet failed to arrive. The company has twice put her down for scrap. Both times Triton Station wrote to Kraken Port about it. The letters are kept in the office, and new clerks are shown them as a warning."
+  }
+}

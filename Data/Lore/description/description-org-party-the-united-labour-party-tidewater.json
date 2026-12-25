@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-org-party-the-united-labour-party-tidewater",
+  "kind": "description",
+  "key": "org-party-the-united-labour-party-tidewater",
+  "version": 1,
+  "hash": "sha256:e6217eb39a416b37ef5dace2a0b2c0be1b97f5afead7b474409018fce78cb457",
+  "about": [
+    "org-party-the-united-labour-party-tidewater"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A party of the Horologe Council, seated at Tidewater.",
+    "long": "The party was founded at Tidewater in the first weeks of 3026 by the head of House Abara. The Council began by settling when wages were due, and the party thinks most quarrels can be settled the same way, by people sitting down with a calendar. It leans towards peace. Its meetings have a fixed end and have never missed it."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-heavy-lifting",
+  "kind": "description",
+  "key": "ship-sol-ors-heavy-lifting",
+  "version": 1,
+  "hash": "sha256:e9c4b610bfe347ddd20cb25893597cb4ddb7b3a61f0655eea007c9a8d513478e",
+  "about": [
+    "ship-sol-ors-heavy-lifting"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact freighter for the loads that will not stack.",
+    "long": "Heavy Lifting takes machinery to the Compact's smaller moons, where the ports have little lifting gear of their own. Pumps, drill heads and pieces of dome go out in her pods, and she brings the hands to move them. The Kraken company's clerks file her under heavy goods. The ports ask for her by name when the crate says that it is fragile."
+  }
+}

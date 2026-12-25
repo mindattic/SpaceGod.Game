@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-mv-prospector-nine",
+  "kind": "description",
+  "key": "ship-sol-mv-prospector-nine",
+  "version": 1,
+  "hash": "sha256:ed636f1a377104c50fa99f6c413f69f4b66ec019c0236e5603f4d7d997159d4b",
+  "about": [
+    "ship-sol-mv-prospector-nine"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A free miner owned by her master, digging where the companies do not bother.",
+    "long": "Prospector Nine has no company behind her and no contract ahead of her. She works rocks that the big haulers have already passed over, and sells what she finds wherever the price is fair. The claims office at Ceres Hub keeps a whole drawer for her. Most of the slips in it say that nothing was found, and all of them are signed with a flourish."
+  }
+}

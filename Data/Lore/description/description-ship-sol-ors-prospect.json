@@ -1,0 +1,16 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "description-ship-sol-ors-prospect",
+  "kind": "description",
+  "key": "ship-sol-ors-prospect",
+  "version": 1,
+  "hash": "sha256:9c902470eaba3d944c3c042eac73139e2cdc3265804e1791b7a4475ce21a3924",
+  "about": [
+    "ship-sol-ors-prospect"
+  ],
+  "speakers": [],
+  "payload": {
+    "short": "A Compact ore hauler that digs farther out than most, past Uranus.",
+    "long": "Prospect works for the Kraken Hydrocarbon Company on rocks that have a number and no name. A good trip means platinum metals for the smelters at Ganymede, and a poor one means weeks of dust for thirty people. Her reports to Kraken Port have always been short and full of tonnages. Lately somebody has begun adding a line about the view."
+  }
+}
