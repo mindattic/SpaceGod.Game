@@ -374,6 +374,25 @@ the after runs alone do not prove it gone; the trace's cause and the guard do. W
 kind are still there while the game loads, before the fight starts. The Shipping runs' 1.6 to 1.9 s hitches later on are a
 different thing and their cause is still unknown.
 
+Effect meshes whose count changes (US-T1278, tried and rejected). Temporary per-mesh timers, game scale, ms a frame in the
+copy of dynamic meshes: converting afresh 3.30 and `SetMesh` 0.88, of which battle effects 1.31 + 0.31, world smoke
+0.99 + 0.21 and world glows 0.55 + 0.16; rewriting in place 4.68, of which the trails 2.36, hyperlanes 0.71, deck lines
+0.77 and tube mouths 0.44. The attempt gave a triangle mesh whose count kept changing a fixed list of three-corner
+triangles with room to grow (the spare ones collapsed to a point), rewritten in place. It was slower, so it is not in the
+code. Same build type, flags, resolution and 40 s run as above, three captures a side, before at e49bd371:
+
+| Value (three captures) | Game before | Game after | Real before | Real after |
+|---|---|---|---|---|
+| Mean ms | 26.60, 25.91, 26.17 | 27.54, 26.78, 28.74 | 24.25, 23.16, 24.90 | 24.20, 24.26, 24.63 |
+| `UnityScene::Sync` ms | 12.42, 12.19, 12.40 | 13.91, 13.58, 14.25 | 11.02, 10.40, 11.12 | 11.83, 11.92, 11.87 |
+| App tick ms | 21.51, 21.13, 21.27 | 23.00, 22.36, 23.63 | 19.62, 18.49, 19.36 | 19.78, 19.93, 20.48 |
+| Frames over 33.3 ms | 45, 57, 51 | 68, 48, 109 | 48, 36, 44 | 40, 41, 45 |
+
+Not established: why. The likely reason is that a rewrite that changes uvs costs far more a vertex than one that moves
+positions only (the trails' 9126 vertices take 2.36 ms, the hyperlanes' 22 000 take 0.71), and the effects change their
+uvs every frame; the split between the rewrite and `FastNotifyPositionsUpdated` was not timed. That split is the next
+thing to measure, since it also decides what the trails cost.
+
 ## Settings this plan introduces
 
 | Setting | Default | Where |
