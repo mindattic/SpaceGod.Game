@@ -109,7 +109,7 @@ and the moons are hours of light-lag away from any say in what happens to them.
 - **2503-2531**: The Second Charter War, the Federation against the Compact. Far bloodier than the first: the first
   true fleet actions in human history are fought near Saturn, and Callisto's largest town is destroyed in 2518. The
   war ends in exhaustion rather than victory. The Ganymede Union joins neither side; it later aligns with the
-  Consortium.
+  Consortium, whose capital it is in 3026.
 - **2530s-2560**: The three powers settle into the shape they still have in 3026: the Federation holding Earth, the
   Moon, Mars and the inner system; the Consortium the Belt and Jupiter's trade; the Compact Saturn and beyond. The
   Federation and the Compact have never trusted each other since.
@@ -202,7 +202,7 @@ it arrives from.
 | Power | Tag | Founded | Seat | In one line |
 |---|---|---|---|---|
 | **Sol Federation** | SFS | 2452 (from the Sol Authority, 2302, and the Orbital Accords, 2146) | Earth Orbital | The oldest power: Earth, the Moon, Mars, the inner system, and its own frontier beyond the gates. |
-| **Belt Consortium** | BCS | 2431 | Ceres Hub | The Belt's charter state, made rich by trade and neutral when that pays. |
+| **Belt Consortium** | BCS | 2431 | Ganymede Union | The Belt's charter state, made rich by trade and neutral when that pays. |
 | **Outer Reach Compact** | ORS | 2489 | Kraken Port | Saturn and the outer system; at war with the Federation since 3019. |
 | **Centauri Accord** | CAS | 2716 | New Kentaurus | Lantern's descendants: three stars, one state, and the oldest beyond Sol. |
 | **Independents** | MV | 2520s | none | Free traders, free towns and unaligned crews; nobody's navy. |
@@ -220,7 +220,7 @@ Charter of 2822. `Cpp/Source/SpaceGodCore/Lore/Canon.cpp` repeats these for the 
 - **Centauri Accord** (New Kentaurus). Founded 2716 at New Kentaurus, on Proxima b, seven years after the first gate
   opened. Lantern's descendants had governed themselves for three generations by then; they signed the Accord so that
   Sol would have to deal with three stars as one state.
-- **Toliman Combine** (Toliman Forge). Founded 2733 by the yard owners of Toliman Forge. The Accord needed gates and
+- **Toliman Combine** (Rigil Gate). Founded 2733 by the yard owners of Toliman Forge. The Accord needed gates and
   hulls and could pay only in leases, so the Combine holds Alpha Centauri A and B's stations under a lease that runs
   until 3033.
 - **Kentaurus Free Traders** (New Kentaurus). Founded 2721 by the crews who had worked the slow run between the three

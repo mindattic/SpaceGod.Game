@@ -12,7 +12,7 @@ namespace SpaceGod::Core
 		static const cs::List<CanonPower> powers = {
 			{ "Sol Federation", 2452, "Earth Orbital",
 				"Founded 2452, when the Sol Authority on Earth, the Moon and Mars reorganised after the First Charter War; its roots are the Orbital Accords of 2146." },
-			{ "Belt Consortium", 2431, "Ceres Hub",
+			{ "Belt Consortium", 2431, "Ganymede Union",
 				"Founded 2431, declared at Ceres Hub by the Belt's settlements and companies after the Ceres Strike, and recognised by Earth in the Treaty of Vesta." },
 			{ "Outer Reach Compact", 2489, "Kraken Port",
 				"Founded 2489, when Titan, Callisto and the outer moons signed its charter at Kraken Port; it has fought the Federation three times since." },
@@ -38,7 +38,7 @@ namespace SpaceGod::Core
 
 			{ "Centauri Accord", 2716, "New Kentaurus",
 				"Founded 2716 at New Kentaurus, on Proxima b, seven years after the first gate opened. Lantern's descendants had governed themselves for three generations by then; they signed the Accord so that Sol would have to deal with three stars as one state." },
-			{ "Toliman Combine", 2733, "Toliman Forge",
+			{ "Toliman Combine", 2733, "Rigil Gate",
 				"Founded 2733 by the yard owners of Toliman Forge. The Accord needed gates and hulls and could pay only in leases, so the Combine holds Alpha Centauri A and B's stations under a lease that runs until 3033." },
 			{ "Kentaurus Free Traders", 2721, "New Kentaurus",
 				"Founded 2721 by the crews who had worked the slow run between the three stars before the gate, and would not sign on with the companies that came through it." },

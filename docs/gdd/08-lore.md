@@ -29,7 +29,7 @@ Canon powers in 3026 (`docs/HISTORY.md`):
 | Power | Tag | Founded | Seat | Character |
 |---|---|---|---|---|
 | Sol Federation | SFS | 2452 | Earth Orbital | Earth, Moon, Mars, the inner system and its frontier |
-| Belt Consortium | BCS | 2431 | Ceres Hub | Rich on trade, neutral when that pays |
+| Belt Consortium | BCS | 2431 | Ganymede Union | Rich on trade, neutral when that pays |
 | Outer Reach Compact | ORS | 2489 | Kraken Port | Saturn and outward; at war with the Federation since 3019 |
 | Independents | MV | 2520s | none | Free traders and unaligned crews |
 | Black Banner | none | 2840s | havens (Blackwater, on Deimos) | Pirate confederation of the long lanes |

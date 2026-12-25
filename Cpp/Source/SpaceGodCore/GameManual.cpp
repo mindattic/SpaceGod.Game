@@ -1208,7 +1208,7 @@ namespace SpaceGod::Core
 				  "and in 3019 the two go to war for the third time. The war is still on when the game begins on 1 January 3026."),
 				T("The powers in 3026",
 				  "The Sol Federation (2452, from the Sol Authority and the Orbital Accords) holds Earth, the Moon, Mars, the inner "
-				  "system and its own frontier, seated at Earth Orbital. The Belt Consortium (2431), seated at Ceres Hub, is rich on "
+				  "system and its own frontier, seated at Earth Orbital. The Belt Consortium (2431), seated at the Ganymede Union, is rich on "
 				  "trade and neutral when that pays. The Outer Reach Compact (2489), seated at Kraken Port, holds Saturn and the "
 				  "outer system and is at war with the Federation. The Independents (2520s) are free traders and unaligned crews, "
 				  "nobody's navy. The Black Banner (2840s) is the pirate confederation of the long lanes, raiding everyone.")),
