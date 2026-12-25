@@ -428,7 +428,25 @@ was shared with other agents' work (CPU 10 to 41% busy before a run), and some r
 
 No frame in the six reached 300 ms. Which change since 41905d2 removed the 1.6 to 1.9 s frames, or whether something else
 on the machine caused them in the US-T1171 runs, is not established. Each run still has one frame of about 150 to 165 ms
-at t=30 (game) or t=27 (real); it was not looked into.
+at t=30 (game) or t=27 (real).
+
+That frame is a rewind keyframe (US-T1298). The six US-T1286 Development traces (the upload split's after runs) have it too,
+one frame of 129 to 156 ms 30 s into the 40 s watch in every one. In the two exported (game, real) the app's Update takes
+116 and 136 ms, of which the first 110 and 131 ms, before the clock steps, have no scope: the world step, the galaxy,
+the views and the GPU are not in it. `UpdateRewind` runs there, and takes its keyframe by walking the whole world on the
+game thread (`CaptureSave`, `RewindRing::Capture`; docs/REWIND.md, open problem 2: 110 to 490 ms). `-norewind`, which
+takes no keyframes (and has no hold rewind), removes the frame. Same 1280x720 windowed 40 s run, 2026-12-25, the Shipping
+package of d168fa4c and, for Development, the editor binaries with `-game`:
+
+| Build, scale | Rewind on: the frame (second) | `-norewind`: worst frame after t=1 |
+|---|---|---|
+| Shipping, game (one run a side) | 165.89 ms (t=30) | 59.03 ms (t=24) |
+| Shipping, real (rewind on only) | 154.15 ms (t=27) | not run |
+| Development, game (one run a side) | 152.16 ms (t=28) | 5556.87 ms at t=6, not explained; none over 82 ms after it |
+
+Not fixed: a cheaper, incremental or off-thread capture is not a contained change (US-T1300). The frame stays, and recurs
+in play wherever a keyframe is due. Why the second keyframe lands near 30 s when the floor between two is 20 s
+(`MinWallGapS`) is not established. No code changed, so there is no after figure.
 
 ## Settings this plan introduces
 
