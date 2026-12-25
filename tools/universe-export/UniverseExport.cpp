@@ -334,6 +334,8 @@ namespace
 				SpaceGod::Core::Society::Of(*galaxy);
 				SpaceGod::Core::Civilization::Of(*galaxy);
 			}
+			Catalogues();
+			OpeningFleet();
 			if (args.Days > 0)
 			{
 				std::cout << "running " << Num(args.Days) << " days\n";
@@ -345,9 +347,9 @@ namespace
 				}
 			}
 
-			Catalogues();
 			RadioSituations(); // US-T1243
 			Factions();
+			for (const auto& [owner, ship] : openingOwners) U.Rel(owner, ship, "owns");
 			for (const auto& s : galaxy->Systems) System(s);
 			VoidStationsAll();
 			ChartedStars();
@@ -370,6 +372,7 @@ namespace
 		std::unordered_map<std::string, std::string> placeByName;
 		std::unordered_map<const Ship*, std::string> shipIds;
 		std::unordered_map<const Ship*, cs::Ref<World>> shipWorld;
+		std::vector<std::pair<std::string, std::string>> openingOwners; // (faction id, ship id), tied once factions exist
 		std::unordered_map<const Settlement*, std::string> settlementIds;
 		std::vector<std::pair<std::string, std::string>> grudgesByName; // (pilot id, target name)
 
@@ -537,6 +540,23 @@ namespace
 		}
 
 		// -------------------------------------------------------------- systems
+
+		/// <summary>Every hull a new game opens with, listed before the days run and as it starts, so its ship-&lt;system&gt;-&lt;name&gt;
+		/// id (LoreBooks::ShipLog's key) is in every export whatever became of it.</summary>
+		void OpeningFleet()
+		{
+			for (const auto& s : galaxy->Systems)
+			{
+				if (ManalithSystem::Gateless(s->Name)) continue;
+				std::string sys = SysSlug(s->Name);
+				for (const auto& ship : s->World->Fleet->Ships())
+				{
+					auto b = (*s->Catalog)[ship->Orbit ? ship->Orbit->Body : ship->FrameBody];
+					auto id = ShipEntity(ship, "ship-" + sys + "-" + Slug(ship->Name), s->Name, "system-" + sys, std::string(KindType(b->Kind)) + "-" + sys + "-" + Slug(b->Name));
+					if (ship->Faction) openingOwners.emplace_back(FactionId(ship->Faction), id);
+				}
+			}
+		}
 
 		void System(const cs::Ref<StarSystem>& s)
 		{
@@ -747,7 +767,7 @@ namespace
 			for (const auto& ship : fleet->Ships())
 			{
 				if (ship->Destroyed || ship->GateDeparted || ship->Scrapped) continue;
-				if (shipIds.count(ship.get())) continue;
+				if (shipIds.count(ship.get()) && !ship->Derelict) continue; // an opening hull gone derelict is missing too
 				std::string where;
 				int body = ship->Orbit ? ship->Orbit->Body : ship->FrameBody;
 				if (bodyIds.count(body)) where = bodyIds[body];

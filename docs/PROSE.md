@@ -60,7 +60,9 @@ links the standalone `SpaceGodCore.lib` from `tools/build-core.ps1`, as the Benc
 
 1. `Galaxy::CreateDefault(2461324.0, seed)`: the galaxy exactly as the game and the Bench build it, at the Bench's fixed
    start date so the clock never enters into it, with Sol in focus.
-2. Runs it on for `-Days` (default 30) at coarse detail, so there is a little history: wrecks, derelicts, wars, grudges.
+2. Lists the opening fleet first: every hull a new game opens with, as it starts, under `ship-<system>-<name>` (the key
+   `LoreBooks::ShipLog` builds), so no ship log is orphaned by a hull lost in the run. Then it runs the galaxy on for
+   `-Days` (default 30) at coarse detail, so there is a little history: wrecks, derelicts, wars, grudges.
 3. Meets the pilot of every ship (`Characters::Meet`, as a hail does), which writes their past from the simulation's
    own history, and tells their life story with the template teller.
 4. Writes everything as one [Universe Interchange](../../Prose/docs/rfc/0007-universe-interchange.md) file,
