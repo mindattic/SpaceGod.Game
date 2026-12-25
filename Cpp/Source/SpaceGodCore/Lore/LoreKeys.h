@@ -14,6 +14,9 @@
 
 namespace SpaceGod::Core
 {
+	class Civilization;
+	class Org;
+
 	/// <summary>Prose-stable ids and text keys for the game's entities (the same ones the universe export writes).</summary>
 	class SPACEGODCORE_API LoreKeys
 	{
@@ -50,6 +53,13 @@ namespace SpaceGod::Core
 
 		/// <summary>US-T239: a faction (a state, company, free traders or pirate clan): faction-&lt;name&gt;.</summary>
 		static cs::String Faction(const cs::String& factionName);
+
+		/// <summary>
+		/// US-T1283: an organisation: org-&lt;kind&gt;-&lt;name&gt;-&lt;seat&gt; (org-agency-directorate-nine-earth-orbital), never its
+		/// serial number, which every simulation change shifts. The seat is always there, so a key does not depend on whether
+		/// a namesake was founded; a second of the same kind, name and seat takes -2, in founding order.
+		/// </summary>
+		static cs::String Organisation(const Civilization& civ, const Org& org);
 
 		/// <summary>The name of the bark a speaker answers a hail with.</summary>
 		static constexpr const char* Hail = "hail";

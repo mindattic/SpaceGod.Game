@@ -903,7 +903,7 @@ namespace SpaceGod::Core
 			a->Title = Narrator::OrgName(*o);
 			a->Subtitle = cs::Cat("A ", kind, o->Seat != nullptr ? cs::Cat(" of ", o->Seat->Name) : cs::String(), o->Faction != nullptr ? cs::Cat(", under ", o->Faction->Name) : cs::String());
 			a->AlwaysKnown = true;
-			a->LoreKey = LoreKeys::Slug(cs::Cat("org-", kind, "-", o->Name, "-", o->Id));
+			a->LoreKey = LoreKeys::Organisation(*civ, *o);
 			a->AddKeywords(cs::Cat("society organisation ", kind, " ", o->Name));
 			cs::String record = lore.Long(a->LoreKey, "");
 			if (!record.empty()) a->AddSection("", record);

@@ -1,6 +1,9 @@
 // US-T237: LoreKeys, the Prose ids and text keys of the game's entities (Lore/LoreKeys.h, docs/PROSE.md).
 
 #include "Lore/LoreKeys.h"
+#include "Economy/Settlement.h"
+#include "Systems/Civilization/Civilization.h"
+#include "Systems/Galaxy.h"
 
 namespace SpaceGod::Core
 {
@@ -67,4 +70,21 @@ namespace SpaceGod::Core
 	cs::String LoreKeys::Named(const cs::String& entity, const cs::String& name) { return entity + "/" + name; }
 
 	cs::String LoreKeys::Faction(const cs::String& factionName) { return "faction-" + Slug(factionName); }
+
+	cs::String LoreKeys::Organisation(const Civilization& civ, const Org& org)
+	{
+		auto base = [](const Org& o)
+		{
+			const cs::String seat = o.Seat != nullptr ? o.Seat->Name : (o.System != nullptr ? o.System->Name : cs::String("nowhere"));
+			return "org-" + Slug(ToString(o.Kind)) + "-" + Slug(o.Name) + "-" + Slug(seat);
+		};
+		const cs::String key = base(org);
+		int n = 1;
+		for (const auto& o : civ.Orgs)
+		{
+			if (o.get() == &org) break;
+			if (o->Kind == org.Kind && base(*o) == key) n++;
+		}
+		return n == 1 ? key : cs::Cat(key, "-", n);
+	}
 }

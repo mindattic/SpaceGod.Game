@@ -1219,7 +1219,7 @@ namespace
 			{
 				if (!o->Active()) continue;
 				std::string kind = LoreKeys::Slug(ToString(o->Kind));
-				Entity e{ "org-" + kind + "-" + Slug(o->Name) + "-" + std::to_string(o->Id), "faction", o->Name,
+				Entity e{ LoreKeys::Organisation(*civ, *o), "faction", o->Name,
 					cs::Cat(o->Name, ", a ", ToString(o->Kind), o->Seat != nullptr ? cs::Cat(" of ", o->Seat->Name) : cs::String(""), o->Leader != nullptr ? cs::Cat(", led by ", o->Leader->FullName()) : cs::String(""), ".") };
 				e.Details.S("kind", ToString(o->Kind)).S("seat", o->Seat != nullptr ? o->Seat->Name : "").N("strength", o->Strength).N("stance", o->Stance)
 					.N("funds", o->Funds).I("members", o->Members.Count()).S("leader", o->Leader != nullptr ? o->Leader->FullName() : "")

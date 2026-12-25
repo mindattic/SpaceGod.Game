@@ -44,6 +44,7 @@ Vendor/Piper/
 # (tools/universe-export.ps1); the consumer kit's pending texts, Outbox journal and scratch are local. Committed: the
 # kit config, applied.jsonl and the applied texts under Data/Lore.
 Data/Prose/*.json
+!Data/Prose/org-rekey.json
 !Data/Prose/prose.config.json
 Data/Prose/*.universe.json
 Data/Prose/pending/

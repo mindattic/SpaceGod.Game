@@ -243,7 +243,7 @@ unchanged writes the same bytes.
 ### Where the game shows texts (US-T237)
 
 Every key is made by `Core/Lore/LoreKeys` (`Slug`, `SystemSlug`, `System`, `Body`, `Settlement`, `Ship`, `Pilot`,
-`Named`), which `tools/universe-export` itself calls, so a panel asks for exactly the id the export wrote. Each surface
+`Named`, `Organisation`), which `tools/universe-export` itself calls, so a panel asks for exactly the id the export wrote. Each surface
 makes one lookup through GameLore (`LoreShort`, `LoreLong`, `LoreBark`); with no text it shows what it showed before.
 
 | Surface | Key | Form | With no text |
@@ -491,7 +491,7 @@ organisation keeps the name the simulation gave it.
 **The cast**: `tools/universe-export` runs the Society and Civilization layers too (`--society none` leaves them out;
 pass `-Days 730` or more so the people have lived a while). It exports houses (`house-<surname>-<id>`, type `faction`),
 their heads and famous members (`citizen-<name>-<id>`, `character`), every active organisation
-(`org-<kind>-<name>-<id>`, `faction`, with its `nameKey`), and one `concept` per event kind (`social-<slug>`, with its key
+(`org-<kind>-<name>-<seat>`, `faction`, with its `nameKey`), and one `concept` per event kind (`social-<slug>`, with its key
 and fallback lines) for Prose to draft from.
 
 **Shipped (drafted US-T294, approved and applied US-T1247)**: every pool above is in `Data/Lore`: all 134
@@ -499,9 +499,28 @@ and fallback lines) for Prose to draft from.
 from them and falls back to the templates only where a pool has no line. Agents drafted them (`draftedBy`
 `claude-US-T294`, batches `social-v2-US-T294` and `social-witness-US-T294`).
 
-**Not shipped**: the 78 organisation descriptions approved with them. Their keys end in the serial number the
-organisation had in build `55291b2b0e21`'s 730-day galaxy; later simulation changes gave every organisation a new one, so
-the applier reports them as orphans and they stay pending until they are re-keyed in Prose.
+**Organisation ids (US-T1283)**: `org-<kind>-<name>-<seat>` (`org-agency-directorate-nine-earth-orbital`), made by
+`LoreKeys::Organisation` for both the export and the encyclopedia. The serial number they ended in shifted with every
+simulation change. A second organisation of the same kind, name and seat takes `-2`, in founding order.
+
+A stable key does not make the organisation exist. Who founds what, where and under which name comes from the simulation,
+from the seed and the day. Of the 78 descriptions approved against build `55291b2b0e21`, 53 have an organisation of the
+same kind, name and seat in build `d168fa4c`'s export. The export starts at the Bench's date (`startJd` 2461324), but a
+default new game starts on 3026-01-01 (`NewGameSetup::DefaultStartJd`): in that galaxy run on for the same 730 days, only
+2 of the 53 exist.
+
+### Re-keying the organisation texts
+
+The 78 are not shipped. `Data/Prose/org-rekey.json` maps the 53 surviving old keys to the new ones; the other 25 have no
+organisation to go to. Until a push has brought the new ids into Prose, a draft under a new key is refused (unknown
+entity). Do not run `kit apply` with old-key organisation texts pending and the old universe file still in place.
+
+1. `kit push --map --prune` (US-T1276), which retires the old organisation entities.
+2. `python tools/prose_rekey_orgs.py` writes the 53 drafts, word for word, from `Data/Prose/pending/`.
+3. `prose --texts-draft spacegod Data\Prose\.kit\org-rekey --batch org-rekey-US-T1283`
+4. The owner approves and publishes that batch, and retires each old text:
+   `prose --texts-retire spacegod description-<old key> --by <name>`.
+5. `kit pull`, `kit apply`.
 
 **What to write first**: the kinds the feed shows most (`birth`, `death`, `wedding`, `friendship`, `falling-out`,
 `board-post`, `protest`, `festival`, `match-played`, `trend-sweeps`, `rumour`, `propaganda`), then the notable ones the
