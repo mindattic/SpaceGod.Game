@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-lance-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-lance/log",
+  "version": 1,
+  "hash": "sha256:d016471b122be0cd1f074ef4f4b52fc3264da60a5e3896d8276b9c7132b78250",
+  "about": [
+    "ship-sol-sfs-lance"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Lance",
+    "author": "Plotting officer",
+    "pages": [
+      "A lance is no use at all unless you are pointed at something. For most of a war you are not. The plot has been empty since Mars. I have cleaned the glass on it so many times that I know the scratches by heart. There is one that looks like a contact. All of the new hands report it.",
+      "Compact group on the long plot, far out. One carrier, one cruiser, two small. They held their course and we held ours, and it went on for nine hours. I had the same four lights under my hand for all of that time. You begin to know how they move. The cruiser is the careful one. I hoped that she would go on being careful.",
+      "The range opened. I ought to have wiped the plot. I left them on it until they had gone off the edge of the glass, and then for a bit longer. The captain came and stood by me. She asked what I was looking at. I said it was the scratch, ma'am. She said that yes, she had been looking at it too."
+    ]
+  }
+}

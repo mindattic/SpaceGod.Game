@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-kepler-s-due-log",
+  "kind": "book",
+  "key": "ship-sol-mv-kepler-s-due/log",
+  "version": 1,
+  "hash": "sha256:1ed1c81b605138933fb9fb2897f5f635261a71c928e42238b8530f2d379b5ec1",
+  "about": [
+    "ship-sol-mv-kepler-s-due"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Kepler's Due",
+    "author": "Second mate",
+    "pages": [
+      "She belongs to the Long Haul Carrying Company, and Kepler Freight Lines have written to us about the name. They would like to know what is due, and to whom. Our office replied that it was before their time. Kepler Freight have been trading since 2238. We have not heard back.",
+      "Callisto astern. The deck officer turned her end for end at the halfway mark so gently that nobody woke, and the soup did not move in the pot. It goes in the log because he will not mention it himself, and because the captain got up specially to be thrown out of bed.",
+      "The real story, from the oldest hand aboard: her first master lost a wager to a Kepler captain, and swore she would get the ship when it was paid. It never was. Each New Year's Day we send that company a card. It reads: Not yet."
+    ]
+  }
+}

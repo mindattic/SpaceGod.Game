@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-halberd-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-halberd/log",
+  "version": 1,
+  "hash": "sha256:53578832936b158fb4a7a90992e18c68567e2f62ae1055568ad00ba0e9edc223",
+  "about": [
+    "ship-sol-sfs-halberd"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Halberd",
+    "author": "Sergeant of marines",
+    "pages": [
+      "A halberd is an axe on the end of a long pole. It was made to keep unpleasant people a good two metres away. The cruiser has a hundred and forty marines for that purpose. When there are visitors we stand very straight in the lock, and are looked at.",
+      "Boarded a Compact hauler that would not answer. The book says to blow the hatch. The sergeant knocked. The lieutenant asked him what he thought he was doing. There was a long wait, and then somebody inside knocked back. Their set was dead, and they had been sitting in the dark for two days, listening to us come.",
+      "Nobody was hurt on either side. They were taken in to Mars and will be sent home by way of the Consortium. Their mate asked why we had not blown the hatch. The sergeant told him that he had been in a room himself, once, on the inside of a door. The lieutenant has written to the people who print the book."
+    ]
+  }
+}

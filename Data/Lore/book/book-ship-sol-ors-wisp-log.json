@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-wisp-log",
+  "kind": "book",
+  "key": "ship-sol-ors-wisp/log",
+  "version": 1,
+  "hash": "sha256:c9914738783dffb3f59c2e251bf2d8c156e0106d6bf058c37e03c6912fef7bb0",
+  "about": [
+    "ship-sol-ors-wisp"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Wisp",
+    "author": "Watch log, destroyer Wisp",
+    "pages": [
+      "In the old stories a wisp is a light over a marsh. It leads travellers off the road, and they are never seen again. The Compact has given us the name and also the job. We carry forty lamps on buoys, and we can look like a battle group if you stand far enough off.",
+      "Lit up the buoys and led a Federation patrol a day and a half the wrong way. Not a shot fired. When they came up with it, all they had caught was a lamp with a tin sign on it. The sign was the bosun's idea. It says 'Sorry'. It is understood that they have kept it, and that it hangs in their wardroom.",
+      "Tanker off Triton with her beacon gone and her pilot half blind with fever. He could not read a chart, but he said that he could see a light. So we put out one lamp, and went ahead of it, slowly, for eleven hours, all the way in to the dock. He thanked us, and asked what ship. We told him. He knew the stories. He laughed until he had to sit down."
+    ]
+  }
+}

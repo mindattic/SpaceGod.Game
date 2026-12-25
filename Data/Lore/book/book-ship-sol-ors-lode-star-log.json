@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-lode-star-log",
+  "kind": "book",
+  "key": "ship-sol-ors-lode-star/log",
+  "version": 1,
+  "hash": "sha256:ea2f213d40bc56c75c7e0aa1b229ad86fba7dd88a56775d6eb588cd73d0a28de",
+  "about": [
+    "ship-sol-ors-lode-star"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Lode Star",
+    "author": "Drill captain",
+    "pages": [
+      "A lode is a vein of metal, and it is also an old word for a road. A lode star is the one you steer by. The Kraken company owns pumps, tankers and us, and somebody there must have been reading a book on the day that they named this ship.",
+      "Waited eleven hours for a berth. The youngest hand has never been this far sunward, and she asked which star it was that people used to steer by. Showed her. She was let down by it. It is not a bright one. I told her that it never had to be bright. It only had to stay where it was.",
+      "The cook has the night watch in the galley, and he leaves the hatch lamp lit. Nobody ever asked him to. When you come in off the rock, with no feeling in your feet and the dust in your eyes, it is the first thing you see. I have worked on this ship for a long time, and I would not call that lamp bright either."
+    ]
+  }
+}

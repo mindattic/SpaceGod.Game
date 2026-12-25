@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-resolute-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-resolute/log",
+  "version": 1,
+  "hash": "sha256:a1743366461ce453b11d2e643734af4e10c75dad445c1a8693802e93e549d7ef",
+  "about": [
+    "ship-sol-sfs-resolute"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Resolute",
+    "author": "Officer of the watch",
+    "pages": [
+      "Earth, the Moon, Mars, and home again. Three thousand eight hundred of us aboard, in the seventh year of the war. At New Year the crew write up their resolutions on the board in the main hangar. The admiral has put up hers. It says 'Be on time for supper'. She has never yet managed it.",
+      "The officer of the watch read the whole board, on a quiet night, by hand lamp. A great many people mean to give up something. One means to beat Dauntless at football. One only says 'Tell her'. By far the commonest one, in every kind of writing, is 'Write home more'.",
+      "Stopped flying for two hours. Reason entered: maintenance of the ship's resolve. Tables were put out on the flight deck, with paper. The post boat left for Earth with three thousand and some letters. The admiral wrote four, and was late for supper. Next morning, all over the board, there were small neat ticks."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-prospect-log",
+  "kind": "book",
+  "key": "ship-sol-ors-prospect/log",
+  "version": 1,
+  "hash": "sha256:20489bb511b0fdaddf7b3dfb2d61b7426610a35f9884b0b70ad60535e8ffa9a7",
+  "about": [
+    "ship-sol-ors-prospect"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Prospect",
+    "author": "Drill hand",
+    "pages": [
+      "A prospect is a place where there may be something. It is also a view. The Kraken company meant the first one. There are thirty of us and one window, and it is in the paint locker.",
+      "Cutting on a rock out past Uranus. Dust, noise, sore hands. We broke through the far side at the end of the shift, where there should have been another forty metres. The dust went out through the hole, and there was the whole planet, blue as a plate, exactly filling it. The drill captain said to take ten minutes. She let it run to thirty.",
+      "Seventy tonnes of platinum metals for Ganymede. It will be the best cargo of the year, and nobody at supper mentioned it. The paint has been moved to number two store. There is a bench in the locker now, and a rota. Somebody has put a hook by the door for people's coats."
+    ]
+  }
+}

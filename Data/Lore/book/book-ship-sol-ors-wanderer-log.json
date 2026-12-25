@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-wanderer-log",
+  "kind": "book",
+  "key": "ship-sol-ors-wanderer/log",
+  "version": 1,
+  "hash": "sha256:e816780f8a685ade1074e85940ebd63cdc4bb03faf95b6e7d4a080383d3c1e57",
+  "about": [
+    "ship-sol-ors-wanderer"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Wanderer",
+    "author": "The lookout",
+    "pages": [
+      "The old astronomers saw that a few of the stars would not stay put with the others, and they called them wanderers. That is all that 'planet' means. So everybody born on one is a wanderer's child, and those of us who were born on moons are the grandchildren. The lookout has a good deal of time to think.",
+      "Mail call at Titan. One envelope had been round the whole of the Reach. It had been to Triton, to Titania and to Charon and back again. All that it said on the front was 'My son, on the Wanderer, wherever she is'. Every port had stamped it, and three of them had written on it, 'You have just missed him'.",
+      "He has pinned up the envelope over his bunk. He says that the letter was only about the weather and the neighbours. The lookout goes and reads the front of it, now and then. He has nobody ashore himself, and he has no complaint to make. But it is a fine thing to see, how many people will pass a letter on."
+    ]
+  }
+}

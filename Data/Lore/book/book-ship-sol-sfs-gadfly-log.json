@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-gadfly-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-gadfly/log",
+  "version": 1,
+  "hash": "sha256:3a1870b80b70daf5945a8ddf15f26faa84ec9a8fc3a17d280fccf724eb1de533",
+  "about": [
+    "ship-sol-sfs-gadfly"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Gadfly",
+    "author": "Pilot's book",
+    "pages": [
+      "There was a philosopher once who said he was a gadfly. He went about asking questions until the city could not stand any more of it. My gunner has the same gift. Why is it called port? Who was the first to eat an egg? If I turn my chair round, are we going backwards? We have nine hours to Ceres.",
+      "Day four. He asked me what I meant to do after the war. I told him to watch his arc. He said that he was watching it. He said that he had asked everybody in the squadron, and they had all told him to watch something.",
+      "I lay awake on it. In the morning I waited until we were well clear of Vanguard, and I told him. It is a shop, with bicycles. I had never said it aloud. He did not laugh. He thought for a while, and I could feel him thinking through the back of the seat. Then he asked would there be a bell on the door. And you know, there would."
+    ]
+  }
+}

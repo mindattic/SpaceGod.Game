@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-kestrel-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-kestrel/log",
+  "version": 1,
+  "hash": "sha256:6aa11a9165cf35a1dcf7bdfd61671de4d1713a1090452c1e7b10e206d2c1dad3",
+  "about": [
+    "ship-sol-sfs-kestrel"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Kestrel",
+    "author": "The helmsman",
+    "pages": [
+      "The kestrel is a hawk that can stand still in the air. This is harder than flying and gets you less applause. We keep station on Resolute, day and night, and Merlin does the same on the other side. The two helms have a bet on which of us keeps it better. It is settled in puddings.",
+      "Fighter Wasp coming home with her engine out, and nothing left to stop her with. Too fast for the deck, and too slow to be worth a prayer. Captain gave me the ship. Came up underneath and matched her, and then held it there while the deck crew went out on lines. Forty minutes, and four metres. I did not hear anyone breathe.",
+      "Got to my bunk and could not undo my hands. Went out on the hull in the morning to look at the scrape. There is not a scrape. What there is, up on the bow by the name, is a feather, very nicely painted. Nobody aboard this ship admits to it. Merlin signals that her puddings are on the way over."
+    ]
+  }
+}

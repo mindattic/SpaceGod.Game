@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-nightjar-log",
+  "kind": "book",
+  "key": "ship-sol-ors-nightjar/log",
+  "version": 1,
+  "hash": "sha256:8334ff73e7c1d88ff0b8ac2e8279620492b3a7f15cc14d9376e483110c39fe76",
+  "about": [
+    "ship-sol-ors-nightjar"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Nightjar",
+    "author": "Gunner's book",
+    "pages": [
+      "A nightjar is a brown bird that sits on brown ground all day, and you may tread on it before you see it. After dark it sings. We do the first part very well. Put her down on a dirty bit of ice, shut everything off, and wait. My pilot can wait like nobody I have ever met. I am the one who sings.",
+      "Sat on the ice for thirty hours to watch a lane. No heat to speak of. At hour twenty I could not tell if the pilot was awake, and we are not to use the line. So I sang, not loud, with my back against the back of his seat. After a bit I felt him knocking the time with his heel.",
+      "Home to Long Night. He does not talk, and people think that he is cold. He came by the mess tonight, and he put down a mouth organ next to my plate, and went away again. He must have sent to Kraken Port for it. There is a note with it. The note says 'Third verse is wrong'. He has written the right one out for me."
+    ]
+  }
+}

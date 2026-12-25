@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-volume-discount-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-volume-discount/log",
+  "version": 1,
+  "hash": "sha256:8780070e77fc1850c857c83363d1f6e86794455419599076268e612472d6345e",
+  "about": [
+    "ship-sol-bcs-volume-discount"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Volume Discount",
+    "author": "Galley storekeeper",
+    "pages": [
+      "Jovian Bulk Carriers does not buy one of anything. The galley put in a slip for mustard. What came was four tonnes of mustard, at a remarkable price. The storekeeper wrote to the company. The company replied that at that price it would have been wasteful to order less.",
+      "Have traded mustard for lamp glass at Ceres, for bootlaces at Callisto, and at Phobos for a haircut for everyone aboard. Gave a drum to a patrol boat that had stopped us for speeding. There are ports in this system where they do not know the ship's name, but they start to clear a shelf when they see her.",
+      "Hydrocarbons for Ares Prime. Went down to the store for a jar, and there was only the one. It has taken us five years. All hands were told. It is on the mess table, and there has been cold meat twice, and not one person has touched the lid."
+    ]
+  }
+}

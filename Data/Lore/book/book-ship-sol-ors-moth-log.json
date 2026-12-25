@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-moth-log",
+  "kind": "book",
+  "key": "ship-sol-ors-moth/log",
+  "version": 1,
+  "hash": "sha256:b5d5fb8115531cd3b8951541a28208fe6fe34b997a0c57568ee63e18c6831484",
+  "about": [
+    "ship-sol-ors-moth"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Moth",
+    "author": "Pilot's book",
+    "pages": [
+      "I fly in a jersey that my grandmother made. It is against regulations. It is also four degrees in this cockpit. The gunner says that it is only right, for a ship called Moth, that there should be holes in it. He counted nine. He asked me if I had been feeding her.",
+      "Bad day out past Titania. We got back to Long Night with a splinter through the canopy, and it had gone through the jersey as well, on its way past. It had not gone through me. I sat on the edge of the deck and put my finger in and out of the hole. The gunner took the jersey off me. He said that it wanted washing.",
+      "He had it for a week. When it came back, there were no holes. He had darned it, all ten of them, and he had done each one in a different colour, because that is what there was. The last one is bright red, and it is over the ribs. He says that he learned to do it for his sisters. I have been told that the regulations will not be looked at again."
+    ]
+  }
+}

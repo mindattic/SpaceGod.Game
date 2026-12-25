@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-wasp-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-wasp/log",
+  "version": 1,
+  "hash": "sha256:3f83c800103710e5d08cc0bb92e926bb6b61e797ad2c6962316ae0ef52567a7b",
+  "about": [
+    "ship-sol-sfs-wasp"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Wasp",
+    "author": "Gunner's book",
+    "pages": [
+      "Two seats, one gun and a bad temper. The temper is the pilot's. She says that I hum. I say that it is the ship. We have flown off Resolute for three years, and in that time she has said one kind thing to me, and it turned out that she was talking to the engine.",
+      "Took a hit in the tail and lost the engine and the brakes with it. We were going home beautifully, and we were not going to be able to stop. The pilot went very polite. That is how I knew. She said 'Would you mind humming, please.' So I hummed. Then I looked down, and there was a destroyer underneath us, as close as a floor.",
+      "It was Kestrel. She stayed there for forty minutes. I hummed for all of it, and I do not know many tunes. When we were down, the pilot sat for a while with the canopy open. Then she told me that I had gone flat in the second verse. She has asked for me by name for the next tour. In writing."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-driftglass-log",
+  "kind": "book",
+  "key": "ship-sol-ors-driftglass/log",
+  "version": 1,
+  "hash": "sha256:7cd9fa91a1899d8685d4548df14bde5a7a7900b5601a5631f38e9df3be30130c",
+  "about": [
+    "ship-sol-ors-driftglass"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Driftglass",
+    "author": "Gunner's book",
+    "pages": [
+      "Drift glass is what the sea gives back. A bottle breaks, and the water rolls the pieces about for years, and in the end you have something smooth that a child will put in her pocket. The pilot told me this. She had it from a book. Neither of us has ever seen a sea with any water in it.",
+      "Went through some old wreckage in the outer dark of Saturn. It was from the Second Charter War, five hundred years old, and none of it was bigger than a hand. Something was ticking on the hull. When we got in, I found a bit of glass caught in the intake. It was off a canopy, I should think. The dust had worn it as smooth as an egg.",
+      "Showed it to the armourer, to see whose it was. She held it to the lamp, and she turned it all ways. She said that ours and theirs were made out of the same sand, and there is no telling now. I had a chain put on it. It hangs between the two seats, and it catches the light from both sides."
+    ]
+  }
+}

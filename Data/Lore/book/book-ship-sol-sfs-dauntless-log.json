@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-dauntless-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-dauntless/log",
+  "version": 1,
+  "hash": "sha256:0a4cd008b6516839bde027b5a404be4d8c7d44951be5f5c8cc750ae9f889d9b7",
+  "about": [
+    "ship-sol-sfs-dauntless"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Dauntless",
+    "author": "Ship's surgeon",
+    "pages": [
+      "Battleship, two thousand four hundred souls, on escort to Resolute. The recruiting office at Earth Orbital says that nobody aboard the Dauntless is afraid of anything. The ship's surgeon has the figures, and would like it known that the recruiting office has never asked to see them.",
+      "Sick bay sees a good many who have come about their stomachs. There is nothing the matter with their stomachs. They are not sleeping. Their hands shake a little, afterwards, when there is no more need for steadiness. I have a gun captain with nine years in. I have two cooks. I have somebody very senior, whom I will not write down.",
+      "I have not treated them. I have only stopped seeing them one by one. There is an urn of cocoa in the after mess at three in the morning, and a lamp, and no names taken. Last night there were sixty. The senior person washed the cups. Dauntless does not mean what the recruiting office thinks. It means that they all went back on watch."
+    ]
+  }
+}

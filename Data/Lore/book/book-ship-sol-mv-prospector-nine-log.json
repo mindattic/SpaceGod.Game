@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-mv-prospector-nine-log",
+  "kind": "book",
+  "key": "ship-sol-mv-prospector-nine/log",
+  "version": 1,
+  "hash": "sha256:2c6cb079f608383ea358d6cd2f7031455701b17420c26e86d72fd2e2b12a06fc",
+  "about": [
+    "ship-sol-mv-prospector-nine"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, MV Prospector Nine",
+    "author": "Owner and master",
+    "pages": [
+      "Asked at every port what became of Prospectors One to Eight. Different answer given at every port. Told Titania they were eaten. Told Ceres they were married. There were never any others. My mother said that nobody would lend money to a Prospector One.",
+      "No company and no contract. We go where I think there is something, and for the most part there is not. Thirty people have chosen to live like this. I asked the drill hand why. She said that at her last job they always knew what they would find.",
+      "A child on the dock wanted to know the truth about the other eight. I told her there is only the one of us, and that I had been letting folk think there were more, so as not to look small. She said that she does that too. She has been given a ship's cap. It has a ten on it."
+    ]
+  }
+}

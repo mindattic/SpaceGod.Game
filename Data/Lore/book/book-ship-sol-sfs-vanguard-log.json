@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-vanguard-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-vanguard/log",
+  "version": 1,
+  "hash": "sha256:af1f8429bc8392f7f174261b24a9b9eb351512131bf46385bacccc320ff6965b",
+  "about": [
+    "ship-sol-sfs-vanguard"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Vanguard",
+    "author": "Flag lieutenant",
+    "pages": [
+      "The van goes first. That is all there is in the name, and it is a good deal, if you are standing in the front of it. Mars, Ceres, Earth, with Lance, Swift and Talon. We are first out, and first to be shot at, and at Ceres Hub we are always the first in the queue for noodles.",
+      "Ceres is a Consortium port, and the Consortium is at peace. You leave the war at the lock with your sidearm. There is one noodle stall by the military dock. Today there were eleven of ours in line, and then nine from a Compact cruiser. Nobody had thought of what to do. The woman behind the counter shouted 'Next'.",
+      "We ate at the same bench. There is only the one bench. Somebody passed the vinegar. One of theirs has a daughter who is the same age as mine, to the week, and we both of us had pictures. Back aboard by midnight. In the report I have put that contact was made with the enemy at short range, and that both sides withdrew in good order."
+    ]
+  }
+}

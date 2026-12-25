@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-long-night-log",
+  "kind": "book",
+  "key": "ship-sol-ors-long-night/log",
+  "version": 1,
+  "hash": "sha256:09f457417b85e488ebabd1a6311a4e75a9407d4ae181c801f9eee537351996fb",
+  "about": [
+    "ship-sol-ors-long-night"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Long Night",
+    "author": "Officer of the watch",
+    "pages": [
+      "Titan, Titania, Triton, with Umbra, Perihelion and Wisp. The sun out here is only the brightest of the stars. New hands from the towns ask when it gets light. The Compact built her at the edge of things and gave her an honest name. Every passage aboard has one lamp that is never put out, for any drill.",
+      "At Titania they told us about the winter. It takes Uranus eighty-four years to go round, and it lies on its side, and at the pole the sun sets once and does not come up again for forty-two. The gunner's mate was a baby there. She grew up and she married, and she had her own children, all in the one night. She says you got on with things.",
+      "She told us about the end of it as well. The whole town had climbed up on the ice. There was a line along the edge of the ground, as thin as a wire. No one cheered, she said. All those people, and they just went on holding each other's sleeves. Watch handed over at midnight. Lamps checked, all of them. All lit."
+    ]
+  }
+}

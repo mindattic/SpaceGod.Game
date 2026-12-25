@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-ice-mule-log",
+  "kind": "book",
+  "key": "ship-sol-ors-ice-mule/log",
+  "version": 1,
+  "hash": "sha256:9cbd6ca8268585f245e19d8ad7c004f1afaad0a534eb185bf44180b8f2c52fce",
+  "about": [
+    "ship-sol-ors-ice-mule"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Ice Mule",
+    "author": "Second engineer",
+    "pages": [
+      "She will carry anything, anywhere, in any cold you like, and she will not be hurried and she will not be told. In the morning you must open the port valve before the starboard one. Do it the other way about and she sulks until noon. The Kraken company's engineers say that this is impossible. They said it at noon.",
+      "Machinery for Triton Station. Lost a day to ice in the feed lines. The captain gave her an order, then a kick, then an apology. She went for the apology. At Triton they had kept the dock heaters on for us, all night, out of a ration that they do not have to spare. They count every crew from Titan as family, and they scold us like it.",
+      "The dock crew at Triton has carved a mule out of nitrogen ice and stood it beside our berth. The ears are too long. It has our registry number on the rump. Things do not melt there, so it will be waiting each time we come in. The second engineer has asked us all to note that it is facing the wrong way, and will not be moved."
+    ]
+  }
+}

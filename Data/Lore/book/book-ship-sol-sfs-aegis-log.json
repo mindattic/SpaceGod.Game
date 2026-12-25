@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-aegis-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-aegis/log",
+  "version": 1,
+  "hash": "sha256:69566fd79dd3dcf529f5dcad31f152a6967db1069301f287ec77ab528e52eb0c",
+  "about": [
+    "ship-sol-sfs-aegis"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Aegis",
+    "author": "Damage control officer",
+    "pages": [
+      "An aegis is a shield, out of the old stories. It is a good name for a cruiser whose whole duty is to be in the way. Our station is wherever the trouble would have to come past to get to Resolute. New officers ask for a transfer to somewhere with a better view. The view here is of whatever is coming.",
+      "Raiders on a hospital ship, off the Moon. She had no shields left. The captain laid us alongside, near enough to read the notices in their windows, and turned our port side out. We were there for nineteen minutes. There was a child at one of the windows. The gunners say that she counted every one. She held up her fingers.",
+      "In dock for paint. The yard did the port side and stopped, and sent for me. Somebody has been over the hull and put a ring of white around each of the marks. They are numbered, up to seventeen, in a hand that I would say is about seven years old. The yard wants to know what to do. Told them to paint round it."
+    ]
+  }
+}

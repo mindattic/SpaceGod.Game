@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-swift-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-swift/log",
+  "version": 1,
+  "hash": "sha256:42b8536d0aa6dbf79a9a64d11858454d781905d3f95703f58103b54341dcbde6",
+  "about": [
+    "ship-sol-sfs-swift"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Swift",
+    "author": "First lieutenant",
+    "pages": [
+      "The swift is a bird that hardly ever lands. It eats in the air, and they say that it sleeps there too. The navy liked the speed. The crew of a destroyer on escort like the part about the sleeping. We have had one night in port since spring, and we spent it queueing for fuel.",
+      "Sent ahead to Mars to say that Vanguard is coming. Arrived in very good time, and said so. After that there was nothing to do but wait for Vanguard. This is the truth about being fast. You do your waiting at the other end.",
+      "But we have found out what the waiting is for. Second time round, somebody on the dock at Mars had heard that we were in, and told somebody. When the battleship came up at last, there were four hundred families along the rail with banners and flasks. The captain says that nobody is to call it a mistake in the signal. We will be sent ahead again next month."
+    ]
+  }
+}

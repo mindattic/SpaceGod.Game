@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-talon-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-talon/log",
+  "version": 1,
+  "hash": "sha256:ffc1cdb41a2aa341a5ddd52578bb7d1028dacf799fee2bb7766e541088d3f3ce",
+  "about": [
+    "ship-sol-sfs-talon"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Talon",
+    "author": "Boat officer",
+    "pages": [
+      "A talon is for holding on. We have the best grapples in the squadron, and we do all of the towing. In the seventh year of a war, there is a lot to be towed. The others come home with stories. We come home with the others.",
+      "Phobos to Mars, a bus with no power. It had thirty-one schoolchildren in it, and one teacher with a very bright smile. Put the grapples on her as gently as I have ever done anything. Then took the whole class aboard for the trip, because it was warmer. They have been in everything. One of them has been in the soup.",
+      "A small boy asked me what the big gun was for. I started off on the proper answer, and he waited. In the end I showed him the grapples. He worked the lever himself, and picked up a mop, and put it down. All thirty-one landed. Counted twice. He has written to say that he is going to be a tow when he grows up."
+    ]
+  }
+}

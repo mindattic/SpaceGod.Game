@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-sleet-log",
+  "kind": "book",
+  "key": "ship-sol-ors-sleet/log",
+  "version": 1,
+  "hash": "sha256:aabe33cf8786cf0c1511bd4c07f8fc958e8432d0d1dc39a11fd9fe386c70ad6d",
+  "about": [
+    "ship-sol-ors-sleet"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Sleet",
+    "author": "Pilot's book",
+    "pages": [
+      "There is always ice on the canopy. It is our own breath. We have a proper tool for it, and the proper tool broke, and I have been using a thing from Endurance's galley. It is flat, with a wooden handle, and it is perfect. The cook has put up a notice about it. It has a drawing.",
+      "Out for six hours with Driftglass. The heater failed. I scraped, the gunner breathed, and I scraped. We came home by looking through a hole the size of a plate. The whole way in, I could smell onions. It does not come off the handle. The gunner says that if he is ever lost he means to walk towards onions.",
+      "Went to the galley to own up. The cook looked at the handle, and looked at the pair of us, and we were still blue. She did not say anything about the notice. She gave us soup, with beans in it from the hangar. Then she took down another one from the hook, just the same, and wrote SLEET along the handle."
+    ]
+  }
+}

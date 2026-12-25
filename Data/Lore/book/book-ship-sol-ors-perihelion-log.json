@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-perihelion-log",
+  "kind": "book",
+  "key": "ship-sol-ors-perihelion/log",
+  "version": 1,
+  "hash": "sha256:3fba0aab349465f1a93adfbb8d5607f47e1b3fe89f26b845fec0064a9c64511c",
+  "about": [
+    "ship-sol-ors-perihelion"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Perihelion",
+    "author": "Second officer",
+    "pages": [
+      "Perihelion is the point of an orbit that comes nearest to the sun. No ship was ever worse named. We belong to Long Night's group, and Titan is as near as we get, and there you could cover the sun with a grain of rice. Aphelion, who has the opposite name, gets to go to Ganymede. We have written to her about it.",
+      "She has replied. She says that from Ganymede the sun is a good deal bigger. It is nearly two grains of rice. She says that they all went to look, and it was warm on the glass. She may have made up the last part. We have read it out in the mess three times.",
+      "Closest to the sun today, by the navigator's reckoning, for the whole of this year. All hands who could be spared went to the sunward ports. The cook had made lemonade out of something. We stood in our sleeves in a row, with our eyes shut and our faces turned up. I would swear to it. You could feel it, a very little."
+    ]
+  }
+}

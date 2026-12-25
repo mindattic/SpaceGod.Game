@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-umbra-log",
+  "kind": "book",
+  "key": "ship-sol-ors-umbra/log",
+  "version": 1,
+  "hash": "sha256:cbc1f47d33111124d84c5f950d369b26ec2224dc21118a372e6a3e6efab1cc95",
+  "about": [
+    "ship-sol-ors-umbra"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Umbra",
+    "author": "Signals officer",
+    "pages": [
+      "The umbra is the darkest part of a shadow, where you cannot see any of the light at all. It suits a cruiser that goes about with everything switched off. We go so quietly that a tanker once dropped anchor on us. He was very embarrassed. We were rather proud.",
+      "Eight days running dark behind Saturn. No lamps, no sets, and no hot food. By the fifth, people had begun to snap at each other. A stoker propped up a hand torch in the empty store, against orders, and made a rabbit on the bulkhead with his fingers. The signals officer was sent to put a stop to it.",
+      "The signals officer can do a goose. There were ninety people in the store that night, and then it was every night. We had a whole play, with a wolf. On the eighth day the order came to light up. There was a groan from one end of the ship to the other. The captain asked me what was the matter. I explained that you cannot have a shadow without a lamp. She does a very good horse."
+    ]
+  }
+}

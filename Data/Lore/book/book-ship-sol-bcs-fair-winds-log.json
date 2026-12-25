@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-bcs-fair-winds-log",
+  "kind": "book",
+  "key": "ship-sol-bcs-fair-winds/log",
+  "version": 1,
+  "hash": "sha256:9be89d2949bcc18b212b442d420083ae7a29ed9b3faaae071d9de1c6f9755411",
+  "about": [
+    "ship-sol-bcs-fair-winds"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, BCS Fair Winds",
+    "author": "The helmsman",
+    "pages": [
+      "There is no wind. We know that there is no wind. It is what sailors used to wish each other, and Jovian Bulk Carriers painted it on a ship with a fusion drive. When we cast off from Ganymede, the traffic desk says our name and it comes out as a blessing. The same voice has said it for years. Hers is a good voice.",
+      "Mars, for copper. In the lane we passed a Federation hospital tug towing half of a frigate. A day later there was a Compact one, with the other half of something. We are not in this war and we have nothing to say about it. Signalled our name to the both of them. Both replied: And to you.",
+      "Sixteen thousand tonnes of copper into Ganymede, and a strange voice on the desk. The other one has retired. The captain held us off for a quarter of an hour and asked for a private line to be found. She was at home. She was in her garden. The helmsman gave her our name, and nothing else, and she laughed. Then we docked."
+    ]
+  }
+}

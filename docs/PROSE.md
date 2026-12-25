@@ -413,8 +413,8 @@ later version of its text is what the player reads, and a retired text drops off
 it is display only. `Tests/Lore/EncounterTests.cpp` pins both keys and the recovery rules on the test-only
 `fixture/LoreBooks`.
 
-**Shipped (US-T1276, US-T1292)**: 113 books are in `Data/Lore/book`: logs for 46 of Sol's opening hulls, records for every
-port a new game opens with and for Pluto Landing and Miranda Landing, and the assay camps' shared book.
+**Shipped (US-T1276, US-T1292, US-T1295)**: 145 books are in `Data/Lore/book`: logs for 78 of Sol's opening hulls, records for
+every port a new game opens with and for Pluto Landing and Miranda Landing, and the assay camps' shared book.
 
 ### What to write first
 

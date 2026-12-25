@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-hard-bargain-log",
+  "kind": "book",
+  "key": "ship-sol-ors-hard-bargain/log",
+  "version": 1,
+  "hash": "sha256:e711dec6ee61fb030c77ee2e4d108f4fc12fc10d522db809450cb7826e12fc39",
+  "about": [
+    "ship-sol-ors-hard-bargain"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Hard Bargain",
+    "author": "Supercargo",
+    "pages": [
+      "The Kraken company chose the supercargo for his bargaining. He once got a berth fee down so far that the port owed us a lunch. He says there are only two rules. Never name a figure first, and never look at the thing you want.",
+      "Took on twenty thousand tonnes of water. The seller was an old woman with one ice claim and a dog. She named a figure first. She looked straight at the ship while she did it. The supercargo was silent for so long that the mate thought he was ill. Then he told her it was not enough, and put it up.",
+      "She said that she could not take a tonne more than she had asked. He said that he could not pay a credit less. It went on for two hours. Both of them were shouting. They met in the middle, and she gave him a jar of pickles on the way out. He has told the company that it was the hardest bargain of his life, and that he lost."
+    ]
+  }
+}

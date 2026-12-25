@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-hornet-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-hornet/log",
+  "version": 1,
+  "hash": "sha256:23b7b54569f53ea79edca20fd8977d77724d8f79f1d44d14713fa9d0dbc8e208",
+  "about": [
+    "ship-sol-sfs-hornet"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Hornet",
+    "author": "Flight engineer's notes",
+    "pages": [
+      "She hums. All fighters make some sort of a noise, but Hornet makes a note. It comes up through the deck plates at cruising power, one clear B flat, and she has never been a hair off. I have had her engine in pieces eleven times, and I have never found where she keeps it.",
+      "The choir in Vanguard has lost its piano to a coolant leak. The choirmaster came down to the hangar, rather shy, to ask me if it was true. So on Sunday I ran her up on the stand to cruising power. Two hundred of them stood round in their clean shirts. He gave them a nod, and they took it from her.",
+      "She came back last night on one side of her engine, with the crew all right and half the cowling gone. Forty hours' work. When I ran her up again she was a shade under. Not by much. An honest engineer would tune it out. The choir voted, and they have come down to meet her."
+    ]
+  }
+}

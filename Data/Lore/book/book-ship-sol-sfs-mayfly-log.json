@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-mayfly-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-mayfly/log",
+  "version": 1,
+  "hash": "sha256:4998e510d308ca9d45f809c1a82289d07120e5735790e1086821c604d31c319f",
+  "about": [
+    "ship-sol-sfs-mayfly"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Mayfly",
+    "author": "Pilot's book",
+    "pages": [
+      "The real mayfly lives for a day. Whoever names the fighters has been spoken to about it. She was the last one left on the list, and nobody wanted her, and I had been late to the meeting. The gunner said not to worry. He said that all you had to do was get through the first day.",
+      "So we do that. When we strap in he says 'First day', and I say 'First day', and we go. When we are down again he makes a chalk mark on the frame. It started as a joke. He is not superstitious. He did get out of the lift once and run the length of the hangar, because I had forgotten to say it.",
+      "The deck chief stopped us tonight. She wanted to scrub down the frame, and she had counted the marks. She said did we know that there were six hundred and four. We had not known. We looked at them for some time. Then the gunner said, well, that makes her the oldest mayfly there has ever been. And in the morning it was the first day."
+    ]
+  }
+}

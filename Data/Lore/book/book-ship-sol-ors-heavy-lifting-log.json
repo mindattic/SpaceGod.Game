@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-ors-heavy-lifting-log",
+  "kind": "book",
+  "key": "ship-sol-ors-heavy-lifting/log",
+  "version": 1,
+  "hash": "sha256:d79c41e41c3cd94579742fd3acd117eeec6848f925db673f55f9bb54bf2a001a",
+  "about": [
+    "ship-sol-ors-heavy-lifting"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, ORS Heavy Lifting",
+    "author": "Deck boss",
+    "pages": [
+      "Fourteen of the biggest people in the Reach work this deck. On Enceladus you can pick up a pump with one hand, and a child could throw the deck boss over a wall. A child did, last time, and there is a drawing of it in the school at Tiger Stripe.",
+      "New hands think that light means easy. A thing out here has no weight worth mentioning, but it has all of its mass, and once you have started it you have to stop it. Every one of us has been taught that by a crate, once, against a wall.",
+      "Machinery for Tiger Stripe, and under it one piano, for the school. It weighed about as much as a full kettle. One of us could have taken it in on a shoulder. All fourteen of us walked it down the ramp, with both hands on it, the whole way, very slowly. Somebody had saved up for that."
+    ]
+  }
+}

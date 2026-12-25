@@ -1,0 +1,21 @@
+{
+  "schema": "spacegod-text/1",
+  "id": "book-ship-sol-sfs-merlin-log",
+  "kind": "book",
+  "key": "ship-sol-sfs-merlin/log",
+  "version": 1,
+  "hash": "sha256:dd8ea19c9e0bd858e4001e5cc7a60af1e2cb4faf29a267fd4f866c2177951d0f",
+  "about": [
+    "ship-sol-sfs-merlin"
+  ],
+  "speakers": [],
+  "payload": {
+    "title": "Ship's Log, SFS Merlin",
+    "author": "Yeoman of signals",
+    "pages": [
+      "The navy named us for the merlin, a small falcon. We have seen the picture, and we do not care. The crew have settled on the wizard. The captain has written two orders about the hat. He has not written a third, because it turned up on his chair, and it fitted.",
+      "The yeoman tells fortunes at the change of watch. It is not difficult. People's faces tell you most of it, and I also see the signals first. Told a stoker that good news was coming from a long way off. It was a boy, both of them well. He thinks that I am a marvel. Kestrel says that I am a security matter.",
+      "Watched Kestrel hold still under that fighter for forty minutes. I do not think there are two helms in the navy who could do it, and our own man said that there is only one. He paid up his puddings. Then he drew a pot of white paint from stores, and asked for the loan of a boat after dark. I had not foreseen that."
+    ]
+  }
+}
