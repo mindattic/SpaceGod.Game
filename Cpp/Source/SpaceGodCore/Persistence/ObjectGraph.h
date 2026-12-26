@@ -287,6 +287,15 @@ namespace SpaceGod::Core
 
 		// ---------------------------------------------------------------- writer and reader (what codecs see)
 
+		/// What names a collection (or a static) while a graph is written: its address and its C++ type.
+		struct AddrKey
+		{
+			const void* Addr;
+			std::type_index Cpp;
+			bool operator==(const AddrKey&) const = default;
+		};
+		struct AddrKeyHash { size_t operator()(const AddrKey& k) const { return std::hash<const void*>{}(k.Addr); } };
+
 		class SPACEGODCORE_API Writer
 		{
 		public:
@@ -308,6 +317,10 @@ namespace SpaceGod::Core
 			int Meta(const NetType* t);
 
 			// ---- used by ObjectGraph::Write
+			/// How big a written graph was, so the next write can size its tables once.
+			struct Sizes { size_t Objects = 0, Collections = 0, Strings = 0, Table = 0, Payload = 0; };
+			void Reserve(const Sizes& s);
+			Sizes Written() const { return { ids.size(), collectionIds.size(), strings.size(), Table.Bytes.size(), payload.Bytes.size() }; }
 			int WriteAll(void* root, const ClassInfo* cls);
 			void WriteTypes(ByteWriter& w) const;
 			ByteWriter Table;
@@ -322,7 +335,7 @@ namespace SpaceGod::Core
 			std::vector<bool> hasShape;
 			std::unordered_map<const NetType*, int> typeOf;
 			std::unordered_map<const void*, int> ids;                       // objects, by most-derived address
-			std::unordered_map<std::string, int> collectionIds;             // collections, by address + C++ type
+			std::unordered_map<AddrKey, int, AddrKeyHash> collectionIds;    // collections, by address + C++ type
 			std::unordered_map<cs::String, int> strings;
 			std::unordered_map<const NetType*, int> emptyIds;
 			std::vector<std::pair<int, std::function<void(Writer&)>>> pending;
@@ -376,9 +389,14 @@ namespace SpaceGod::Core
 		{
 			static const ClassInfo* Info()
 			{
-				const ClassInfo* c = Find(typeid(T));
-				if (!c || !c->IsStruct) throw cs::NotSupportedException(cs::Cat("Cannot save a ", typeid(T).name(), ": not registered (SG_STRUCT)"));
-				return c;
+				// Looked up once (the registry locks and hashes the type's name): a write asks once per struct value.
+				static const ClassInfo* const info = []
+				{
+					const ClassInfo* c = Find(typeid(T));
+					if (!c || !c->IsStruct) throw cs::NotSupportedException(cs::Cat("Cannot save a ", typeid(T).name(), ": not registered (SG_STRUCT)"));
+					return c;
+				}();
+				return info;
 			}
 			static const NetType* Type() { return Info()->Type; }
 			static void Write(Writer& w, T& v) { WriteStructFields(w, Info(), &v); }
@@ -433,7 +451,7 @@ namespace SpaceGod::Core
 			static const NetType* Type() { return EnumType(typeid(T)); }
 			static void Write(Writer& w, T& v)
 			{
-				TypeCode c = Type()->Code;
+				static const TypeCode c = Type()->Code;
 				if (c == TypeCode::UInt64 || c == TypeCode::UInt32 || c == TypeCode::UInt16 || c == TypeCode::Byte) WritePrimitive(w.Payload(), c, 0, static_cast<uint64_t>(static_cast<U>(v)), 0);
 				else WritePrimitive(w.Payload(), c, static_cast<int64_t>(static_cast<U>(v)), 0, 0);
 			}
@@ -490,8 +508,20 @@ namespace SpaceGod::Core
 			static const ClassInfo* ClassOf(T* p)
 			{
 				const ClassInfo* c;
-				if constexpr (std::is_polymorphic_v<T>) c = Find(typeid(*p));
-				else c = Find(typeid(T));
+				if constexpr (std::is_polymorphic_v<T>)
+				{
+					// Asked for every reference written: each thread remembers what the registry said.
+					static thread_local std::unordered_map<const std::type_info*, const ClassInfo*> seen;
+					const std::type_info& type = typeid(*p);
+					const ClassInfo*& found = seen[&type];
+					if (!found) found = Find(type);
+					c = found;
+				}
+				else
+				{
+					static const ClassInfo* const info = Find(typeid(T));
+					c = info;
+				}
 				if (!c) throw cs::NotSupportedException(cs::Cat("Cannot save a ", typeid(*p).name(), ": not registered (SG_SERIALIZE)"));
 				return c;
 			}
@@ -560,6 +590,17 @@ namespace SpaceGod::Core
 
 		/// How a dictionary or set compares its keys, as the save codes it (0 default, 1 Ordinal, 2 OrdinalIgnoreCase).
 		template <class H> constexpr int ComparerCode() { return std::is_same_v<H, cs::OrdinalIgnoreCaseComparer> ? 2 : 0; }
+
+		/// Cleared and refilled in its own order, as the C# writer does; skipped when it has no holes (nothing would move).
+		template <class K, class V, class H, class E> void Compact(cs::Dictionary<K, V, H, E>& d)
+		{
+			if (!d.HasHoles()) return;
+			std::vector<std::pair<K, V>> pairs;
+			pairs.reserve(static_cast<size_t>(d.Count()));
+			for (auto [k, v] : d) pairs.emplace_back(k, v);
+			d.Clear();
+			for (const auto& [k, v] : pairs) d.Add(k, v);
+		}
 
 		template <class C> struct CollectionTraits;
 		template <class T> struct CollectionTraits<cs::List<T>>
@@ -637,13 +678,17 @@ namespace SpaceGod::Core
 			static void Content(Writer& w, cs::HashSet<T, H, E>& c)
 			{
 				// Compacted as it is written (cleared and refilled in its own order), as the C# writer does, so the
-				// original and the copy keep enumerating in step after later removals.
-				std::deque<T> members;
-				for (const auto& x : c) members.push_back(x);
-				c.Clear();
-				for (auto& x : members) c.Add(x);
-				w.Payload().Var(static_cast<int>(members.size()));
-				for (auto& x : members) Codec<T>::Write(w, x);
+				// original and the copy keep enumerating in step after later removals. With no holes there is nothing to do.
+				if (c.HasHoles())
+				{
+					std::vector<T> members;
+					members.reserve(static_cast<size_t>(c.Count()));
+					for (const auto& x : c) members.push_back(x);
+					c.Clear();
+					for (const T& x : members) c.Add(x);
+				}
+				w.Payload().Var(c.Count());
+				for (const auto& x : c) Codec<T>::Write(w, const_cast<T&>(x)); // writing reads only
 			}
 			static void Fill(Reader& r, const Node& n, cs::HashSet<T, H, E>& c)
 			{
@@ -664,17 +709,13 @@ namespace SpaceGod::Core
 			static constexpr int Comparer = ComparerCode<H>();
 			static void Content(Writer& w, cs::Dictionary<K, V, H, E>& d)
 			{
-				std::deque<K> keys;
-				std::deque<V> values;
-				for (auto [k, v] : d) { keys.push_back(k); values.push_back(v); }
-				d.Clear();
-				for (size_t i = 0; i < keys.size(); i++) d.Add(keys[i], values[i]);
-				w.Payload().Var(static_cast<int>(keys.size()));
-				// The values as the dictionary now holds them, not the copies: a collection value is identified by its address.
-				for (size_t i = 0; i < keys.size(); i++)
+				Graph::Compact(d);
+				w.Payload().Var(d.Count());
+				// The dictionary's own values, not copies: a collection value is identified by its address.
+				for (auto [k, v] : d)
 				{
-					Codec<K>::Write(w, keys[i]);
-					Codec<V>::Write(w, d.At(keys[i]));
+					Codec<K>::Write(w, const_cast<K&>(k)); // writing reads only
+					Codec<V>::Write(w, v);
 				}
 			}
 			static void Fill(Reader& r, const Node& n, cs::Dictionary<K, V, H, E>& d)
@@ -714,7 +755,9 @@ namespace SpaceGod::Core
 			static int Ref(Writer& w, C& c)
 			{
 				C* p = &c;
-				return w.RefCollection(p, typeid(C), Tr::Type(), Tr::Comparer, [p](Writer& wr) { Tr::Content(wr, *p); });
+				// Interned once: building a generic's key allocates and locks.
+				static const NetType* const type = Tr::Type();
+				return w.RefCollection(p, typeid(C), type, Tr::Comparer, [p](Writer& wr) { Tr::Content(wr, *p); });
 			}
 			static bool Fill(Reader& r, const Value& v, C& out)
 			{
@@ -793,9 +836,10 @@ namespace SpaceGod::Core
 			static const NetType* Type() { return ArrayOf(Codec<T>::Type()); }
 			static void Write(Writer& w, cs::List<T>& v)
 			{
-				if (v.Count() == 0) { w.Payload().Var(w.RefEmptyArray(Type())); return; }
+				static const NetType* const type = Type();
+				if (v.Count() == 0) { w.Payload().Var(w.RefEmptyArray(type)); return; }
 				cs::List<T>* p = &v;
-				w.Payload().Var(w.RefArray(p, typeid(cs::List<T>), Type(), v.Count(), [p](Writer& wr) { for (auto& x : *p) Codec<T>::Write(wr, static_cast<T&>(x)); }));
+				w.Payload().Var(w.RefArray(p, typeid(cs::List<T>), type, v.Count(), [p](Writer& wr) { for (auto& x : *p) Codec<T>::Write(wr, static_cast<T&>(x)); }));
 			}
 			static void Read(Reader& r, const Value& v, cs::List<T>& out)
 			{
@@ -845,11 +889,12 @@ namespace SpaceGod::Core
 			static const NetType* Type() { return ArrayCodec<T>::Type(); }
 			static void Write(Writer& w, std::array<T, N>& v)
 			{
-				if constexpr (N == 0) w.Payload().Var(w.RefEmptyArray(Type()));
+				static const NetType* const type = Type();
+				if constexpr (N == 0) w.Payload().Var(w.RefEmptyArray(type));
 				else
 				{
 					std::array<T, N>* p = &v;
-					w.Payload().Var(w.RefArray(p, typeid(std::array<T, N>), Type(), static_cast<int>(N), [p](Writer& wr) { for (auto& x : *p) Codec<T>::Write(wr, x); }));
+					w.Payload().Var(w.RefArray(p, typeid(std::array<T, N>), type, static_cast<int>(N), [p](Writer& wr) { for (auto& x : *p) Codec<T>::Write(wr, x); }));
 				}
 			}
 			static void Read(Reader& r, const Value& v, std::array<T, N>& out)
@@ -1019,23 +1064,20 @@ namespace SpaceGod::Core
 			static const NetType* Type() { return Generic("System.Collections.Generic.Dictionary`2", CoreLibAssembly, { Codec<K>::Type(), ArrayCodec<E>::Type() }, Kind::Dictionary); }
 			static void Content(Writer& w, D& d)
 			{
-				std::deque<K> keys;
-				std::deque<cs::List<E>> values;
-				for (auto [k, v] : d) { keys.push_back(k); values.push_back(v); }
-				d.Clear();
-				for (size_t i = 0; i < keys.size(); i++) d.Add(keys[i], values[i]);
-				w.Payload().Var(static_cast<int>(keys.size()));
-				// The writer identifies an array by its address: write the dictionary's own values, not the copies.
-				for (size_t i = 0; i < keys.size(); i++)
+				Graph::Compact(d);
+				w.Payload().Var(d.Count());
+				// The writer identifies an array by its address: write the dictionary's own values, not copies.
+				for (auto [k, v] : d)
 				{
-					Codec<K>::Write(w, keys[i]);
-					ArrayCodec<E>::Write(w, d.At(keys[i]));
+					Codec<K>::Write(w, const_cast<K&>(k)); // writing reads only
+					ArrayCodec<E>::Write(w, v);
 				}
 			}
 			static void Write(Writer& w, D& d)
 			{
 				D* p = &d;
-				w.Payload().Var(w.RefCollection(p, typeid(ArrayValuesTraits), Type(), ComparerCode<H>(), [p](Writer& wr) { Content(wr, *p); }));
+				static const NetType* const type = Type();
+				w.Payload().Var(w.RefCollection(p, typeid(ArrayValuesTraits), type, ComparerCode<H>(), [p](Writer& wr) { Content(wr, *p); }));
 			}
 			static void Read(Reader& r, const Value& v, D& out)
 			{

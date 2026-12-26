@@ -1,6 +1,7 @@
 // US-T99 (docs/REWIND.md, phase 2): the in-game keyframe ring. See RewindRing.h.
 
 #include "Persistence/RewindRing.h"
+#include "Persistence/TraceScope.h"
 
 #include <algorithm>
 #include <chrono>
@@ -333,19 +334,29 @@ namespace SpaceGod::Core
 			std::shared_ptr<const std::vector<uint8_t>> known = lastBlob == parent->Blob ? lastRaw : nullptr;
 			blob->Packed = std::async(std::launch::async, [raw, known, baseBlob = parent->Blob]() mutable
 			{
-				std::vector<uint8_t> delta = Diff(known != nullptr ? *known : Decode(*baseBlob), *raw);
+				std::vector<uint8_t> delta;
+				{
+					TraceScope trace("SG_RewindDiff");
+					delta = Diff(known != nullptr ? *known : Decode(*baseBlob), *raw);
+				}
 				known.reset();
 				baseBlob.reset();
 				raw.reset();
+				TraceScope trace("SG_RewindPack");
 				return Pack(delta);
 			}).share();
 		}
 		else
-			blob->Packed = std::async(std::launch::async, [raw]() { return Pack(*raw); }).share();
+			blob->Packed = std::async(std::launch::async, [raw]()
+			{
+				TraceScope trace("SG_RewindPack");
+				return Pack(*raw);
+			}).share();
 		k->Blob = blob;
 		lastRaw = raw;
 		lastBlob = blob;
 		frames.push_back(k);
+		TraceScope trace("SG_RewindThin");
 		Relink();
 		Thin(sessionS);
 		return *k;

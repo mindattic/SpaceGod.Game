@@ -230,9 +230,41 @@ session, defaulting to whole session. The numbers show no need to cap it.
 **Open problems for the build phase:**
 
 1. ~~US-T111 (the flight-deck split) is a blocker~~ for rewinding any battle that has carriers. Fixed: see above.
-2. **Capture is a synchronous 110-490 ms graph walk on the simulation thread.** At the 10 s battle cadence that means a
-   visible hitch every 10 game-s of real-time combat. Phase 2 needs an incremental or off-thread capture (or a cheaper
-   per-battle snapshot) before the dense battle tier can ship.
+2. **Capture is a synchronous graph walk on the simulation thread.** At the 10 s battle cadence that means a visible
+   hitch every 10 game-s of real-time combat. It was 110-490 ms; US-T1300 made it about 3.5 times cheaper with the same
+   bytes, which is still too slow a frame for that cadence.
+
+   *Measured (US-T1300).* The `battle` scenario at tick 1200 (8.95 MB keyframe), standalone Core, `/O2` without LTCG,
+   on a loaded workstation; 6 alternating before/after runs of 40 captures each:
+
+   | Stage | Thread | Before | After |
+   |---|---|---|---|
+   | Walk and assemble (`ObjectGraph::ToBytes`), median of the runs' medians | simulation | 337 ms | 95 ms |
+   | the same, the runs' best single captures | simulation | 220-264 ms | 58-74 ms |
+   | Copying the 9 MB result (none is made: the bytes are moved) | - | 2-4 ms | 2-4 ms |
+   | FNV-1a over the graph (part of the delta) | worker | 16-30 ms | unchanged |
+   | Delta (`Diff`) | worker | 40-75 ms | unchanged |
+   | Raw DEFLATE level 1 (a whole keyframe) | worker | 150-300 ms | unchanged |
+
+   Compression, hashing and the delta were already on a worker, so the frame was the walk: it built a text key (address
+   and type name) twice for every collection reference, built and interned each collection's type name under a lock at
+   every reference, asked the class registry (a lock and a hash of the type's name) for every object and struct written,
+   and copied every dictionary and set through deques to compact it even with nothing to compact. Those are gone; the
+   keyframe bytes are identical (compared over successive ticks) and the Bench digests unchanged. `CaptureSave` only
+   fills the save's root object. In a trace (`-trace=cpu`) the stages are `SG_CaptureSave`, `SG_RewindCapture`,
+   `SG_GraphWalk`, `SG_GraphAssemble`, `SG_RewindThin`, and on the worker `SG_RewindDiff` and `SG_RewindPack`.
+
+   *Options for the rest, none started:*
+   - **A flatter writer.** Each field is still written through a `std::function`, each primitive through a switch and a
+     `vector` append, and strings and objects go through `std::unordered_map`. Per-class write plans and flat hash
+     tables would keep the bytes; a constant factor, probably under 2x.
+   - **Incremental capture** (re-walk only what changed): needs dirty tracking on every write to saved state across
+     Core, and a numbering that survives it (ids are breadth-first, so one new object renumbers what follows).
+   - **Copy-on-write snapshot, walked on a worker:** needs the world's state in versionable storage. Cloning the world
+     first costs about as much as writing it.
+   - **Walking on a worker while the game thread is busy elsewhere:** the views read the world and a walk writes to it
+     (compaction), so it would have to be proven safe, and the simulation still could not step during it.
+   - **Choosing the moment** (a paused frame, a full-screen map): hides hitches without shortening them.
 3. **The intervention log must record each frame's dt**, or the game must step a fixed dt, or replays will not be
    bit-exact.
 
@@ -258,7 +290,7 @@ The owner approved the build on 2026-11-19. The phases below each land on their 
   session.
 - *Cadence.* A keyframe is due when the newest one is at least one tier spacing of game time old (10 s in battle, else
   1 min) **and** at least `MinWallGapS` = 20 real seconds old. Capture is not yet off the simulation thread (open
-  problem 2), so the 20 s floor stands in for the recommended 2 s. It keeps the 110-490 ms walk to one hitch every
+  problem 2), so the 20 s floor stands in for the recommended 2 s. It keeps the walk (open problem 2) to one hitch every
   20 s or more. The dense 10 s battle tier therefore fills only at real time or slower. Keyframes are taken only when a
   save could be made (`SaveBlocker`: not between the stars, under FTL or latched to a hulk), and never with
   `-norewind`, `-demo` or `-capture`.
@@ -381,7 +413,7 @@ rewind; the two are separate keys because one is a tap and the other a hold).
 The research (`docs/research/rewind-short-track.md`, section 6) recommends restoring the keyframe at or before the
 moment and replaying the logged frames to it. Here that cannot reach a moment inside a fight yet: the replay stops at
 the first frame the player acted on (the input recorder does not exist), and keyframes are at least 20 wall-seconds
-apart because a capture costs 110-490 ms. A dense full-world snapshot every second (candidate ii) costs the same
+apart because a capture stalls a frame (open problem 2). A dense full-world snapshot every second (candidate ii) costs the same
 hitch every second. So the resume is **candidate (i), state restore, scoped to the fight in view and the hull flown,
 and bounded by barriers**:
 

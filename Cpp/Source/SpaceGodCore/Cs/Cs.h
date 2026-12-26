@@ -306,6 +306,8 @@ namespace cs
 			return true;
 		}
 		void Clear() { entries.clear(); std::fill(buckets.begin(), buckets.end(), Empty); tombstones = 0; freeList = -1; count = 0; }
+		/// Removed entries leave holes in the enumeration order, which Adds fill again.
+		bool HasHoles() const { return static_cast<size_t>(count) != entries.size(); }
 
 		List<K> Keys() const { List<K> r; r.Raw().reserve(static_cast<size_t>(count)); for (const auto& e : entries) if (e.Used) r.Add(e.Key); return r; }
 		List<V> Values() const { List<V> r; r.Raw().reserve(static_cast<size_t>(count)); for (const auto& e : entries) if (e.Used) r.Add(e.Value); return r; }
@@ -405,6 +407,7 @@ namespace cs
 		bool Remove(const T& v) { return map.Remove(v); }
 		bool Contains(const T& v) const { return map.ContainsKey(v); }
 		void Clear() { map.Clear(); }
+		bool HasHoles() const { return map.HasHoles(); }
 		template <class C> void UnionWith(const C& c) { for (const auto& v : c) Add(v); }
 		List<T> ToList() const { return map.Keys(); }
 		class Iterator

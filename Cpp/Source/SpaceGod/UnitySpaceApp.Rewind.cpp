@@ -11,6 +11,7 @@
 #include "Coop/CoopPeer.h"
 #include "Input/Gamepad.h"
 #include "Input/InputDevice.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 
 #include <algorithm>
 #include <chrono>
@@ -137,7 +138,13 @@ namespace SpaceGod
 		if (HoldRewindDelaysKeyframe()) return;
 		try
 		{
-			const RewindKeyframe& k = Rewind.Capture(CaptureSave(), rewindSessionS, Clock->Jd, wall, RewindBattle());
+			cs::Ref<SaveData> data;
+			{
+				TRACE_CPUPROFILER_EVENT_SCOPE(SG_CaptureSave);
+				data = CaptureSave();
+			}
+			TRACE_CPUPROFILER_EVENT_SCOPE(SG_RewindCapture);
+			const RewindKeyframe& k = Rewind.Capture(data, rewindSessionS, Clock->Jd, wall, RewindBattle());
 			// Phase 3: the frame this keyframe's world steps into next, where a seek from it starts replaying.
 			rewindKeySerial[k.Id] = rewindNextSerial;
 			for (auto it = rewindKeySerial.begin(); it != rewindKeySerial.end();)

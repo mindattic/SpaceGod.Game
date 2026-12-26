@@ -1,6 +1,7 @@
 // Port of Unity.SpaceGod Core/Persistence/ObjectGraph.cs (US-T20). See ObjectGraph.h and docs/PERSISTENCE.md.
 
 #include "Persistence/ObjectGraph.h"
+#include "Persistence/TraceScope.h"
 
 #include <algorithm>
 #include <cstring>
@@ -88,7 +89,7 @@ namespace SpaceGod::Core
 				std::vector<StaticRoot> Roots;
 				bool Ready = false;
 				std::vector<StaticEntry> Entries;
-				std::unordered_map<cs::String, size_t> ByAddr;
+				std::unordered_map<AddrKey, size_t, AddrKeyHash> ByAddr;
 				std::unordered_map<cs::String, size_t> ByKey;
 			};
 			StaticsStore& Statics()
@@ -96,8 +97,6 @@ namespace SpaceGod::Core
 				static StaticsStore store;
 				return store;
 			}
-
-			cs::String AddrKey(const void* addr, std::type_index cpp) { return cs::Cat(PtrKey(addr), "|", cpp.name()); }
 
 			/// Walks every declared static, types by FullName and fields by name (ordinal), as Statics.Ensure does.
 			void EnsureStatics()
@@ -122,7 +121,7 @@ namespace SpaceGod::Core
 			{
 				EnsureStatics();
 				auto& s = Statics();
-				auto it = s.ByAddr.find(AddrKey(addr, cpp));
+				auto it = s.ByAddr.find({ addr, cpp });
 				return it == s.ByAddr.end() ? nullptr : &s.Entries[it->second];
 			}
 
@@ -399,7 +398,7 @@ namespace SpaceGod::Core
 		bool StaticWalker::Record(const void* addr, std::type_index cpp, const cs::String& key, cs::Ref<void> obj, const ClassInfo* cls)
 		{
 			auto& s = Statics(); // (EnsureStatics holds the lock)
-			cs::String k = AddrKey(addr, cpp);
+			AddrKey k{ addr, cpp };
 			if (s.ByAddr.count(k)) return false;
 			StaticEntry e;
 			e.Key = key;
@@ -621,10 +620,9 @@ namespace SpaceGod::Core
 		int Writer::RefObject(void* mostDerived, const ClassInfo* cls)
 		{
 			if (!mostDerived) return 0;
-			auto it = ids.find(mostDerived);
-			if (it != ids.end()) return it->second;
+			auto [it, added] = ids.try_emplace(mostDerived, nextId);
+			if (!added) return it->second;
 			int id = nextId++;
-			ids[mostDerived] = id;
 			if (const StaticEntry* s = StaticByAddr(mostDerived, cls->Cpp))
 			{
 				BeginEntry(id, EntryKind::External);
@@ -642,10 +640,9 @@ namespace SpaceGod::Core
 		int Writer::RefString(const cs::String& s, bool emptyIsNull)
 		{
 			if (s.empty() && emptyIsNull) return 0;
-			auto it = strings.find(s);
-			if (it != strings.end()) return it->second;
+			auto [it, added] = strings.try_emplace(s, nextId);
+			if (!added) return it->second;
 			int sid = nextId++;
-			strings[s] = sid;
 			BeginEntry(sid, EntryKind::String);
 			Table.Str(s);
 			return sid;
@@ -667,11 +664,9 @@ namespace SpaceGod::Core
 
 		int Writer::RefCollection(const void* addr, std::type_index cpp, const NetType* type, int comparer, std::function<void(Writer&)> content)
 		{
-			cs::String key = AddrKey(addr, cpp);
-			auto it = collectionIds.find(key);
-			if (it != collectionIds.end()) return it->second;
+			auto [it, added] = collectionIds.try_emplace({ addr, cpp }, nextId);
+			if (!added) return it->second;
 			int id = nextId++;
-			collectionIds[key] = id;
 			if (const StaticEntry* s = StaticByAddr(addr, cpp))
 			{
 				BeginEntry(id, EntryKind::External);
@@ -688,11 +683,9 @@ namespace SpaceGod::Core
 
 		int Writer::RefArray(const void* addr, std::type_index cpp, const NetType* type, int length, std::function<void(Writer&)> content)
 		{
-			cs::String key = AddrKey(addr, cpp);
-			auto it = collectionIds.find(key);
-			if (it != collectionIds.end()) return it->second;
+			auto [it, added] = collectionIds.try_emplace({ addr, cpp }, nextId);
+			if (!added) return it->second;
 			int id = nextId++;
-			collectionIds[key] = id;
 			if (const StaticEntry* s = StaticByAddr(addr, cpp))
 			{
 				BeginEntry(id, EntryKind::External);
@@ -710,16 +703,24 @@ namespace SpaceGod::Core
 
 		int Writer::RefCustomObject(const void* addr, std::type_index cpp, const NetType* type, std::function<void(Writer&)> content)
 		{
-			cs::String key = AddrKey(addr, cpp);
-			auto it = collectionIds.find(key);
-			if (it != collectionIds.end()) return it->second;
+			auto [it, added] = collectionIds.try_emplace({ addr, cpp }, nextId);
+			if (!added) return it->second;
 			int id = nextId++;
-			collectionIds[key] = id;
 			int tid = Meta(type);
 			BeginEntry(id, EntryKind::Object);
 			Table.I32(tid);
 			pending.push_back({ id, std::move(content) });
 			return id;
+		}
+
+		void Writer::Reserve(const Sizes& s)
+		{
+			ids.reserve(s.Objects);
+			collectionIds.reserve(s.Collections);
+			strings.reserve(s.Strings);
+			pending.reserve(s.Objects + s.Collections);
+			Table.Bytes.reserve(s.Table);
+			payload.Bytes.reserve(s.Payload);
 		}
 
 		/// <summary>Breadth first, so a long chain of references never runs deep on the stack.</summary>
@@ -1409,8 +1410,18 @@ namespace SpaceGod::Core
 	{
 		Graph::Finalize();
 		Graph::Writer w;
-		int rootId = w.WriteAll(root, cls);
+		// The last graph this thread wrote is the best guess at this one's size (autosaves and rewind keyframes repeat).
+		static thread_local Graph::Writer::Sizes last;
+		w.Reserve(last);
+		int rootId;
+		{
+			TraceScope trace("SG_GraphWalk");
+			rootId = w.WriteAll(root, cls);
+		}
+		last = w.Written();
+		TraceScope trace("SG_GraphAssemble");
 		Graph::ByteWriter bw;
+		bw.Bytes.reserve(last.Table + last.Payload + (1 << 17)); // the header's type table is well under 128 KB
 		bw.I32(Magic);
 		bw.I32(Version);
 		w.WriteTypes(bw);
